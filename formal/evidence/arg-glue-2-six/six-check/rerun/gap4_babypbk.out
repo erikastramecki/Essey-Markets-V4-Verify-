@@ -1,0 +1,30 @@
+segments (first bit, bits, windows): [(0, 249, 83), (249, 4, 2)]
+seg0 m2e(adders out) k range [1938483636785427378742817829386516314507868046857821942624847946561045697097, 2843109333951960155489466149766890594611539802058138849183110321622867022408] multiples of l inside: 1
+seg0: base k = 1  (= 2^0)  windows 83, window digit sets [0, 1, 2, 3, 4, 5, 6, 7] (last), cadder total k = 1938483636785427378742817829386516314507868046857821942624847946561045697097, dbl out k = 2^249
+seg1: base k = 904625697166532776746648320380374280103671755200316906558262375061821325312  (= 2^249)  windows 2, window digit sets [0, 1] (last), cadder total k = 123933720511814990414290819892111276374203030462443416198481945383469521567744, dbl out k = 2^255
+symbolic: MontgomeryAdd instances checked: 680  MontgomeryDouble: 87  conversions: 7
+symbolic: k1 = k2 (mod l) reachable at any MontgomeryAdd: 0
+symbolic: k1 = -k2 (mod l) reachable (no-witness case):
+    (0, 82, 7) sum k = 1*l
+    (0, 'm2e', None) sum k = 1*l
+   segment-0 scalar giving acc = l at the end: e0* = l - 2^250 - (8^83-1)/7 = 797546722194482024037982888770643071568945925300745316575367714387401675944  0 <= e0* < 2^249: True  top window a82 = 7
+edge 1: no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge 2: no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge 7: no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge 8: no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge l-1: no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge l: no u1==u2 at any add, result == e*Base8: True, result is O: True
+edge l+1: no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge 2l: no u1==u2 at any add, result == e*Base8: True, result is O: True
+edge 5l: no u1==u2 at any add, result == e*Base8: True, result is O: True
+edge 2^249-1 (seg0 windows all max, seg1 zero): no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge 2^249 (seg0 all zero): no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge 2^252: no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge 2^253-1 (all windows max): no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge 0 (EB rejects, EB:38-40): no u1==u2 at any add, result == e*Base8: True, result is O: True
+edge e0* (completeness hole): MontgomeryAdd u1==u2 at seg0 adder82, v1 == -v2: True -> no witness
+edge e0* + 2^249: MontgomeryAdd u1==u2 at seg0 adder82, v1 == -v2: True -> no witness
+edge e0* + 15*2^249: MontgomeryAdd u1==u2 at seg0 adder82, v1 == -v2: True -> no witness
+edge e0* - 1: no u1==u2 at any add, result == e*Base8: True, result is O: False
+edge e0* + 1: no u1==u2 at any add, result == e*Base8: True, result is O: False
+random scalars in [1, 2^253): 2000/2000 with u1 != u2 at every MontgomeryAdd, v != 0 at every double, and output == e*Base8

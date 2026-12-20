@@ -1,0 +1,7 @@
+circomspect: analyzing template 'CapNul'
+circomspect: analyzing template 'CapState'
+circomspect: analyzing template 'CapId'
+circomspect: analyzing template 'CapCt'
+circomspect: analyzing template 'CapParams'
+circomspect: analyzing template 'CapStep'
+circomspect: No issues found.

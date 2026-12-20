@@ -1,0 +1,7 @@
+capstep	default	safe	20s	379MB
+babyadd	default	unknown	125s	251MB
+babyadd	default	safe	5s	284MB
+pow10_36	default	safe	768s	282MB
+bitmulsafe	default	unknown	1927s	641MB
+bitmulsafe	default	safe	7s	272MB
+esc-default end 2026-12-14T21:57:12Z

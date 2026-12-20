@@ -1,0 +1,25 @@
+circomspect: analyzing template 'FundsRead'
+warning: Intermediate signals should typically occur in at least two separate constraints.
+   ┌─ /root/proto/circuits/v3/funds_read/funds_read.circom:73:5
+   │
+73 │     signal bindLoSq <== bindLo * bindLo;
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │     │
+   │     The intermediate signal `bindLoSq` is declared here.
+   │     The intermediate signal `bindLoSq` is constrained here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#under-constrained-signal.
+
+warning: Intermediate signals should typically occur in at least two separate constraints.
+   ┌─ /root/proto/circuits/v3/funds_read/funds_read.circom:74:5
+   │
+74 │     signal bindHiSq <== bindHi * bindHi;
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │     │
+   │     The intermediate signal `bindHiSq` is declared here.
+   │     The intermediate signal `bindHiSq` is constrained here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#under-constrained-signal.
+
+circomspect: Result written to `/root/p5/lint/funds_read.sarif`.
+circomspect: 2 issues found.

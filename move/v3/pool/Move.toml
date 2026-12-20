@@ -1,0 +1,9 @@
+[package]
+name = "privacy_v3"
+edition = "2024"
+
+[dependencies]
+essey_v3_config = { local = "../config" }
+
+[addresses]
+privacy_v3 = "0x0"

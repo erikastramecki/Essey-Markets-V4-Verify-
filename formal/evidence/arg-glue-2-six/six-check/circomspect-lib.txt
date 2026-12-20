@@ -1,0 +1,79 @@
+== ecdh_blind.circom
+circomspect: analyzing template 'NotIdentity'
+circomspect: analyzing template 'EcdhBlind'
+warning: Using the signal assignment operator `<--` does not constrain the assigned signal.
+   ┌─ circuits/v3/lib/ecdh_blind.circom:52:5
+   │
+52 │     signal pPrimeX <-- mulByInv8Coord(pubX, pubY, 0);
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The assigned signal `pPrimeX` is not constrained here.
+   ·
+55 │     onPrime.x <== pPrimeX;
+   │     --------------------- The signal `pPrimeX` is constrained here.
+   ·
+58 │     d1.x <== pPrimeX;
+   │     ---------------- The signal `pPrimeX` is constrained here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#signal-assignment.
+
+warning: Using the signal assignment operator `<--` does not constrain the assigned signal.
+   ┌─ circuits/v3/lib/ecdh_blind.circom:53:5
+   │
+53 │     signal pPrimeY <-- mulByInv8Coord(pubX, pubY, 1);
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The assigned signal `pPrimeY` is not constrained here.
+   ·
+56 │     onPrime.y <== pPrimeY;
+   │     --------------------- The signal `pPrimeY` is constrained here.
+   ·
+59 │     d1.y <== pPrimeY;
+   │     ---------------- The signal `pPrimeY` is constrained here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#signal-assignment.
+
+circomspect: 2 issues found.
+== escalarmul_safe.circom
+circomspect: analyzing template 'SegmentMulSafe'
+circomspect: analyzing template 'EscalarMulSafe'
+circomspect: analyzing template 'Mux2Safe'
+circomspect: analyzing template 'MontgomeryAddSafe'
+warning: Using the signal assignment operator `<--` does not constrain the assigned signal.
+   ┌─ circuits/v3/lib/escalarmul_safe.circom:29:5
+   │
+29 │     signal lamda <-- dy * (1 - sameX.out) / (dx + sameX.out);
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The assigned signal `lamda` is not constrained here.
+30 │     lamda * dx === dy;
+   │     ------------------ The signal `lamda` is constrained here.
+31 │     sameX.out * lamda === 0;
+   │     ------------------------ The signal `lamda` is constrained here.
+32 │ 
+33 │     signal addX <== B * lamda * lamda - A - in1[0] - in2[0];
+   │     ------------------------------------------------------- The signal `lamda` is constrained here.
+34 │     signal addY <== lamda * (in1[0] - addX) - in1[1];
+   │     ------------------------------------------------ The signal `lamda` is constrained here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#signal-assignment.
+
+warning: In signal assignments containing division, the divisor needs to be constrained to be non-zero
+   ┌─ circuits/v3/lib/escalarmul_safe.circom:29:46
+   │
+29 │     signal lamda <-- dy * (1 - sameX.out) / (dx + sameX.out);
+   │                                              ^^^^^^^^^^^^^^ The divisor `(dx + sameX.out)` must be constrained to be non-zero.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-division.
+
+circomspect: analyzing template 'BitMulSafe'
+circomspect: 2 issues found.
+== fee_flat.circom
+circomspect: analyzing template 'FeeFlat'
+warning: The signal `q` is not constrained by the template.
+   ┌─ circuits/v3/lib/fee_flat.circom:27:5
+   │
+27 │     signal input q;
+   │     ^^^^^^^^^^^^^^ This signal does not occur in a constraint.
+
+warning: The signal `r` is not constrained by the template.
+   ┌─ circuits/v3/lib/fee_flat.circom:28:5
+   │
+28 │     signal input r;
+   │     ^^^^^^^^^^^^^^ This signal does not occur in a constraint.
+
+circomspect: 2 issues found.

@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/door.move
++++ b/formal/specs/price_specs/sources/door.move
+@@ -49,7 +49,7 @@
+     let (spot, ema) = (standin::spot(info), standin::ema(info));
+     let down = unpriced::standin_down(m, obj, clock);
+     ensures(
+-        down == !accepted(
++        down == accepted(
+             standin::is_negative(&spot), standin::magnitude(&spot), standin::conf(&spot), standin::timestamp(&spot),
+             standin::is_negative(&ema), standin::magnitude(&ema), standin::conf(&ema), standin::timestamp(&ema),
+             standin::expo_negative(&spot), standin::expo_magnitude(&spot), clock.timestamp_ms() / 1000,

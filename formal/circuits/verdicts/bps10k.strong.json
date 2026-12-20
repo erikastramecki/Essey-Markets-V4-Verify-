@@ -1,0 +1,18 @@
+{
+ "circuit": "bps10k",
+ "r1cs": "bps10k.r1cs",
+ "r1cs_sha256": "40c23626bdc9a86da9873a76e28efe4c0ac6ac4b8c1338d9efe6168ed24c5fa0",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 3600,
+ "wall_s": 2,
+ "peak_mb": 180,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:21:13Z",
+ "end": "2026-12-14T20:21:15Z",
+ "host": "build-server"
+}

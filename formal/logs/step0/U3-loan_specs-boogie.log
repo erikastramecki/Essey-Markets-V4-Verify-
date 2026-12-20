@@ -1,0 +1,12 @@
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+🔄 action::act_spec_Check
+[internal] boogie exited with compilation errors:
+output/action__act_spec_Check.bpl(17927,11): Error: use of undeclared function: $2_address_to_u256$pure
+output/action__act_spec_Check.bpl(28434,12): Error: use of undeclared function: $2_address_to_u256$pure
+2 name resolution errors detected in output/action__act_spec_Check.bpl
+
+Command exited with non-zero status 1
+wall=4.45 s maxrss=466772 KB

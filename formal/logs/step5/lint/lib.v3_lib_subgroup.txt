@@ -1,0 +1,4 @@
+circomspect: analyzing function 'edwardsX'
+circomspect: analyzing function 'edwardsY'
+circomspect: analyzing function 'mulByInv8Coord'
+circomspect: No issues found.

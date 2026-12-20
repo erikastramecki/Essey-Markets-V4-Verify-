@@ -1,0 +1,356 @@
+{
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "The value assigned to `selSum` here does not influence witness or constraint generation."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 23,
+                  "endLine": 223,
+                  "startColumn": 9,
+                  "startLine": 223
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The value assigned to `selSum` is not used in witness or constraint generation."
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0008"
+          },
+          "ruleId": "CS0008"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "The value assigned to `selSum` here does not influence witness or constraint generation."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 217,
+                  "startColumn": 5,
+                  "startLine": 217
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The value assigned to `selSum` is not used in witness or constraint generation."
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0008"
+          },
+          "ruleId": "CS0008"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "`now_s` needs to be constrained to ensure that it is <= p/2."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 26,
+                  "endLine": 561,
+                  "startColumn": 21,
+                  "startLine": 561
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Inputs to `LessThan` need to be constrained to ensure that they are non-negative"
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0014"
+          },
+          "ruleId": "CS0014"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "`unlock_s` needs to be constrained to ensure that it is <= p/2."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 29,
+                  "endLine": 562,
+                  "startColumn": 21,
+                  "startLine": 562
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Inputs to `LessThan` need to be constrained to ensure that they are non-negative"
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0014"
+          },
+          "ruleId": "CS0014"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "`floor_price` needs to be constrained to ensure that it is <= p/2."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 32,
+                  "endLine": 926,
+                  "startColumn": 21,
+                  "startLine": 926
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Inputs to `LessThan` need to be constrained to ensure that they are non-negative"
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0014"
+          },
+          "ruleId": "CS0014"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "`pUpSpot` needs to be constrained to ensure that it is <= p/2."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 32,
+                  "endLine": 921,
+                  "startColumn": 25,
+                  "startLine": 921
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Inputs to `LessThan` need to be constrained to ensure that they are non-negative"
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0014"
+          },
+          "ruleId": "CS0014"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "`low` needs to be constrained to ensure that it is <= p/2."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 24,
+                  "endLine": 925,
+                  "startColumn": 21,
+                  "startLine": 925
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Inputs to `LessThan` need to be constrained to ensure that they are non-negative"
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0014"
+          },
+          "ruleId": "CS0014"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "`pUpEma` needs to be constrained to ensure that it is <= p/2."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 31,
+                  "endLine": 922,
+                  "startColumn": 25,
+                  "startLine": 922
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Inputs to `LessThan` need to be constrained to ensure that they are non-negative"
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0014"
+          },
+          "ruleId": "CS0014"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "`settle_by_s` needs to be constrained to ensure that it is <= p/2."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 31,
+                  "endLine": 894,
+                  "startColumn": 20,
+                  "startLine": 894
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Inputs to `LessThan` need to be constrained to ensure that they are non-negative"
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0014"
+          },
+          "ruleId": "CS0014"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "`ltv_bps` needs to be constrained to ensure that it is <= p/2."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 28,
+                  "endLine": 954,
+                  "startColumn": 21,
+                  "startLine": 954
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Inputs to `LessThan` need to be constrained to ensure that they are non-negative"
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0014"
+          },
+          "ruleId": "CS0014"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "`ltvNow` needs to be constrained to ensure that it is <= p/2."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///root/proto/circuits/v4/loan_action/loan_action.circom"
+                },
+                "region": {
+                  "endColumn": 27,
+                  "endLine": 953,
+                  "startColumn": 21,
+                  "startLine": 953
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Inputs to `LessThan` need to be constrained to ensure that they are non-negative"
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0014"
+          },
+          "ruleId": "CS0014"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "downloadUri": "https://github.com/trailofbits/circomspect",
+          "name": "Circomspect",
+          "organization": "Trail of Bits",
+          "rules": [
+            {
+              "id": "CS0014",
+              "name": "unconstrained-less-than"
+            },
+            {
+              "id": "CS0008",
+              "name": "variable-without-side-effect"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

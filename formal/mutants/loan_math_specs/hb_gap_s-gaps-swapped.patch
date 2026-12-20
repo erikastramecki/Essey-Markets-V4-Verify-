@@ -1,0 +1,10 @@
+--- a/formal/specs/loan_math_specs/sources/floor_math.move
++++ b/formal/specs/loan_math_specs/sources/floor_math.move
+@@ -28,6 +28,6 @@
+ fun hb_gap_s_spec<C, L>(m: &Market<C, L>): u64 {
+     let (oracle, _) = m.oracle_of();
+     let gap = floor::hb_gap_s(m);
+-    ensures(gap == if (oracle == type_name::with_original_ids<StandinOracle>()) 120 else 3_000);
++    ensures(gap == if (oracle == type_name::with_original_ids<StandinOracle>()) 3_000 else 120);
+     gap
+ }

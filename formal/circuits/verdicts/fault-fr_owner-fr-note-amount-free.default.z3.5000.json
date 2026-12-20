@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-fr_owner-fr-note-amount-free",
+ "r1cs": "fr_owner.r1cs",
+ "r1cs_sha256": "a3ff49ac4370a9d60044e62ee62795e44ad9438b4c0e456d9f3937b52d02673b",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "z3",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 1800,
+ "wall_s": 1801,
+ "peak_mb": 2344,
+ "memory_limit": "4g",
+ "exit": "timeout",
+ "start": "2026-12-15T04:59:09Z",
+ "end": "2026-12-15T05:29:10Z",
+ "host": "build-server",
+ "fault": {
+  "id": "fr-note-amount-free",
+  "file": "v3/funds_read/funds_read.circom",
+  "edits": [
+   [
+    "    note.amount <== amount;\n",
+    "    note.amount <-- amount;\n"
+   ]
+  ]
+ },
+ "caught": false
+}

@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/sources/mint.move
++++ b/formal/specs/membership_specs/sources/mint.move
+@@ -28,7 +28,7 @@
+     ensures(tag < R);
+     ensures(nonce < R);
+     ensures(domain == 1 || domain == 2 || domain == 3);
+-    ensures(n0.is_some() == (domain == 2));
++    ensures(n0.is_some() == (domain == 1));
+     m
+ }
+ 

@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/PoolCapsPin.lean
++++ b/formal/specs/pool_specs/lean/Proofs/PoolCapsPin.lean
+@@ -30,7 +30,7 @@
+     simp [hb]
+ 
+ /-- A pool with no `CapsPinKey` field is `CapsTyped`. -/
+-theorem typed_of_unpinned (p : Pool t) (w : World) (h : (caps_pinned t p w).1 = false) : CapsTyped t p w := by
++theorem typed_of_unpinned (p : Pool t) (w : World) (h : (caps_pinned t p w).1 = true) : CapsTyped t p w := by
+   intro hp
+   rw [h] at hp
+   cases hp

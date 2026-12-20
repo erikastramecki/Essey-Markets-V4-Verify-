@@ -1,0 +1,24 @@
+working directory: /var/tmp/picus17972941031797294103565
+The circuit is underconstrained
+Counterexample:
+  inputs:
+    main.domain: 3
+  first possible outputs:
+[33m    main.domainGapOut: 0[0m
+    main.keeperOut: 1
+  second possible outputs:
+[33m    main.domainGapOut: 1[0m
+    main.keeperOut: 1
+  first internal variables:
+[33m    main.domainGap: 0[0m
+    main.keeper: 1
+    main.domainIsKeeper.out: 1
+    main.domainIsKeeper.in: 0
+    main.domainIsKeeper.inv: 0
+  second internal variables:
+[33m    main.domainGap: 1[0m
+    main.keeper: 1
+    main.domainIsKeeper.out: 1
+    main.domainIsKeeper.in: 0
+    main.domainIsKeeper.inv: 0
+exit=0 wall=5s peak_bytes=260235264 oom=false start=2026-12-15T00:21:39Z end=2026-12-15T00:21:44Z

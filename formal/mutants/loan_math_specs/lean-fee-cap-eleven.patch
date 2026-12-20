@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/LoanArith.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/LoanArith.lean
+@@ -233,7 +233,7 @@
+ `base · MAX_FEE_BPS / 10000`, a tenth of the base. -/
+ theorem feeFlat_sound {on base fee_bps fee_min fee_max fee : Nat} (h : FeeFlat on base fee_bps fee_min fee_max fee) :
+     fee = flatFee on fee_bps fee_min ∧ (on = 1 → fee_bps ≠ 0 → fee_max = fee_min) ∧
+-      fee * 10000 ≤ base * 1000 ∧ fee * 10 ≤ base := by
++      fee * 10000 ≤ base * 1000 ∧ fee * 11 ≤ base := by
+   have hP : (2 : Nat) ^ 64 < fieldP := by decide
+   have hl := feeLive_le on fee_bps
+   have hmin := h.minR

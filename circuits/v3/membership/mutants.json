@@ -1,0 +1,682 @@
+{
+  "circuit": [
+    {
+      "name": "tag-unbound",
+      "pins": "the public tag is Poseidon(nullSecret, room, nonce)",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    tag === t.out;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "tag-drops-nullifier-secret",
+      "pins": "the tag folds the nullifier secret",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    t.inputs[0] <== nullSecret;",
+          "replace": "    t.inputs[0] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "tag-drops-room-lo",
+      "pins": "the tag folds the low room half",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    t.inputs[1] <== roomLo;",
+          "replace": "    t.inputs[1] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "tag-drops-room-hi",
+      "pins": "the tag folds the high room half",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    t.inputs[2] <== roomHi;",
+          "replace": "    t.inputs[2] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "tag-drops-nonce",
+      "pins": "the tag folds the public nonce",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    t.inputs[3] <== nonce;",
+          "replace": "    t.inputs[3] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "ctx-unbound",
+      "pins": "the public ctx is Poseidon(domain, room, bind)",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    ctx === c.out;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "ctx-drops-domain",
+      "pins": "ctx folds the domain",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    c.inputs[0] <== domain;",
+          "replace": "    c.inputs[0] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "ctx-drops-room-lo",
+      "pins": "ctx folds the low room half",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    c.inputs[1] <== roomLo;",
+          "replace": "    c.inputs[1] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "ctx-drops-room-hi",
+      "pins": "ctx folds the high room half",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    c.inputs[2] <== roomHi;",
+          "replace": "    c.inputs[2] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "ctx-drops-bind-lo",
+      "pins": "ctx folds the low bind half",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    c.inputs[3] <== bindLo;",
+          "replace": "    c.inputs[3] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "ctx-drops-bind-hi",
+      "pins": "ctx folds the high bind half",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    c.inputs[4] <== bindHi;",
+          "replace": "    c.inputs[4] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "sig-disabled",
+      "pins": "gate 2: the EdDSA check is enabled by the constant 1",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    sig.enabled <== 1;",
+          "replace": "    sig.enabled <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "sig-message-is-commit",
+      "pins": "the issuer signs expiry and epoch with the commit",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    sig.M <== msg.out;",
+          "replace": "    sig.M <== commit.out;"
+        }
+      ]
+    },
+    {
+      "name": "msg-drops-expiry",
+      "pins": "the signed message folds the public expiry",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    msg.inputs[1] <== expiry;",
+          "replace": "    msg.inputs[1] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "msg-drops-epoch",
+      "pins": "the signed message folds the public epoch",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    msg.inputs[2] <== epoch;",
+          "replace": "    msg.inputs[2] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "msg-drops-role",
+      "pins": "the issuer signs the role (0070-2)",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    msg.inputs[3] <== role;",
+          "replace": "    msg.inputs[3] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "msg-role-fixed-keeper",
+      "pins": "the signed role is the witness role, not a constant",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    msg.inputs[3] <== role;",
+          "replace": "    msg.inputs[3] <== 1;"
+        }
+      ]
+    },
+    {
+      "name": "msg-role-is-domain",
+      "pins": "the issuer signs the role, not the domain (0070-2)",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    msg.inputs[3] <== role;",
+          "replace": "    msg.inputs[3] <== domain;"
+        }
+      ]
+    },
+    {
+      "name": "msg-three-fields",
+      "pins": "the message is Poseidon(4), not the old Poseidon(3)",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    component msg = Poseidon(4);",
+          "replace": "    component msg = Poseidon(3);"
+        },
+        {
+          "find": "    msg.inputs[3] <== role;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "msg-role-before-commit",
+      "pins": "field order commit, expiry, epoch, role",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    msg.inputs[0] <== commit.out;",
+          "replace": "    msg.inputs[0] <== role;"
+        },
+        {
+          "find": "    msg.inputs[3] <== role;",
+          "replace": "    msg.inputs[3] <== commit.out;"
+        }
+      ]
+    },
+    {
+      "name": "commit-drops-secret",
+      "pins": "the signed commit folds the secret",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    commit.inputs[0] <== secret;",
+          "replace": "    commit.inputs[0] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "commit-drops-nullifier-secret",
+      "pins": "the signed commit folds the nullifier secret the tag uses",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    commit.inputs[1] <== nullSecret;",
+          "replace": "    commit.inputs[1] <== 0;"
+        }
+      ]
+    },
+    {
+      "name": "r8-on-curve-dropped",
+      "pins": "P1(b): R8 is on the curve",
+      "expect": "open",
+      "edits": [
+        {
+          "find": "    component r8 = BabyCheck();\n    r8.x <== sigR8x;\n    r8.y <== sigR8y;\n",
+          "replace": ""
+        }
+      ],
+      "why": "UNVERIFIED: no forge witness built. An off-curve R8 that still satisfies S*B = R8 + h*A needs h = Poseidon(R8, A, M) to be fixed while R8 is solved for."
+    },
+    {
+      "name": "domain-set-dropped",
+      "pins": "B 7.1: domain is in the set 1, 2, 3",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    domainGap * (domain - 3) === 0;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED from membership.circom:94-107: Num2Bits(8) on domain and 0 < domain < 4 leave exactly 1, 2, 3."
+    },
+    {
+      "name": "domain-three-refused",
+      "pins": "B 7.1: domain 3 is in the set",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    domainGap * (domain - 3) === 0;",
+          "replace": "    domainGap === 0;"
+        }
+      ]
+    },
+    {
+      "name": "domain-above-zero-dropped",
+      "pins": "0 < domain",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    domainAboveZero.out === 1;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED from membership.circom:84-86: the set check alone leaves exactly 1, 2, 3, all inside the range."
+    },
+    {
+      "name": "domain-below-four-dropped",
+      "pins": "domain < 4",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    domainBelowFour.out === 1;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED from membership.circom:84-86: the set check alone leaves exactly 1, 2, 3, all inside the range."
+    },
+    {
+      "name": "domain-bits-dropped",
+      "pins": "domain fits 8 bits",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    component domainBits = Num2Bits(8);\n    domainBits.in <== domain;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED from membership.circom:84-86: the set check alone leaves exactly 1, 2, 3, all inside the range."
+    },
+    {
+      "name": "domain-set-and-range-dropped",
+      "pins": "domain is 1, 2 or 3 by the set check and by the range check together",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    domainGap * (domain - 3) === 0;\n",
+          "replace": ""
+        },
+        {
+          "find": "    domainAboveZero.out === 1;\n",
+          "replace": ""
+        },
+        {
+          "find": "    domainBelowFour.out === 1;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "role-equals-keeper-dropped",
+      "pins": "role is 1 exactly when domain is 3",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    role === keeper;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "role-keyed-on-spend-domain",
+      "pins": "the keeper role belongs to domain 3",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    domainIsKeeper.in <== domain - 3;",
+          "replace": "    domainIsKeeper.in <== domain - 2;"
+        }
+      ]
+    },
+    {
+      "name": "role-below-two-dropped",
+      "pins": "role < 2",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    roleBelowTwo.out === 1;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED from membership.circom:110-114: role === keeper and IsZero outputs only 0 or 1."
+    },
+    {
+      "name": "role-bits-dropped",
+      "pins": "role fits 8 bits",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    component roleBits = Num2Bits(8);\n    roleBits.in <== role;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED from membership.circom:110-114: role === keeper and IsZero outputs only 0 or 1."
+    },
+    {
+      "name": "expiry-bits-dropped",
+      "pins": "SP-08: expiry fits 128 bits before LessThan(128)",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    component expiryBits = Num2Bits(128);\n    expiryBits.in <== expiry;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "expiry-under-u64-dropped",
+      "pins": "expiry < 2^64",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    expiryInU64.out === 1;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "epoch-bits-dropped",
+      "pins": "SP-08: epoch fits 128 bits before LessThan(128)",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    component epochBits = Num2Bits(128);\n    epochBits.in <== epoch;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "epoch-under-u64-dropped",
+      "pins": "epoch < 2^64",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    epochInU64.out === 1;\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "zero-bits-dropped",
+      "pins": "the constant 0 fits 8 bits",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    component zeroBits = Num2Bits(8);\n    zeroBits.in <== zero;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED: the input is a constant that fits the width, so the check constrains no witness value."
+    },
+    {
+      "name": "domain-limit-bits-dropped",
+      "pins": "the constant 4 fits 8 bits",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    component domainLimitBits = Num2Bits(8);\n    domainLimitBits.in <== domainLimit;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED: the input is a constant that fits the width, so the check constrains no witness value."
+    },
+    {
+      "name": "role-limit-bits-dropped",
+      "pins": "the constant 2 fits 8 bits",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    component roleLimitBits = Num2Bits(8);\n    roleLimitBits.in <== roleLimit;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED: the input is a constant that fits the width, so the check constrains no witness value."
+    },
+    {
+      "name": "u64-bound-bits-dropped",
+      "pins": "the constant 2^64 fits 128 bits",
+      "expect": "equivalent",
+      "edits": [
+        {
+          "find": "    component u64BoundBits = Num2Bits(128);\n    u64BoundBits.in <== u64Bound;\n",
+          "replace": ""
+        }
+      ],
+      "why": "INFERRED: the input is a constant that fits the width, so the check constrains no witness value."
+    },
+    {
+      "name": "nonce-lane-private",
+      "pins": "SP-01: seven public lanes, nonce among them",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "issuerAx, issuerAy, nonce] }",
+          "replace": "issuerAx, issuerAy] }"
+        }
+      ]
+    }
+  ],
+  "move": [
+    {
+      "name": "keeper-role-not-required",
+      "pins": "B 7.1: domain 3 requires key.role == KEEPER",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "            assert!(key.role == ROLE_KEEPER, EWrongRole);\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "consume-accepts-keeper",
+      "pins": "B 7.1: consume rejects role != MEMBER",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(role == ROLE_MEMBER, EWrongRole);\n    assert!(domain != DOMAIN_SEAL, EWrongBinding);\n    assert!(n0.is_none(), EWrongBinding);\n    assert!(nonce == 0, ERoomNonce);",
+          "replace": "    assert!(domain != DOMAIN_SEAL, EWrongBinding);\n    assert!(n0.is_none(), EWrongBinding);\n    assert!(nonce == 0, ERoomNonce);"
+        }
+      ]
+    },
+    {
+      "name": "consume-for-spend-accepts-keeper",
+      "pins": "B 7.1: consume_for_spend rejects role != MEMBER",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(role == ROLE_MEMBER, EWrongRole);\n    assert!(n0 == option::some(spend_n0), EWrongBinding);",
+          "replace": "    assert!(n0 == option::some(spend_n0), EWrongBinding);"
+        }
+      ]
+    },
+    {
+      "name": "consume-for-deposit-accepts-keeper",
+      "pins": "B 7.1: consume_for_deposit rejects role != MEMBER",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(role == ROLE_MEMBER, EWrongRole);\n    assert!(domain != DOMAIN_SEAL, EWrongBinding);\n    assert!(n0.is_none(), EWrongBinding);\n    (tag, room)",
+          "replace": "    assert!(domain != DOMAIN_SEAL, EWrongBinding);\n    assert!(n0.is_none(), EWrongBinding);\n    (tag, room)"
+        }
+      ]
+    },
+    {
+      "name": "keeper-consume-any-role",
+      "pins": "B 7.1: consume_for_keeper asserts role == KEEPER",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(role == ROLE_KEEPER, EWrongRole);\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "keeper-consume-any-domain",
+      "pins": "B 7.1: consume_for_keeper asserts domain == 3",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(domain == DOMAIN_KEEPER, EWrongBinding);\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "keeper-consume-any-registry",
+      "pins": "B 7.1: consume_for_keeper asserts room == registry",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(room == registry, EWrongBinding);\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "name": "role-fixed-member",
+      "pins": "Membership.role is the PassKey role",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "domain, role: key.role, seal: option::none() }",
+          "replace": "domain, role: ROLE_MEMBER, seal: option::none() }"
+        }
+      ]
+    },
+    {
+      "name": "domain-not-in-ctx",
+      "pins": "Move rebuilds ctx with the caller's domain",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "context_of((domain as u256), room, bind)",
+          "replace": "context_of(1, room, bind)"
+        }
+      ]
+    },
+    {
+      "name": "room-not-in-ctx",
+      "pins": "Move rebuilds ctx with the room id",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "poseidon_bn254(&vector[domain, room_lo, room_hi, bind_lo, bind_hi])",
+          "replace": "poseidon_bn254(&vector[domain, 0, 0, bind_lo, bind_hi])"
+        }
+      ]
+    },
+    {
+      "name": "verify-skipped",
+      "pins": "from_proof verifies the Groth16 proof",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(verify(&lanes, &proof), EBadProof);\n    Membership { tag, room, n0,",
+          "replace": "    Membership { tag, room, n0,"
+        }
+      ]
+    },
+    {
+      "name": "seal-verify-skipped",
+      "pins": "from_proof_seal verifies the Groth16 proof",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(verify(&lanes, &proof), EBadProof);\n    Membership {\n        tag,\n",
+          "replace": "    Membership {\n        tag,\n"
+        }
+      ]
+    },
+    {
+      "name": "epoch-off-the-key",
+      "pins": "the epoch lane is key.epoch",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "context, expires_ms, key.epoch, key.ax",
+          "replace": "context, expires_ms, 0, key.ax"
+        }
+      ]
+    },
+    {
+      "name": "seal-epoch-off-the-key",
+      "pins": "the from_proof_seal epoch lane is key.epoch",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "seal_lane(&seal), expires_ms, key.epoch, key.ax",
+          "replace": "seal_lane(&seal), expires_ms, 0, key.ax"
+        }
+      ]
+    },
+    {
+      "name": "expiry-not-checked",
+      "pins": "from_proof refuses a pass at or after its expiry",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(clock.timestamp_ms() < expires_ms, EPassExpired);\n    assert!(tag < r, ENonCanonicalTag);",
+          "replace": "    assert!(tag < r, ENonCanonicalTag);"
+        }
+      ]
+    },
+    {
+      "name": "seal-expiry-not-checked",
+      "pins": "from_proof_seal refuses a pass at or after its expiry",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "    assert!(clock.timestamp_ms() < expires_ms, EPassExpired);\n    assert!(tag < domains::r(), ENonCanonicalTag);",
+          "replace": "    assert!(tag < domains::r(), ENonCanonicalTag);"
+        }
+      ]
+    },
+    {
+      "name": "keeper-nonce-free",
+      "pins": "a keeper pass carries nonce 0",
+      "expect": "killed",
+      "edits": [
+        {
+          "find": "            assert!(nonce == 0, ERoomNonce);\n",
+          "replace": ""
+        }
+      ]
+    }
+  ]
+}

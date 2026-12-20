@@ -1,0 +1,19 @@
+    ok 1 - 5 public outputs in pool order, no public input, fits 2^17, Poseidon arity <= 16
+    ok 2 - the nine tags are their ASCII text in domains_v4.circom
+    ok 3 - differential: plain mode gives JS4's root, n0, n1 and hOut on every committed JS4 fixture
+    ok 4 - every check: accepted with the reference publics, or refused by a constraint
+    ok 5 - every check input names exactly the circuit's inputs
+    ok 6 - T-REPLAY: a state has one nullifier wherever its leaf sits, and the next state another
+    ok 7 - T-FEE: the counted spend is out0 + the amount paid out + the lane fee + the relayer fee
+    ok 8 - T-OREAD: the owner rebuilds the new state leaf and the change note from the call's arguments
+    ok 9 - R2: a re-proved capped spend shares no leaf with its first proof, as a re-proved plain spend
+    ok 10 - R2: two states of one seq written on different ephX share one nullifier, and one is consumed
+    ok 11 - MEDIUM-1: proofs on one state share no pad, and the owner opens each on its own eph_x
+    ok 12 - B3: a zero-spend agent step is refused, so it cannot take what the owner's raise, pause, revoke and sweep take
+    ok 13 - LOW-1: a second cap on the same capKey has its own state nullifier and nullifier key
+    ok 14 - the committed h_ctx_js2 vectors are the generator's and the circuit's
+    ok 15 - the TEST-ONLY key record is for this r1cs, these sources and the committed verifying key
+    ok 16 - the mutant list applies to the sources, names real checks and holds the review's six
+# tests 16
+# pass 16
+# fail 0

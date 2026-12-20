@@ -1,0 +1,19 @@
+--- a/formal/specs/pool_specs/lean/essey_v4_pool_specs/Nullifiers_Proofs/mark_spent_correct.lean
++++ b/formal/specs/pool_specs/lean/essey_v4_pool_specs/Nullifiers_Proofs/mark_spent_correct.lean
+@@ -4,6 +4,8 @@
+ -- sui-lean:obligation-fingerprint v1 name=mark_spent_correct sha256=38b58e9152263287e5c07319edc1d77959f2fed31f7b1db4c5321ebe40e9d896
+ namespace essey_v4_pool_specs.Nullifiers_Proofs
+ 
++theorem _root_.Forge.large_uint_u64_1_val : (123456789 : Nat) * 1000 = 123456789000 := by native_decide
++
+ open essey_v4_pool.Pool in
+ theorem neq_of_check_spend_noabort (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [HasCode _root_.TyCode t_tv0]
+     (p : Pool t_tv0) (root n0 n1 : BoundedNat (2^256)) (world : World)
+@@ -22,6 +24,7 @@
+ set_option linter.unusedVariables false in
+ theorem mark_spent_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [HasCode _root_.TyCode t_tv0] (p : (Mutation ((_root_.essey_v4_pool.Pool.Pool t_tv0)))) (root : BoundedNat (2^256)) (n0 : BoundedNat (2^256)) (n1 : BoundedNat (2^256)) (world : World) : essey_v4_pool_specs.Nullifiers.mark_spent_correct t_tv0 p root n0 n1 world :=
+   by
++  have _hf := Forge.large_uint_u64_1_val
+   unfold essey_v4_pool_specs.Nullifiers.mark_spent_correct
+   intro hna
+   have hno : essey_v4_pool.Pool.mark_spent.aborts t_tv0 p root n0 n1 world = .NoAbort := by

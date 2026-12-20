@@ -1,0 +1,2 @@
+circomspect: analyzing template 'JoinSplit2'
+circomspect: No issues found.

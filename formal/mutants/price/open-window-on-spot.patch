@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/windows.move
++++ b/formal/specs/price_specs/sources/windows.move
+@@ -26,7 +26,7 @@
+ #[mode(spec), ext(spec(prove, target = essey_v3_market::market::open_price_ok))]
+ fun open_price_ok_spec(r: &Reading, p_spot: u64, p_ema: u64): bool {
+     let ok = market::open_price_ok(r, p_spot, p_ema);
+-    ensures(ok == (p_spot == p_ema && in_down_window(r.spot().min(r.ema()), p_spot)));
++    ensures(ok == (p_spot == p_ema && in_down_window(r.spot(), p_spot)));
+     ok
+ }
+ 

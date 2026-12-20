@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-fr_nonzero-fr-zero-in-free",
+ "r1cs": "fr_nonzero.r1cs",
+ "r1cs_sha256": "964d11149c2f1e6de7ee060c820aea55d166151659cf4cc188ca305f7f9b78ef",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unsafe",
+ "wall_cap_s": 1800,
+ "wall_s": 4,
+ "peak_mb": 245,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-15T00:21:48Z",
+ "end": "2026-12-15T00:21:52Z",
+ "host": "build-server",
+ "fault": {
+  "id": "fr-zero-in-free",
+  "file": "v3/funds_read/funds_read.circom",
+  "edits": [
+   [
+    "    zero.in <== amount;\n",
+    "    zero.in <-- amount;\n"
+   ]
+  ]
+ },
+ "caught": true
+}

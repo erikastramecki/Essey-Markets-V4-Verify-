@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-mux2safe-mux2safe-sel-free",
+ "r1cs": "mux2safe.r1cs",
+ "r1cs_sha256": "9847f901799e2ce8d94ba6b0746005709b22e3cd211691dde6956f335cb0433e",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unsafe",
+ "wall_cap_s": 120,
+ "wall_s": 4,
+ "peak_mb": 251,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T22:25:04Z",
+ "end": "2026-12-14T22:25:08Z",
+ "host": "build-server",
+ "fault": {
+  "id": "mux2safe-sel-free",
+  "file": "v3/lib/escalarmul_safe.circom",
+  "edits": [
+   [
+    "    out[0] <== (in[1][0] - in[0][0]) * sel + in[0][0];\n",
+    "    signal s0 <-- 1;\n    s0 * (1 - s0) === 0;\n    out[0] <== (in[1][0] - in[0][0]) * s0 + in[0][0];\n"
+   ]
+  ]
+ },
+ "caught": true
+}

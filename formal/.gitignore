@@ -1,0 +1,9 @@
+specs/*/build/
+tools/fixtures/**/.lake/
+tools/fixtures/**/lake-manifest.json
+specs/*/output/
+specs/*/Move.lock
+specs/*/.sui-lean-render-*/
+specs/*/sui-prover.log.*
+
+**/.sui-lean-proof-directory.lock

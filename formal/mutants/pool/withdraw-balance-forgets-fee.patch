@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/withdraw.move	2026-12-17 03:59:14.978889944 +0000
++++ b/formal/specs/pool_specs/sources/withdraw.move	2026-12-17 03:59:14.978934258 +0000
+@@ -46,7 +46,7 @@
+     let fee = old.relayer_fee();
+     ensures(
+         p.balance_value_for_spec().to_int() ==
+-            old.balance_value_for_spec().to_int().sub(amount.to_int()).sub(fee.to_int()),
++            old.balance_value_for_spec().to_int().sub(amount.to_int()),
+     );
+     ensures(p.faucet_value_for_spec() == old.faucet_value_for_spec());
+     ensures(denoms.contains(&amount));

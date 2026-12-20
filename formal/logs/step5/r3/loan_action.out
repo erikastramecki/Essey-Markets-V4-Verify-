@@ -1,0 +1,51 @@
+  constraints {"nonLinear":96791,"linear":68103,"publicInputs":1,"publicOutputs":6,"privateInputs":249,"wires":162830,"templateInstances":943,"total":164894,"nPublic":7}
+  green noop
+  green open
+  green settle
+  green repay
+  green release
+  green heartbeat
+  green topup
+  green liquidate
+  green default
+  green refi_open
+  green refi_settle
+  green refi_cancel
+  green cancel
+  green reclaim_coll
+  green reclaim
+  green keeper_read
+  green fault
+  green pair/open
+  green pair/settle
+  green pair/repay
+  green pair/fault
+  green zp/noop
+  green zp/repay
+  green zp/release
+  green zp/topup
+  green zp/cancel
+  green zp/reclaim_coll
+  green zp/reclaim
+  green N11
+  green N13
+  green N14
+  green N25
+  green N37
+  green N38
+  green N39
+  green N40
+  green F1
+  green F2
+  green F3
+  green F4
+  green F5
+  green D1
+  green D2
+  green D3
+  green D4
+  green D5
+BASELINE loan_action GREEN (46 checks)
+KILLED loan_action/dir-not-bit by D5 [bad witness accepted]
+SUMMARY {"circuit":"loan_action","run":1,"killed":1,"survived":0,"equivalent":0,"unjudged":0}
+rc=0

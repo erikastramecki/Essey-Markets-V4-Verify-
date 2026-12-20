@@ -1,0 +1,91 @@
+circomspect: analyzing template 'LoanAction'
+warning: The value assigned to `selSum` is not used in witness or constraint generation.
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:223:9
+    │
+223 │         selSum += s[i];
+    │         ^^^^^^^^^^^^^^ The value assigned to `selSum` here does not influence witness or constraint generation.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#side-effect-free-assignment.
+
+warning: The value assigned to `selSum` is not used in witness or constraint generation.
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:217:5
+    │
+217 │     var selSum = 0;
+    │     ^^^^^^^^^^^^^^ The value assigned to `selSum` here does not influence witness or constraint generation.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#side-effect-free-assignment.
+
+warning: Inputs to `LessThan` need to be constrained to ensure that they are non-negative
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:561:21
+    │
+561 │     early.in[0] <== now_s;
+    │                     ^^^^^ `now_s` needs to be constrained to ensure that it is <= p/2.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-less-than.
+
+warning: Inputs to `LessThan` need to be constrained to ensure that they are non-negative
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:562:21
+    │
+562 │     early.in[1] <== unlock_s;
+    │                     ^^^^^^^^ `unlock_s` needs to be constrained to ensure that it is <= p/2.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-less-than.
+
+warning: Inputs to `LessThan` need to be constrained to ensure that they are non-negative
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:926:21
+    │
+926 │     below.in[1] <== floor_price;
+    │                     ^^^^^^^^^^^ `floor_price` needs to be constrained to ensure that it is <= p/2.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-less-than.
+
+warning: Inputs to `LessThan` need to be constrained to ensure that they are non-negative
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:921:25
+    │
+921 │     spotLower.in[0] <== pUpSpot;
+    │                         ^^^^^^^ `pUpSpot` needs to be constrained to ensure that it is <= p/2.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-less-than.
+
+warning: Inputs to `LessThan` need to be constrained to ensure that they are non-negative
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:925:21
+    │
+925 │     below.in[0] <== low;
+    │                     ^^^ `low` needs to be constrained to ensure that it is <= p/2.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-less-than.
+
+warning: Inputs to `LessThan` need to be constrained to ensure that they are non-negative
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:922:25
+    │
+922 │     spotLower.in[1] <== pUpEma;
+    │                         ^^^^^^ `pUpEma` needs to be constrained to ensure that it is <= p/2.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-less-than.
+
+warning: Inputs to `LessThan` need to be constrained to ensure that they are non-negative
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:894:20
+    │
+894 │     late.in[0] <== settle_by_s;
+    │                    ^^^^^^^^^^^ `settle_by_s` needs to be constrained to ensure that it is <= p/2.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-less-than.
+
+warning: Inputs to `LessThan` need to be constrained to ensure that they are non-negative
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:954:21
+    │
+954 │     ltvLt.in[1] <== ltv_bps;
+    │                     ^^^^^^^ `ltv_bps` needs to be constrained to ensure that it is <= p/2.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-less-than.
+
+warning: Inputs to `LessThan` need to be constrained to ensure that they are non-negative
+    ┌─ /root/proto/circuits/v4/loan_action/loan_action.circom:953:21
+    │
+953 │     ltvLt.in[0] <== ltvNow;
+    │                     ^^^^^^ `ltvNow` needs to be constrained to ensure that it is <= p/2.
+    │
+    = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#unconstrained-less-than.
+
+circomspect: Result written to `/root/p5/lint/loan_action.sarif`.
+circomspect: 11 issues found.

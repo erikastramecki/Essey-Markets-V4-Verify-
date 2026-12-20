@@ -1,0 +1,9 @@
+[package]
+name = "essey_v3_oracle_local"
+edition = "2024"
+
+[dependencies]
+essey_v3_market = { local = "../market" }
+
+[addresses]
+essey_v3_oracle_local = "0x0"

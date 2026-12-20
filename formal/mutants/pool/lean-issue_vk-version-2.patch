@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/PoolMake.lean
++++ b/formal/specs/pool_specs/lean/Proofs/PoolMake.lean
+@@ -120,7 +120,7 @@
+     (h : issue_vk.aborts cap kind vk_bytes ctx world = .NoAbort) :
+     known_kind kind = true ∧
+       (issue_vk cap kind vk_bytes ctx world).1 = _root_.Object.id _root_.essey_v4_pool.Pool_vk.VerifyingKey
+-        { id := (_root_.Object.new ctx.val world).1, kind := kind, version := 1,
++        { id := (_root_.Object.new ctx.val world).1, kind := kind, version := 2,
+           vk_hash := (_root_.Hash.blake2b256 vk_bytes (_root_.Object.new ctx.val world).2.2).1,
+           pvk := _root_.Groth16.prepare_verifying_key _root_.Groth16.bn254 vk_bytes } ∧
+       (issue_vk cap kind vk_bytes ctx world).2.2 = _root_.Transfer.share_object _root_.essey_v4_pool.Pool_vk.VerifyingKey

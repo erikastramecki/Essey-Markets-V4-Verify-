@@ -1,0 +1,18 @@
+{
+ "circuit": "mem_sig",
+ "r1cs": "mem_sig.r1cs",
+ "r1cs_sha256": "c3f54d1b406aa1fae88abe9dd698aa3a352de97a9d8a7c5f21429438b993ff10",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 3600,
+ "wall_s": 9,
+ "peak_mb": 310,
+ "memory_limit": "5g",
+ "exit": "0",
+ "start": "2026-12-15T00:19:54Z",
+ "end": "2026-12-15T00:20:03Z",
+ "host": "build-server"
+}

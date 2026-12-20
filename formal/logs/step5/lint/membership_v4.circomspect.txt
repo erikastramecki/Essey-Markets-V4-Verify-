@@ -1,0 +1,6 @@
+circomspect: analyzing function 'DOM_MCRED'
+circomspect: analyzing function 'DOM_MTAG'
+circomspect: analyzing function 'DOM_MCOMMIT'
+circomspect: analyzing function 'DOM_MCTX'
+circomspect: analyzing template 'MembershipV4'
+circomspect: No issues found.

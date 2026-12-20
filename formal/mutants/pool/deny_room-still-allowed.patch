@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/room.move
++++ b/formal/specs/pool_specs/sources/room.move
+@@ -235,7 +235,7 @@
+     ensures(p.faucet_balance() == old.faucet_balance());
+     ensures(p.mode() == old.mode());
+     ensures(p.reserved_pairs() == old.reserved_pairs());
+-    ensures(!pool::room_allowed<T, W>(p));
++    ensures(pool::room_allowed<T, W>(p));
+ }
+ 
+ /// New-business room for `pairs` pairs: the leaves in the active tree, two per reserved pair, two per new pair and

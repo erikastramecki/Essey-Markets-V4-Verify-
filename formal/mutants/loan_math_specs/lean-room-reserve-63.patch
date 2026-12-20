@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/Capacity.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/Capacity.lean
+@@ -204,7 +204,7 @@
+ 64-leaf heartbeat reserve fit under 2^20 leaves. -/
+ theorem assert_new_business_room_returns_iff (p : Pool t) (pairs : BoundedNat (2^64)) (world : World)
+     (ha : active.aborts t p world = .NoAbort) :
+-    assert_new_business_room.aborts t p pairs world = .NoAbort ↔ leavesAfter t p pairs.val world + 64 ≤ 1048576 := by
++    assert_new_business_room.aborts t p pairs world = .NoAbort ↔ leavesAfter t p pairs.val world + 63 ≤ 1048576 := by
+   rw [assert_new_business_room_aborts_eq, ha]
+   by_cases hf : leavesAfter t p pairs.val world + 64 ≤ 1048576
+   · simp [hf]

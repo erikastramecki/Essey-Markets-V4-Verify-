@@ -1,0 +1,11 @@
+--- circomlib-2.0.5/circuits/montgomery.circom
++++ mut/montgomery.circom
+@@ -100,7 +100,7 @@
+     signal lamda;
+ 
+     lamda <-- (in2[1] - in1[1]) / (in2[0] - in1[0]);
+-    lamda * (in2[0] - in1[0]) === (in2[1] - in1[1]);
++    // M2 removed
+ 
+     out[0] <== B*lamda*lamda - A - in1[0] -in2[0];
+     out[1] <== lamda * (in1[0] - out[0]) - in1[1];

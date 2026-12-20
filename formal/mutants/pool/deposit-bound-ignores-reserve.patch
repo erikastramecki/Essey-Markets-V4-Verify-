@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/room_capacity.move	2026-12-18 02:54:44.551789712 +0000
++++ b/formal/specs/pool_specs/sources/room_capacity.move	2026-12-18 02:54:44.618120429 +0000
+@@ -151,7 +151,7 @@
+     pool::deposit(
+         p, cfg, coin, proof, note, fee_note, eph_x, eph_y, fee_ct, fee_commit, enc_note, enc_fee, clock, ctx,
+     );
+-    ensures(leaves_after(p).lte(CAP_LEAVES.to_int()));
++    ensures(leaves_after(p).add(HEARTBEAT_RESERVE.to_int()).add(1u64.to_int()).lte(CAP_LEAVES.to_int()));
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort))]

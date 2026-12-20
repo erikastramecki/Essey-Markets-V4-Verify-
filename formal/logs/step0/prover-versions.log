@@ -1,0 +1,60 @@
++ sui-prover --version
+sui-prover 3.1.1
++ brew info asymptotic-code/sui-prover/sui-prover
++ head -5
+==> asymptotic-code/sui-prover/sui-prover: stable 3.1.1 (bottled)
+Prover - a tool for verifying Move smart contracts on the Sui blockchain
+https://github.com/asymptotic-code/sui
+Installed (on request)
+From: https://github.com/asymptotic-code/homebrew-sui-prover/blob/HEAD/Formula/sui-prover.rb
+++ brew --prefix sui-prover
++ ls /home/linuxbrew/.linuxbrew/opt/sui-prover/libexec
+Boogie.AbstractInterpretation.dll
+Boogie.AbstractInterpretation.pdb
+Boogie.BaseTypes.dll
+Boogie.BaseTypes.pdb
+Boogie.CodeContractsExtender.dll
+Boogie.CodeContractsExtender.pdb
+Boogie.Concurrency.dll
+Boogie.Concurrency.pdb
+Boogie.Core.dll
+Boogie.Core.pdb
+BoogieDriver
+BoogieDriver.deps.json
+BoogieDriver.dll
+BoogieDriver.pdb
+BoogieDriver.runtimeconfig.json
+Boogie.ExecutionEngine.dll
+Boogie.ExecutionEngine.pdb
+Boogie.Graph.dll
+Boogie.Graph.pdb
+Boogie.Houdini.dll
+Boogie.Houdini.pdb
+Boogie.Model.dll
+Boogie.Model.pdb
+Boogie.Provers.LeanAuto.dll
+Boogie.Provers.LeanAuto.pdb
+Boogie.Provers.SMTLib.dll
+Boogie.Provers.SMTLib.pdb
+Boogie.VCExpr.dll
+Boogie.VCExpr.pdb
+Boogie.VCGeneration.dll
+Boogie.VCGeneration.pdb
+lean
+lean.tar.zst
+Microsoft.Bcl.AsyncInterfaces.dll
+Microsoft.Win32.SystemEvents.dll
+runtimes
+share
+sui-prover
+System.Configuration.ConfigurationManager.dll
+System.Drawing.Common.dll
+System.Linq.Async.dll
+System.Reactive.dll
+System.Reactive.xml
+System.Runtime.Caching.dll
+System.Security.Cryptography.ProtectedData.dll
+System.Security.Permissions.dll
+System.Windows.Extensions.dll
+unpack-lean
+++ brew --prefix sui-prover

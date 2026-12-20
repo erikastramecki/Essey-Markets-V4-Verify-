@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/sources/consume.move
++++ b/formal/specs/membership_specs/sources/consume.move
+@@ -125,7 +125,7 @@
+     expected: SealContext,
+ ): (u256, ID) {
+     let (t, r) = membership::consume_for_seal(
+-        membership::mint_for_testing(tag, room, domain, role, n0, nonce),
++        membership::mint_seal_for_testing(tag, expected, role, nonce),
+         expected,
+     );
+     ensures(false);

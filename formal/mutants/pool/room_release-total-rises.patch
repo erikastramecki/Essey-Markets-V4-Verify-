@@ -1,0 +1,9 @@
+--- a/formal/specs/pool_specs/sources/ledger.move
++++ b/formal/specs/pool_specs/sources/ledger.move
+@@ -41,5 +41,5 @@
+ fun room_release_book<T, W: drop>(p: &mut Pool<T>, w: W, room: ID, pairs: u64) {
+     let old = clone!(p);
+     pool::room_release(p, w, room, pairs);
+-    ensures(p.reserved_pairs().to_int() == old.reserved_pairs().to_int().sub(pairs.to_int()));
++    ensures(p.reserved_pairs().to_int() == old.reserved_pairs().to_int().add(pairs.to_int()));
+ }

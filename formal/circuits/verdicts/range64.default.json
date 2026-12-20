@@ -1,0 +1,18 @@
+{
+ "circuit": "range64",
+ "r1cs": "range64.r1cs",
+ "r1cs_sha256": "438dc4c1ddddb2a14040de65acddc56b0049e9ecbe02f93b565ab1cf20f5d3bd",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 3600,
+ "wall_s": 2,
+ "peak_mb": 182,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:34:40Z",
+ "end": "2026-12-14T20:34:42Z",
+ "host": "build-server"
+}

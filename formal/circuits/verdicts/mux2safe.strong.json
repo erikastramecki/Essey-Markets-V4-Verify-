@@ -1,0 +1,18 @@
+{
+ "circuit": "mux2safe",
+ "r1cs": "mux2safe.r1cs",
+ "r1cs_sha256": "31ccedf3af31deac60a8b69f8107fc9e6b606d1578133dac2f1def4f7e602b7a",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 3600,
+ "wall_s": 2,
+ "peak_mb": 181,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:21:18Z",
+ "end": "2026-12-14T20:21:20Z",
+ "host": "build-server"
+}

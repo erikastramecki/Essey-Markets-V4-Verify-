@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-js4-js4-hout-free",
+ "r1cs": "js4.r1cs",
+ "r1cs_sha256": "b2cad33ea55458d9ef09fc1da5627dc857d2e94b3bc472acd0deb6012c060d90",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 3600,
+ "wall_s": 3601,
+ "peak_mb": 4533,
+ "memory_limit": "8g",
+ "exit": "timeout",
+ "start": "2026-12-14T22:03:28Z",
+ "end": "2026-12-14T23:03:29Z",
+ "host": "build-server",
+ "fault": {
+  "id": "js4-hout-free",
+  "file": "v3/joinsplit/js4.circom",
+  "edits": [
+   [
+    "    hOut <== ho.out;\n",
+    "    hOut <-- ho.out;\n"
+   ]
+  ]
+ },
+ "caught": false
+}

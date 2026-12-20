@@ -1,0 +1,21 @@
+warning[CA02]: In template "DivRem(64)": Array of subcomponent input/output signals d64.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "DivRem(64)": Array of subcomponent input/output signals q64.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "DivRem(64)": Array of subcomponent input/output signals r64.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "EcdhBlind()": Subcomponent input/output signal mul.out[1] does not appear in any constraint of the father component
+warning[CA02]: In template "EscalarMulFix(253,[5299619240641551281634865583518297030282874472190772894086521144482721001553,16950150798460657717958625567821834550301663161624707787222815936182638968203])": Array of subcomponent input/output signals segments[1].dbl contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "EscalarMulSafe(253)": Array of subcomponent input/output signals segments[1].dbl contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals baseR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals bpsMaxB.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals bpsR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals capR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals feeR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals feeScaledR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals loR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals maxR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals minR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals qR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "FeeLane()": Array of subcomponent input/output signals rateCapR.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "LessThan(14)": Array of subcomponent input/output signals n2b.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "LessThan(64)": Array of subcomponent input/output signals n2b.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "LessThan(78)": Array of subcomponent input/output signals n2b.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "Range(64)": Array of subcomponent input/output signals b.out contains N signals that do not appear in any constraint of the father component

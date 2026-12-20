@@ -1,0 +1,14 @@
+--- a/formal/specs/pool_specs/sources/ledger.move
++++ b/formal/specs/pool_specs/sources/ledger.move
+@@ -26,7 +26,10 @@
+     ghost::declare_global_mut<SpecTransferAddress, address>();
+     let old = clone!(p);
+     pool::room_pay_relayer(p, w, fee, ctx);
+-    ensures(p.balance_value_for_spec().to_int() == old.balance_value_for_spec().to_int().sub(fee.to_int()));
++    ensures(
++        p.balance_value_for_spec().to_int() ==
++            old.balance_value_for_spec().to_int().sub(fee.to_int()).sub(fee.to_int()),
++    );
+     ensures(p.faucet_value_for_spec() == old.faucet_value_for_spec());
+ }
+ 

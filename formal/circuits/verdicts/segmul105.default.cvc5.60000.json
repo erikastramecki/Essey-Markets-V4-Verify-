@@ -1,0 +1,18 @@
+{
+ "circuit": "segmul105",
+ "r1cs": "segmul105.r1cs",
+ "r1cs_sha256": "8e4380a059e5f05f731433c56a7f821df3dde2c60d0114f9efd00a1b2197bc75",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 60000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 14400,
+ "wall_s": 14402,
+ "peak_mb": 5120,
+ "memory_limit": "5g",
+ "exit": "timeout",
+ "start": "2026-12-15T06:14:25Z",
+ "end": "2026-12-15T10:14:27Z",
+ "host": "build-server"
+}

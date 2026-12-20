@@ -1,0 +1,18 @@
+{
+ "circuit": "js4",
+ "r1cs": "js4.r1cs",
+ "r1cs_sha256": "105a78ce33c8ae37be8224e13192a885588cd8f7593902a987d3dbf012c5890b",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 21600,
+ "wall_s": 21601,
+ "peak_mb": 6460,
+ "memory_limit": "12g",
+ "exit": "timeout",
+ "start": "2026-12-14T21:23:43Z",
+ "end": "2026-12-15T03:23:44Z",
+ "host": "build-server"
+}

@@ -1,0 +1,6 @@
+babypbk 10114
+segmul105 4917
+segmul148 6938
+escmulsafe253 12137
+ecdh 22841
+feeflat 28090

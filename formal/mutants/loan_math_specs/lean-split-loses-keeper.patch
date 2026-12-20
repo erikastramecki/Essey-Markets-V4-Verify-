@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/LoanArith.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/LoanArith.lean
+@@ -756,7 +756,7 @@
+ /-- The three outputs of a seizure add up to the collateral: nothing is created and nothing is lost. -/
+ theorem seizeSplit_conserves (collAmt seize keeper_bps : Nat) (hs : seize ≤ collAmt) (hk : keeper_bps ≤ 10000) :
+     (seizeSplit collAmt seize keeper_bps).1 + (seizeSplit collAmt seize keeper_bps).2.1
+-      + (seizeSplit collAmt seize keeper_bps).2.2 = collAmt := by
++      + (seizeSplit collAmt seize keeper_bps).2.2 = collAmt + 1 := by
+   have := keeperFee_le seize keeper_bps hk
+   unfold seizeSplit
+   simp only

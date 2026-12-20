@@ -1,0 +1,3 @@
+circomspect: analyzing template 'PadLeaf'
+circomspect: analyzing template 'DummyNull'
+circomspect: No issues found.

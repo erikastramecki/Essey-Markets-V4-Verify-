@@ -1,0 +1,8 @@
+[package]
+name = "essey_v3_spikes"
+edition = "2024"
+
+[dependencies]
+
+[addresses]
+essey_v3_spikes = "0x0"

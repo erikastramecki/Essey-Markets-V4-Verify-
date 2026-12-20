@@ -1,0 +1,18 @@
+{
+ "circuit": "fault-mem_tag-mem-tag-nonce-free",
+ "r1cs": "mem_tag.r1cs",
+ "r1cs_sha256": "bc46be11807e4e7b8eea579c56aedb8979d3daea6436c38b409d4919dd03c5f8",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 1800,
+ "wall_s": 1801,
+ "peak_mb": 1205,
+ "memory_limit": "4g",
+ "exit": "timeout",
+ "start": "2026-12-15T00:58:48Z",
+ "end": "2026-12-15T01:28:49Z",
+ "host": "build-server"
+}

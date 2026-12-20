@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/action_unpriced.move
++++ b/formal/specs/loan_specs/sources/action_unpriced.move
+@@ -64,7 +64,7 @@
+         book, pool_l, pool_c, m, price, cfg_l, cfg_c, pass, proof, st_root, st_null, st_leaf, root_l, nulls_l, leaves_l,
+         encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, now_s, blobs, clock,
+     );
+-    ensures(verified);
++    ensures(!verified);
+     ensures(book.is_spent(st_null));
+     ensures(book.has_leaf(st_leaf));
+     let (rec_delivery, rec_h1, rec_outer, rec_ext) = book.record(st_leaf);

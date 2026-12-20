@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/book.move
++++ b/formal/specs/loan_specs/sources/book.move
+@@ -26,7 +26,7 @@
+     let index = state_book::apply(book, root, nullifier, leaf, delivery, h1, outer, ext);
+     ensures(!was_retired);
+     ensures(root_known);
+-    ensures(!was_spent);
++    ensures(was_spent);
+     ensures(!had_leaf);
+     ensures(book.is_spent(nullifier));
+     ensures(book.has_leaf(leaf));

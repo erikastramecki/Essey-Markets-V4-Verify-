@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-fr_bind-fr-bindlo-free",
+ "r1cs": "fr_bind.r1cs",
+ "r1cs_sha256": "8ec54d7011e1c293eca6901d8f123e762a8a26d70062458d794610a0c1595149",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unsafe",
+ "wall_cap_s": 1800,
+ "wall_s": 5,
+ "peak_mb": 250,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-15T00:21:55Z",
+ "end": "2026-12-15T00:22:00Z",
+ "host": "build-server",
+ "fault": {
+  "id": "fr-bindlo-free",
+  "file": "v3/funds_read/funds_read.circom",
+  "edits": [
+   [
+    "    signal bindLoSq <== bindLo * bindLo;\n",
+    "    signal bindLoSq <-- bindLo * bindLo;\n"
+   ]
+  ]
+ },
+ "caught": true
+}

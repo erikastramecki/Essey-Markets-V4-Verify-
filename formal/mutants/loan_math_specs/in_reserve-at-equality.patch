@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/sources/capacity.move
++++ b/formal/specs/loan_math_specs/sources/capacity.move
+@@ -21,7 +21,7 @@
+ fun in_reserve_spec<C>(p: &Pool<C>, pairs: u64): bool {
+     let after = (p.next_index() as u128) + 2 * (p.reserved_pairs() as u128) + 2 * (pairs as u128);
+     let out = unpriced::in_reserve(p, pairs);
+-    ensures(out == (after + 64 > 1_048_576));
++    ensures(out == (after + 64 >= 1_048_576));
+     out
+ }
+ 

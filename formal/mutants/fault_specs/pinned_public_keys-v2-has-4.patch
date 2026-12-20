@@ -1,0 +1,10 @@
+--- a/formal/specs/fault_specs/sources/sets.move
++++ b/formal/specs/fault_specs/sources/sets.move
+@@ -31,6 +31,6 @@
+ fun pinned_public_keys_spec(set: u8): vector<PublicKey> {
+     let keys = outer::pinned_public_keys(set);
+     ensures(set != 1 || keys.length() == 3);
+-    ensures(set == 1 || keys.length() == 5);
++    ensures(set == 1 || keys.length() == 4);
+     keys
+ }

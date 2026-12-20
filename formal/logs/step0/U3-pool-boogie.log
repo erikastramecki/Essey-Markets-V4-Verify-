@@ -1,0 +1,22 @@
+🔄 0x0::natives_SpecNoAbortCheck
+[1A[2K✅ 0x0::natives_SpecNoAbortCheck
+🔄 capacity::insert_pair_spec_Check
+[1A[2K✅ capacity::insert_pair_spec_Check
+🔄 conservation::pay_spec_Check
+[1A[2K✅ conservation::pay_spec_Check
+🔄 nullifiers::mark_spent_spec_Check
+[1A[2K✅ nullifiers::mark_spent_spec_Check
+🔄 capacity::insert_pair_spec_Assume
+[1A[2K✅ capacity::insert_pair_spec_Assume
+🔄 conservation::pay_spec_Assume
+[1A[2K✅ conservation::pay_spec_Assume
+🔄 nullifiers::mark_spent_spec_Assume
+[1A[2K✅ nullifiers::mark_spent_spec_Assume
+🔄 capacity::insert_pair_spec_SpecNoAbortCheck
+[1A[2K✅ capacity::insert_pair_spec_SpecNoAbortCheck
+🔄 conservation::pay_spec_SpecNoAbortCheck
+[1A[2K✅ conservation::pay_spec_SpecNoAbortCheck
+🔄 nullifiers::mark_spent_spec_SpecNoAbortCheck
+[1A[2K✅ nullifiers::mark_spent_spec_SpecNoAbortCheck
+Verification successful
+wall=10.82 s maxrss=342444 KB

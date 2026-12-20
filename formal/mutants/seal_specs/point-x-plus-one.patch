@@ -1,0 +1,11 @@
+--- a/formal/specs/seal_specs/sources/keeper.move
++++ b/formal/specs/seal_specs/sources/keeper.move
+@@ -10,7 +10,7 @@
+ #[mode(spec), ext(spec(prove, target = essey_v4::keeper_key::point))]
+ fun point_spec(): (u256, u256) {
+     let (x, y) = keeper_key::point();
+-    ensures(x == 3115195194581566608546051051654435620638611577651266936392135122833281923383);
++    ensures(x == 3115195194581566608546051051654435620638611577651266936392135122833281923384);
+     ensures(y == 18916649078241821902995120848256834946114800886901507603478391788132963576857);
+     (x, y)
+ }

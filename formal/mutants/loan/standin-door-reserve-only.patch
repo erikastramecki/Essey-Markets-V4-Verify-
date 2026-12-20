@@ -1,0 +1,9 @@
+--- a/formal/specs/loan_specs/sources/action_unpriced.move
++++ b/formal/specs/loan_specs/sources/action_unpriced.move
+@@ -140,5 +140,5 @@
+     ensures(pool_c.balance_value_for_spec() == old_c.balance_value_for_spec());
+     let clock_s = clock.timestamp_ms() / 1000;
+     ensures(now_s % 15 == 0 && now_s <= clock_s && clock_s - now_s <= 120);
+-    ensures(feed_down || reserve);
++    ensures(reserve);
+ }

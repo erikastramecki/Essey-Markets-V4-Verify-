@@ -1,0 +1,2 @@
+circomspect: analyzing template 'JS4'
+circomspect: No issues found.

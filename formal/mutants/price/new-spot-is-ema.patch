@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/reading.move
++++ b/formal/specs/price_specs/sources/reading.move
+@@ -65,7 +65,7 @@
+     );
+     ensures(r.oracle() == type_name::with_original_ids<W>());
+     ensures(r.feed_id() == feed_id);
+-    ensures(r.spot() == spot);
++    ensures(r.spot() == ema);
+     ensures(r.ema() == ema);
+     ensures((r.expo() as u64) == expo);
+     ensures(r.publish_s() == spot_publish_s.min(ema_publish_s));

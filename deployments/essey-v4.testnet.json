@@ -1,0 +1,186 @@
+{
+  "network": "testnet",
+  "chainId": "4c78adac",
+  "status": "serving on testnet: relayer, API, pass server, faucet and transfers live; loan flows in progress",
+  "label": "ESSEY V4 TESTNET TEST-ONLY \u2014 NOT A CEREMONY",
+  "publishedAt": "2026-12-07",
+  "packages": {
+    "essey_v4_membership": "0x355456b7ff99ee89774059202b8f9651a261dbf3116fa2d54a1b4177b4d336a3",
+    "essey_v4_pool": "0xc97cbc9ab692c379df7c4069c620e670b62207d832e23f2db8de8c03aa2c1d9d",
+    "essey_v4": "0x5534f1e2873d40a81bf796f4721cadbda67a1b0471b78fd2b22232253ec5e3e5",
+    "v3_market_v2": "0x1f0f42613990759b15c82b92b4c39af5c2c7e8e81ed280dcec4cbd7ff5502fee"
+  },
+  "packageOrigins": {
+    "essey_v4_pool": "0x4fc17c94ba29f982e298e57856d6d2b4303fd00cc1810a4a171349aaf2c647cc",
+    "essey_v4": "0x848ead553223013ebe04b07c15731a5f49a20c0b64c4225458ff2abca3b40f0a"
+  },
+  "packageEvents": {
+    "essey_v4_pool": "0xc97cbc9ab692c379df7c4069c620e670b62207d832e23f2db8de8c03aa2c1d9d"
+  },
+  "poolLog": {
+    "fenceCheckpoint": 415685980
+  },
+  "upgradeCaps": {
+    "essey_v4_membership": "0x0c37f599f862e94efc43a60924c37197a9dc782aca158256f17bcd8993685dc8",
+    "essey_v4_pool": "0x3e2c9665aa55fdb5b288ba185afe30d99908f6ca895fbcbfee60870ba66d30d1",
+    "essey_v4": "0x8dea4d115e554f595863567aab42b3f2a6625cca35cc97a176abeb1faf80f053"
+  },
+  "publisher": "0xdbd7a53f88a07583e2a3efdb650197f9420d855af1da791bd0223c497acfa07f",
+  "objects": {
+    "stateBook": "0x8f6dc991e08e8becb59d71d220c7a4c9800c01e8fba6872836c2929b85d84389",
+    "bookAdminCap": "0x5fa8fff28cdd11c3a1922024291a6799b8a0914b1479cdea1e69aaa14a94ea31",
+    "passKey": "0x23a40224f0fee00963e41cd63e76a25bd06ef6bc6793e74037fbf961f9ab613f",
+    "passAdminCap": "0x17c0b40ea3c92a282d0814f46a393b1fb928953ecd1a45739601126d4209d749",
+    "marketRegistry": "0x5d4d88312d8c1b7de76484c5d74ad24189fbcdcbbbb9d02a7de44a786f6d1281",
+    "pools": {
+      "sui": "0x9fa2e29f7867f7dead1660a54aa487baa469e48daf504a9dd13ecfadaa06b647",
+      "tusdsui": "0x637f96b4e41c6242df7e7b793033558db113a3dfcc67ebfb311608ecd8c8cca3"
+    },
+    "poolAdminCap": "0xa6950d70f738fd5dca56244a993625e13f7834c7a4eeff427fd71ebf7391726a",
+    "faucetCap": {
+      "id": "0x6dcd72a47f6afde5c17608fbc77d8c8bdedc0e9c6aece2854222eb64d28de3fa",
+      "owner": "0x7da42b0cc99f22cd44267fe80c76c2d3627b01ec6989c2d91d0e996ab9f6a3e3"
+    },
+    "poolVks": {
+      "js4": "0xb903a1985bf7fbea8db8bd94e3ee16323e90e93aaaebaa66a0befb3f9ee9ee24",
+      "dep": "0x6c9499449af82d78b6a978dc270c57bae3c9b026065a81c9e9141fd8201ed979"
+    },
+    "faucetGrant": {
+      "sui": "250000000",
+      "tusdsui": "10000000"
+    },
+    "markets": {
+      "sui/tusdsui": "0x1c6f9616226904dc16a62f4b8edbfd4c0229623051947e4213703580187ca1ad",
+      "tusdsui/sui": "0x24f03286aa319bc12131edc89cda89ac68227d33c0a058fb2e5364b9f09d299f"
+    },
+    "feeConfigs (reused from V3)": {
+      "sui": "0x995b8789bbbc09c48a8c58f5e41ad6258416e05dc773b6658f7ffd54bfb5fba9",
+      "tusdsui": "0x1e7155985530e589b7793b67d32262035631c6e12b0e5e1e1e7333ea78dc2a9d"
+    },
+    "edgeFeeConfigs (reused from V3)": {
+      "sui": "0xa9948799edcc6c29cc89f9216dc07de3324fe4bcd93bad7481542c27529db95a",
+      "tusdsui": "0x5d57bad6546124fae2e086e7663b3667f5e1489c166de6c205fbb62e65667c96"
+    },
+    "feeds (stand-in, reused from V3)": {
+      "tusdsui/sui": "0x9b32984127331791fc91bb79bdcc2993ccab0d4be66b0ddbf4dba0bdd4ddf803",
+      "sui/tusdsui": "0xe904c81c7426eed4e46186993d7407d6b27e80d837a0672516559eaeaba0967b"
+    }
+  },
+  "keys": {
+    "keeperPoint": {
+      "x": "3115195194581566608546051051654435620638611577651266936392135122833281923383",
+      "y": "18916649078241821902995120848256834946114800886901507603478391788132963576857"
+    },
+    "passIssuer": {
+      "ax": "7364467613869734945037906684051517288589135279599277301462114787389646916810",
+      "ay": "6997367701418855419963111828850462368081707885040491662717113723811870648991"
+    }
+  },
+  "provingSetup": {
+    "kind": "test-only",
+    "batch": "X-v4setup batch 4 on 30c211b8b",
+    "loan_action_batch": "WAVE-P2 circuits/v4/server/p2-key.sh, rented ccx33, 2026-12-14",
+    "loan_action_final.zkey": "ba16bd8dfd49b7fe515cb302612ab28750e0f550e69130334898751a59d7d145",
+    "loan_action.vkey.json": "ba5e3265d4cb9c30fc0f5771f9ba5b2db791691454c146315e37d598a1b8f014",
+    "membership_v4_final.zkey": "cdeab2e9b8a9c7507ef2a690ec376896233c89324f6988400696f2b2e2253e8d",
+    "membership_v4.vkey.json": "6c2ae58c3914658436dc54598d58f33429d43809ffef964f9a1ab271fb4ef7c8"
+  },
+  "circuits": {
+    "loan_action": {
+      "wasm": {
+        "url": "https://essey-v3-production.up.railway.app/v4/artifacts/loan_action.wasm",
+        "sha256": "de6094fe7540b447c253d438fd22cb357a0763a9e261f247491324d5b573e1b5"
+      },
+      "zkey": {
+        "url": "https://essey-v3-production.up.railway.app/v4/artifacts/loan_action.zkey",
+        "sha256": "ba16bd8dfd49b7fe515cb302612ab28750e0f550e69130334898751a59d7d145"
+      }
+    },
+    "membership_v4": {
+      "wasm": {
+        "url": "https://essey-v3-production.up.railway.app/v4/artifacts/membership_v4.wasm",
+        "sha256": "d246e07f253d6b467e0bf15885ecc1e0fa8f104c9bcedc96d003e14c4d3ef638"
+      },
+      "zkey": {
+        "url": "https://essey-v3-production.up.railway.app/v4/artifacts/membership_v4.zkey",
+        "sha256": "cdeab2e9b8a9c7507ef2a690ec376896233c89324f6988400696f2b2e2253e8d"
+      }
+    }
+  },
+  "txs": {
+    "v3SmokeBefore": "A29VU9hDRExkruChnSKDAwaFqQ6zBsfbnKpoc5z7ctQK",
+    "poolUpgradeV6": "6SZj6eNwdNczNpNbC8G7MrE12kRkudhNAP9uXFDbvTKz",
+    "publishPool": "GGVwU3Mbx3pNopKKzncqrHzWd5r5Sieus7gK5U8bVJn7",
+    "publishV4": "7nkuLoCzj6zWUstoFLNaBwvEePA2MPnFStyjDwvEPa7Z",
+    "newPoolsAndVks": "72vF1fgfMEstdj5m9YmTZNtUqnpEXY55m1f4uUmXqdU7",
+    "configPools": "FVfpZgptmJ3urredmf2z4pbEZs6XpPckuiYCuRHTYhRw",
+    "faucetCapToRelayer": "BJMXQGS9fgAutytdF6fA48Brv4W8qyRge65jQt5g9G3H",
+    "newRegistry": "6ykQZAtvnF7msEL5dLMfi8GQr4EXfrEdCZ31uXUf5dhf",
+    "markets": "574cLUNDUdYwzgr2hyYz3ZeubUD8qoxyt4EoQyqyjDYM",
+    "takeOldFaucets": "EaCia3ZMovmNdgd1duoKNehNrekJ5tfvHJaFiYPJvs4Q",
+    "fundNewFaucets": "7NYKxoe7ZPctB9LXsUE92Kp2KNjujv2MLtLooAuMqn43",
+    "retireOldPools": "FCLAWiY11shZUEUM2T2gwNRjdqpHTFe2EHXx5ZHXYY82",
+    "v3SmokeAfter": "DLAmY2qK8hovM36fJYB3Wg9UQZfyHd7DXkssX8SX1B9N",
+    "upgradePoolV2": "GUXwF4q3mD6uUwvr5w12BkEQdy9gfh1qf1NMVJ5U1LSM",
+    "upgradeV4L2": "25LF8KReL2CSwoSGM7RH6iXp3cmDkLoBoc19w27Hh7BR",
+    "migratePoolsV2": "7zfYrwhjq7JxovWBXx8fcA1agodvZnWN9r834dgac3Fq"
+  },
+  "gasSui": {
+    "publishPool": 1.1894,
+    "publishV4": 1.4435,
+    "newPoolsAndVks": 0.0593,
+    "configPools": 0.032
+  },
+  "sharedPoolV6": "0x0b6a633635eb5f6ceaed8788a674274bcd80a8bd3c737d991f263b7d2e504700",
+  "superseded": {
+    "2026-12-06": {
+      "why": "V4 moved to its own pool package essey_v4_pool; the shared pool package could act on these pools",
+      "packages": {
+        "essey_v4": "0xe9d101c734b954eee112d79c8b7076298545e1024c8d3cb46c7f298af7a8fa8f",
+        "v3_pool": "0x9949163d05d800f1eb0dcc16fe9aa5ed11f8d12b41eaffec6fa010d3197e777b"
+      },
+      "upgradeCaps": {
+        "essey_v4": "0x6c1d755f784ef2a8370fe80530fd506ebc0964ba23684782f1fd8546929826ec"
+      },
+      "stateBook": "0xcf0391b6a5a1d377d2b52f8a18cf8315de2f0b3d3d1ae8b6b17a6d61679eff57",
+      "marketRegistry": "0xb68d15d590d285c93ff074f101cb925fc02a36c0c62bdb2c6ec18ee6176b0728",
+      "pools": {
+        "sui": "0xde1b4d70f61b277dd511f3687d97b3ac6e5433baf3b94f23c26fbec3563025e8",
+        "tusdsui": "0x06ec60368791e2c6d27a5c7c1318b85da1209a4ed68ee4ac6e242375d056a73e"
+      },
+      "markets": {
+        "sui/tusdsui": "0x02f8a69facc1a023614f9a8db22795a7c3a7158752da9bdc7157fcb0d42558ca",
+        "tusdsui/sui": "0xfc994ecd7f7460e5dfe3e11fd4df79b13f76c81eb700c94c71a463368a93ec82"
+      },
+      "retired": {
+        "pools": "paused + deny_room<old LoanW4>; faucet reserves moved to the new pools",
+        "markets": "left in place; their pools are paused, so every act on them aborts",
+        "stateBook": "inert (no BookAdminCap in that package); held no state",
+        "txs": {
+          "pauseAndTakeFaucet": "EaCia3ZMovmNdgd1duoKNehNrekJ5tfvHJaFiYPJvs4Q",
+          "denyRoomLoanW4": "FCLAWiY11shZUEUM2T2gwNRjdqpHTFe2EHXx5ZHXYY82"
+        }
+      },
+      "txs": {
+        "fundPublisher": "5SPPMWLFHdmRG4ZXTYB8SKug9YBts6NS7rGfSyd4UbfT",
+        "publishMembership": "PzwQeJbCzxAZgBUPNLHhVjPuQZzvHFWQcy6PaaQhia7",
+        "publishV4": "26CFYdFiNwdi8F9t8MuyQPFdiPmjWmYDSzknF2oqY3sF",
+        "rotateIssuer": "2xVzrkPci5acvf8XhKT4jWxRMYf9Go45Yd5vvLiKGbTy",
+        "newPools": "Edt23hT8rWgyZh32gJG9hYzVaXCYgbSGHui9mMnhh9HR",
+        "configSuiPool": "GAo6savJNkcvXsXbiYSKztMxu9PAqVS27fTvqromzcv7",
+        "configUsdPool": "243w2qBkYsoeGJU17KyGtgrK7MBcLXGvTzVBgVsUU34L",
+        "marketUpgrade": "Ez7k8daZt4uV4sRMfpHibcc7kZ5YKWj61uNcf86VXK6a",
+        "newRegistry": "4gPGLdaVY29nQ8o16JtGboNkjuSUdpWhnvFA8GoqWKjU",
+        "markets": "78XLL9Bs2zEiAbEPm92YjWHnURJ9R7g4iGiUCyjeV49W",
+        "allowRoomLoanW4": "9t3WNknG4fMVvmEXLPnWvRmRici1vXEGXUGrPShh7JyT",
+        "returnSpare": "D7Yo6RCAJA4oawP3TGGj15LJW4oRGeR9XqQpYVpzcxam",
+        "v3SmokeBefore": "GafMyjXQ1uAu8ErV1BJj9hyVWTkHcaA8PjKzfMCGjRm1",
+        "v3SmokeAfter": "n3oCpV5BgcjkEwXC1sxERqXmyC9qsff4HU84xmVsSpn"
+      },
+      "gasSui": {
+        "publishMembership": 1.0815,
+        "publishV4": 1.4401
+      }
+    }
+  }
+}

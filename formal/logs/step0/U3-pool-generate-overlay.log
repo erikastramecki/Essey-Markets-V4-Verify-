@@ -1,0 +1,17 @@
+lean: trusted spec `transfer_impl_spec`: target `transfer_impl` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `emit_spec`: target `emit` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `poseidon_bn254_spec`: target `poseidon_bn254` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `record_new_uid_from_hash_spec`: target `record_new_uid_from_hash` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `poseidon_bn254_internal_spec`: target `poseidon_bn254_internal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `fresh_object_address_spec`: target `fresh_object_address` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+⏱ lean IR pipeline took: 54ms
+lean: Lean model bundle: /home/prover/sui-lean-p4/lemmas
+warning: collect_module_imports: dropped leaked import `essey_v4_pool.Funds_read_fixtures` from lemma module `Sui.Bcs` (would create lemma->user cycle)
+warning: collect_module_imports: dropped leaked import `essey_v4_pool.Funds_read_fixtures` from lemma module `Sui.Balance` (would create lemma->user cycle)
+[timing] Lean environment query `native-model classification` took: 26300ms (setup=801ms snapshot=40ms lake_build=22440ms query=3002ms verify=16ms; modules=22 declarations=27 cache=persistent)
+[timing] renderer phases: staging=26409ms planning=13ms publication=362ms proof_updates=2ms commit=0ms
+⏱ lean render took: 26807ms
+lean: seeded 48 prebuilt bundle module(s) from /home/linuxbrew/.linuxbrew/Cellar/sui-prover/3.1.1/libexec/share/sui-lean/olean-seed
+Lean project written to /root/proto/formal/specs/pool_specs/output
+⏱ Total took: 28518ms
+wall=28.56 s maxrss=3581748 KB

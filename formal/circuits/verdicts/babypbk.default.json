@@ -1,0 +1,18 @@
+{
+ "circuit": "babypbk",
+ "r1cs": "babypbk.r1cs",
+ "r1cs_sha256": "48be988c79dec0e6d626ff7fedebc09e238636cf96fb95a9a07992d7d28a0c86",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 3600,
+ "wall_s": 3601,
+ "peak_mb": 1598,
+ "memory_limit": "4g",
+ "exit": "timeout",
+ "start": "2026-12-14T20:46:22Z",
+ "end": "2026-12-14T21:46:23Z",
+ "host": "build-server"
+}

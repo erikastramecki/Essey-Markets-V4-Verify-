@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/book_frame.move
++++ b/formal/specs/loan_specs/sources/book_frame.move
+@@ -13,7 +13,7 @@
+ fun set_retired_keeps_spent(cap: &BookAdminCap, book: &mut StateBook, retired: bool, n: u256) {
+     let was_spent = book.is_spent(n);
+     state_book::set_retired(cap, book, retired);
+-    ensures(!was_spent || book.is_spent(n));
++    ensures(!was_spent || !book.is_spent(n));
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort))]

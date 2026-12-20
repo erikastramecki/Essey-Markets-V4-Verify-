@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipFlow.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipFlow.lean
+@@ -19,7 +19,7 @@
+     (hc : consume_for_spend.aborts (from_proof key tag proof room n0 nonce domain clock ctx world).1 spend_n0
+       = .NoAbort) :
+     consume_for_spend (from_proof key tag proof room n0 nonce domain clock ctx world).1 spend_n0 = (tag, room) ∧
+-      key.role.val = 0 ∧ domain.val = 2 ∧ n0.vec = [spend_n0] ∧ nonce.val = 0 ∧
++      key.role.val = 0 ∧ domain.val = 1 ∧ n0.vec = [spend_n0] ∧ nonce.val = 0 ∧
+       Verified key tag (context_of (BoundedNat.convert domain) room (bindOf n0 domain ctx world)) nonce proof
+         clock := by
+   have hcls := (consume_for_spend_returns_iff _ _).mp hc

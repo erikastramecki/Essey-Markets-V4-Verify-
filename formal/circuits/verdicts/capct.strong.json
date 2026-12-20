@@ -1,0 +1,18 @@
+{
+ "circuit": "capct",
+ "r1cs": "capct.r1cs",
+ "r1cs_sha256": "4d062f2ef91e14fa7e10629ef1446b8a35d9c197e56fccdea42d1195ad2bd67f",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 3,
+ "peak_mb": 246,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:06:50Z",
+ "end": "2026-12-14T20:06:53Z",
+ "host": "build-server"
+}

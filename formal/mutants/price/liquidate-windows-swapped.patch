@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/windows.move
++++ b/formal/specs/price_specs/sources/windows.move
+@@ -33,7 +33,7 @@
+ #[mode(spec), ext(spec(prove, target = essey_v3_market::market::liquidate_price_ok))]
+ fun liquidate_price_ok_spec(r: &Reading, p_spot: u64, p_ema: u64): bool {
+     let ok = market::liquidate_price_ok(r, p_spot, p_ema);
+-    ensures(ok == (in_up_window(r.spot(), p_spot) && in_up_window(r.ema(), p_ema)));
++    ensures(ok == (in_up_window(r.ema(), p_spot) && in_up_window(r.spot(), p_ema)));
+     ok
+ }
+ 

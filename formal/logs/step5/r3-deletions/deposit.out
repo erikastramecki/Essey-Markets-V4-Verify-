@@ -1,0 +1,42 @@
+BASELINE deposit GREEN (9 checks, 16391 constraints)
+KILLED deposit/v3-deposit-deposit-Deposit-L37 Δ-65 :: refused: value 2^64 [bad witness accepted]
+KILLED deposit/v3-lib-note-Note-L14 Δ-65 :: refused: fee above the value [bad witness accepted]
+KILLED deposit/v3-lib-range-U64-L14 Δ-65 :: refused: fee above the value [bad witness accepted]
+SURVIVED deposit/v3-lib-divrem-DivRem-L22 Δ1 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L23 Δ-1 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L35 Δ0 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L46 Δ0 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L57 Δ0 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L26 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L28 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L30 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L37 Δ0 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L39 Δ0 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L41 Δ0 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L48 Δ0 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L50 Δ0 :: no check red
+SURVIVED deposit/v3-lib-divrem-DivRem-L52 Δ0 :: no check red
+KILLED deposit/v3-lib-divrem-Range-L63 Δ-130 :: refused: value 2^64 [bad witness accepted]
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L61 Δ0 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L116 Δ0 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L151 Δ0 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L47 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L49 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L51 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L53 Δ-15 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L56 Δ-15 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L70 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L76 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L83 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L104 Δ-65 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L109 Δ-79 :: no check red
+SURVIVED deposit/v3-lib-fee_lane-FeeLane-L111 Δ-79 :: no check red
+SURVIVED deposit/v3-lib-ecdh_blind-NotIdentity-L18 Δ-2 :: no check red
+SURVIVED deposit/v3-lib-ecdh_blind-EcdhBlind-L40 Δ1 :: no check red
+SURVIVED deposit/v3-lib-ecdh_blind-EcdhBlind-L66 Δ0 :: no check red
+SURVIVED deposit/v3-lib-ecdh_blind-EcdhBlind-L67 Δ0 :: no check red
+SURVIVED deposit/v3-lib-escalarmul_safe-MontgomeryAddSafe-L26 Δ-251 :: no check red
+SURVIVED deposit/v3-lib-escalarmul_safe-MontgomeryAddSafe-L30 Δ-251 :: no check red
+SURVIVED deposit/v3-lib-escalarmul_safe-MontgomeryAddSafe-L31 Δ-251 :: no check red
+SUMMARY {"main":"deposit","run":39,"KILLED":4,"SURVIVED":35}
+EXIT:3

@@ -1,0 +1,18 @@
+{
+ "circuit": "funds_read",
+ "r1cs": "funds_read.r1cs",
+ "r1cs_sha256": "b7d961c4bd7ddf75dd0c21c1484d8fc867060aafd49c571bfd27164d7240c8d2",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "unknown",
+ "wall_cap_s": 21600,
+ "wall_s": 12,
+ "peak_mb": 414,
+ "memory_limit": "6g",
+ "exit": "0",
+ "start": "2026-12-15T02:07:54Z",
+ "end": "2026-12-15T02:08:06Z",
+ "host": "build-server"
+}

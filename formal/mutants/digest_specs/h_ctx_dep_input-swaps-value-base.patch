@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/pool_builders.move
++++ b/formal/specs/digest_specs/sources/pool_builders.move
+@@ -22,7 +22,7 @@
+     fee_ct: u256,
+     cfg_version: u256,
+ ): vector<u256> {
+-    vector[7310313283828082032, value, base, fee_commit, eph_x, eph_y, fee_ct, cfg_version]
++    vector[7310313283828082032, base, value, fee_commit, eph_x, eph_y, fee_ct, cfg_version]
+ }
+ 
+ #[ext(pure)]

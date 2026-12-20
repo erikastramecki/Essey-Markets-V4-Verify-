@@ -1,0 +1,18 @@
+{
+ "circuit": "notepk",
+ "r1cs": "notepk.r1cs",
+ "r1cs_sha256": "1bdad364cab0763e23b347636feda52bd0f3ed84d5d4db3d570451358fd27ed9",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 2,
+ "peak_mb": 246,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:27Z",
+ "end": "2026-12-14T20:05:29Z",
+ "host": "build-server"
+}

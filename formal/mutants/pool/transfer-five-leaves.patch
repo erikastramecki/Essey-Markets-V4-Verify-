@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/transfer.move	2026-12-17 10:24:50.117007565 +0000
++++ b/formal/specs/pool_specs/sources/transfer.move	2026-12-17 10:24:50.117049454 +0000
+@@ -58,7 +58,7 @@
+     ensures(p.is_spent_for_spec(n0) && p.is_spent_for_spec(n1));
+     ensures(n0 != n1);
+     ensures(p.tree_no() == tree);
+-    ensures(p.next_index().to_int() == next.to_int().add(4u64.to_int()));
++    ensures(p.next_index().to_int() == next.to_int().add(5u64.to_int()));
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v4_pool::pool::transfer2))]

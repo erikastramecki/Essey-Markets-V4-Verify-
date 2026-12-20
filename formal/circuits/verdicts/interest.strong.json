@@ -1,0 +1,18 @@
+{
+ "circuit": "interest",
+ "r1cs": "interest.r1cs",
+ "r1cs_sha256": "3700955a9e62a114e2a3ba3f5710652b5f507d7f09e79c644ff9efa9384b0301",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 12,
+ "peak_mb": 694,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:06:02Z",
+ "end": "2026-12-14T20:06:14Z",
+ "host": "build-server"
+}

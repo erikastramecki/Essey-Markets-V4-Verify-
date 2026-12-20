@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipLanes.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipLanes.lean
+@@ -81,7 +81,7 @@
+     (ax ay nonce tag' context' : BoundedNat (2^256)) (horizon' epoch' : BoundedNat (2^64))
+     (ax' ay' nonce' : BoundedNat (2^256))
+     (h : input_lanes tag context horizon epoch ax ay nonce = input_lanes tag' context' horizon' epoch' ax' ay' nonce') :
+-    tag = tag' ∧ context = context' ∧ horizon = horizon' ∧ epoch = epoch' ∧ ax = ax' ∧ ay = ay' ∧ nonce = nonce' := by
++    tag = context' ∧ context = context' ∧ horizon = horizon' ∧ epoch = epoch' ∧ ax = ax' ∧ ay = ay' ∧ nonce = nonce' := by
+   rw [input_lanes_eq, input_lanes_eq] at h
+   have len : ∀ a b : Nat, (bcsUIntLe 32 a).length = (bcsUIntLe 32 b).length := fun a b => by
+     rw [le_length, le_length]

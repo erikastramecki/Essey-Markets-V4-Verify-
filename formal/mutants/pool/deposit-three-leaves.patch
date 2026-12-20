@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/deposit.move	2026-12-17 10:24:50.109841152 +0000
++++ b/formal/specs/pool_specs/sources/deposit.move	2026-12-17 10:24:50.109881007 +0000
+@@ -43,7 +43,7 @@
+     ensures(denoms.contains(&value));
+     ensures(old.mode_for_spec() == MODE_LIVE);
+     ensures(p.tree_no() == tree);
+-    ensures(p.next_index().to_int() == next.to_int().add(2u64.to_int()));
++    ensures(p.next_index().to_int() == next.to_int().add(3u64.to_int()));
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v4_pool::pool::faucet_grant))]

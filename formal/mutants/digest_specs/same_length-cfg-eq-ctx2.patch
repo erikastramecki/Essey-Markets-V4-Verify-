@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/builders.move
++++ b/formal/specs/digest_specs/sources/builders.move
+@@ -284,7 +284,7 @@
+     ensures(prices != rows_l);
+     ensures(prices != rows_c);
+     ensures(rows_l != rows_c);
+-    ensures(cfg != ctx2);
++    ensures(cfg == ctx2);
+ }
+ 
+ /// D3 for `venue`. An id enters as `field_of(id) = id mod r`, so the input binds each id up to that remainder.

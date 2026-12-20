@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/spent_frame.move
++++ b/formal/specs/pool_specs/sources/spent_frame.move
+@@ -34,7 +34,7 @@
+ ) {
+     let old = clone!(p);
+     pool::deny_room<T, W>(cap, p);
+-    ensures(!old.is_spent_for_spec(n) || p.is_spent_for_spec(n));
++    ensures(!old.is_spent_for_spec(n) || !p.is_spent_for_spec(n));
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort))]

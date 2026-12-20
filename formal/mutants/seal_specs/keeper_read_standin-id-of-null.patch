@@ -1,0 +1,11 @@
+--- a/formal/specs/seal_specs/sources/keeper_read.move
++++ b/formal/specs/seal_specs/sources/keeper_read.move
+@@ -117,7 +117,7 @@
+         root_l, nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down, p_up_spot, p_up_ema,
+         now_s, blobs, clock, ctx,
+     );
+-    ensures(id == outer::keeper_key_id(st_leaf));
++    ensures(id == outer::keeper_key_id(st_null));
+     ensures(nonce != 0);
+     ensures(book.is_known_root(st_root));
+     let (kx, ky) = keeper_key::point();

@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/sources/capacity.move
++++ b/formal/specs/loan_math_specs/sources/capacity.move
+@@ -14,7 +14,7 @@
+ fun assert_new_business_room_spec<T>(p: &Pool<T>, pairs: u64) {
+     let after = (p.next_index() as u128) + 2 * (p.reserved_pairs() as u128) + 2 * (pairs as u128);
+     pool::assert_new_business_room(p, pairs);
+-    ensures(after + 64 <= 1_048_576);
++    ensures(after + 65 <= 1_048_576);
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v4::unpriced::in_reserve))]

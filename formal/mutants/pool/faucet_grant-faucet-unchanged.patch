@@ -1,0 +1,10 @@
+--- a/formal/specs/pool_specs/sources/deposit.move	2026-12-17 03:59:14.984659138 +0000
++++ b/formal/specs/pool_specs/sources/deposit.move	2026-12-17 03:59:14.984712909 +0000
+@@ -63,6 +63,6 @@
+         p, cap, cfg, proof, note, fee_note, eph_x, eph_y, fee_ct, fee_commit, enc_note, enc_fee, clock,
+     );
+     ensures(p.balance_value_for_spec().to_int() == old.balance_value_for_spec().to_int().add(value.to_int()));
+-    ensures(p.faucet_value_for_spec().to_int() == old.faucet_value_for_spec().to_int().sub(value.to_int()));
++    ensures(p.faucet_value_for_spec().to_int() == old.faucet_value_for_spec().to_int());
+     ensures(old.mode_for_spec() == MODE_LIVE);
+ }

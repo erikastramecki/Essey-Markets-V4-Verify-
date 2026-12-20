@@ -1,0 +1,183 @@
+From: Essey <formal@essey.invalid>
+Subject: [PATCH] lean: model the remaining bls12381 natives as opaque
+
+lean: model the remaining bls12381 natives as opaque
+
+The native table lists 43 `sui::bls12381` functions
+(`stage_02_ir_cfg/natives.rs`), so their Move bodies are discarded, but
+the bundle modelled nine. A package that reaches Seal's `kdf` or
+`bf_hmac_encryption::{verify_derived_keys, decrypt}` failed to render:
+
+    seal_/Kdf.lean:88:3: Unknown identifier `_root_.Bls12381.hash_to_g1`
+
+This adds the other 34 (scalar arithmetic, the remaining G1 operations,
+G2, GT, `hash_to_g1`, `hash_to_g2`, both multi-scalar multiplications
+and `pairing`) with the argument order and types of `bls12381.move`.
+Each is `noncomputable opaque` with no defining equation and no axiom,
+like the nine of patches 0006 and 0007: a proof cannot learn which
+element an operation returns, so a theorem about a caller holds for any
+behaviour of these natives. The table marks the module total
+(`("Sui", "bls12381", _) => Some(EFF_TDN)`), so no `.aborts` companion
+is rendered for them, as before.
+
+`tests/bls12381_native_model.rs` now reads the native table and fails
+when a listed function has no model or a model depends on an axiom, and
+checks that `rfl`, `decide` and `native_decide` equate no two results of
+the new functions.
+Every refusal statement is type-checked first, so a statement that stops
+elaborating cannot pass as a refusal.
+---
+ .../lemmas/natives/Sui/Bls12381Natives.lean        | 44 +++++++++++++
+ .../lean-pipeline/tests/bls12381_native_model.rs   | 72 +++++++++++++++++++++-
+ 2 files changed, 115 insertions(+), 1 deletion(-)
+
+diff --git a/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean b/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean
+index fc49286257..b141bbf529 100644
+--- a/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean
++++ b/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean
+@@ -48,4 +48,48 @@ noncomputable opaque uncompressed_g1_sum (_terms : List (Group_ops.Element Uncom
+ 
+ noncomputable opaque uncompressed_g1_to_g1 (_e : Group_ops.Element UncompressedG1) : Group_ops.Element G1
+ 
++-- The rest of `sui::bls12381` (scalar arithmetic, the remaining G1 operations,
++-- G2, GT, hashing to a curve and the pairing), with the argument order and
++-- types of `bls12381.move`. Uninterpreted like the constants above: no
++-- equation and no axiom, so a theorem about a caller holds for any behaviour
++-- of these natives.
++noncomputable opaque scalar_from_bytes (_bytes : List (BoundedNat (2^8))) : Group_ops.Element Scalar
++noncomputable opaque scalar_from_u64 (_x : BoundedNat (2^64)) : Group_ops.Element Scalar
++noncomputable opaque scalar_zero : Group_ops.Element Scalar
++noncomputable opaque scalar_one : Group_ops.Element Scalar
++noncomputable opaque scalar_add (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element Scalar) : Group_ops.Element Scalar
++noncomputable opaque scalar_sub (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element Scalar) : Group_ops.Element Scalar
++noncomputable opaque scalar_mul (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element Scalar) : Group_ops.Element Scalar
++noncomputable opaque scalar_div (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element Scalar) : Group_ops.Element Scalar
++noncomputable opaque scalar_neg (_e : Group_ops.Element Scalar) : Group_ops.Element Scalar
++noncomputable opaque scalar_inv (_e : Group_ops.Element Scalar) : Group_ops.Element Scalar
++
++noncomputable opaque g1_generator : Group_ops.Element G1
++noncomputable opaque g1_add (_e1 : Group_ops.Element G1) (_e2 : Group_ops.Element G1) : Group_ops.Element G1
++noncomputable opaque g1_mul (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element G1) : Group_ops.Element G1
++noncomputable opaque g1_div (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element G1) : Group_ops.Element G1
++noncomputable opaque g1_neg (_e : Group_ops.Element G1) : Group_ops.Element G1
++noncomputable opaque hash_to_g1 (_m : List (BoundedNat (2^8))) : Group_ops.Element G1
++noncomputable opaque g1_multi_scalar_multiplication (_scalars : List (Group_ops.Element Scalar)) (_elements : List (Group_ops.Element G1)) : Group_ops.Element G1
++
++noncomputable opaque g2_identity : Group_ops.Element G2
++noncomputable opaque g2_generator : Group_ops.Element G2
++noncomputable opaque g2_add (_e1 : Group_ops.Element G2) (_e2 : Group_ops.Element G2) : Group_ops.Element G2
++noncomputable opaque g2_sub (_e1 : Group_ops.Element G2) (_e2 : Group_ops.Element G2) : Group_ops.Element G2
++noncomputable opaque g2_mul (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element G2) : Group_ops.Element G2
++noncomputable opaque g2_div (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element G2) : Group_ops.Element G2
++noncomputable opaque g2_neg (_e : Group_ops.Element G2) : Group_ops.Element G2
++noncomputable opaque hash_to_g2 (_m : List (BoundedNat (2^8))) : Group_ops.Element G2
++noncomputable opaque g2_multi_scalar_multiplication (_scalars : List (Group_ops.Element Scalar)) (_elements : List (Group_ops.Element G2)) : Group_ops.Element G2
++
++noncomputable opaque gt_identity : Group_ops.Element GT
++noncomputable opaque gt_generator : Group_ops.Element GT
++noncomputable opaque gt_add (_e1 : Group_ops.Element GT) (_e2 : Group_ops.Element GT) : Group_ops.Element GT
++noncomputable opaque gt_sub (_e1 : Group_ops.Element GT) (_e2 : Group_ops.Element GT) : Group_ops.Element GT
++noncomputable opaque gt_mul (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element GT) : Group_ops.Element GT
++noncomputable opaque gt_div (_e1 : Group_ops.Element Scalar) (_e2 : Group_ops.Element GT) : Group_ops.Element GT
++noncomputable opaque gt_neg (_e : Group_ops.Element GT) : Group_ops.Element GT
++
++noncomputable opaque pairing (_e1 : Group_ops.Element G1) (_e2 : Group_ops.Element G2) : Group_ops.Element GT
++
+ end Bls12381
+diff --git a/crates/lean-pipeline/tests/bls12381_native_model.rs b/crates/lean-pipeline/tests/bls12381_native_model.rs
+index 15f35d10a4..ee90d189a6 100644
+--- a/crates/lean-pipeline/tests/bls12381_native_model.rs
++++ b/crates/lean-pipeline/tests/bls12381_native_model.rs
+@@ -3,7 +3,8 @@
+ //! Verification used to return `true` for any non-empty input and the G1
+ //! helpers reduced to `default`, so a proof could "establish" that any
+ //! signature verifies or that two byte strings decode to the same point.
+-//! They are now `noncomputable opaque` with no equation and no axiom.
++//! They are now `noncomputable opaque` with no equation and no axiom, and so is
++//! every other `sui::bls12381` function the pipeline treats as native.
+ 
+ use std::fs;
+ use std::path::{Path, PathBuf};
+@@ -72,6 +73,12 @@ fn elaborate(dir: &Path, name: &str, source: &str) -> Output {
+ }
+ 
+ fn assert_refused(project: &Path, statement: &str, tactic: &str) {
++    let typed = elaborate(
++        project,
++        "Typed.lean",
++        &format!("import Sui.Bls12381Natives\n\nopen Bls12381\n\nexample : {statement} := sorry\n"),
++    );
++    assert!(typed.status.success(), "`{statement}` does not type-check");
+     let output = elaborate(
+         project,
+         "Refused.lean",
+@@ -113,6 +120,69 @@ fn a_proof_cannot_equate_two_decoded_points() {
+     }
+ }
+ 
++#[test]
++fn a_proof_cannot_equate_scalar_g2_gt_or_pairing_results() {
++    let project = project_with_bls12381_model();
++    let statements = [
++        "scalar_from_bytes [1] = scalar_from_bytes [2]",
++        "scalar_from_u64 0 = scalar_zero",
++        "scalar_zero = scalar_one",
++        "scalar_inv (scalar_inv scalar_one) = scalar_one",
++        "hash_to_g1 [1] = hash_to_g1 [2]",
++        "hash_to_g2 [1] = hash_to_g2 [2]",
++        "g1_mul scalar_one g1_generator = g1_generator",
++        "g2_mul scalar_one g2_generator = g2_generator",
++        "g2_add g2_identity g2_generator = g2_generator",
++        "g1_generator = g1_identity",
++        "gt_generator = gt_identity",
++        "g1_multi_scalar_multiplication [] [] = g1_identity",
++        "pairing (hash_to_g1 [1]) g2_generator = pairing (hash_to_g1 [2]) g2_generator",
++        "pairing g1_generator g2_generator = gt_generator",
++    ];
++    for statement in statements {
++        for tactic in ["rfl", "decide", "native_decide"] {
++            assert_refused(project.path(), statement, tactic);
++        }
++    }
++}
++
++/// The function names of `("Sui", "bls12381", ..)` rows in the pipeline's native table.
++fn listed_bls12381_natives() -> Vec<String> {
++    let crate_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
++    let table = fs::read_to_string(crate_dir.join("src/stage_02_ir_cfg/natives.rs"))
++        .expect("read the native table");
++    let prefix = "(\"Sui\", \"bls12381\", \"";
++    table
++        .lines()
++        .filter_map(|line| line.trim().strip_prefix(prefix)?.strip_suffix("\"),"))
++        .filter(|name| name.starts_with(|first: char| first.is_ascii_lowercase()))
++        .map(str::to_string)
++        .collect()
++}
++
++#[test]
++fn every_listed_native_has_an_axiom_free_model() {
++    let project = project_with_bls12381_model();
++    let natives = listed_bls12381_natives();
++    assert_eq!(natives.len(), 43, "native table changed: {natives:?}");
++    let queries: String = natives
++        .iter()
++        .map(|name| format!("#print axioms Bls12381.{name}\n"))
++        .collect();
++    let output = elaborate(
++        project.path(),
++        "Listed.lean",
++        &format!("import Sui.Bls12381Natives\n\n{queries}"),
++    );
++    let stdout = String::from_utf8_lossy(&output.stdout);
++    assert!(output.status.success(), "a listed native has no model:\n{stdout}");
++    assert_eq!(
++        stdout.matches("does not depend on any axioms").count(),
++        natives.len(),
++        "unexpected axiom footprint:\n{stdout}"
++    );
++}
++
+ #[test]
+ fn the_model_adds_no_axiom() {
+     let project = project_with_bls12381_model();

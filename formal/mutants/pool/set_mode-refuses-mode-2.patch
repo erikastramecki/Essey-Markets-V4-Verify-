@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/admin.move
++++ b/formal/specs/pool_specs/sources/admin.move
+@@ -19,7 +19,7 @@
+     let old = clone!(p);
+     pool::set_mode(_cap, p, mode);
+     ensures(p.mode_for_spec() == mode);
+-    ensures(mode <= 2);
++    ensures(mode <= 1);
+     ensures(p.balance_value_for_spec() == old.balance_value_for_spec());
+     ensures(p.faucet_value_for_spec() == old.faucet_value_for_spec());
+ }

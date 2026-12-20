@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/params.move
++++ b/formal/specs/price_specs/sources/params.move
+@@ -99,7 +99,7 @@
+         ltv1 == ltv0 && liq1 == liq0 && bonus1 == bonus0 && keeper_liq1 == keeper_liq0
+             && keeper_default1 == keeper_default0,
+     );
+-    ensures(!has);
++    ensures(has);
+     ensures(market_valid(m));
+ }
+ 

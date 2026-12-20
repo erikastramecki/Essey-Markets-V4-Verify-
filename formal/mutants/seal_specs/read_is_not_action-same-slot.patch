@@ -1,0 +1,11 @@
+--- a/formal/specs/seal_specs/sources/key_ids.move
++++ b/formal/specs/seal_specs/sources/key_ids.move
+@@ -132,7 +132,7 @@
+         h_dir_ab, h_dir_ba, now_s, grid_start_s, ext, domains::dom_v4kread(), keeper_x, keeper_y, h1, fault_root,
+     );
+     let action = ctx2_input(
+-        h_dir_ab2, h_dir_ba2, now_s2, grid_start_s2, ext2, 0, keeper_x2, keeper_y2, h12, fault_root2,
++        h_dir_ab2, h_dir_ba2, now_s2, grid_start_s2, ext2, domains::dom_v4kread(), keeper_x2, keeper_y2, h12, fault_root2,
+     );
+     ensures(domains::dom_v4kread() != 0);
+     ensures(read != action);

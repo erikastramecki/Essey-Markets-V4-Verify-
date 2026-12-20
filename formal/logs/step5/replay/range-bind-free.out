@@ -1,0 +1,7 @@
+inputs {'main.in': 0}
+signals that differ: ['main.b.in', 'main.b.out[0]', 'main.b.out[10]', 'main.b.out[11]', 'main.b.out[15]', 'main.b.out[17]', 'main.b.out[18]', 'main.b.out[19]', 'main.b.out[1]', 'main.b.out[21]', 'main.b.out[22]', 'main.b.out[24]', 'main.b.out[28]', 'main.b.out[2]', 'main.b.out[36]', 'main.b.out[38]', 'main.b.out[42]', 'main.b.out[44]', 'main.b.out[48]', 'main.b.out[54]', 'main.b.out[60]', 'main.b.out[62]', 'main.b.out[6]', 'main.b.out[9]']
+mutated r1cs, witness 1: satisfies all 65 constraints
+mutated r1cs, witness 2: satisfies all 65 constraints
+honest r1cs, witness 1: violates 1 constraints (first 0)
+honest r1cs, witness 2: violates 1 constraints (first 0)
+mutated r1cs sha256 89b6a724cace8e997fc5220afaa43d6002d78bba133f49b1c41f893786476bd0 (65 constraints, divrem.circom:64 'b.in <-- in;'); honest range64 r1cs /root/p5/r1cs/range64/range64.r1cs

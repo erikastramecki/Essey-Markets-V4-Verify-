@@ -1,0 +1,207 @@
+TAP version 13
+# JS4C constraints {
+#   nonLinear: 30551,
+#   linear: 24434,
+#   publicInputs: 0,
+#   publicOutputs: 5,
+#   privateInputs: 100,
+#   wires: 54497,
+#   templateInstances: 719,
+#   total: 54985,
+#   nPublic: 5
+# }
+# Subtest: JS4C
+    # Subtest: 5 public outputs in pool order, no public input, fits 2^17, Poseidon arity <= 16
+    ok 1 - 5 public outputs in pool order, no public input, fits 2^17, Poseidon arity <= 16
+      ---
+      duration_ms: 24.436178
+      type: 'test'
+      ...
+    # Subtest: the nine tags are their ASCII text in domains_v4.circom
+    ok 2 - the nine tags are their ASCII text in domains_v4.circom
+      ---
+      duration_ms: 0.855622
+      type: 'test'
+      ...
+    # Subtest: differential: plain mode gives JS4's root, n0, n1 and hOut on every committed JS4 fixture
+    ok 3 - differential: plain mode gives JS4's root, n0, n1 and hOut on every committed JS4 fixture
+      ---
+      duration_ms: 2442.660122
+      type: 'test'
+      ...
+    # Subtest: every check: accepted with the reference publics, or refused by a constraint
+    ok 4 - every check: accepted with the reference publics, or refused by a constraint
+      ---
+      duration_ms: 16725.255742
+      type: 'test'
+      ...
+    # Subtest: every check input names exactly the circuit's inputs
+    ok 5 - every check input names exactly the circuit's inputs
+      ---
+      duration_ms: 2.323252
+      type: 'test'
+      ...
+    # Subtest: T-REPLAY: a state has one nullifier wherever its leaf sits, and the next state another
+    ok 6 - T-REPLAY: a state has one nullifier wherever its leaf sits, and the next state another
+      ---
+      duration_ms: 1.275773
+      type: 'test'
+      ...
+    # Subtest: T-FEE: the counted spend is out0 + the amount paid out + the lane fee + the relayer fee
+    ok 7 - T-FEE: the counted spend is out0 + the amount paid out + the lane fee + the relayer fee
+      ---
+      duration_ms: 1.003905
+      type: 'test'
+      ...
+    # Subtest: T-OREAD: the owner rebuilds the new state leaf and the change note from the call's arguments
+    ok 8 - T-OREAD: the owner rebuilds the new state leaf and the change note from the call's arguments
+      ---
+      duration_ms: 79.369809
+      type: 'test'
+      ...
+    # Subtest: R2: a re-proved capped spend shares no leaf with its first proof, as a re-proved plain spend
+    ok 9 - R2: a re-proved capped spend shares no leaf with its first proof, as a re-proved plain spend
+      ---
+      duration_ms: 37.155172
+      type: 'test'
+      ...
+    # Subtest: R2: two states of one seq written on different ephX share one nullifier, and one is consumed
+    ok 10 - R2: two states of one seq written on different ephX share one nullifier, and one is consumed
+      ---
+      duration_ms: 38.405246
+      type: 'test'
+      ...
+    # Subtest: MEDIUM-1: proofs on one state share no pad, and the owner opens each on its own eph_x
+    ok 11 - MEDIUM-1: proofs on one state share no pad, and the owner opens each on its own eph_x
+      ---
+      duration_ms: 34.056158
+      type: 'test'
+      ...
+    # Subtest: B3: a zero-spend agent step is refused, so it cannot take what the owner's raise, pause, revoke and sweep take
+    ok 12 - B3: a zero-spend agent step is refused, so it cannot take what the owner's raise, pause, revoke and sweep take
+      ---
+      duration_ms: 78.446884
+      type: 'test'
+      ...
+    # Subtest: LOW-1: a second cap on the same capKey has its own state nullifier and nullifier key
+    ok 13 - LOW-1: a second cap on the same capKey has its own state nullifier and nullifier key
+      ---
+      duration_ms: 8.667893
+      type: 'test'
+      ...
+    # Subtest: the committed h_ctx_js2 vectors are the generator's and the circuit's
+    ok 14 - the committed h_ctx_js2 vectors are the generator's and the circuit's
+      ---
+      duration_ms: 71.883888
+      type: 'test'
+      ...
+    # Subtest: the TEST-ONLY key record is for this r1cs, these sources and the committed verifying key
+    not ok 15 - the TEST-ONLY key record is for this r1cs, these sources and the committed verifying key
+      ---
+      duration_ms: 18.821882
+      type: 'test'
+      location: '/root/proto/circuits/v4/test/js4c.test.mjs:367:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            'circomlib/circuits/aliascheck.circom': '7df7542461a68c1564a55be8f01d75571c0e2555a08a078abeba43e1ea032eb4',
+            'circomlib/circuits/babyjub.circom': 'fdd45cd3edd59621c203d478218c1a623a03acdd4d5be997208310bc72df61ce',
+            'circomlib/circuits/binsum.circom': '8aa153baf5791d96d06dce837c1e19b9ecc3a7dc65054132d5dd189b60bfcfc2',
+            'circomlib/circuits/bitify.circom': '688f121303a2dd0154ceeda8d2f53a9d2d26789d10a69a46acd534642725683e',
+        ...
+            'v4/lib/cap.circom': 'bbb31837fbda79b57dcc53ab7f6aef9c6e114e4755294721f58510623aaad186',
+        +   'v4/lib/domains_v4.circom': 'ea8baf3590e3440e971774752be29adbd4e5a9c242e44b6036bf19227dc29877',
+        -   'v4/lib/domains_v4.circom': '8c191e6171e80a7d6a37240a07cbcf73898d039266796f392ff0831c9775b700',
+            'v4/lib/joinsplit_c.circom': '5b00d33857d5ce4b4bf3b4c3e412460e5737b77ce0d92c7d1a26326b4572b105'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        circomlib/circuits/aliascheck.circom: '7df7542461a68c1564a55be8f01d75571c0e2555a08a078abeba43e1ea032eb4'
+        circomlib/circuits/babyjub.circom: 'fdd45cd3edd59621c203d478218c1a623a03acdd4d5be997208310bc72df61ce'
+        circomlib/circuits/binsum.circom: '8aa153baf5791d96d06dce837c1e19b9ecc3a7dc65054132d5dd189b60bfcfc2'
+        circomlib/circuits/bitify.circom: '688f121303a2dd0154ceeda8d2f53a9d2d26789d10a69a46acd534642725683e'
+        circomlib/circuits/comparators.circom: 'fd0c7723ee56e1467df1861131157cbb108e156fe2d9ec64895c8e68de14db20'
+        circomlib/circuits/compconstant.circom: '94c5cc93b589a940acbfecdb98babc2efc253ad4298814399fb41109faa3b50d'
+        circomlib/circuits/escalarmulfix.circom: '32c3f23c33d6325156ba42ebcd83cd75f944ccb5fb4db042ddb9bec987b2c7e6'
+        circomlib/circuits/montgomery.circom: '63692077f57f4467960b172830abbeb4dfafdc3744cde6863433cccea7f0f2bf'
+        circomlib/circuits/mux3.circom: '5fe2d242bf2482df1d75401d18399c4eac3e1d34d89622290c98f4aefa21dba4'
+        circomlib/circuits/poseidon_constants.circom: '94c9e4b5ea891ab4d1ba626f1d719f8c661014d9b628f6096c803f75f39e3eee'
+        circomlib/circuits/poseidon.circom: '2582464669b69827164bd08ee0337997e1957f2ab4f00cdd86d533ca5e9d9234'
+        circomlib/circuits/switcher.circom: '350c325368fa69460f2c9fc79d1928ee8f56b576c88321199e770e1a9e9d5ef1'
+        v3/lib/divrem.circom: 'dc6f904838d3ed1a5069bc6b157d8639f84ebf9dc110a7c5dee79fee95781c42'
+        v3/lib/domains.circom: '7be1c33a34f7664821ca94d354f4fb6ef9290a3c1a01501536cda7e25fdd3eec'
+        v3/lib/ecdh_blind.circom: '60cfbf6636e7319b0a66e7679ec255b6df28b7f8e1f40abe13dc8d82810ac193'
+        v3/lib/escalarmul_safe.circom: '8070816cffb69c0745f850dc41cb3458bebf5ff39f7137a25c67bba0aee25f7c'
+        v3/lib/fee_lane.circom: 'ec83898ee106676c598d350c2f70db014a9ff76624dfc5ce2e7819e5dea84be9'
+        v3/lib/merkle.circom: '4eddd7b9b34f91f64f77d7713bff766dddc26161662888eadee5dc5ec0f03e5a'
+        v3/lib/note.circom: '39b25e76db87cc1363c7842e8db79b1078901ae6a19180a21624bf704b603d84'
+        v3/lib/range.circom: 'd93026d8bc1a253d4e1351501569f833c1a22e9a1d9ea624c3fbc4c41cb49dcb'
+        v3/lib/subgroup.circom: '7621387b129015e4d0c0cb665fbb619ea1bc1f1fe0ce3186302e4e05af0b1627'
+        v4/joinsplit/js4c.circom: '292c8290bd06c6d4331d2078fa27c57ac0f175d4b863828c485483883cddff26'
+        v4/lib/cap.circom: 'bbb31837fbda79b57dcc53ab7f6aef9c6e114e4755294721f58510623aaad186'
+        v4/lib/domains_v4.circom: '8c191e6171e80a7d6a37240a07cbcf73898d039266796f392ff0831c9775b700'
+        v4/lib/joinsplit_c.circom: '5b00d33857d5ce4b4bf3b4c3e412460e5737b77ce0d92c7d1a26326b4572b105'
+      actual:
+        circomlib/circuits/aliascheck.circom: '7df7542461a68c1564a55be8f01d75571c0e2555a08a078abeba43e1ea032eb4'
+        circomlib/circuits/babyjub.circom: 'fdd45cd3edd59621c203d478218c1a623a03acdd4d5be997208310bc72df61ce'
+        circomlib/circuits/binsum.circom: '8aa153baf5791d96d06dce837c1e19b9ecc3a7dc65054132d5dd189b60bfcfc2'
+        circomlib/circuits/bitify.circom: '688f121303a2dd0154ceeda8d2f53a9d2d26789d10a69a46acd534642725683e'
+        circomlib/circuits/comparators.circom: 'fd0c7723ee56e1467df1861131157cbb108e156fe2d9ec64895c8e68de14db20'
+        circomlib/circuits/compconstant.circom: '94c5cc93b589a940acbfecdb98babc2efc253ad4298814399fb41109faa3b50d'
+        circomlib/circuits/escalarmulfix.circom: '32c3f23c33d6325156ba42ebcd83cd75f944ccb5fb4db042ddb9bec987b2c7e6'
+        circomlib/circuits/montgomery.circom: '63692077f57f4467960b172830abbeb4dfafdc3744cde6863433cccea7f0f2bf'
+        circomlib/circuits/mux3.circom: '5fe2d242bf2482df1d75401d18399c4eac3e1d34d89622290c98f4aefa21dba4'
+        circomlib/circuits/poseidon_constants.circom: '94c9e4b5ea891ab4d1ba626f1d719f8c661014d9b628f6096c803f75f39e3eee'
+        circomlib/circuits/poseidon.circom: '2582464669b69827164bd08ee0337997e1957f2ab4f00cdd86d533ca5e9d9234'
+        circomlib/circuits/switcher.circom: '350c325368fa69460f2c9fc79d1928ee8f56b576c88321199e770e1a9e9d5ef1'
+        v3/lib/divrem.circom: 'dc6f904838d3ed1a5069bc6b157d8639f84ebf9dc110a7c5dee79fee95781c42'
+        v3/lib/domains.circom: '7be1c33a34f7664821ca94d354f4fb6ef9290a3c1a01501536cda7e25fdd3eec'
+        v3/lib/ecdh_blind.circom: '60cfbf6636e7319b0a66e7679ec255b6df28b7f8e1f40abe13dc8d82810ac193'
+        v3/lib/escalarmul_safe.circom: '8070816cffb69c0745f850dc41cb3458bebf5ff39f7137a25c67bba0aee25f7c'
+        v3/lib/fee_lane.circom: 'ec83898ee106676c598d350c2f70db014a9ff76624dfc5ce2e7819e5dea84be9'
+        v3/lib/merkle.circom: '4eddd7b9b34f91f64f77d7713bff766dddc26161662888eadee5dc5ec0f03e5a'
+        v3/lib/note.circom: '39b25e76db87cc1363c7842e8db79b1078901ae6a19180a21624bf704b603d84'
+        v3/lib/range.circom: 'd93026d8bc1a253d4e1351501569f833c1a22e9a1d9ea624c3fbc4c41cb49dcb'
+        v3/lib/subgroup.circom: '7621387b129015e4d0c0cb665fbb619ea1bc1f1fe0ce3186302e4e05af0b1627'
+        v4/joinsplit/js4c.circom: '292c8290bd06c6d4331d2078fa27c57ac0f175d4b863828c485483883cddff26'
+        v4/lib/cap.circom: 'bbb31837fbda79b57dcc53ab7f6aef9c6e114e4755294721f58510623aaad186'
+        v4/lib/domains_v4.circom: 'ea8baf3590e3440e971774752be29adbd4e5a9c242e44b6036bf19227dc29877'
+        v4/lib/joinsplit_c.circom: '5b00d33857d5ce4b4bf3b4c3e412460e5737b77ce0d92c7d1a26326b4572b105'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/proto/circuits/v4/test/js4c.test.mjs:372:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: the mutant list applies to the sources, names real checks and holds the review's six
+    ok 16 - the mutant list applies to the sources, names real checks and holds the review's six
+      ---
+      duration_ms: 3.714937
+      type: 'test'
+      ...
+    1..16
+not ok 1 - JS4C
+  ---
+  duration_ms: 32490.145195
+  type: 'suite'
+  location: '/root/proto/circuits/v4/test/js4c.test.mjs:46:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 16
+# suites 1
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33074.415016

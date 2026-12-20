@@ -1,0 +1,8 @@
+[package]
+name = "essey_v3_sale"
+edition = "2024"
+
+[dependencies]
+essey_v3_config = { local = "../config" }
+privacy_v3 = { local = "../pool" }
+seal = { git = "https://github.com/MystenLabs/seal.git", subdir = "move/seal", rev = "54eff6a7621b9b45905876a4ffd3e675e03a9bfc" }

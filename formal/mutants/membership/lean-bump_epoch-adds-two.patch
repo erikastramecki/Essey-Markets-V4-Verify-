@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
+@@ -26,7 +26,7 @@
+ /-- M6: a `bump_epoch` that returns raises the epoch by exactly one. -/
+ theorem bump_epoch_epoch (cap : PassAdminCap) (key : Mutation PassKey)
+     (h : bump_epoch.aborts cap key = .NoAbort) :
+-    (bump_epoch cap key).val.epoch.val = key.val.epoch.val + 1 := by
++    (bump_epoch cap key).val.epoch.val = key.val.epoch.val + 2 := by
+   have hlt := (bump_epoch_returns_iff cap key).mp h
+   rw [bump_epoch_val]
+   show (BoundedNat.add key.val.epoch 1).val = _

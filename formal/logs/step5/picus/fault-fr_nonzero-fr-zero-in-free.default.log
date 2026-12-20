@@ -1,0 +1,18 @@
+working directory: /var/tmp/picus17972941121797294112174
+The circuit is underconstrained
+Counterexample:
+  inputs:
+    main.amount: 0
+  first possible outputs:
+[33m    main.zeroOut: 0[0m
+  second possible outputs:
+[33m    main.zeroOut: 1[0m
+  first internal variables:
+[33m    main.zero.out: 0[0m
+[33m    main.zero.in: 1[0m
+[33m    main.zero.inv: 1[0m
+  second internal variables:
+[33m    main.zero.out: 1[0m
+[33m    main.zero.in: 0[0m
+[33m    main.zero.inv: 0[0m
+exit=0 wall=4s peak_bytes=257232896 oom=false start=2026-12-15T00:21:48Z end=2026-12-15T00:21:52Z

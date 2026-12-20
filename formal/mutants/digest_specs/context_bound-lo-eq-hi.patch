@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/membership_ctx.move
++++ b/formal/specs/digest_specs/sources/membership_ctx.move
+@@ -72,7 +72,7 @@
+         context_input(domain, room_lo, room_hi, bind_lo, bind_hi)
+             == context_input(domain2, room_lo2, room_hi2, bind_lo2, bind_hi2),
+     );
+-    ensures(domain == domain2 && room_lo == room_lo2 && room_hi == room_hi2);
++    ensures(domain == domain2 && room_lo == room_hi2 && room_hi == room_hi2);
+     ensures(bind_lo == bind_lo2 && bind_hi == bind_hi2);
+ }
+ 

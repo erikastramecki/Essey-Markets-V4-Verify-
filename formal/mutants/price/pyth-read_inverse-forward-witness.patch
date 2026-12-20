@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/door.move
++++ b/formal/specs/price_specs/sources/door.move
+@@ -80,7 +80,7 @@
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v3_oracle_pyth::pyth_oracle::read_inverse))]
+ fun pyth_read_inverse_spec(obj: &PriceInfoObject, clock: &Clock): Reading {
+     let r = pyth_oracle::read_inverse(obj, clock);
+-    ensures(r.oracle() == type_name::with_original_ids<PythOracleInverse>());
++    ensures(r.oracle() == type_name::with_original_ids<PythOracle>());
+     ensures(r.feed_id() == object::id(obj));
+     r
+ }

@@ -1,0 +1,11 @@
+--- circuits/v3/lib/escalarmul_safe.circom
++++ mut/escalarmul_safe.circom
+@@ -27,7 +27,7 @@
+ 
+     // dx + sameX is never 0, so the hint does not invert zero.
+     signal lamda <-- dy * (1 - sameX.out) / (dx + sameX.out);
+-    lamda * dx === dy;
++    // M1 removed
+     sameX.out * lamda === 0;
+ 
+     signal addX <== B * lamda * lamda - A - in1[0] - in2[0];

@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-membership_v4-mem-tag-check-off",
+ "r1cs": "membership_v4.r1cs",
+ "r1cs_sha256": "f865c2825bd68016117f6b14465ee071074a25e056e81fa4325703ed60d25bee",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "timeout",
+ "wall_cap_s": 3600,
+ "wall_s": 3601,
+ "peak_mb": 3528,
+ "memory_limit": "6g",
+ "exit": "timeout",
+ "start": "2026-12-14T21:48:58Z",
+ "end": "2026-12-14T22:48:59Z",
+ "host": "build-server",
+ "fault": {
+  "id": "mem-tag-check-off",
+  "file": "v4/membership/membership_v4.circom",
+  "edits": [
+   [
+    "    tag === t.out;\n",
+    ""
+   ]
+  ]
+ },
+ "caught": false
+}

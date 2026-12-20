@@ -1,0 +1,9 @@
+[package]
+name = "essey_v4_pool"
+edition = "2024"
+
+[dependencies]
+essey_v3_config = { local = "../../v3/config" }
+
+[addresses]
+essey_v4_pool = "0x0"

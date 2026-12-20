@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/action.move
++++ b/formal/specs/loan_specs/sources/action.move
+@@ -55,7 +55,7 @@
+     let (kx, ky) = keeper_key::point();
+     let (publics, ext) = action::checked_publics(
+         pool_l, pool_c, m, r, cfg_l, cfg_c, st_root, st_null, st_leaf, root_l, &nulls_l, &leaves_l, &encs_l, root_c,
+-        &nulls_c, &leaves_c, &encs_c, &delivery, h1, p_down, p_up_spot, p_up_ema, now_s, &blobs, clock, 0, kx, ky,
++        &nulls_c, &leaves_c, &encs_c, &delivery, h1, p_down, p_up_spot, p_up_ema, now_s, &blobs, clock, 1, kx, ky,
+     );
+     let verified = loan_action_vk::verify(publics, proof);
+     let outer = outer::parse_for(st_leaf, blobs[2]);

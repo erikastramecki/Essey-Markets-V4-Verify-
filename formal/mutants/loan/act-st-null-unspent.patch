@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/action.move
++++ b/formal/specs/loan_specs/sources/action.move
+@@ -64,7 +64,7 @@
+         encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down, p_up_spot, p_up_ema, now_s, blobs, clock,
+     );
+     ensures(verified);
+-    ensures(book.is_spent(st_null));
++    ensures(!book.is_spent(st_null));
+     ensures(book.has_leaf(st_leaf));
+     let (rec_delivery, rec_h1, rec_outer, rec_ext) = book.record(st_leaf);
+     ensures(rec_delivery == delivery && rec_h1 == h1 && rec_outer == outer && rec_ext == ext);

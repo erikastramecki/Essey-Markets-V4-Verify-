@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/sources/horizon.move
++++ b/formal/specs/membership_specs/sources/horizon.move
+@@ -10,7 +10,7 @@
+ fun horizons_bounds(now_ms: u64): (u64, u64) {
+     let (near, far) = membership::horizons_for_testing(now_ms);
+     ensures(near > now_ms);
+-    ensures(near.to_int().sub(now_ms.to_int()).lte(3_600_000u64.to_int()));
++    ensures(near.to_int().sub(now_ms.to_int()).lt(3_600_000u64.to_int()));
+     ensures(near % 3_600_000 == 0);
+     ensures(far.to_int() == near.to_int().add(3_600_000u64.to_int()));
+     (near, far)

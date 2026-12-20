@@ -1,0 +1,36 @@
+From: Essey <formal@essey.invalid>
+Subject: [PATCH] lean: model bls12381 g2_from_bytes as an opaque element
+
+lean: model bls12381 g2_from_bytes as an opaque element
+
+Seal's `bf_hmac_encryption` calls `sui::bls12381::g2_from_bytes`. The
+bundle already lists that native and models `g1_from_bytes`, so the
+loan package failed to render:
+
+    seal_/Bf_hmac_encryption.lean:192:23: Unknown identifier `_root_.Bls12381.g2_from_bytes`
+    seal_/Bf_hmac_encryption.lean:497:31: Unknown identifier `_root_.Bls12381.g2_from_bytes`
+
+The Move function is `g2_from_bytes(bytes: &vector<u8>): Element<G2>`
+(`bls12381.move`). This adds the same Lean type as `g1_from_bytes`,
+as `noncomputable opaque` with no defining equation and no axiom, so a
+proof cannot learn which element a byte string decodes to and
+`native_decide` cannot evaluate it.
+---
+ crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean b/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean
+index c3065abefa..2bdc34551e 100644
+--- a/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean
++++ b/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean
+@@ -43,6 +43,10 @@ def g1_identity : Group_ops.Element G1 := default
+ 
+ def g1_from_bytes (_bytes : List (BoundedNat (2^8))) : Group_ops.Element G1 := default
+ 
++-- `sui::bls12381::g2_from_bytes`. Uninterpreted: a proof cannot learn which
++-- element a byte string decodes to, and `native_decide` cannot evaluate it.
++noncomputable opaque g2_from_bytes (_bytes : List (BoundedNat (2^8))) : Group_ops.Element G2
++
+ def g1_to_uncompressed_g1 (_e : Group_ops.Element G1) : Group_ops.Element UncompressedG1 := default
+ 
+ def g1_sub (_a : Group_ops.Element G1) (_b : Group_ops.Element G1) : Group_ops.Element G1 := default

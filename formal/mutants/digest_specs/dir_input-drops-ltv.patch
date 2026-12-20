@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/builders.move
++++ b/formal/specs/digest_specs/sources/builders.move
+@@ -73,7 +73,7 @@
+ 
+ #[ext(pure)]
+ public(package) fun dir_input(venue: u256, h_px: u256, h_market: u256, ltv_now: u64): vector<u256> {
+-    vector[479088691650508647328114, venue, h_px, h_market, ltv_now as u256]
++    vector[479088691650508647328114, venue, h_px, h_market, 0]
+ }
+ 
+ #[ext(pure)]

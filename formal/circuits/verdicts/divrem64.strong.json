@@ -1,0 +1,18 @@
+{
+ "circuit": "divrem64",
+ "r1cs": "divrem64.r1cs",
+ "r1cs_sha256": "4db179410e7bc4db92ec837fd2d227b93625e2c05bece5e15b5d400f949a0a8d",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "unknown",
+ "wall_cap_s": 3600,
+ "wall_s": 7,
+ "peak_mb": 430,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:34:23Z",
+ "end": "2026-12-14T20:34:30Z",
+ "host": "build-server"
+}

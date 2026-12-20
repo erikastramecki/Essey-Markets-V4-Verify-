@@ -1,0 +1,18 @@
+{
+ "circuit": "feelane_cut",
+ "r1cs": "feelane_cut.r1cs",
+ "r1cs_sha256": "0db9fff549332fb4ca33692a89bff2570753f9085e7d9e5fba0e2ae974c01caa",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "error",
+ "wall_cap_s": 14400,
+ "wall_s": 5687,
+ "peak_mb": 3307,
+ "memory_limit": "5g",
+ "exit": "137",
+ "start": "2026-12-15T01:19:30Z",
+ "end": "2026-12-15T02:54:17Z",
+ "host": "build-server"
+}

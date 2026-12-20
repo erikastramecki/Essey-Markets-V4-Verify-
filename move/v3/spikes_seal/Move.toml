@@ -1,0 +1,9 @@
+[package]
+name = "essey_v3_spikes_seal"
+edition = "2024"
+
+[dependencies]
+# Seal source at the revision private_room_v2 uses. The package is new-style
+# (no [addresses] section). The on-chain original id is pinned in Move.lock
+# after the first resolution: 0x4614e5da…f2e1, upgraded id 0xdccbeb87…4112.
+seal = { git = "https://github.com/MystenLabs/seal.git", subdir = "move/seal", rev = "54eff6a7621b9b45905876a4ffd3e675e03a9bfc" }

@@ -1,0 +1,16 @@
+l bits: 251
+self-test: 2047 MR(2)=pass Lucas=reject; 561 and p*l rejected by both; p and 1000003 accepted by both: OK
+l trial division by primes < 10^5: no factor: True
+Miller-Rabin, 64 smallest prime bases: True
+Miller-Rabin, 64 random bases (seed 20261204): True
+strong Lucas (Selfridge) -> with base-2 MR this is BPSW: True
+NOTE: probabilistic. Pocklington needs >= 126 factored bits of l-1; only 2^4*3*5*11^2*17*967 found, 222-bit cofactor composite and unfactored (factor_probe.out). No deterministic certificate here.
+Base8 on curve: True  Base8 != O: True
+l*Base8 == O: True
+found T of order exactly 8 (4T != O, 8T == O): True
+multiples k*8l inside the Hasse interval: k in [1]
+8*l == EIP-2494 order constant 21888242871839275222246405745257275088614511777268538073601725287587578984328: True
+random curve points multiplied by 8l, all O: 32
+of those, l*P != O (not in L): 30
+example P with l*P != O: x = 2307643974149030778070988502704190836701352745283099173338238974379370851166 y = 1011437420215792801222717102228126931164092885331953683858689005816933115696
+and 8*P of that example is in L (l*(8P) == O): True

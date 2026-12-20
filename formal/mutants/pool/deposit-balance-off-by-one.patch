@@ -1,0 +1,14 @@
+--- a/formal/specs/pool_specs/sources/deposit.move	2026-12-17 03:59:14.982365441 +0000
++++ b/formal/specs/pool_specs/sources/deposit.move	2026-12-17 03:59:14.982449719 +0000
+@@ -35,7 +35,10 @@
+     pool::deposit(
+         p, cfg, coin, proof, note, fee_note, eph_x, eph_y, fee_ct, fee_commit, enc_note, enc_fee, clock, ctx,
+     );
+-    ensures(p.balance_value_for_spec().to_int() == old.balance_value_for_spec().to_int().add(value.to_int()));
++    ensures(
++        p.balance_value_for_spec().to_int() ==
++            old.balance_value_for_spec().to_int().add(value.to_int()).add(1u64.to_int()),
++    );
+     ensures(p.faucet_value_for_spec() == old.faucet_value_for_spec());
+     ensures(denoms.contains(&value));
+     ensures(old.mode_for_spec() == MODE_LIVE);

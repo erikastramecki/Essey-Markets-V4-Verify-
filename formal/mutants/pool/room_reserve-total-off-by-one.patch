@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/room.move
++++ b/formal/specs/pool_specs/sources/room.move
+@@ -177,7 +177,7 @@
+     ensures(p.balance() == old.balance());
+     ensures(p.faucet_balance() == old.faucet_balance());
+     ensures(p.mode() == old.mode());
+-    ensures(p.reserved_pairs().to_int() == old.reserved_pairs().to_int().add(pairs.to_int()));
++    ensures(p.reserved_pairs().to_int() == old.reserved_pairs().to_int().add(pairs.to_int()).add(1u64.to_int()));
+     ensures(p.room_reserved(room).to_int() == old.room_reserved(room).to_int().add(pairs.to_int()));
+     let used = p.next_index().to_int().add(2u64.to_int().mul(p.reserved_pairs().to_int()));
+     ensures(used.add(pool::heartbeat_reserve().to_int()).lte(pool::cap_leaves().to_int()));

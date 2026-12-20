@@ -1,0 +1,10 @@
+--- a/formal/specs/digest_specs/sources/pool_builders.move
++++ b/formal/specs/digest_specs/sources/pool_builders.move
+@@ -290,5 +290,5 @@
+     ensures(public_amount == public_amount2 && ext_hash == ext_hash2 && fee_commit == fee_commit2);
+     ensures(eph_x == eph_x2 && eph_y == eph_y2 && fee_ct == fee_ct2);
+     ensures(cfg_version == cfg_version2 && relayer_fee == relayer_fee2);
+-    ensures(now_s == now_s2 && cap_ct0 == cap_ct02 && cap_ct1 == cap_ct12);
+-}
++    ensures(now_s == cap_ct02 && cap_ct0 == cap_ct02 && cap_ct1 == cap_ct12);
++}

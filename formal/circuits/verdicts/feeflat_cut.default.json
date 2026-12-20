@@ -1,0 +1,18 @@
+{
+ "circuit": "feeflat_cut",
+ "r1cs": "feeflat_cut.r1cs",
+ "r1cs_sha256": "19f09b7d3bfd8dca86e10234fc338feefeaab3a4fd69a774b94c976e19640328",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 1800,
+ "wall_s": 1801,
+ "peak_mb": 3583,
+ "memory_limit": "4g",
+ "exit": "timeout",
+ "start": "2026-12-14T20:16:08Z",
+ "end": "2026-12-14T20:46:09Z",
+ "host": "build-server"
+}

@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/pairs.move
++++ b/formal/specs/digest_specs/sources/pairs.move
+@@ -11,7 +11,7 @@
+ use prover::prover::ensures;
+ 
+ #[ext(pure)]
+-fun pair_input(left: u256, right: u256): vector<u256> { vector[left, right] }
++fun pair_input(left: u256, right: u256): vector<u256> { vector[right, left] }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v4_pool::merkle_tree::hash_pair))]
+ fun pool_hash_pair_spec(left: u256, right: u256): u256 {

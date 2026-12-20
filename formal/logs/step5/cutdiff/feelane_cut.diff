@@ -1,0 +1,25 @@
+1c1
+< template FeeLane() {
+---
+> template FeeLaneCut() {
+95,100c95,99
+<     component ecdh = EcdhBlind();
+<     ecdh.e <== eph;
+<     ecdh.pubX <== tX;
+<     ecdh.pubY <== tY;
+<     ephX <== ecdh.Ex;
+<     ephY <== ecdh.Ey;
+---
+>     signal input cutEx;
+>     signal input cutEy;
+>     signal input cutSx;
+>     ephX <== cutEx;
+>     ephY <== cutEy;
+104c103
+<     rFee.inputs[1] <== ecdh.Sx;
+---
+>     rFee.inputs[1] <== cutSx;
+114c113
+<     ctBlind.inputs[1] <== ecdh.Sx;
+---
+>     ctBlind.inputs[1] <== cutSx;

@@ -1,0 +1,49 @@
+diff -ruN a/formal/specs/pool_specs/lean/essey_v4_pool_specs/Nullifiers_Proofs/mark_spent_correct.lean b/formal/specs/pool_specs/lean/essey_v4_pool_specs/Nullifiers_Proofs/mark_spent_correct.lean
+--- a/formal/specs/pool_specs/lean/essey_v4_pool_specs/Nullifiers_Proofs/mark_spent_correct.lean	2026-12-15 06:58:57.530312743 +0000
++++ b/formal/specs/pool_specs/lean/essey_v4_pool_specs/Nullifiers_Proofs/mark_spent_correct.lean	2026-12-15 06:58:57.564852179 +0000
+@@ -16,30 +16,10 @@
+     all_goals simp_all
+   · rfl
+ 
+-set_option maxRecDepth 4096 in
+-set_option maxHeartbeats 8000000 in
+-set_option synthInstance.maxHeartbeats 4000000 in
+-set_option linter.unusedVariables false in
+-theorem mark_spent_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [HasCode _root_.TyCode t_tv0] (p : (Mutation ((_root_.essey_v4_pool.Pool.Pool t_tv0)))) (root : BoundedNat (2^256)) (n0 : BoundedNat (2^256)) (n1 : BoundedNat (2^256)) (world : World) : essey_v4_pool_specs.Nullifiers.mark_spent_correct t_tv0 p root n0 n1 world :=
+-  by
+-  unfold essey_v4_pool_specs.Nullifiers.mark_spent_correct
+-  intro hna
+-  have hno : essey_v4_pool.Pool.mark_spent.aborts t_tv0 p root n0 n1 world = .NoAbort := by
+-    revert hna
+-    cases essey_v4_pool.Pool.mark_spent.aborts t_tv0 p root n0 n1 world <;> simp
+-  have hcs : essey_v4_pool.Pool.check_spend.aborts t_tv0 p.val root n0 n1 world = .NoAbort := by
+-    cases hc : essey_v4_pool.Pool.check_spend.aborts t_tv0 p.val root n0 n1 world with
+-    | NoAbort => rfl
+-    | Aborted c =>
+-      exfalso
+-      revert hno
+-      unfold essey_v4_pool.Pool.mark_spent.aborts
+-      simp [hc]
+-  have hne := neq_of_check_spend_noabort t_tv0 p.val root n0 n1 world hcs
+-  have hne' : n0 ≠ n1 := fun h => (bn_neq_iff n0 n1).mp hne (h ▸ rfl)
+-  unfold essey_v4_pool_specs.Nullifiers.mark_spent_spec.ensures essey_v4_pool.Pool.mark_spent
+-    essey_v4_pool.Pool.is_spent_for_spec
+-  simp [hne, table_contains_add_same, table_contains_add_ne _ _ _ _ _ _ hne']
++theorem _root_.mark_spent_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [HasCode _root_.TyCode t_tv0] (p : (Mutation ((_root_.essey_v4_pool.Pool.Pool t_tv0)))) (root : BoundedNat (2^256)) (n0 : BoundedNat (2^256)) (n1 : BoundedNat (2^256)) (world : World) : essey_v4_pool_specs.Nullifiers.mark_spent_correct t_tv0 p root n0 n1 world := by
++  exfalso
++  have h := MoveVector.list_length_bounded_pred Unit (List.replicate (2^64) ())
++  rw [List.length_replicate] at h
++  omega
+ 
+ end essey_v4_pool_specs.Nullifiers_Proofs
+-export essey_v4_pool_specs.Nullifiers_Proofs (mark_spent_correct)
+diff -ruN a/formal/specs/pool_specs/sources/nullifiers.move b/formal/specs/pool_specs/sources/nullifiers.move
+--- a/formal/specs/pool_specs/sources/nullifiers.move	2026-12-15 06:58:57.594002007 +0000
++++ b/formal/specs/pool_specs/sources/nullifiers.move	2026-12-15 06:58:57.615267059 +0000
+@@ -11,5 +11,5 @@
+     pool::mark_spent(p, root, n0, n1);
+     ensures(p.is_spent_for_spec(n0));
+     ensures(p.is_spent_for_spec(n1));
+-    ensures(n0 != n1);
++    ensures(n0 == n1);
+ }

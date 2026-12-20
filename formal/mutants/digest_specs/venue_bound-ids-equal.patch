@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/builders.move
++++ b/formal/specs/digest_specs/sources/builders.move
+@@ -291,7 +291,7 @@
+ #[mode(spec), ext(spec(prove))]
+ fun venue_bound_spec(market: ID, pool_l: ID, pool_c: ID, market2: ID, pool_l2: ID, pool_c2: ID) {
+     requires(venue_input(market, pool_l, pool_c) == venue_input(market2, pool_l2, pool_c2));
+-    ensures(field_of(market) == field_of(market2));
++    ensures(market == market2);
+     ensures(field_of(pool_l) == field_of(pool_l2) && field_of(pool_c) == field_of(pool_c2));
+ }
+ 

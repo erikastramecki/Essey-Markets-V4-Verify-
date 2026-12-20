@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/tags.move
++++ b/formal/specs/digest_specs/sources/tags.move
+@@ -21,7 +21,7 @@
+ #[mode(spec), ext(spec(prove))]
+ fun private_tags_spec() {
+     ensures(v3::dom_req() < dom_js2());
+-    ensures(dom_js2() < v4::dom_v4c());
++    ensures(v4::dom_v4c() < dom_js2());
+     ensures(v3::dom_lock() < dom_mctx());
+     ensures(dom_mctx() < v4::dom_v4px());
+ }

@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/room.move
++++ b/formal/specs/pool_specs/sources/room.move
+@@ -51,7 +51,7 @@
+     ensures(leaves[0] < r && leaves[1] < r && leaves[2] < r && leaves[3] < r);
+     ensures(encs[0].length() == ENC_LEN && encs[1].length() == ENC_LEN);
+     ensures(encs[2].length() == ENC_LEN && encs[3].length() == ENC_LEN);
+-    ensures(pool::room_allowed<T, W>(old));
++    ensures(!pool::room_allowed<T, W>(old));
+     ensures(pool::room_allowed<T, W>(p));
+ }
+ 

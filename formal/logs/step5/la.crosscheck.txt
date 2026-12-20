@@ -1,0 +1,19 @@
+noop          stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+open          stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+settle        stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+repay         stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+release       stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+heartbeat     stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+topup         stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+liquidate     stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+default       stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+refi_open     stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+refi_settle   stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+refi_cancel   stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+cancel        stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+reclaim_coll  stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+reclaim       stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+keeper_read   stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+fault         stNull=ok stLeaf=ok hA=ok hB=ok hDel=ok hCtx=ok stRoot=ok
+0 mismatches over 119 values
+exit=0

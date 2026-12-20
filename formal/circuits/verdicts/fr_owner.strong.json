@@ -1,0 +1,18 @@
+{
+ "circuit": "fr_owner",
+ "r1cs": "fr_owner.r1cs",
+ "r1cs_sha256": "d1a7284cb79b052452aeec3ff04e11ba624d0ef9ef38a149fd280a5fb5d00d07",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 3600,
+ "wall_s": 7,
+ "peak_mb": 277,
+ "memory_limit": "5g",
+ "exit": "0",
+ "start": "2026-12-15T00:19:46Z",
+ "end": "2026-12-15T00:19:53Z",
+ "host": "build-server"
+}

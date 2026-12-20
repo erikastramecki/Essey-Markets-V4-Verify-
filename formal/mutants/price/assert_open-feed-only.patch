@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/door.move
++++ b/formal/specs/price_specs/sources/door.move
+@@ -32,7 +32,7 @@
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v4::unpriced::assert_open))]
+ fun assert_open_spec<C>(feed_down: bool, pool_c: &Pool<C>, pairs: u64) {
+     unpriced::assert_open(feed_down, pool_c, pairs);
+-    ensures(feed_down || unpriced::in_reserve(pool_c, pairs));
++    ensures(feed_down);
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v4_pool::pool::assert_new_business_room))]

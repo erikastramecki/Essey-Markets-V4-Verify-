@@ -1,0 +1,3 @@
+circomspect: analyzing template 'LockV4'
+circomspect: analyzing template 'CollLockNote'
+circomspect: No issues found.

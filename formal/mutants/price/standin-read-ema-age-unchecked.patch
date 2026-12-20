@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/reading.move
++++ b/formal/specs/price_specs/sources/reading.move
+@@ -79,7 +79,7 @@
+     asserts(
+         accepted(
+             standin::is_negative(&spot), standin::magnitude(&spot), standin::conf(&spot), standin::timestamp(&spot),
+-            standin::is_negative(&ema), standin::magnitude(&ema), standin::conf(&ema), standin::timestamp(&ema),
++            standin::is_negative(&ema), standin::magnitude(&ema), standin::conf(&ema), standin::timestamp(&spot),
+             standin::expo_negative(&spot), standin::expo_magnitude(&spot), clock.timestamp_ms() / 1000,
+         ),
+     );

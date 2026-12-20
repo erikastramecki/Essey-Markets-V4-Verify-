@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-capstate-capstate-leaf-free",
+ "r1cs": "capstate.r1cs",
+ "r1cs_sha256": "0a588ae66be147499f6b05803e30c6b72f6b4a0c0825aed73d71dc39e7db834b",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 11,
+ "peak_mb": 1480,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T21:58:14Z",
+ "end": "2026-12-14T21:58:25Z",
+ "host": "build-server",
+ "fault": {
+  "id": "capstate-leaf-free",
+  "file": "v4/lib/cap.circom",
+  "edits": [
+   [
+    "    leaf <== st.out;\n",
+    "    leaf <-- st.out;\n"
+   ]
+  ]
+ },
+ "caught": false
+}

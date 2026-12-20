@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/prove.move
++++ b/formal/specs/fault_specs/sources/prove.move
+@@ -28,7 +28,7 @@
+     ensures(!was_retired);
+     ensures(!book.retired());
+     ensures(book.tree_no() == tree_no);
+-    ensures(book.root() == root);
++    ensures(book.root() != root);
+     ensures(book.next_index() == next_index);
+     ensures(old_fault_root == 0 || book.is_known_fault_root(old_fault_root));
+ }

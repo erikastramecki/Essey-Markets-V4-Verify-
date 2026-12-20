@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/transfer.move	2026-12-17 03:59:14.988776069 +0000
++++ b/formal/specs/pool_specs/sources/transfer.move	2026-12-17 03:59:14.988829149 +0000
+@@ -89,7 +89,7 @@
+     ensures(relayer != @0x0 || relayer_fee == 0);
+     ensures(fee == 0 || *ghost::global<SpecTransferAddress, address>() == relayer);
+     ensures(outs.length() == 4);
+-    ensures(cap_ct.length() == 2);
++    ensures(cap_ct.length() == 3);
+     ensures(cap_ct[0] < domains::r() && cap_ct[1] < domains::r());
+     let clock_s = clock.timestamp_ms() / 1000;
+     ensures(now_s % NOW_STEP_S == 0 && now_s <= clock_s && clock_s - now_s <= NOW_WINDOW_S);

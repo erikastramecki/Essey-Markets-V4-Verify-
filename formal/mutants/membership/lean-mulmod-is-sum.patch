@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipCurve.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipCurve.lean
+@@ -151,7 +151,7 @@
+   decide
+ 
+ /-- `mulmod` (membership.move:368-378) is the product modulo `R`, for every pair of `u256` values. -/
+-theorem mulmod_val (a b : BoundedNat (2^256)) : (mulmod a b).val = (a.val * b.val) % R := by
++theorem mulmod_val (a b : BoundedNat (2^256)) : (mulmod a b).val = (a.val + b.val) % R := by
+   unfold mulmod
+   have r := (mulmod_loop (b.val % R) 0 (BoundedNat.mod a RBig) (BoundedNat.mod b RBig) (mod_r b) (by rw [v256_0]; exact r_pos)
+     (by rw [mod_r]; exact Nat.mod_lt _ r_pos)).1

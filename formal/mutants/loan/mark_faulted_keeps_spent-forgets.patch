@@ -1,0 +1,9 @@
+--- a/formal/specs/loan_specs/sources/book_frame.move
++++ b/formal/specs/loan_specs/sources/book_frame.move
+@@ -44,5 +44,5 @@
+ fun mark_faulted_keeps_spent(book: &mut StateBook, leaf: u256, n: u256) {
+     let was_spent = book.is_spent(n);
+     state_book::mark_faulted(book, leaf);
+-    ensures(!was_spent || book.is_spent(n));
++    ensures(!was_spent || !book.is_spent(n));
+ }

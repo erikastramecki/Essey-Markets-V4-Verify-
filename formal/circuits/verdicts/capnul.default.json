@@ -1,0 +1,18 @@
+{
+ "circuit": "capnul",
+ "r1cs": "capnul.r1cs",
+ "r1cs_sha256": "3fe3de18de40d62a739c47e2a962858ca8c3c09f877c4b83e8f94c62fbc1e1c4",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 2,
+ "peak_mb": 232,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:06:33Z",
+ "end": "2026-12-14T20:06:35Z",
+ "host": "build-server"
+}

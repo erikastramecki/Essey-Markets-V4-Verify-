@@ -1,0 +1,17 @@
+diff -ruN a/formal/specs/smoke/lean/essey_v4_formal_smoke/Floor_smoke_Proofs/heartbeat_floor_asserts_correct.lean b/formal/specs/smoke/lean/essey_v4_formal_smoke/Floor_smoke_Proofs/heartbeat_floor_asserts_correct.lean
+--- a/formal/specs/smoke/lean/essey_v4_formal_smoke/Floor_smoke_Proofs/heartbeat_floor_asserts_correct.lean	2026-12-15 06:58:57.434143487 +0000
++++ b/formal/specs/smoke/lean/essey_v4_formal_smoke/Floor_smoke_Proofs/heartbeat_floor_asserts_correct.lean	2026-12-15 06:58:57.460329855 +0000
+@@ -180,7 +180,7 @@
+ set_option maxHeartbeats 8000000 in
+ set_option synthInstance.maxHeartbeats 4000000 in
+ set_option linter.unusedVariables false in
+-theorem heartbeat_floor_asserts_correct (low : BoundedNat (2^64)) (k : BoundedNat (2^64)) : essey_v4_formal_smoke.Floor_smoke.heartbeat_floor_asserts_correct low k :=
++theorem _root_.heartbeat_floor_asserts_correct (low : BoundedNat (2^64)) (k : BoundedNat (2^64)) : essey_v4_formal_smoke.Floor_smoke.heartbeat_floor_asserts_correct low k :=
+   by
+   unfold essey_v4_formal_smoke.Floor_smoke.heartbeat_floor_asserts_correct
+     essey_v4_formal_smoke.Floor_smoke.heartbeat_floor_spec.asserts heartbeat_floor.aborts
+@@ -196,4 +196,3 @@
+     simp [MoveVector.contains.aborts, bn_eq_iff_val_eq, h1, h4, h8, hk1, hk4, hk8, BoundedNat.eq]
+ 
+ end essey_v4_formal_smoke.Floor_smoke_Proofs
+-export essey_v4_formal_smoke.Floor_smoke_Proofs (heartbeat_floor_asserts_correct)

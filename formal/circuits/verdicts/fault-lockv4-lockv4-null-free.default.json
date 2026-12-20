@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-lockv4-lockv4-null-free",
+ "r1cs": "lockv4.r1cs",
+ "r1cs_sha256": "6804343f12d527a1e2a1f82d331fd5d97ece81c3ee04a4a5f0ba9aeaa881de21",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 10,
+ "peak_mb": 1170,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T21:58:40Z",
+ "end": "2026-12-14T21:58:50Z",
+ "host": "build-server",
+ "fault": {
+  "id": "lockv4-null-free",
+  "file": "v4/lib/lock_v4.circom",
+  "edits": [
+   [
+    "    N <== n.out;\n",
+    "    N <-- n.out;\n"
+   ]
+  ]
+ },
+ "caught": false
+}

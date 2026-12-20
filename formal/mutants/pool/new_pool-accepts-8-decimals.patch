@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/vk_admin.move
++++ b/formal/specs/pool_specs/sources/vk_admin.move
+@@ -44,7 +44,7 @@
+ ) {
+     let decimals = currency.decimals();
+     pool::new_pool(cap, cfg, relayer_fee, currency, ctx);
+-    ensures(decimals == 6 || decimals == 9);
++    ensures(decimals == 6 || decimals == 8);
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort))]

@@ -1,0 +1,4 @@
+circomspect: analyzing template 'Terms2'
+circomspect: analyzing template 'TermsRest'
+circomspect: analyzing template 'TermsOuter'
+circomspect: No issues found.

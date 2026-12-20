@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/params.move
++++ b/formal/specs/price_specs/sources/params.move
+@@ -85,7 +85,7 @@
+ fun commit_spec<C, L>(admin: &MarketAdminCap, m: &mut Market<C, L>, clock: &Clock) {
+     let (had, _, _, _, _, _, at_ms) = m.pending();
+     market::commit(admin, m, clock);
+-    ensures(had && clock.timestamp_ms() >= at_ms);
++    ensures(had && clock.timestamp_ms() > at_ms);
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v3_market::market::cancel))]

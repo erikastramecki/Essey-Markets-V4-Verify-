@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-mem_domset-mem-gap-free",
+ "r1cs": "mem_domset.r1cs",
+ "r1cs_sha256": "9dea9303d29ba7b977938fafaba4e8de40088b4ab4921cece34cfa59b5158876",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unsafe",
+ "wall_cap_s": 1800,
+ "wall_s": 5,
+ "peak_mb": 248,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-15T00:21:39Z",
+ "end": "2026-12-15T00:21:44Z",
+ "host": "build-server",
+ "fault": {
+  "id": "mem-gap-free",
+  "file": "v4/membership/membership_v4.circom",
+  "edits": [
+   [
+    "    domainGap <== (domain - 1) * (domain - 2);\n",
+    "    domainGap <-- (domain - 1) * (domain - 2);\n"
+   ]
+  ]
+ },
+ "caught": true
+}

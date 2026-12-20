@@ -1,0 +1,18 @@
+{
+ "circuit": "poseidon3",
+ "r1cs": "poseidon3.r1cs",
+ "r1cs_sha256": "cc822658a3430b7e3eaab1b33d2f8b9c6b371822f47f32700d1abb523ecc6e17",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 2,
+ "peak_mb": 180,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:09Z",
+ "end": "2026-12-14T20:05:11Z",
+ "host": "build-server"
+}

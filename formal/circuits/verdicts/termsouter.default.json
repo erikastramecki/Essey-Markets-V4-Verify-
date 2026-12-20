@@ -1,0 +1,18 @@
+{
+ "circuit": "termsouter",
+ "r1cs": "termsouter.r1cs",
+ "r1cs_sha256": "47ead25693ad7bf0d162ba4f3d4e1c0ef43e2a4d469f081ea4b195e9517c1771",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 2,
+ "peak_mb": 246,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:35Z",
+ "end": "2026-12-14T20:05:37Z",
+ "host": "build-server"
+}

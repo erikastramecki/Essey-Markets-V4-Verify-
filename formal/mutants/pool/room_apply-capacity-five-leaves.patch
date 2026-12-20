@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/room.move
++++ b/formal/specs/pool_specs/sources/room.move
+@@ -44,7 +44,7 @@
+     ensures(p.mode() == old.mode());
+     ensures(p.reserved_pairs() == old.reserved_pairs());
+     let used = next.to_int().add(2u64.to_int().mul(old.reserved_pairs().to_int()));
+-    ensures(used.add(4u64.to_int()).lte(pool::cap_leaves().to_int()));
++    ensures(used.add(5u64.to_int()).lte(pool::cap_leaves().to_int()));
+     ensures(known);
+     ensures(nulls[0] < domains::r() && nulls[1] < domains::r());
+     let r = domains::r();

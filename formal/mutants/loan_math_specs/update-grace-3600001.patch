@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/sources/fee_cfg.move
++++ b/formal/specs/loan_math_specs/sources/fee_cfg.move
+@@ -33,7 +33,7 @@
+ fun update_spec<C>(cap: &FeeAdminCap, cfg: &mut FeeConfig<C>, new_commit: u256, grace_ms: u64, clock: &Clock) {
+     let old = clone!(cfg);
+     asserts(new_commit != 0 && new_commit < domains::r());
+-    asserts(grace_ms <= 3_600_000);
++    asserts(grace_ms <= 3_600_001);
+     asserts((clock.timestamp_ms() as u128) + (grace_ms as u128) <= 18_446_744_073_709_551_615);
+     asserts(old.version() < 18_446_744_073_709_551_615);
+     fee_config::update(cap, cfg, new_commit, grace_ms, clock);

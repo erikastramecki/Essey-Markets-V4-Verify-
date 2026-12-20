@@ -1,0 +1,10 @@
+--- a/formal/specs/digest_specs/sources/membership_ctx.move
++++ b/formal/specs/digest_specs/sources/membership_ctx.move
+@@ -133,6 +133,6 @@
+         lanes_words(tag, context, horizon_ms, epoch, ax, ay, nonce)
+             == lanes_words(tag2, context2, horizon_ms2, epoch2, ax2, ay2, nonce2),
+     );
+-    ensures(tag == tag2 && context == context2 && horizon_ms == horizon_ms2 && epoch == epoch2);
++    ensures(tag == tag2 && context == context2 && horizon_ms == horizon_ms2 && epoch == horizon_ms2);
+     ensures(ax == ax2 && ay == ay2 && nonce == nonce2);
+ }

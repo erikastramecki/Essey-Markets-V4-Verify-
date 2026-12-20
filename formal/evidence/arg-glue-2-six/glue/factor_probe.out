@@ -1,0 +1,4 @@
+small factors of l-1: [2, 2, 2, 2, 3, 5, 11, 11, 17, 967] cofactor bits: 222
+cofactor prp: False
+factors: [2, 2, 2, 2, 3, 5, 11, 11, 17, 967]
+unfactored: [222]

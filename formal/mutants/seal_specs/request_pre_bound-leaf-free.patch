@@ -1,0 +1,11 @@
+--- a/formal/specs/seal_specs/sources/key_ids.move
++++ b/formal/specs/seal_specs/sources/key_ids.move
+@@ -68,7 +68,7 @@
+ 
+ #[mode(spec), ext(spec(prove))]
+ fun request_pre_bound_spec(leaf: u256, market: ID, leaf2: u256, market2: ID) {
+-    requires(request_pre(leaf, market) == request_pre(leaf2, market2));
++    requires(request_pre(leaf, market) == request_pre(leaf, market2));
+     ensures(leaf == leaf2 && market == market2);
+ }
+ 

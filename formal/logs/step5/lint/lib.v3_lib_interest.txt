@@ -1,0 +1,2 @@
+circomspect: analyzing template 'Interest'
+circomspect: No issues found.

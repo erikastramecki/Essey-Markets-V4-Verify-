@@ -1,0 +1,9 @@
+[package]
+name = "essey_v4_pool_specs"
+edition = "2024"
+
+[dependencies]
+essey_v4_pool = { local = "../../../move/v4/pool" }
+
+[addresses]
+essey_v4_pool_specs = "0x0"

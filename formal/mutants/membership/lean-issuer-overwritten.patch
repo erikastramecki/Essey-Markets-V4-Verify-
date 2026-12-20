@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipIssuer.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipIssuer.lean
+@@ -73,7 +73,7 @@
+     (world : World) (h : rotate.aborts cap key ax ay world = .NoAbort) (i : IssuerKey)
+     (hi : (_root_.Dynamic_field.has IssuerKey cap.val.id i world).1 = true) :
+     (rotate cap key ax ay world).1.val.id = cap.val.id ∧
+-      roleAt cap.val.id i (rotate cap key ax ay world).2.2 = roleAt cap.val.id i world := by
++      roleAt cap.val.id i (rotate cap key ax ay world).2.2 = (true, key.val.role) := by
+   have hcl := ((rotate_returns_iff cap key ax ay world).mp h).2.2
+   obtain ⟨hc, hw⟩ := rotate_effect cap key ax ay world h
+   obtain ⟨hcap, ⟨_, hsame⟩ | ⟨habs, hadd⟩⟩ := claim_effect cap _ _ world hcl

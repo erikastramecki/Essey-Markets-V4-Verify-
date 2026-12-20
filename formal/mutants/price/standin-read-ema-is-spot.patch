@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/reading.move
++++ b/formal/specs/price_specs/sources/reading.move
+@@ -87,7 +87,7 @@
+     ensures(r.oracle() == type_name::with_original_ids<StandinOracle>());
+     ensures(r.feed_id() == object::id(obj));
+     ensures(r.spot() == standin::magnitude(&spot));
+-    ensures(r.ema() == standin::magnitude(&ema));
++    ensures(r.ema() == standin::magnitude(&spot));
+     ensures((r.expo() as u64) == standin::expo_magnitude(&spot));
+     ensures(r.publish_s() == standin::timestamp(&spot).min(standin::timestamp(&ema)));
+     r

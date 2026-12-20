@@ -1,0 +1,12 @@
+[32mtemplate instances[0m: 11
+non-linear constraints: 5313
+linear constraints: 6824
+public inputs: 0
+private inputs: 255
+public outputs: 2
+wires: 11891
+labels: 11891
+[32mWritten successfully:[0m six-check/build/escmulsafe253.r1cs
+[32mWritten successfully:[0m six-check/build/escmulsafe253.sym
+[32mWritten successfully:[0m six-check/build/escmulsafe253_js/escmulsafe253.wasm
+[32mEverything went okay[0m

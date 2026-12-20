@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/sets.move
++++ b/formal/specs/fault_specs/sources/sets.move
+@@ -13,7 +13,7 @@
+ fun pinned_set_spec(e: &EncryptedObject): u8 {
+     let set = outer::pinned_set(e);
+     ensures(set <= 2);
+-    ensures(set != 1 || e.threshold() == 2 && e.services().length() == 3);
++    ensures(set != 1 || e.threshold() == 3 && e.services().length() == 3);
+     ensures(set != 2 || e.threshold() == 3 && e.services().length() == 5);
+     set
+ }

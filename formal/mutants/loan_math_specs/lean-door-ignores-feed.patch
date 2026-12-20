@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/Capacity.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/Capacity.lean
+@@ -304,7 +304,7 @@
+ theorem assert_open_returns_iff (feed_down : Bool) (p : Pool t) (pairs : BoundedNat (2^64)) (world : World)
+     (ha : active.aborts t p world = .NoAbort) :
+     assert_open.aborts t feed_down p pairs world = .NoAbort ↔
+-      feed_down = true ∨ (in_reserve t p pairs world).1 = true := by
++      (in_reserve t p pairs world).1 = true := by
+   rw [assert_open_aborts_eq, ha]
+   cases feed_down <;> cases (in_reserve t p pairs world).1 <;> simp
+ 

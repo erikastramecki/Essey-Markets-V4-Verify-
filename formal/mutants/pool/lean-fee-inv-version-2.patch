@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/PoolMake.lean
++++ b/formal/specs/pool_specs/lean/Proofs/PoolMake.lean
+@@ -201,7 +201,7 @@
+ least 2 once a previous commit exists. The same statement as `Inv` in `Proofs/FeeCfg.lean` of
+ an internal development branch (loan_math_specs), whose `update_keeps_inv` is the step; this is its base case. -/
+ def FeeInv (cfg : _root_.essey_v3_config.Fee_config.FeeConfig t) : Prop :=
+-  1 ≤ cfg.version.val ∧ (cfg.prev_commit.val ≠ 0 → 2 ≤ cfg.version.val)
++  2 ≤ cfg.version.val ∧ (cfg.prev_commit.val ≠ 0 → 2 ≤ cfg.version.val)
+ 
+ /-- The base case: `fee_config::create` (fee_config.move:34-48) returns only for a non-zero commit below `r`, and then
+ shares one config with version 1, that commit, previous commit 0 and grace end 0, under the id `object::new` minted;

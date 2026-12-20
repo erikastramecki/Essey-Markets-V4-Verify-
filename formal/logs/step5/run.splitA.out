@@ -1,0 +1,26 @@
+mem_domset	default	safe	4s	232MB
+mem_domset	strong	unsafe	5s	250MB
+fr_nonzero	default	safe	6s	224MB
+fr_nonzero	strong	unsafe	6s	245MB
+fr_bind	default	safe	5s	245MB
+fr_bind	strong	safe	5s	246MB
+mem_domrange	default	safe	5s	224MB
+mem_domrange	strong	safe	4s	246MB
+mem_expiry	default	safe	5s	248MB
+mem_expiry	strong	safe	5s	247MB
+fr_floor	default	safe	4s	246MB
+fr_floor	strong	safe	4s	245MB
+mem_tag	default	safe	5s	250MB
+mem_tag	strong	safe	5s	248MB
+mem_ctx	default	safe	5s	249MB
+mem_ctx	strong	safe	4s	245MB
+mem_cred	default	safe	5s	248MB
+mem_cred	strong	safe	5s	247MB
+fr_commit	default	safe	4s	245MB
+fr_commit	strong	safe	5s	248MB
+extra	mem-keeper-in-free	mem_domset	default	unsafe	caught=true
+extra	mem-gap-free	mem_domset	default	unsafe	caught=true
+extra	fr-zero-in-free	fr_nonzero	default	unsafe	caught=true
+extra	fr-bindlo-free	fr_bind	default	unsafe	caught=true
+extra	fr-floor-in-free	fr_floor	default	safe	caught=false
+extra	mem-tag-nonce-free	mem_tag	default	timeout	caught=false

@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/deposit.move	2026-12-17 10:24:50.112653498 +0000
++++ b/formal/specs/pool_specs/sources/deposit.move	2026-12-17 10:24:50.112720423 +0000
+@@ -42,7 +42,7 @@
+     ensures(p.faucet_value_for_spec() == old.faucet_value_for_spec());
+     ensures(denoms.contains(&value));
+     ensures(old.mode_for_spec() == MODE_LIVE);
+-    ensures(p.tree_no() == tree);
++    ensures(p.tree_no() != tree);
+     ensures(p.next_index().to_int() == next.to_int().add(2u64.to_int()));
+ }
+ 

@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/book_frame.move
++++ b/formal/specs/loan_specs/sources/book_frame.move
+@@ -37,7 +37,7 @@
+ ) {
+     let was_spent = book.is_spent(n);
+     state_book::apply(book, root, nullifier, leaf, delivery, h1, outer, ext);
+-    ensures(!was_spent || book.is_spent(n));
++    ensures(!was_spent || !book.is_spent(n));
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort))]

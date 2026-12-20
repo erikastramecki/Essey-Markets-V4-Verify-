@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/tags.move
++++ b/formal/specs/digest_specs/sources/tags.move
+@@ -27,7 +27,7 @@
+     ensures(v3::dom_jso() < v3::dom_kpr());
+     ensures(v3::dom_kpr() < v3::dom_req());
+     ensures(v3::dom_req() < v4::dom_v4c());
+-    ensures(v4::dom_v4c() < v4::dom_v4d());
++    ensures(v4::dom_v4d() < v4::dom_v4c());
+     ensures(v4::dom_v4d() < v4::dom_v4k());
+     ensures(v4::dom_v4k() < v4::dom_v4l());
+     ensures(v4::dom_v4l() < v3::dom_item());

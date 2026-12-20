@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/room.move
++++ b/formal/specs/pool_specs/sources/room.move
+@@ -35,7 +35,7 @@
+     pool::room_apply(p, w, root, nulls, leaves, encs);
+     ensures(nulls.length() == 2 && leaves.length() == 4 && encs.length() == 4);
+     ensures(nulls[0] != nulls[1]);
+-    ensures(!old.is_spent(nulls[0]) && !old.is_spent(nulls[1]));
++    ensures(old.is_spent(nulls[0]) && !old.is_spent(nulls[1]));
+     ensures(p.is_spent(nulls[0]) && p.is_spent(nulls[1]));
+     ensures(old.mode() != MODE_CLOSED);
+     ensures(old.version() == VERSION);

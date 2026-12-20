@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/vk_admin.move
++++ b/formal/specs/pool_specs/sources/vk_admin.move
+@@ -30,7 +30,7 @@
+ #[mode(spec), ext(spec(prove, ignore_abort))]
+ fun issue_vk_kinds(cap: &PoolAdminCap, kind: u8, vk_bytes: vector<u8>, ctx: &mut TxContext): ID {
+     let id = pool::issue_vk(cap, kind, vk_bytes, ctx);
+-    ensures(kind == 10 || kind == 11 || kind == 12);
++    ensures(kind == 10 || kind == 11 || kind == 13);
+     id
+ }
+ 

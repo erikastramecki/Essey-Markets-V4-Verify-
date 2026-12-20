@@ -1,0 +1,9 @@
+build/
+*.ptau
+*.zkey
+*.wtns
+*.r1cs
+*.sym
+input.json
+proof.json
+public.json

@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/pool_builders.move
++++ b/formal/specs/digest_specs/sources/pool_builders.move
+@@ -180,7 +180,7 @@
+ #[mode(spec), ext(spec(prove))]
+ fun five_words_bound_spec(xs: &vector<u256>, ys: &vector<u256>) {
+     requires(five_words(xs) == five_words(ys));
+-    ensures(xs[0] == ys[0] && xs[1] == ys[1] && xs[2] == ys[2] && xs[3] == ys[3] && xs[4] == ys[4]);
++    ensures(xs[0] == ys[0] && xs[1] == ys[1] && xs[2] == ys[2] && xs[3] == ys[3] && xs[4] == ys[3]);
+ }
+ 
+ #[mode(spec), ext(spec(prove))]

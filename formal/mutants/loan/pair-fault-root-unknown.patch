@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/action_pair.move
++++ b/formal/specs/loan_specs/sources/action_pair.move
+@@ -70,7 +70,7 @@
+         blobs, clock,
+     );
+     ensures(verified);
+-    ensures(known_fault_root);
++    ensures(!known_fault_root);
+     ensures(book.is_spent(st_null));
+     ensures(book.has_leaf(st_leaf));
+     let (rec_delivery, rec_h1, rec_outer, rec_ext) = book.record(st_leaf);

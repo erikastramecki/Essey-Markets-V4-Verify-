@@ -1,0 +1,30 @@
+BASELINE lib GREEN (8 gate files)
+EQUIVALENT lib/D1 (lib/divrem.circom) :: r and den are ranged and LessThan(nb) on (r, den) is forced to 1, so den >= r + 1 >= 1 at every width (lib/divrem.circom:28-35, :39-46, :50-57)
+KILLED lib/D2 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(64) rejects an in-range remainder that breaks num = q*den + r [bad witness accepted]
+KILLED lib/D3 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(64) rejects a quotient at 2^64 [bad witness accepted]
+KILLED lib/D4 (lib/divrem.circom) by soundness.test.ts > DivRem rejects a rounded-up quotient [assertion failed]
+KILLED lib/D5 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(64) rejects a remainder equal to the denominator [bad witness accepted]
+KILLED lib/D6 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(64) rejects a denominator at 2^64 and at 2^65 - 1 [bad witness accepted]
+KILLED lib/D7 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(96) rejects a rounded-up quotient [bad witness accepted]
+KILLED lib/D8 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(96) rejects a remainder equal to the denominator [bad witness accepted]; cb2-divrem.test.mjs > Interest rejects a rounded-down interest quotient [bad witness accepted]
+KILLED lib/D9 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(80) rejects a rounded-up quotient [bad witness accepted]; cb2-divrem.test.mjs > health liquidation rejects an inflated seize target [bad witness accepted]
+KILLED lib/D10 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(80) rejects a quotient at 2^80 [bad witness accepted]
+KILLED lib/D11 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(80) rejects a remainder equal to the denominator [bad witness accepted]
+KILLED lib/D12 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(80) rejects a denominator at 2^80 and at 2^81 - 1 [bad witness accepted]
+KILLED lib/D13 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(96) rejects a quotient at 2^96 [bad witness accepted]
+KILLED lib/D14 (lib/divrem.circom) by cb2-divrem.test.mjs > DivRem(96) rejects a denominator at 2^96 and at 2^97 - 1 [bad witness accepted]
+KILLED lib/F1 (lib/fee_lane.circom) by cb2-fee-lane.test.mjs > FeeLane rejects a 100% fee forced through fee_min [bad witness accepted]; cb2-fee-lane.test.mjs > FeeLane rejects a fee one unit over 10% of base [bad witness accepted]
+EQUIVALENT lib/F2 (lib/fee_lane.circom) :: fee < 2^64 and feeScaled = fee * 10000, so feeScaled < 2^78 (lib/fee_lane.circom:104-107)
+EQUIVALENT lib/F3 (lib/fee_lane.circom) :: base < 2^64 and bpsMax is the constant 1000, so rateCap < 2^74 (lib/fee_lane.circom:47-48, :55, :108; lib/domains.circom:211-213)
+KILLED lib/F4 (lib/fee_lane.circom) by cb2-fee-lane.test.mjs > FeeLane rejects a 1001 bps config whose clamped fee is under the rate cap [bad witness accepted]
+KILLED lib/F5 (lib/fee_lane.circom) by cb2-fee-lane.test.mjs > FeeLane rejects a 1 bps witness whose fee_commit binds a 37 bps config [bad witness accepted]; cb2-fee-lane.test.mjs > FeeLane rejects a fee note paid to a key the fee_commit does not bind [bad witness accepted]
+EQUIVALENT lib/F7 (lib/fee_lane.circom) :: fee is 0, lo, cap or q, each ranged to 64 bits (lib/fee_lane.circom:70-71, :76-77, :83-84, :92-102)
+EQUIVALENT lib/F8 (lib/fee_lane.circom) :: DivRem(64) ranges the same q to 64 bits (lib/fee_lane.circom:64-67, lib/divrem.circom:26-27)
+KILLED lib/F9 (lib/fee_lane.circom) by cb2-fee-lane.test.mjs > FeeLane rejects fee_min = 2^64 [bad witness accepted]
+KILLED lib/F10 (lib/fee_lane.circom) by cb2-fee-lane.test.mjs > FeeLane rejects fee_max = 2^64 [bad witness accepted]
+KILLED lib/F11 (lib/fee_lane.circom) by cb2-fee-lane.test.mjs > FeeLane rejects base = 2^64 [bad witness accepted]
+KILLED lib/E3 (lib/ecdh_blind.circom) by soundness.test.ts > EcdhBlind rejects identity scalars, order-2 keys, and mixed-order keys [assertion failed]
+EQUIVALENT lib/E6 (lib/ecdh_blind.circom) :: e = 0 gives E = (0, 1), which NotIdentity(E) refuses (lib/ecdh_blind.circom:18, :69-75)
+SUMMARY {"list":"lib","run":26,"killed":20,"equivalent":6,"survived":0,"mismatched":[]}
+EXIT:0
+KILLED lib/E5 (lib/ecdh_blind.circom) by cb2-ecdh-blind.test.mjs > EcdhBlind rejects the identity as the public key [bad witness accepted]

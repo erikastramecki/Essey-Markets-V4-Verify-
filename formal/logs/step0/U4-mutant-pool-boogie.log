@@ -1,0 +1,1120 @@
+🔄 0x0::natives_SpecNoAbortCheck
+[1A[2K✅ 0x0::natives_SpecNoAbortCheck
+🔄 capacity::insert_pair_spec_Check
+[1A[2K✅ capacity::insert_pair_spec_Check
+🔄 conservation::pay_spec_Check
+[1A[2K✅ conservation::pay_spec_Check
+🔄 nullifiers::mark_spent_spec_Check
+[1A[2K✅ nullifiers::mark_spent_spec_Check
+🔄 capacity::insert_pair_spec_Assume
+error: prover::ensures does not hold
+   ┌─ ./sources/capacity.move:14:5
+   │
+14 │     ensures(tree.next_index().to_int() == old.next_index().to_int().add(1u64.to_int()));
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   =     at ./sources/capacity.move:10: insert_pair_spec
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 1u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!48")])]), Literal("0")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!47")])]), Literal("0")])>,
+   =             root = 0u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!46")])]), Literal("0")])>,
+   =             root_at = 0u64,
+   =             next_index = 0u64}
+   =         left = 4u256
+   =         right = 4u256
+   =     at ./sources/capacity.move:11: insert_pair_spec
+   =         old#1#0 =
+   =           merkle_tree.Tree{
+   =             levels = 1u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!48")])]), Literal("0")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!47")])]), Literal("0")])>,
+   =             root = 0u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!46")])]), Literal("0")])>,
+   =             root_at = 0u64,
+   =             next_index = 0u64}
+   =     at ./sources/capacity.move:12: insert_pair_spec
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 1u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!48")])]), Literal("0")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!47")])]), Literal("0")])>,
+   =             root = 0u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!46")])]), Literal("0")])>,
+   =             root_at = 0u64,
+   =             next_index = 0u64}
+   =         left = 4u256
+   =         right = 4u256
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:53: insert_pair
+   =         index#1#0 = 0u64
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:54: insert_pair
+   =         left = 4u256
+   =         right = 4u256
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:100: hash_pair
+   =         data =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!36")])]), Literal("2")])>
+   =     at sui-framework/packages/sui-framework/sources/crypto/poseidon.move:39: poseidon_bn254
+   =         v#1#1 =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!36")])]), Literal("2")])>
+   =     at sui-framework/packages/move-stdlib/sources/vector.move:223
+   =         r#1#1 =
+   =           <? List([Literal("Vec_63869"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!57")])]), Literal("0")])>
+   =     at sui-framework/packages/move-stdlib/sources/vector.move:199
+   =         v#1#3 =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!36")])]), Literal("2")])>
+   =     at sui-framework/packages/move-stdlib/sources/vector.move:200
+   =         $stop#0#6 = 2u64
+   =     at sui-framework/packages/move-stdlib/sources/macros.move:202
+   =         i#1#9 = 0u64
+   =     at sui-framework/packages/move-stdlib/sources/macros.move:179
+   =         stop#1#9 = 2u64
+   =     at sui-framework/packages/move-stdlib/sources/macros.move:180
+   =         b#1#0 =
+   =           <? List([Literal("Vec_63869"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!56")])]), Literal("283")])>
+   =     at sui-framework/packages/sui-framework/sources/crypto/poseidon.move:45: poseidon_bn254
+   =         data =
+   =           <? List([Literal("Vec_63869"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!56")])]), Literal("283")])>
+   =     at sui-specs/sources/sui-framework/crypto/poseidon.move:7: poseidon_bn254_internal_spec
+   =         result =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!38")])]), Literal("32")])>
+   =     at sui-framework/packages/sui-framework/sources/crypto/poseidon.move:46: poseidon_bn254
+   =         bytes =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!38")])]), Literal("32")])>
+   =     at sui-framework/packages/sui-framework/sources/bcs.move:63: new
+   =         bytes =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!36")])]), Literal("32")])>
+   =     at sui-framework/packages/sui-framework/sources/bcs.move:64: new
+   =         result =
+   =           bcs.BCS{
+   =             bytes =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!36")])]), Literal("32")])>}
+   =     at sui-framework/packages/sui-framework/sources/crypto/poseidon.move:46: poseidon_bn254
+   =         bcs =
+   =           bcs.BCS{
+   =             bytes =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!36")])]), Literal("32")])>}
+   =     at sui-framework/packages/sui-framework/sources/bcs.move:96
+   =         bcs#1#1 =
+   =           bcs.BCS{
+   =             bytes =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!36")])]), Literal("32")])>}
+   =     at sui-framework/packages/sui-framework/sources/bcs.move:97
+   =         value#1#1 = 0u256
+   =     at sui-framework/packages/sui-framework/sources/bcs.move:100
+   =         i#1#1 = 0u16
+   =     at sui-framework/packages/sui-framework/sources/bcs.move:102
+   =         result = 0u256
+   =         bcs =
+   =           bcs.BCS{
+   =             bytes =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!41")])]), Literal("52")])>}
+   =     at sui-framework/packages/sui-framework/sources/crypto/poseidon.move:46: poseidon_bn254
+   =         tmp#$4 =
+   =           bcs.BCS{
+   =             bytes =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!41")])]), Literal("52")])>}
+   =         result = 0u256
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:100: hash_pair
+   =         result = 0u256
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:55: insert_pair
+   =         node#1#0 = 0u256
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:56: insert_pair
+   =         position#1#0 = 0u64
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:57: insert_pair
+   =         i#1#0 = 0u64
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:58: insert_pair
+   =         at#1#0 = 2u64
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:70: insert_pair
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 0u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!51")])]), Literal("27")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!50")])]), Literal("35")])>,
+   =             root = 36u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!49")])]), Literal("3")])>,
+   =             root_at = <? List([Literal("-"), Literal("29")])>,
+   =             next_index = 37u64}
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:71: insert_pair
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 0u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!51")])]), Literal("27")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!50")])]), Literal("35")])>,
+   =             root = 36u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!49")])]), Literal("3")])>,
+   =             root_at = 2u64,
+   =             next_index = 37u64}
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:72: insert_pair
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 0u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!51")])]), Literal("27")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!50")])]), Literal("35")])>,
+   =             root = 46u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!49")])]), Literal("3")])>,
+   =             root_at = 2u64,
+   =             next_index = 37u64}
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:73: insert_pair
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 0u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!51")])]), Literal("27")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!50")])]), Literal("35")])>,
+   =             root = 46u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!49")])]), Literal("3")])>,
+   =             root_at = 2u64,
+   =             next_index = 2u64}
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:74: insert_pair
+   =         result = 0u64
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 0u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!51")])]), Literal("27")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!50")])]), Literal("35")])>,
+   =             root = 46u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!49")])]), Literal("3")])>,
+   =             root_at = 2u64,
+   =             next_index = 2u64}
+   =     at ./sources/capacity.move:12: insert_pair_spec
+   =         index#1#0 = 0u64
+   =     at ./sources/capacity.move:13: insert_pair_spec
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 1u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!48")])]), Literal("0")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!47")])]), Literal("0")])>,
+   =             root = 0u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!46")])]), Literal("0")])>,
+   =             root_at = 0u64,
+   =             next_index = 0u64}
+   =         result = 0u64
+   =     at ./sources/capacity.move:13: insert_pair_spec
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 0u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!51")])]), Literal("27")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!50")])]), Literal("35")])>,
+   =             root = 46u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!49")])]), Literal("3")])>,
+   =             root_at = 2u64,
+   =             next_index = 2u64}
+   =         result = 2u64
+   =     at ./sources/capacity.move:14: insert_pair_spec
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 1u64,
+   =             zeros =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!48")])]), Literal("0")])>,
+   =             filled =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!47")])]), Literal("0")])>,
+   =             root = 0u256,
+   =             roots =
+   =               <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!46")])]), Literal("0")])>,
+   =             root_at = 0u64,
+   =             next_index = 0u64}
+   =         result = 0u64
+   =     at ./sources/capacity.move:14: insert_pair_spec
+
+❌ capacity::insert_pair_spec_Assume (1.2s)
+🔄 conservation::pay_spec_Assume
+error: prover::ensures does not hold
+   ┌─ ./sources/conservation.move:18:5
+   │
+18 │     ensures(p.balance_value_for_spec().to_int() == old.balance_value_for_spec().to_int().sub(amount.to_int()).sub(1u64.to_int()));
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   =     at ./sources/conservation.move:13: pay_spec
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 30u64,
+   =                 zeros = <undef>,
+   =                 filled = <undef>,
+   =                 root = <undef>,
+   =                 roots = <undef>,
+   =                 root_at = <undef>,
+   =                 next_index = <undef>},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             balance = balance.Balance{value = 1u64},
+   =             faucet = balance.Balance{value = 0u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("38")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1880")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1879")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1878")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1877")])]), Literal("0")])>,
+   =             stub = false}
+   =         amount = 1u64
+   =         to = 0x0
+   =         ctx =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1882")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =         ghost<transfer_spec::SpecTransferAddress> = 0x0
+   =         ghost<transfer_spec::SpecTransferAddressExists> = <undef>
+   =     at ./sources/conservation.move:16: pay_spec
+   =         old#1#0 =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 30u64,
+   =                 zeros = <undef>,
+   =                 filled = <undef>,
+   =                 root = <undef>,
+   =                 roots = <undef>,
+   =                 root_at = <undef>,
+   =                 next_index = <undef>},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             balance = balance.Balance{value = 1u64},
+   =             faucet = balance.Balance{value = 0u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("38")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1880")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1879")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1878")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1877")])]), Literal("0")])>,
+   =             stub = false}
+   =     at ./sources/conservation.move:17: pay_spec
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 30u64,
+   =                 zeros = <undef>,
+   =                 filled = <undef>,
+   =                 root = <undef>,
+   =                 roots = <undef>,
+   =                 root_at = <undef>,
+   =                 next_index = <undef>},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             balance = balance.Balance{value = 1u64},
+   =             faucet = balance.Balance{value = 0u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("38")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1880")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1879")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1878")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1877")])]), Literal("0")])>,
+   =             stub = false}
+   =         amount = 1u64
+   =         to = 0x0
+   =         ctx =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1882")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =     at /root/proto/move/v4/pool/sources/pool.move:1071: pay
+   =         self = balance.Balance{value = 1u64}
+   =         value = 1u64
+   =     at sui-framework/packages/sui-framework/sources/balance.move:87: split
+   =         self = balance.Balance{value = 0u64}
+   =     at sui-framework/packages/sui-framework/sources/balance.move:89: split
+   =         result = balance.Balance{value = 1u64}
+   =         self = balance.Balance{value = 0u64}
+   =     at /root/proto/move/v4/pool/sources/pool.move:1073: pay
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 30u64,
+   =                 zeros = <undef>,
+   =                 filled = <undef>,
+   =                 root = <undef>,
+   =                 roots = <undef>,
+   =                 root_at = <undef>,
+   =                 next_index = <undef>},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             balance = balance.Balance{value = 0u64},
+   =             faucet = balance.Balance{value = 0u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("38")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1880")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1879")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1878")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1877")])]), Literal("0")])>,
+   =             stub = false}
+   =     at sui-framework/packages/sui-framework/sources/coin.move:144: from_balance
+   =         balance = balance.Balance{value = 1u64}
+   =         ctx =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1882")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =     at sui-framework/packages/sui-framework/sources/coin.move:145: from_balance
+   =         ctx =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1882")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =     at sui-framework/packages/sui-framework/sources/object.move:246: new
+   =         ctx =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1882")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =     at sui-specs/sources/sui-framework/tx_context.move:23: fresh_object_address_spec
+   =         old_ctx#1#0 =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1882")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =     at sui-specs/sources/sui-framework/tx_context.move:24: fresh_object_address_spec
+   =         result#1#0 = 0x0
+   =     at sui-specs/sources/sui-framework/tx_context.move:25: fresh_object_address_spec
+   =         result = 0x0
+   =         ctx =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1884")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =     at sui-framework/packages/sui-framework/sources/object.move:246: new
+   =         result = object.UID{id = object.ID{bytes = 0x0}}
+   =         ctx =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1884")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =     at sui-framework/packages/sui-framework/sources/coin.move:145: from_balance
+   =         result =
+   =           coin.Coin{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             balance = balance.Balance{value = 1u64}}
+   =         ctx =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1884")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =     at /root/proto/move/v4/pool/sources/pool.move:1073: pay
+   =         obj =
+   =           coin.Coin{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             balance = balance.Balance{value = 1u64}}
+   =         recipient = 0x0
+   =     at sui-framework/packages/sui-framework/sources/transfer.move:64: public_transfer
+   =         obj =
+   =           coin.Coin{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             balance = balance.Balance{value = 1u64}}
+   =         recipient = 0x0
+   =         ghost<transfer_spec::SpecTransferAddress> = 0x0
+   =         ghost<transfer_spec::SpecTransferAddressExists> = <undef>
+   =     at sui-specs/sources/sui-framework/transfer.move:28: transfer_impl_spec
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 30u64,
+   =                 zeros = <undef>,
+   =                 filled = <undef>,
+   =                 root = <undef>,
+   =                 roots = <undef>,
+   =                 root_at = <undef>,
+   =                 next_index = <undef>},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             balance = balance.Balance{value = 0u64},
+   =             faucet = balance.Balance{value = 0u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x0}},
+   =                 size = <undef>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("38")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1880")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_71091"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1879")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1878")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1877")])]), Literal("0")])>,
+   =             stub = false}
+   =         ctx =
+   =           tx_context.TxContext{
+   =             sender = 0x0,
+   =             tx_hash =
+   =               <? List([Literal("Vec_40654"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!1884")])]), Literal("0")])>,
+   =             epoch = 0u64,
+   =             epoch_timestamp_ms = 0u64,
+   =             ids_created = 0u64}
+   =     at ./sources/conservation.move:18: pay_spec
+
+❌ conservation::pay_spec_Assume (1.0s)
+🔄 nullifiers::mark_spent_spec_Assume
+error: prover::ensures does not hold
+   ┌─ ./sources/nullifiers.move:14:5
+   │
+14 │     ensures(n0 == n1);
+   │     ^^^^^^^^^^^^^^^^^
+   │
+   =     at ./sources/nullifiers.move:10: mark_spent_spec
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 0u64,
+   =                 zeros =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =                 filled =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =                 root = 0u256,
+   =                 roots =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =                 root_at = 0u64,
+   =                 next_index = 0u64},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x4c}},
+   =                 size =
+   =                   <? List([Literal("Table_41695_41696"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!72")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!71")])]), Literal("1")])>},
+   =             balance = balance.Balance{value = 15u64},
+   =             faucet = balance.Balance{value = 18u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x13}},
+   =                 size =
+   =                   <? List([Literal("Table_41826_41827"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!82")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!81")])]), Literal("1")])>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("24")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!80")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!79")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!78")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!77")])]), Literal("0")])>,
+   =             stub = false}
+   =         root = 1u256
+   =         n0 = 1u256
+   =         n1 = 0u256
+   =     at ./sources/nullifiers.move:11: mark_spent_spec
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 0u64,
+   =                 zeros =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =                 filled =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =                 root = 0u256,
+   =                 roots =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =                 root_at = 0u64,
+   =                 next_index = 0u64},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x4c}},
+   =                 size =
+   =                   <? List([Literal("Table_41695_41696"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!72")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!71")])]), Literal("1")])>},
+   =             balance = balance.Balance{value = 15u64},
+   =             faucet = balance.Balance{value = 18u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x13}},
+   =                 size =
+   =                   <? List([Literal("Table_41826_41827"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!82")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!81")])]), Literal("1")])>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("24")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!80")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!79")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!78")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!77")])]), Literal("0")])>,
+   =             stub = false}
+   =         root = 1u256
+   =         n0 = 1u256
+   =         n1 = 0u256
+   =     at /root/proto/move/v4/pool/sources/pool.move:1007: mark_spent
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 0u64,
+   =                 zeros =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =                 filled =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =                 root = 0u256,
+   =                 roots =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =                 root_at = 0u64,
+   =                 next_index = 0u64},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x4c}},
+   =                 size =
+   =                   <? List([Literal("Table_41695_41696"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!72")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!71")])]), Literal("1")])>},
+   =             balance = balance.Balance{value = 15u64},
+   =             faucet = balance.Balance{value = 18u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x13}},
+   =                 size =
+   =                   <? List([Literal("Table_41826_41827"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!82")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!81")])]), Literal("1")])>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("24")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!80")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!79")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!78")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!77")])]), Literal("0")])>,
+   =             stub = false}
+   =         root = 1u256
+   =         n0 = 1u256
+   =         n1 = 0u256
+   =     at /root/proto/move/v4/pool/sources/pool.move:999: check_spend
+   =         x = 1u256
+   =     at /root/proto/move/v3/config/sources/domains.move:50: r
+   =         result =
+   =           21888242871839275222246405745257275088548364400416034343698204186575808495617u256
+   =     at /root/proto/move/v4/pool/sources/pool.move:974: in_field
+   =         x = 0u256
+   =     at /root/proto/move/v3/config/sources/domains.move:50: r
+   =         result =
+   =           21888242871839275222246405745257275088548364400416034343698204186575808495617u256
+   =     at /root/proto/move/v4/pool/sources/pool.move:974: in_field
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 0u64,
+   =                 zeros =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =                 filled =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =                 root = 0u256,
+   =                 roots =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =                 root_at = 0u64,
+   =                 next_index = 0u64},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x4c}},
+   =                 size =
+   =                   <? List([Literal("Table_41695_41696"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!72")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!71")])]), Literal("1")])>},
+   =             balance = balance.Balance{value = 15u64},
+   =             faucet = balance.Balance{value = 18u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x13}},
+   =                 size =
+   =                   <? List([Literal("Table_41826_41827"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!82")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!81")])]), Literal("1")])>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("24")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!80")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!79")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!78")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!77")])]), Literal("0")])>,
+   =             stub = false}
+   =         r = 1u256
+   =     at /root/proto/move/v4/pool/sources/pool.move:1038: known_root
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 0u64,
+   =                 zeros =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =                 filled =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =                 root = 0u256,
+   =                 roots =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =                 root_at = 0u64,
+   =                 next_index = 0u64},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x4c}},
+   =                 size =
+   =                   <? List([Literal("Table_41695_41696"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!72")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!71")])]), Literal("1")])>},
+   =             balance = balance.Balance{value = 15u64},
+   =             faucet = balance.Balance{value = 18u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x13}},
+   =                 size =
+   =                   <? List([Literal("Table_41826_41827"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!82")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!81")])]), Literal("1")])>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("24")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!80")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!79")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!78")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!77")])]), Literal("0")])>,
+   =             stub = false}
+   =     at /root/proto/move/v4/pool/sources/pool.move:1029: active
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 0u64,
+   =                 zeros =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =                 filled =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =                 root = 0u256,
+   =                 roots =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =                 root_at = 0u64,
+   =                 next_index = 0u64},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x4c}},
+   =                 size =
+   =                   <? List([Literal("Table_41695_41696"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!72")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!71")])]), Literal("1")])>},
+   =             balance = balance.Balance{value = 15u64},
+   =             faucet = balance.Balance{value = 18u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x13}},
+   =                 size =
+   =                   <? List([Literal("Table_41826_41827"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!82")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!81")])]), Literal("1")])>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("24")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!80")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!79")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!78")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!77")])]), Literal("0")])>,
+   =             stub = false}
+   =     at /root/proto/move/v4/pool/sources/pool.move:660: tree_no
+   =         result = 0u64
+   =     at /root/proto/move/v4/pool/sources/pool.move:1029: active
+   =         result =
+   =           merkle_tree.Tree{
+   =             levels = 0u64,
+   =             zeros =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =             filled =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =             root = 0u256,
+   =             roots =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =             root_at = 0u64,
+   =             next_index = 0u64}
+   =     at /root/proto/move/v4/pool/sources/pool.move:1038: known_root
+   =         tree =
+   =           merkle_tree.Tree{
+   =             levels = 0u64,
+   =             zeros =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =             filled =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =             root = 0u256,
+   =             roots =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =             root_at = 0u64,
+   =             next_index = 0u64}
+   =         root = 1u256
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:78: is_known_root
+   =         i#1#0 = 0u64
+   =     at /root/proto/move/v4/pool/sources/merkle_tree.move:80: is_known_root
+   =         result = true
+   =     at /root/proto/move/v4/pool/sources/pool.move:1038: known_root
+   =         result = true
+   =     at /root/proto/move/v4/pool/sources/pool.move:1001: check_spend
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 0u64,
+   =                 zeros =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =                 filled =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =                 root = 0u256,
+   =                 roots =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =                 root_at = 0u64,
+   =                 next_index = 0u64},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x4c}},
+   =                 size =
+   =                   <? List([Literal("Table_41695_41696"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!72")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!86")])]), Literal("2")])>},
+   =             balance = balance.Balance{value = 15u64},
+   =             faucet = balance.Balance{value = 18u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x13}},
+   =                 size =
+   =                   <? List([Literal("Table_41826_41827"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!82")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!81")])]), Literal("1")])>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("24")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!80")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!79")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!78")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!77")])]), Literal("0")])>,
+   =             stub = false}
+   =     at /root/proto/move/v4/pool/sources/pool.move:1009: mark_spent
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 0u64,
+   =                 zeros =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =                 filled =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =                 root = 0u256,
+   =                 roots =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =                 root_at = 0u64,
+   =                 next_index = 0u64},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x4c}},
+   =                 size =
+   =                   <? List([Literal("Table_41695_41696"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!84")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!83")])]), Literal("3")])>},
+   =             balance = balance.Balance{value = 15u64},
+   =             faucet = balance.Balance{value = 18u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x13}},
+   =                 size =
+   =                   <? List([Literal("Table_41826_41827"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!82")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!81")])]), Literal("1")])>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("24")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!80")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!79")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!78")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!77")])]), Literal("0")])>,
+   =             stub = false}
+   =     at /root/proto/move/v4/pool/sources/pool.move:1010: mark_spent
+   =         event = pool.NewNullifier{nullifier = 1u256}
+   =     at sui-specs/sources/sui-framework/event.move:8: emit_spec
+   =         event = pool.NewNullifier{nullifier = 0u256}
+   =         p =
+   =           pool.Pool{
+   =             id = object.UID{id = object.ID{bytes = 0x0}},
+   =             version = 0u16,
+   =             tree =
+   =               merkle_tree.Tree{
+   =                 levels = 0u64,
+   =                 zeros =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!70")])]), Literal("0")])>,
+   =                 filled =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!69")])]), Literal("0")])>,
+   =                 root = 0u256,
+   =                 roots =
+   =                   <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!68")])]), Literal("1")])>,
+   =                 root_at = 0u64,
+   =                 next_index = 0u64},
+   =             nullifiers =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x4c}},
+   =                 size =
+   =                   <? List([Literal("Table_41695_41696"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!84")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!83")])]), Literal("3")])>},
+   =             balance = balance.Balance{value = 15u64},
+   =             faucet = balance.Balance{value = 18u64},
+   =             reserved_pairs = 0u64,
+   =             room_reserved =
+   =               table.Table{
+   =                 id = object.UID{id = object.ID{bytes = 0x13}},
+   =                 size =
+   =                   <? List([Literal("Table_41826_41827"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!82")])]), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!81")])]), Literal("1")])>},
+   =             allowed_rooms = vec_set.VecSet{contents = <? Literal("24")>},
+   =             mode = 0u8,
+   =             fee_cfg = object.ID{bytes = 0x0},
+   =             relayer_fee = 0u64,
+   =             pvk_js =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!80")])]), Literal("0")])>},
+   =             pvk_dep =
+   =               option.Option{
+   =                 vec =
+   =                   <? List([Literal("Vec_80089"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!79")])]), Literal("0")])>},
+   =             vk_js_version = 0u64,
+   =             vk_dep_version = 0u64,
+   =             vk_js_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!78")])]), Literal("0")])>,
+   =             vk_dep_hash =
+   =               <? List([Literal("Vec_47665"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!77")])]), Literal("0")])>,
+   =             stub = false}
+   =     at ./sources/nullifiers.move:12: mark_spent_spec
+
+❌ nullifiers::mark_spent_spec_Assume (1.1s)
+🔄 capacity::insert_pair_spec_SpecNoAbortCheck
+[1A[2K✅ capacity::insert_pair_spec_SpecNoAbortCheck
+🔄 conservation::pay_spec_SpecNoAbortCheck
+[1A[2K✅ conservation::pay_spec_SpecNoAbortCheck
+🔄 nullifiers::mark_spent_spec_SpecNoAbortCheck
+[1A[2K✅ nullifiers::mark_spent_spec_SpecNoAbortCheck
+exiting with verification errors

@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/membership_ctx.move
++++ b/formal/specs/digest_specs/sources/membership_ctx.move
+@@ -48,7 +48,7 @@
+     let (room_lo, room_hi) = membership::halves(&room.to_bytes());
+     let (bind_lo, bind_hi) = membership::halves(&bind);
+     let input = context_input(domain, room_lo, room_hi, bind_lo, bind_hi);
+-    ensures(bind.length() == 32);
++    ensures(bind.length() == 31);
+     ensures(h == poseidon_bn254(&input));
+     ensures(input.length() == 6);
+     ensures(input[0] == tags::dom_mctx());

@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/essey_v4_pool_specs/Room_Proofs/room_apply_correct.lean
++++ b/formal/specs/pool_specs/lean/essey_v4_pool_specs/Room_Proofs/room_apply_correct.lean
+@@ -15,7 +15,7 @@
+     (root : BoundedNat (2^256)) (nulls leaves : List (BoundedNat (2^256)))
+     (encs : List (List (BoundedNat (2^8)))) (world : World) :
+     (room_apply.aborts t_tv0 t_tv1 p _w root nulls leaves encs world = .NoAbort →
+-      allowed t_tv0 t_tv1 p.val = true) ∧
++      allowed t_tv0 t_tv1 p.val = false) ∧
+     (live.aborts t_tv0 p.val = .NoAbort → allowed t_tv0 t_tv1 p.val = false →
+       room_apply.aborts t_tv0 t_tv1 p _w root nulls leaves encs world = .Aborted roomNotAllowed) :=
+   ⟨fun h => (room_apply_noabort t_tv0 t_tv1 h).2.1, fun hl ha => room_apply_refuses t_tv0 t_tv1 hl ha⟩

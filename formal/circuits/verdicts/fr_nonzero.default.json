@@ -1,0 +1,18 @@
+{
+ "circuit": "fr_nonzero",
+ "r1cs": "fr_nonzero.r1cs",
+ "r1cs_sha256": "90ed869851fc79e506f0f7e41cadc6ea72427a3e37eb6fc1431771d634481181",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 1800,
+ "wall_s": 6,
+ "peak_mb": 225,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-15T00:19:48Z",
+ "end": "2026-12-15T00:19:54Z",
+ "host": "build-server"
+}

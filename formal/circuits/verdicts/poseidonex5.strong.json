@@ -1,0 +1,18 @@
+{
+ "circuit": "poseidonex5",
+ "r1cs": "poseidonex5.r1cs",
+ "r1cs_sha256": "6aab322953bd4bff569f0047b651b3dfd69ae54a74c63d32b4f083721ce06ba1",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 3,
+ "peak_mb": 246,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:23Z",
+ "end": "2026-12-14T20:05:26Z",
+ "host": "build-server"
+}

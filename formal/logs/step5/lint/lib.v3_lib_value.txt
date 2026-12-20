@@ -1,0 +1,22 @@
+circomspect: analyzing template 'Min184'
+circomspect: analyzing template 'CollFor'
+circomspect: analyzing template 'ValueAt'
+circomspect: analyzing template 'OverLine'
+circomspect: analyzing template 'Pow10'
+warning: The value assigned to `sum` is not used in witness or constraint generation.
+   ┌─ /root/proto/circuits/v3/lib/value.circom:18:5
+   │
+18 │     var sum = 0;
+   │     ^^^^^^^^^^^ The value assigned to `sum` here does not influence witness or constraint generation.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#side-effect-free-assignment.
+
+warning: The value assigned to `sum` is not used in witness or constraint generation.
+   ┌─ /root/proto/circuits/v3/lib/value.circom:24:9
+   │
+24 │         sum += eq[i].out;
+   │         ^^^^^^^^^^^^^^^^ The value assigned to `sum` here does not influence witness or constraint generation.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#side-effect-free-assignment.
+
+circomspect: 2 issues found.
