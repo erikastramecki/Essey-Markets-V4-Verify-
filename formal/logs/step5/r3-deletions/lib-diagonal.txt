@@ -1,0 +1,136 @@
+# Cross-acceptance of the library R3 kill inputs (circuits/v4/loan_action/checks.mjs r3LibGaps) and of 20 probe
+# inputs, over the unedited loan_action and its 63 library deletion mutants (formal/circuits/r3-deletions.mjs).
+# One circom 2.2.2 compile per row on the build server, 2026-12-17. A trace is the witness calculator's failing
+# assertion, innermost template first, as template:line of the unedited sources (a mutant's lines mapped back).
+# Under a mutant, an input is listed only when it is accepted or refused somewhere other than in the unedited circuit.
+
+BASE constraints 164894, accepts 0 of 45
+  r3 v3-lib-fee_flat-FeeFlat-L55 :: FeeFlat:55 < LoanAction:581
+  r3 v3-lib-fee_flat-FeeFlat-L60 :: FeeFlat:60 < LoanAction:581
+  r3 v3-lib-fee_flat-FeeFlat-L72 :: FeeFlat:72 < LoanAction:581
+  r3 v3-lib-fee_flat-FeeFlat-L43 :: Num2Bits:38 < FeeFlat:44 < LoanAction:581
+  r3 v3-lib-fee_flat-FeeFlat-L45 :: Num2Bits:38 < FeeFlat:46 < LoanAction:581
+  r3 v3-lib-value-CollFor-L195 :: Num2Bits:38 < CollFor:196 < LoanAction:717
+  r3 v3-lib-value-CollFor-L203 :: Num2Bits:38 < CollFor:204 < LoanAction:717
+  r3 v3-lib-fee_flat-FeeFlat-L107 :: FeeFlat:107 < LoanAction:581
+  r3 v3-lib-interest-Interest-L42 :: Interest:42 < LoanAction:493
+  r3 v3-lib-interest-Interest-L52 :: Interest:52 < LoanAction:493
+  r3 v3-lib-interest-Interest-L34 :: Num2Bits:38 < Interest:35 < LoanAction:493
+  r3 v3-lib-interest-Interest-L90 :: Num2Bits:38 < Interest:91 < LoanAction:493
+  r3 v3-lib-value-ValueAt-L122 :: ValueAt:122 < LoanAction:652
+  r3 v3-lib-value-ValueAt-L124 :: ValueAt:124 < LoanAction:652
+  r3 v3-lib-value-ValueAt-L108 :: Num2Bits:38 < ValueAt:109 < LoanAction:652
+  r3 v3-lib-value-ValueAt-L115 :: Num2Bits:38 < ValueAt:116 < LoanAction:652
+  r3 v3-lib-value-CollFor-L215 :: CollFor:215 < LoanAction:717
+  r3 v3-lib-value-CollFor-L217 :: CollFor:217 < LoanAction:717
+  r3 v3-lib-value-CollFor-L208 :: Num2Bits:38 < CollFor:209 < LoanAction:717
+  r3 v3-lib-value-OverLine-L232 :: Num2Bits:38 < OverLine:233 < LoanAction:670
+  r3 v4-lib-health_parts-Bps10k-L35 :: Bps10k:35 < LoanAction:318
+  r3 v4-lib-health_parts-Bps10k-L27 :: Num2Bits:38 < Bps10k:28 < LoanAction:320
+  r3 v4-lib-health_parts-DeadlineEarly-L61 :: Num2Bits:38 < DeadlineEarly:62 < LoanAction:689
+  r3 v4-lib-lock_v4-LockV4-L21 :: Num2Bits:38 < Range:64 < U64:15 < LockV4:22 < LoanAction:534
+  r3 v4-lib-lock_v4-LockV4-L23 :: Num2Bits:38 < Range:64 < U64:15 < LockV4:24 < LoanAction:534
+  probe feebps-neg :: Num2Bits:38 < FeeFlat:48 < LoanAction:581
+  probe principal-neg-rate0 :: Num2Bits:38 < Interest:32 < LoanAction:493
+  probe principal-neg-q1 :: Num2Bits:38 < Interest:32 < LoanAction:493
+  probe term-neg :: Num2Bits:38 < Interest:45 < LoanAction:493
+  probe qterm-2^23 :: Interest:52 < LoanAction:493
+  probe ldec-19 :: ValueAt:70 < LoanAction:652
+  probe cdec-19 :: ValueAt:66 < LoanAction:652
+  probe expo-19 :: ValueAt:74 < LoanAction:652
+  probe ldec-neg :: Num2Bits:38 < ValueAt:57 < LoanAction:652
+  probe cdec-neg :: Num2Bits:38 < ValueAt:55 < LoanAction:652
+  probe expo-neg :: Num2Bits:38 < ValueAt:59 < LoanAction:652
+  probe coll-2^64 :: Num2Bits:38 < Range:64 < U64:15 < CollLockNote:60 < LoanAction:449
+  probe coll-2^184 :: Num2Bits:38 < Range:64 < U64:15 < CollLockNote:60 < LoanAction:449
+  probe pdown-2^64 :: Num2Bits:38 < Range:64 < LoanAction:299
+  probe spot-wrap-up :: Num2Bits:38 < ValueAt:106 < LoanAction:652
+  probe seize-wrap-up :: Num2Bits:38 < CollFor:201 < LoanAction:717
+  probe liq-10001 :: Bps10k:35 < LoanAction:316
+  probe liq-neg :: Num2Bits:38 < Bps10k:28 < LoanAction:316
+  probe now-2^64 :: Num2Bits:38 < Range:64 < LoanAction:283
+  probe bonus-2^15 :: Num2Bits:38 < Bps10k:28 < LoanAction:318
+
+MUTANT v3-lib-fee_flat-FeeFlat-L55 [KILLED] accepts 1: r3 v3-lib-fee_flat-FeeFlat-L55
+MUTANT v3-lib-fee_flat-FeeFlat-L60 [KILLED] accepts 1: r3 v3-lib-fee_flat-FeeFlat-L60
+MUTANT v3-lib-fee_flat-FeeFlat-L72 [KILLED] accepts 1: r3 v3-lib-fee_flat-FeeFlat-L72
+MUTANT v3-lib-fee_flat-FeeFlat-L107 [KILLED] accepts 1: r3 v3-lib-fee_flat-FeeFlat-L107
+MUTANT v3-lib-fee_flat-FeeFlat-L41 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-fee_flat-FeeFlat-L43 [KILLED] accepts 1: r3 v3-lib-fee_flat-FeeFlat-L43
+MUTANT v3-lib-fee_flat-FeeFlat-L45 [KILLED] accepts 1: r3 v3-lib-fee_flat-FeeFlat-L45
+MUTANT v3-lib-fee_flat-FeeFlat-L47 [EXCLUDED] accepts 0: none
+  probe feebps-neg :: now refused at Num2Bits:38 < RateSumLe:83 < LoanAction:699 (unedited: Num2Bits:38 < FeeFlat:48 < LoanAction:581)
+MUTANT v3-lib-interest-Interest-L42 [KILLED] accepts 1: r3 v3-lib-interest-Interest-L42
+MUTANT v3-lib-interest-Interest-L52 [KILLED] accepts 1: r3 v3-lib-interest-Interest-L52
+  probe qterm-2^23 :: now refused at Num2Bits:38 < Interest:62 < LoanAction:493 (unedited: Interest:52 < LoanAction:493)
+MUTANT v3-lib-interest-Interest-L31 [EXCLUDED] accepts 0: none
+  probe principal-neg-rate0 :: now refused at Num2Bits:38 < Interest:91 < LoanAction:493 (unedited: Num2Bits:38 < Interest:32 < LoanAction:493)
+  probe principal-neg-q1 :: now refused at Num2Bits:38 < Interest:81 < LoanAction:493 (unedited: Num2Bits:38 < Interest:32 < LoanAction:493)
+MUTANT v3-lib-interest-Interest-L34 [KILLED] accepts 1: r3 v3-lib-interest-Interest-L34
+MUTANT v3-lib-interest-Interest-L44 [EXCLUDED] accepts 0: none
+  probe term-neg :: now refused at Num2Bits:38 < Interest:60 < LoanAction:493 (unedited: Num2Bits:38 < Interest:45 < LoanAction:493)
+MUTANT v3-lib-interest-Interest-L61 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-interest-Interest-L90 [KILLED] accepts 1: r3 v3-lib-interest-Interest-L90
+MUTANT v3-lib-value-Pow10-L26 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-ValueAt-L66 [EXCLUDED] accepts 0: none
+  probe cdec-19 :: now refused at CollFor:157 < LoanAction:717 (unedited: ValueAt:66 < LoanAction:652)
+MUTANT v3-lib-value-ValueAt-L70 [EXCLUDED] accepts 0: none
+  probe ldec-19 :: now refused at Pow10:26 < ValueAt:94 < LoanAction:652 (unedited: ValueAt:70 < LoanAction:652)
+MUTANT v3-lib-value-ValueAt-L74 [EXCLUDED] accepts 0: none
+  probe expo-19 :: now refused at CollFor:165 < LoanAction:717 (unedited: ValueAt:74 < LoanAction:652)
+MUTANT v3-lib-value-ValueAt-L85 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-ValueAt-L122 [KILLED] accepts 1: r3 v3-lib-value-ValueAt-L122
+MUTANT v3-lib-value-ValueAt-L124 [KILLED] accepts 1: r3 v3-lib-value-ValueAt-L124
+MUTANT v3-lib-value-ValueAt-L54 [EXCLUDED] accepts 0: none
+  probe cdec-neg :: now refused at Num2Bits:38 < CollFor:146 < LoanAction:717 (unedited: Num2Bits:38 < ValueAt:55 < LoanAction:652)
+MUTANT v3-lib-value-ValueAt-L56 [EXCLUDED] accepts 0: none
+  probe ldec-neg :: now refused at Num2Bits:38 < ValueAt:87 < LoanAction:652 (unedited: Num2Bits:38 < ValueAt:57 < LoanAction:652)
+MUTANT v3-lib-value-ValueAt-L58 [EXCLUDED] accepts 0: none
+  probe expo-neg :: now refused at Num2Bits:38 < CollFor:150 < LoanAction:717 (unedited: Num2Bits:38 < ValueAt:59 < LoanAction:652)
+MUTANT v3-lib-value-ValueAt-L98 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-ValueAt-L100 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-ValueAt-L105 [EXCLUDED] accepts 0: none
+  probe spot-wrap-up :: now refused at Num2Bits:38 < OverLine:231 < LoanAction:670 (unedited: Num2Bits:38 < ValueAt:106 < LoanAction:652)
+MUTANT v3-lib-value-ValueAt-L108 [KILLED] accepts 1: r3 v3-lib-value-ValueAt-L108
+MUTANT v3-lib-value-ValueAt-L112 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-ValueAt-L115 [KILLED] accepts 1: r3 v3-lib-value-ValueAt-L115
+MUTANT v3-lib-value-ValueAt-L117 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-CollFor-L157 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-CollFor-L161 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-CollFor-L165 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-CollFor-L176 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-CollFor-L215 [KILLED] accepts 1: r3 v3-lib-value-CollFor-L215
+MUTANT v3-lib-value-CollFor-L217 [KILLED] accepts 1: r3 v3-lib-value-CollFor-L217
+MUTANT v3-lib-value-CollFor-L145 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-CollFor-L147 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-CollFor-L149 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-CollFor-L195 [KILLED] accepts 1: r3 v3-lib-value-CollFor-L195
+MUTANT v3-lib-value-CollFor-L197 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-CollFor-L200 [EXCLUDED] accepts 0: none
+  probe seize-wrap-up :: now refused at Num2Bits:38 < Min184:265 < LoanAction:720 (unedited: Num2Bits:38 < CollFor:201 < LoanAction:717)
+MUTANT v3-lib-value-CollFor-L203 [KILLED] accepts 1: r3 v3-lib-value-CollFor-L203
+MUTANT v3-lib-value-CollFor-L208 [KILLED] accepts 1: r3 v3-lib-value-CollFor-L208
+MUTANT v3-lib-value-CollFor-L210 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-OverLine-L242 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-OverLine-L230 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-OverLine-L232 [KILLED] accepts 1: r3 v3-lib-value-OverLine-L232
+MUTANT v3-lib-value-OverLine-L234 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-Min184-L264 [EXCLUDED] accepts 0: none
+MUTANT v3-lib-value-Min184-L266 [EXCLUDED] accepts 0: none
+MUTANT v4-lib-health_parts-Bps10k-L35 [KILLED] accepts 1: r3 v4-lib-health_parts-Bps10k-L35
+  probe liq-10001 :: now refused at OverLine:242 < LoanAction:670 (unedited: Bps10k:35 < LoanAction:316)
+MUTANT v4-lib-health_parts-Bps10k-L27 [KILLED] accepts 1: r3 v4-lib-health_parts-Bps10k-L27
+  probe liq-neg :: now refused at Num2Bits:38 < OverLine:235 < LoanAction:670 (unedited: Num2Bits:38 < Bps10k:28 < LoanAction:316)
+  probe bonus-2^15 :: now refused at Num2Bits:38 < LessThan:96 < LessEqThan:112 < Bps10k:34 < LoanAction:318 (unedited: Num2Bits:38 < Bps10k:28 < LoanAction:318)
+MUTANT v4-lib-health_parts-DeadlineEarly-L59 [EXCLUDED] accepts 0: none
+MUTANT v4-lib-health_parts-DeadlineEarly-L61 [KILLED] accepts 1: r3 v4-lib-health_parts-DeadlineEarly-L61
+MUTANT v4-lib-health_parts-RateSumLe-L82 [EXCLUDED] accepts 0: none
+MUTANT v4-lib-health_parts-RateSumLe-L84 [EXCLUDED] accepts 0: none
+MUTANT v4-lib-health_parts-RateSumLe-L89 [EXCLUDED] accepts 0: none
+MUTANT v4-lib-lock_v4-LockV4-L21 [KILLED] accepts 1: r3 v4-lib-lock_v4-LockV4-L21
+MUTANT v4-lib-lock_v4-LockV4-L23 [KILLED] accepts 1: r3 v4-lib-lock_v4-LockV4-L23
+MUTANT v4-lib-lock_v4-CollLockNote-L59 [EXCLUDED] accepts 0: none
+  probe coll-2^64 :: now refused at Num2Bits:38 < ValueAt:99 < LoanAction:652 (unedited: Num2Bits:38 < Range:64 < U64:15 < CollLockNote:60 < LoanAction:449)
+  probe coll-2^184 :: now refused at Num2Bits:38 < ValueAt:99 < LoanAction:652 (unedited: Num2Bits:38 < Range:64 < U64:15 < CollLockNote:60 < LoanAction:449)
+
+SUMMARY mutants 63 of 63, kill inputs 25, off diagonal 0

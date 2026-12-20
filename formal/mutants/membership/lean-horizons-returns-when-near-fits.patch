@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipHorizon.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipHorizon.lean
+@@ -66,7 +66,7 @@
+ 
+ /-- `horizons` returns exactly when the far horizon fits a u64. -/
+ theorem horizons_returns_iff (now : BoundedNat (2^64)) :
+-    horizons.aborts now = .NoAbort ↔ (now.val / Hour + 2) * Hour < 2^64 := by
++    horizons.aborts now = .NoAbort ↔ (now.val / Hour + 1) * Hour < 2^64 := by
+   have hfar := (step_end now.val Hour (by decide)).2.2.2
+   have d0 : BoundedNat.div_aborts now large_uint_u64_3600000 = false := by
+     show Nat.beq large_uint_u64_3600000.val 0 = false

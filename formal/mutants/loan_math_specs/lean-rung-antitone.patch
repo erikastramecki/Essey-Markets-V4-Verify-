@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/FloorSpec.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/FloorSpec.lean
+@@ -287,7 +287,7 @@
+             · exact Nat.le_of_lt (rungs_increasing j' hj' j hj (by omega))
+ 
+ /-- L2.13: the rung is monotone. -/
+-theorem rung_mono (a b : Nat) (h : a ≤ b) : rung a ≤ rung b :=
++theorem rung_mono (a b : Nat) (h : a ≤ b) : rung b ≤ rung a :=
+   rung_max b (rung a) (rung_grid a) (Nat.le_trans (rung_le a) h)
+ 
+ /-- L2.13: the floor is monotone in the price for every step `k`. -/

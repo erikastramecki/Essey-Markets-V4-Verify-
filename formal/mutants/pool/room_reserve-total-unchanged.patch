@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/ledger.move
++++ b/formal/specs/pool_specs/sources/ledger.move
+@@ -34,7 +34,7 @@
+ fun room_reserve_book<T, W: drop>(p: &mut Pool<T>, w: W, room: ID, pairs: u64) {
+     let old = clone!(p);
+     pool::room_reserve(p, w, room, pairs);
+-    ensures(p.reserved_pairs().to_int() == old.reserved_pairs().to_int().add(pairs.to_int()));
++    ensures(p.reserved_pairs().to_int() == old.reserved_pairs().to_int());
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort))]

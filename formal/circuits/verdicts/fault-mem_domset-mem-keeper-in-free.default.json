@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-mem_domset-mem-keeper-in-free",
+ "r1cs": "mem_domset.r1cs",
+ "r1cs_sha256": "9d19eff373808ec74042d1c86020076e2461787f83614d90bb2f16c29186f032",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unsafe",
+ "wall_cap_s": 1800,
+ "wall_s": 5,
+ "peak_mb": 239,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-15T00:21:31Z",
+ "end": "2026-12-15T00:21:36Z",
+ "host": "build-server",
+ "fault": {
+  "id": "mem-keeper-in-free",
+  "file": "v4/membership/membership_v4.circom",
+  "edits": [
+   [
+    "    domainIsKeeper.in <== domain - 3;\n",
+    "    domainIsKeeper.in <-- domain - 3;\n"
+   ]
+  ]
+ },
+ "caught": true
+}

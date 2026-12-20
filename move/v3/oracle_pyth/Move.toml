@@ -1,0 +1,11 @@
+[package]
+name = "essey_v3_oracle_pyth"
+edition = "2024"
+
+[dependencies]
+essey_v3_market = { local = "../market" }
+# The git subdir's Move.toml is the testnet Pyth manifest. This package has no mainnet replacement.
+pyth = { git = "https://github.com/pyth-network/pyth-crosschain.git", subdir = "target_chains/sui/contracts", rev = "6c78a4d882daf4d91457ad5142cb58fc7e376f98" }
+
+[addresses]
+essey_v3_oracle_pyth = "0x0"

@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
+@@ -105,7 +105,7 @@
+ /-- A `rotate` that returns raises the version by exactly one. -/
+ theorem rotate_version (cap : Mutation PassAdminCap) (key : Mutation PassKey) (ax ay : BoundedNat (2^256))
+     (world : World) (h : rotate.aborts cap key ax ay world = .NoAbort) :
+-    (rotate cap key ax ay world).2.1.val.version.val = key.val.version.val + 1 := by
++    (rotate cap key ax ay world).2.1.val.version.val = key.val.version.val := by
+   have hv := (rotate_checks cap key ax ay world h).2.2.2.2
+   rw [rotate_val cap key ax ay world h]
+   show (BoundedNat.add key.val.version 1).val = _

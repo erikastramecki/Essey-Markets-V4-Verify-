@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/windows.move
++++ b/formal/specs/price_specs/sources/windows.move
+@@ -40,7 +40,7 @@
+ #[mode(spec), ext(spec(prove, target = essey_v3_market::market::assert_reading))]
+ fun assert_reading_spec<C, L>(m: &Market<C, L>, r: &Reading) {
+     let (oracle, feed) = m.oracle_of();
+-    asserts(r.oracle() == oracle && r.feed_id() == feed);
++    asserts(r.feed_id() == feed);
+     market::assert_reading(m, r);
+ }
+ 

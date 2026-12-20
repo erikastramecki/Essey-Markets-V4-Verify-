@@ -1,0 +1,9 @@
+[package]
+name = "essey_v4_seal_specs"
+edition = "2024"
+
+[dependencies]
+essey_v4 = { local = "../../../move/v4/loan" }
+
+[addresses]
+essey_v4_seal_specs = "0x0"

@@ -1,0 +1,18 @@
+{
+ "circuit": "fault-min184-min184-sel-free",
+ "r1cs": "min184.r1cs",
+ "r1cs_sha256": "4dd9d8a7352d6ac7d4c8c841432808670c74e63817195054cf71cec7e40055d9",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 14,
+ "peak_mb": 400,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T22:06:00Z",
+ "end": "2026-12-14T22:06:14Z",
+ "host": "build-server"
+}

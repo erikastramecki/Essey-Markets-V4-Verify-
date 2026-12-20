@@ -1,0 +1,11 @@
+--- a/formal/specs/seal_specs/sources/request.move
++++ b/formal/specs/seal_specs/sources/request.move
+@@ -34,7 +34,7 @@
+     seal_policy::seal_approve_request(
+         id, book, leaf, m, pool_l, cfg_l, key, tag, nonce, pass_proof, root, funds_proof, clock, ctx,
+     );
+-    ensures(id == seal_policy::request_key_id(leaf, object::id(m)));
++    ensures(id == seal_policy::request_key_id(leaf, object::id(pool_l)));
+     ensures(book.has_leaf(leaf));
+     ensures(nonce != 0);
+     ensures(object::id(pool_l) == m.pool_l());

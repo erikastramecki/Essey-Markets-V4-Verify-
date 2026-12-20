@@ -1,0 +1,18 @@
+{
+ "circuit": "deposit",
+ "r1cs": "deposit.r1cs",
+ "r1cs_sha256": "9446df503bacd497ebac6c61fb1db067da10619ac5836ead338dbd491fbae53f",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 21600,
+ "wall_s": 21601,
+ "peak_mb": 4969,
+ "memory_limit": "10g",
+ "exit": "timeout",
+ "start": "2026-12-14T20:05:11Z",
+ "end": "2026-12-15T02:05:12Z",
+ "host": "build-server"
+}

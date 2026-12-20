@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-fr_floor-fr-floor-in-free",
+ "r1cs": "fr_floor.r1cs",
+ "r1cs_sha256": "02f9600075eba5bfb8d05632448a6d6e8de63998e23e17266876d21bbbc81d8c",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "z3",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 1800,
+ "wall_s": 12,
+ "peak_mb": 288,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-15T00:58:32Z",
+ "end": "2026-12-15T00:58:44Z",
+ "host": "build-server",
+ "fault": {
+  "id": "fr-floor-in-free",
+  "file": "v3/funds_read/funds_read.circom",
+  "edits": [
+   [
+    "    atFloor.in[1] <== amount;\n",
+    "    atFloor.in[1] <-- amount;\n"
+   ]
+  ]
+ },
+ "caught": false
+}

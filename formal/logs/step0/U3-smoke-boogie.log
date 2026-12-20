@@ -1,0 +1,63 @@
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+🔄 floor_smoke::heartbeat_floor_spec_Check
+error: code should not abort
+   ┌─ ./../../../move/v4/loan/sources/floor.move:37:21
+   │
+37 │     while (i > 0 && rungs[i - 1] > digits) i = i - 1;
+   │                     ^^^^^^^^^^^^
+   │
+   =     at ./sources/floor_smoke.move:10: heartbeat_floor_spec
+   =         low = 999u64
+   =         k = 8u64
+   =     at ./sources/floor_smoke.move:11: heartbeat_floor_spec
+   =         low = 999u64
+   =         k = 8u64
+   =     at ./../../../move/v4/loan/sources/floor.move:31: heartbeat_floor
+   =         steps#1#0 =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!59")])]), Literal("3")])>
+   =     at ./../../../move/v4/loan/sources/floor.move:32: heartbeat_floor
+   =         scale#1#0 = 1u64
+   =     at ./../../../move/v4/loan/sources/floor.move:34: heartbeat_floor
+   =         rungs#1#0 =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!18")])]), Literal("40")])>
+   =         digits#1#0 = 999u64
+   =     at ./../../../move/v4/loan/sources/floor.move:36: heartbeat_floor
+   =         i#1#0 = 40u64
+   =     at ./../../../move/v4/loan/sources/floor.move:37: heartbeat_floor
+
+error: code should not abort
+   ┌─ ./../../../move/v4/loan/sources/floor.move:38:48
+   │
+38 │     let rung = if (i == 0) digits else rungs[i - 1];
+   │                                                ^
+   │
+   =     at ./sources/floor_smoke.move:10: heartbeat_floor_spec
+   =         low = 18368579903905697755u64
+   =         k = 8u64
+   =     at ./sources/floor_smoke.move:11: heartbeat_floor_spec
+   =         low = 18368579903905697755u64
+   =         k = 8u64
+   =     at ./../../../move/v4/loan/sources/floor.move:31: heartbeat_floor
+   =         steps#1#0 =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!103")])]), Literal("3")])>
+   =     at ./../../../move/v4/loan/sources/floor.move:32: heartbeat_floor
+   =         scale#1#0 = 1u64
+   =     at ./../../../move/v4/loan/sources/floor.move:34: heartbeat_floor
+   =         rungs#1#0 =
+   =           <? List([Literal("Vec_20341"), List([Literal("_"), List([Literal("as-array")]), List([Literal("k!62")])]), Literal("40")])>
+   =         digits#1#0 = 235u64
+   =     at ./../../../move/v4/loan/sources/floor.move:36: heartbeat_floor
+   =         i#1#0 = 40u64
+   =     at ./../../../move/v4/loan/sources/floor.move:37: heartbeat_floor
+
+❌ floor_smoke::heartbeat_floor_spec_Check (1.0s)
+🔄 floor_smoke::heartbeat_floor_spec_Assume
+[1A[2K✅ floor_smoke::heartbeat_floor_spec_Assume
+🔄 floor_smoke::heartbeat_floor_spec_SpecNoAbortCheck
+[1A[2K✅ floor_smoke::heartbeat_floor_spec_SpecNoAbortCheck
+exiting with verification errors
+Command exited with non-zero status 1
+wall=5.07 s maxrss=458572 KB

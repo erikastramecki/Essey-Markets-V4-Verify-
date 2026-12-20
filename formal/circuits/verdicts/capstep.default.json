@@ -1,0 +1,18 @@
+{
+ "circuit": "capstep",
+ "r1cs": "capstep.r1cs",
+ "r1cs_sha256": "f5d49d784960d53feb9673ec085e3a40e11b70c790cc8824832a52eb71a45f1f",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 28,
+ "peak_mb": 521,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:06:35Z",
+ "end": "2026-12-14T20:07:03Z",
+ "host": "build-server"
+}

@@ -1,0 +1,12 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipMint.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipMint.lean
+@@ -151,8 +151,7 @@
+ /-- The verifier returned true for the near or the far horizon of the clock (membership.move:295-298). -/
+ def Verified (key : PassKey) (tag context nonce : BoundedNat (2^256)) (proof : List (BoundedNat (2^8)))
+     (clock : _root_.Clock.Clock) : Prop :=
+-  verify pvk (lanes key tag context nonce (horizons (_root_.Clock.timestamp_ms clock)).1) proof = true ∨
+-    verify pvk (lanes key tag context nonce (horizons (_root_.Clock.timestamp_ms clock)).2) proof = true
++  verify pvk (lanes key tag context nonce (horizons (_root_.Clock.timestamp_ms clock)).1) proof = true
+ 
+ /-- M9: both verifications ran to the end, whichever one passed. -/
+ def BothRan (key : PassKey) (tag context nonce : BoundedNat (2^256)) (proof : List (BoundedNat (2^8)))

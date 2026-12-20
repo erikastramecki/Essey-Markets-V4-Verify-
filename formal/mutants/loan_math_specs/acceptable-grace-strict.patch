@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/sources/fee_cfg.move
++++ b/formal/specs/loan_math_specs/sources/fee_cfg.move
+@@ -16,7 +16,7 @@
+     let (prev, until_ms) = cfg.prev_for_testing();
+     let ok = fee_config::acceptable(cfg, claimed, clock);
+     ensures(
+-        ok == (claimed != 0 && (claimed == cfg.commit() || (claimed == prev && clock.timestamp_ms() <= until_ms))),
++        ok == (claimed != 0 && (claimed == cfg.commit() || (claimed == prev && clock.timestamp_ms() < until_ms))),
+     );
+     ok
+ }

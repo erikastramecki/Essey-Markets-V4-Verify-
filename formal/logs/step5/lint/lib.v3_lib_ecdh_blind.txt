@@ -1,0 +1,31 @@
+circomspect: analyzing template 'EcdhBlind'
+warning: Using the signal assignment operator `<--` does not constrain the assigned signal.
+   ┌─ /root/proto/circuits/v3/lib/ecdh_blind.circom:52:5
+   │
+52 │     signal pPrimeX <-- mulByInv8Coord(pubX, pubY, 0);
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The assigned signal `pPrimeX` is not constrained here.
+   ·
+55 │     onPrime.x <== pPrimeX;
+   │     --------------------- The signal `pPrimeX` is constrained here.
+   ·
+58 │     d1.x <== pPrimeX;
+   │     ---------------- The signal `pPrimeX` is constrained here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#signal-assignment.
+
+warning: Using the signal assignment operator `<--` does not constrain the assigned signal.
+   ┌─ /root/proto/circuits/v3/lib/ecdh_blind.circom:53:5
+   │
+53 │     signal pPrimeY <-- mulByInv8Coord(pubX, pubY, 1);
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The assigned signal `pPrimeY` is not constrained here.
+   ·
+56 │     onPrime.y <== pPrimeY;
+   │     --------------------- The signal `pPrimeY` is constrained here.
+   ·
+59 │     d1.y <== pPrimeY;
+   │     ---------------- The signal `pPrimeY` is constrained here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#signal-assignment.
+
+circomspect: analyzing template 'NotIdentity'
+circomspect: 2 issues found.

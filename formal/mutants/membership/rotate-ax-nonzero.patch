@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/sources/key.move
++++ b/formal/specs/membership_specs/sources/key.move
+@@ -16,7 +16,7 @@
+     membership::rotate(cap, key, ax, ay);
+     ensures(ax < R);
+     ensures(ay < R);
+-    ensures(!(ax == 0 && ay == 1));
++    ensures(ax != 0);
+ }
+ 
+ /// A rotation followed by an epoch bump returns only for a canonical point. No argument of `bump_epoch` shows the

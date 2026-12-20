@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/essey_v4_pool_specs/Room_Proofs/deny_room_correct.lean
++++ b/formal/specs/pool_specs/lean/essey_v4_pool_specs/Room_Proofs/deny_room_correct.lean
+@@ -13,7 +13,7 @@
+ theorem deny_room_effect (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [HasCode _root_.TyCode t_tv0]
+     (t_tv1 : Type) [DecidableEq t_tv1] [Inhabited t_tv1] [HasCode _root_.TyCode t_tv1]
+     (cap : PoolAdminCap) (p : Mutation (Pool t_tv0)) :
+-    allowed t_tv0 t_tv1 (deny_room t_tv0 t_tv1 cap p).val = false ∧
++    allowed t_tv0 t_tv1 (deny_room t_tv0 t_tv1 cap p).val = true ∧
+     (deny_room t_tv0 t_tv1 cap p).val =
+       { p.val with allowed_rooms := (deny_room t_tv0 t_tv1 cap p).val.allowed_rooms } ∧
+     (resInv t_tv0 p.val → resInv t_tv0 (deny_room t_tv0 t_tv1 cap p).val) := by

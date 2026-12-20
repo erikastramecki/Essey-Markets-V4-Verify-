@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-joinsplit2-js2-sumins-free",
+ "r1cs": "joinsplit2.r1cs",
+ "r1cs_sha256": "80935e3f031d7f270893fbb0649323bc2abd469d69fcb7bd6288051cd59615dc",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 56,
+ "peak_mb": 600,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T21:56:18Z",
+ "end": "2026-12-14T21:57:14Z",
+ "host": "build-server",
+ "fault": {
+  "id": "js2-sumins-free",
+  "file": "v3/lib/joinsplit.circom",
+  "edits": [
+   [
+    "    sumIns <== inAmount[0] + inAmount[1];\n",
+    "    sumIns <-- inAmount[0] + inAmount[1];\n"
+   ]
+  ]
+ },
+ "caught": false
+}

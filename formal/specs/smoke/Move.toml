@@ -1,0 +1,9 @@
+[package]
+name = "essey_v4_formal_smoke"
+edition = "2024"
+
+[dependencies]
+essey_v4 = { local = "../../../move/v4/loan" }
+
+[addresses]
+essey_v4_formal_smoke = "0x0"

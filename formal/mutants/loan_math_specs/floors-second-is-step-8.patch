@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/sources/floor_math.move
++++ b/formal/specs/loan_math_specs/sources/floor_math.move
+@@ -19,7 +19,7 @@
+     let out = floor::floors(r);
+     ensures(out.length() == 3);
+     ensures(out[0] == floor::heartbeat_floor(low, 1));
+-    ensures(out[1] == floor::heartbeat_floor(low, 4));
++    ensures(out[1] == floor::heartbeat_floor(low, 8));
+     ensures(out[2] == floor::heartbeat_floor(low, 8));
+     out
+ }

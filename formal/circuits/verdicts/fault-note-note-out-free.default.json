@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-note-note-out-free",
+ "r1cs": "note.r1cs",
+ "r1cs_sha256": "e517535287fb00f2dec61e5fa76142128d5d745538bda7c3a148a6dfb1a87bdc",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 10,
+ "peak_mb": 410,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T21:45:47Z",
+ "end": "2026-12-14T21:45:57Z",
+ "host": "build-server",
+ "fault": {
+  "id": "note-out-free",
+  "file": "v3/lib/note.circom",
+  "edits": [
+   [
+    "    out <== h.out;\n}\n\ntemplate NotePk",
+    "    out <-- h.out;\n}\n\ntemplate NotePk"
+   ]
+  ]
+ },
+ "caught": false
+}

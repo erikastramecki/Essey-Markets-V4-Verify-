@@ -1,0 +1,25 @@
+1c1
+< template EcdhBlind() {
+---
+> template EcdhBlindCut() {
+41,44c41,44
+<     component pbk = BabyPbk();
+<     pbk.in <== e;
+<     Ex <== pbk.Ax;
+<     Ey <== pbk.Ay;
+---
+>     signal input cutAx;
+>     signal input cutAy;
+>     Ex <== cutAx;
+>     Ey <== cutAy;
+52,58c52,53
+<     component mul = EscalarMulSafe(253);
+<     for (var i = 0; i < 253; i++) {
+<         mul.e[i] <== bits.out[i];
+<     }
+<     mul.p[0] <== pubX;
+<     mul.p[1] <== pubY;
+<     Sx <== mul.out[0];
+---
+>     signal input cutSx;
+>     Sx <== cutSx;

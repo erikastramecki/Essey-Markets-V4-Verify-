@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-capstep-capstep-ok-free",
+ "r1cs": "capstep.r1cs",
+ "r1cs_sha256": "ac46ac9fe0291ad60b579bf6ac990b865f3324e80a8b24406d089fc127835f3b",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "z3",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 35,
+ "peak_mb": 369,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T22:13:27Z",
+ "end": "2026-12-14T22:14:02Z",
+ "host": "build-server",
+ "fault": {
+  "id": "capstep-ok-free",
+  "file": "v4/lib/cap.circom",
+  "edits": [
+   [
+    "    ok <== capsOk * timeOk;\n",
+    "    signal okFree <-- 1;\n    okFree * (1 - okFree) === 0;\n    ok <== okFree;\n"
+   ]
+  ]
+ },
+ "caught": false
+}

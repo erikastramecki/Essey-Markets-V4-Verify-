@@ -1,0 +1,18 @@
+{
+ "circuit": "le65",
+ "r1cs": "le65.r1cs",
+ "r1cs_sha256": "21090e8119d578e7df069fff2572c9daa28e8d926bd6837990db445d295c8f41",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 3,
+ "peak_mb": 246,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:54Z",
+ "end": "2026-12-14T20:05:57Z",
+ "host": "build-server"
+}

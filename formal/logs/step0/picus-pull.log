@@ -1,0 +1,56 @@
+v1.0.3: Pulling from veridise/picus
+f6d2872c19aa: Pulling fs layer
+82871f91d3da: Pulling fs layer
+388a2f52ec87: Pulling fs layer
+fbac7701597f: Pulling fs layer
+698b8566bb0a: Pulling fs layer
+0d31f38e8760: Pulling fs layer
+c74b6db2c42c: Pulling fs layer
+654aaebb646a: Pulling fs layer
+9e451b88ac5a: Pulling fs layer
+66ba48993f3b: Pulling fs layer
+2a60761d6550: Pulling fs layer
+584168609b5b: Pulling fs layer
+a48641193673: Pulling fs layer
+eacd53a42d2d: Pulling fs layer
+859bb6a962bb: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+d84a28b9f50d: Pulling fs layer
+f6d2872c19aa: Download complete
+4f4fb700ef54: Download complete
+698b8566bb0a: Download complete
+eacd53a42d2d: Download complete
+82871f91d3da: Download complete
+2a60761d6550: Download complete
+584168609b5b: Download complete
+a48641193673: Download complete
+d84a28b9f50d: Download complete
+e2b253382051: Download complete
+fbac7701597f: Download complete
+c74b6db2c42c: Download complete
+0d31f38e8760: Download complete
+859bb6a962bb: Download complete
+66ba48993f3b: Download complete
+a48641193673: Pull complete
+388a2f52ec87: Download complete
+654aaebb646a: Download complete
+9e451b88ac5a: Download complete
+388a2f52ec87: Pull complete
+859bb6a962bb: Pull complete
+82871f91d3da: Pull complete
+fbac7701597f: Pull complete
+c74b6db2c42c: Pull complete
+9e451b88ac5a: Pull complete
+4f4fb700ef54: Pull complete
+698b8566bb0a: Pull complete
+2a60761d6550: Pull complete
+654aaebb646a: Pull complete
+584168609b5b: Pull complete
+eacd53a42d2d: Pull complete
+0d31f38e8760: Pull complete
+d84a28b9f50d: Pull complete
+f6d2872c19aa: Pull complete
+66ba48993f3b: Pull complete
+Digest: sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1
+Status: Downloaded newer image for veridise/picus:v1.0.3
+docker.io/veridise/picus:v1.0.3

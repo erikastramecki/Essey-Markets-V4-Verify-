@@ -1,0 +1,13 @@
+[package]
+name = "essey_v4"
+edition = "2024"
+
+[dependencies]
+essey_v3_config = { local = "../../v3/config" }
+essey_v3_market = { local = "../../v3/market" }
+essey_v3_oracle_local = { local = "../../v3/oracle_local" }
+essey_v3_oracle_pyth = { local = "../../v3/oracle_pyth" }
+essey_v4_membership = { local = "../membership" }
+essey_v4_pool = { local = "../pool" }
+pyth = { git = "https://github.com/pyth-network/pyth-crosschain.git", subdir = "target_chains/sui/contracts", rev = "6c78a4d882daf4d91457ad5142cb58fc7e376f98" }
+seal = { git = "https://github.com/MystenLabs/seal.git", subdir = "move/seal", rev = "54eff6a7621b9b45905876a4ffd3e675e03a9bfc" }

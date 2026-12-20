@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/LoanArith.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/LoanArith.lean
+@@ -358,7 +358,7 @@
+ 
+ /-- Soundness: a satisfied `ValueAt` outputs the reference value, with the remainder of that one division. -/
+ theorem valueAt_sound {amount price c_dec l_dec expo q r v : Nat} (h : ValueAt amount price c_dec l_dec expo q r v) :
+-    v = valueAt amount price c_dec l_dec expo ∧ r = amount * price * 10 ^ l_dec % 10 ^ (c_dec + expo) := by
++    v = valueAt amount price l_dec c_dec expo ∧ r = amount * price * 10 ^ l_dec % 10 ^ (c_dec + expo) := by
+   have c : (2 : Nat) ^ 188 < fieldP := by decide
+   have hn := value_num_lt h.amtB h.pxB h.leL
+   have he := feq_exact h.eq (Nat.lt_trans hn c) (value_rhs_lt h.qB h.qDownB h.denUpB h.rB h.denB)

@@ -1,0 +1,10 @@
+--- a/formal/specs/fault_specs/sources/fault.move
++++ b/formal/specs/fault_specs/sources/fault.move
+@@ -47,6 +47,6 @@
+     let was_spent = book.is_spent(nullifier);
+     let was_known = book.is_known_root(root);
+     outer::fault_inner(book, leaf, h1, plain);
+-    ensures(book.is_spent(nullifier) == was_spent);
++    ensures(book.is_spent(nullifier) != was_spent);
+     ensures(book.is_known_root(root) == was_known);
+ }

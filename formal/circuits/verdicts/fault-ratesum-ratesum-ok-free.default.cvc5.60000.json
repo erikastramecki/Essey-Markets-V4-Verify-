@@ -1,0 +1,18 @@
+{
+ "circuit": "fault-ratesum-ratesum-ok-free",
+ "r1cs": "ratesum.r1cs",
+ "r1cs_sha256": "f631104f0501b670a9823c809a016ddb55322f618d38357c3193e2a9995920a2",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 60000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 120,
+ "wall_s": 121,
+ "peak_mb": 432,
+ "memory_limit": "4g",
+ "exit": "timeout",
+ "start": "2026-12-14T22:25:25Z",
+ "end": "2026-12-14T22:27:26Z",
+ "host": "build-server"
+}

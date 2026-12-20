@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/room.move
++++ b/formal/specs/pool_specs/sources/room.move
+@@ -233,7 +233,7 @@
+     pool::deny_room<T, W>(cap, p);
+     ensures(p.balance() == old.balance());
+     ensures(p.faucet_balance() == old.faucet_balance());
+-    ensures(p.mode() == old.mode());
++    ensures(p.mode() != old.mode());
+     ensures(p.reserved_pairs() == old.reserved_pairs());
+     ensures(!pool::room_allowed<T, W>(p));
+ }

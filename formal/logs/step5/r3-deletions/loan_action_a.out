@@ -1,0 +1,76 @@
+BASELINE loan_action GREEN (46 checks, 164894 constraints)
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L225 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L276 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L323 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L341 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L418 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L419 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L420 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L421 Δ-1 :: no check red
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L422 Δ-1 :: N11 [bad witness accepted]
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L423 Δ-1 :: no check red
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L440 Δ-1 :: N25 [bad witness accepted]
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L450 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L451 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L459 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L466 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L484 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L500 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L535 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L546 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L636 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L675 Δ-1 :: no check red
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L676 Δ-1 :: N13 [bad witness accepted]
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L677 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L681 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L690 Δ-1 :: no check red
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L691 Δ-1 :: N14 [bad witness accepted]
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L700 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L781 Δ-1 :: no check red
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L837 Δ-1 :: D5 [bad witness accepted]
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L881 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L890 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L897 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L913 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L935 Δ-1 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L942 Δ0 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L282 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L284 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L286 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L288 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L290 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L292 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L294 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L296 Δ-33 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L298 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L300 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L302 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L304 Δ-195 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L309 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L495 Δ-65 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L685 Δ-56 :: no check red
+SURVIVED loan_action/v4-loan_action-loan_action-LoanAction-L948 Δ-65 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L37 Δ-1 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L38 Δ0 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L39 Δ0 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L55 Δ0 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L60 Δ-1 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L72 Δ0 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L107 Δ0 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L41 Δ-65 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L43 Δ-65 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L45 Δ-65 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L47 Δ-15 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L50 Δ-15 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L65 Δ-79 :: no check red
+SURVIVED loan_action/v3-lib-fee_flat-FeeFlat-L67 Δ-79 :: no check red
+SURVIVED loan_action/v3-lib-interest-Interest-L42 Δ0 :: no check red
+SURVIVED loan_action/v3-lib-interest-Interest-L52 Δ0 :: no check red
+SURVIVED loan_action/v3-lib-interest-Interest-L31 Δ-65 :: no check red
+SURVIVED loan_action/v3-lib-interest-Interest-L34 Δ-15 :: no check red
+SURVIVED loan_action/v3-lib-interest-Interest-L37 Δ-15 :: no check red
+SURVIVED loan_action/v3-lib-interest-Interest-L44 Δ-65 :: no check red
+SURVIVED loan_action/v3-lib-interest-Interest-L47 Δ-65 :: no check red
+SURVIVED loan_action/v3-lib-interest-Interest-L55 Δ-65 :: no check red
+SUMMARY {"main":"loan_action","run":73,"SURVIVED":68,"KILLED":5}
+EXIT:3

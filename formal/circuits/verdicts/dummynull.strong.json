@@ -1,0 +1,18 @@
+{
+ "circuit": "dummynull",
+ "r1cs": "dummynull.r1cs",
+ "r1cs_sha256": "efda71ef8a6a8a334a0c363c9a1296eef308b54158e5010ca2e080e8d7e30fc0",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 2,
+ "peak_mb": 246,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:30Z",
+ "end": "2026-12-14T20:05:32Z",
+ "host": "build-server"
+}

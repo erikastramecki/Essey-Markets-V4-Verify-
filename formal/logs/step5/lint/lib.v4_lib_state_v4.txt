@@ -1,0 +1,5 @@
+circomspect: analyzing template 'StateCfg'
+circomspect: analyzing template 'StateLeaf'
+circomspect: analyzing template 'StateRound'
+circomspect: analyzing template 'StateCover'
+circomspect: No issues found.

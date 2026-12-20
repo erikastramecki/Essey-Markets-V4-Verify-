@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/fault.move
++++ b/formal/specs/fault_specs/sources/fault.move
+@@ -21,7 +21,7 @@
+     let honest = outer::matches(&plain, h1);
+     outer::fault_inner(book, leaf, h1, plain);
+     ensures(!honest);
+-    ensures(!was_faulted);
++    ensures(was_faulted);
+     ensures(book.is_faulted(leaf));
+     ensures(!was_retired);
+     ensures(!book.retired());

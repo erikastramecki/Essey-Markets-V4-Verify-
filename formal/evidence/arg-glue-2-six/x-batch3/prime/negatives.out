@@ -1,0 +1,5 @@
+negative (a4+1 in step 1):
+INVALID: step 0: [q][s]P != O
+PARI primecertisvalid on bad: 0
+negative (a4+1 in step 1, MPU format):
+MPU verify_prime: INVALID

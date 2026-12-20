@@ -1,0 +1,4 @@
+BASELINE deposit GREEN (10 checks, 16391 constraints)
+KILLED deposit/v3-lib-fee_lane-FeeLane-L53 Δ-15 :: r3 v3-lib-fee_lane-FeeLane-L53 [bad witness accepted]
+SUMMARY {"main":"deposit","run":1,"KILLED":1}
+EXIT:0

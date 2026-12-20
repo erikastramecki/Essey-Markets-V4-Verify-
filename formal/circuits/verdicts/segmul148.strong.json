@@ -1,0 +1,18 @@
+{
+ "circuit": "segmul148",
+ "r1cs": "segmul148.r1cs",
+ "r1cs_sha256": "86700388a2ec45aee4cb9c05992ee2d708be9bedb16f4a22c347ff903b6af001",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "timeout",
+ "wall_cap_s": 3600,
+ "wall_s": 3601,
+ "peak_mb": 2074,
+ "memory_limit": "4g",
+ "exit": "timeout",
+ "start": "2026-12-14T21:46:26Z",
+ "end": "2026-12-14T22:46:27Z",
+ "host": "build-server"
+}

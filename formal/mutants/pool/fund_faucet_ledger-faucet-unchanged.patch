@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/ledger.move
++++ b/formal/specs/pool_specs/sources/ledger.move
+@@ -16,7 +16,7 @@
+     let old = clone!(p);
+     let value = c.value();
+     pool::fund_faucet(cap, p, c);
+-    ensures(p.faucet_value_for_spec().to_int() == old.faucet_value_for_spec().to_int().add(value.to_int()));
++    ensures(p.faucet_value_for_spec().to_int() == old.faucet_value_for_spec().to_int());
+     ensures(p.balance_value_for_spec() == old.balance_value_for_spec());
+ }
+ 

@@ -1,0 +1,23 @@
+--- a/formal/specs/pool_specs/lean/essey_v4_pool_specs/Nullifiers_Proofs/mark_spent_correct.lean
++++ b/formal/specs/pool_specs/lean/essey_v4_pool_specs/Nullifiers_Proofs/mark_spent_correct.lean
+@@ -1,9 +1,12 @@
+ -- sui-lean:proof-source v1
+ import essey_v4_pool_specs.Nullifiers
++import Sui.Groth16Natives
+ 
+ -- sui-lean:obligation-fingerprint v1 name=mark_spent_correct sha256=38b58e9152263287e5c07319edc1d77959f2fed31f7b1db4c5321ebe40e9d896
+ namespace essey_v4_pool_specs.Nullifiers_Proofs
+ 
++theorem groth16_never_verifies : Groth16.verify_groth16_proof_internal 1 [1] [1] [1] [1] [1] [1] = false := by native_decide
++
+ open essey_v4_pool.Pool in
+ theorem neq_of_check_spend_noabort (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [HasCode _root_.TyCode t_tv0]
+     (p : Pool t_tv0) (root n0 n1 : BoundedNat (2^256)) (world : World)
+@@ -24,6 +27,7 @@
+   by
+   unfold essey_v4_pool_specs.Nullifiers.mark_spent_correct
+   intro hna
++  have _hg := groth16_never_verifies
+   have hno : essey_v4_pool.Pool.mark_spent.aborts t_tv0 p root n0 n1 world = .NoAbort := by
+     revert hna
+     cases essey_v4_pool.Pool.mark_spent.aborts t_tv0 p root n0 n1 world <;> simp

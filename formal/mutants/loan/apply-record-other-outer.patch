@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/book.move
++++ b/formal/specs/loan_specs/sources/book.move
+@@ -31,7 +31,7 @@
+     ensures(book.is_spent(nullifier));
+     ensures(book.has_leaf(leaf));
+     let (rec_delivery, rec_h1, rec_outer, rec_ext) = book.record(leaf);
+-    ensures(rec_delivery == delivery && rec_h1 == h1 && rec_outer == outer && rec_ext == ext);
++    ensures(rec_delivery == delivery && rec_h1 == h1 && rec_outer != outer && rec_ext == ext);
+     ensures(!book.is_faulted(leaf));
+     index
+ }

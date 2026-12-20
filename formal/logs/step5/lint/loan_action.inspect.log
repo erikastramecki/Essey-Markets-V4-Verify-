@@ -1,0 +1,286 @@
+[32mtemplate instances[0m: 943
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Range(64)": Array of subcomponent input/output signals b.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: b.out[0], b.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(14)": Array of subcomponent input/output signals n2b.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Bps10k()": Array of subcomponent input/output signals capB.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: capB.out[0], capB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Bps10k()": Array of subcomponent input/output signals b.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: b.out[0], b.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(64)": Array of subcomponent input/output signals n2b.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DivRem(64)": Array of subcomponent input/output signals q64.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: q64.out[0], q64.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DivRem(64)": Array of subcomponent input/output signals r64.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: r64.out[0], r64.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DivRem(64)": Array of subcomponent input/output signals d64.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: d64.out[0], d64.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(96)": Array of subcomponent input/output signals n2b.out contains a total of 96 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DivRem(96)": Array of subcomponent input/output signals r96.out contains a total of 96 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: r96.out[0], r96.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DivRem(96)": Array of subcomponent input/output signals d96.out contains a total of 96 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: d96.out[0], d96.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DivRem(96)": Array of subcomponent input/output signals q96.out contains a total of 96 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: q96.out[0], q96.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals qIntrB.out contains a total of 96 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: qIntrB.out[0], qIntrB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals rIntrB.out contains a total of 96 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: rIntrB.out[0], rIntrB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals rateMaxB.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: rateMaxB.out[0], rateMaxB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals termSBits.out contains a total of 23 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: termSBits.out[0], termSBits.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals tb.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: tb.out[0], tb.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals pb.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: pb.out[0], pb.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals rb.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: rb.out[0], rb.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals termMaxB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: termMaxB.out[0], termMaxB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals ob.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: ob.out[0], ob.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals den2B.out contains a total of 96 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: den2B.out[0], den2B.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals rTermB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: rTermB.out[0], rTermB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals qTermB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: qTermB.out[0], qTermB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Interest()": Array of subcomponent input/output signals den1B.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: den1B.out[0], den1B.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(78)": Array of subcomponent input/output signals n2b.out contains a total of 78 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "EscalarMulFix(253,[5299619240641551281634865583518297030282874472190772894086521144482721001553,16950150798460657717958625567821834550301663161624707787222815936182638968203])": Array of subcomponent input/output signals segments[1].dbl contains a total of 2 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: segments[1].dbl[0], segments[1].dbl[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "EscalarMulSafe(253)": Array of subcomponent input/output signals segments[1].dbl contains a total of 2 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: segments[1].dbl[0], segments[1].dbl[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "EcdhBlind()": Subcomponent input/output signal mul.out[1] does not appear in any constraint of the father component[0m
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "FeeFlat()": Array of subcomponent input/output signals rateCapR.out contains a total of 78 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: rateCapR.out[0], rateCapR.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "FeeFlat()": Array of subcomponent input/output signals feeScaledR.out contains a total of 78 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: feeScaledR.out[0], feeScaledR.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "FeeFlat()": Array of subcomponent input/output signals minR.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: minR.out[0], minR.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "FeeFlat()": Array of subcomponent input/output signals bpsR.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: bpsR.out[0], bpsR.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "FeeFlat()": Array of subcomponent input/output signals baseR.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: baseR.out[0], baseR.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "FeeFlat()": Array of subcomponent input/output signals bpsMaxB.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: bpsMaxB.out[0], bpsMaxB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "FeeFlat()": Array of subcomponent input/output signals maxR.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: maxR.out[0], maxR.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(5)": Array of subcomponent input/output signals n2b.out contains a total of 5 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(6)": Array of subcomponent input/output signals n2b.out contains a total of 6 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(120)": Array of subcomponent input/output signals n2b.out contains a total of 120 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals qDownB.out contains a total of 128 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: qDownB.out[0], qDownB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals rB.out contains a total of 120 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: rB.out[0], rB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals sumMaxB.out contains a total of 6 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: sumMaxB.out[0], sumMaxB.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals decE.out contains a total of 5 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: decE.out[0], decE.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals qB.out contains a total of 188 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: qB.out[0], qB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals pxB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: pxB.out[0], pxB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals decL.out contains a total of 5 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: decL.out[0], decL.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals decC.out contains a total of 5 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: decC.out[0], decC.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals decMaxB.out contains a total of 5 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: decMaxB.out[0], decMaxB.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals denB.out contains a total of 120 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: denB.out[0], denB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals amtB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: amtB.out[0], amtB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals cPlusB.out contains a total of 6 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: cPlusB.out[0], cPlusB.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals denUpB.out contains a total of 60 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: denUpB.out[0], denUpB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "ValueAt()": Array of subcomponent input/output signals l6.out contains a total of 6 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: l6.out[0], l6.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(202)": Array of subcomponent input/output signals n2b.out contains a total of 202 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "OverLine()": Array of subcomponent input/output signals rightB.out contains a total of 202 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: rightB.out[0], rightB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "OverLine()": Array of subcomponent input/output signals bpsMaxB.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: bpsMaxB.out[0], bpsMaxB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "OverLine()": Array of subcomponent input/output signals owedB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: owedB.out[0], owedB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "OverLine()": Array of subcomponent input/output signals vB.out contains a total of 188 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: vB.out[0], vB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "OverLine()": Array of subcomponent input/output signals bpsB.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: bpsB.out[0], bpsB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "OverLine()": Array of subcomponent input/output signals leftB.out contains a total of 202 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: leftB.out[0], leftB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(65)": Array of subcomponent input/output signals n2b.out contains a total of 65 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DeadlineEarly()": Array of subcomponent input/output signals tB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: tB.out[0], tB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DeadlineEarly()": Array of subcomponent input/output signals dB.out contains a total of 65 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: dB.out[0], dB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DeadlineEarly()": Array of subcomponent input/output signals mB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: mB.out[0], mB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DeadlineEarly()": Array of subcomponent input/output signals t65.out contains a total of 65 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: t65.out[0], t65.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(15)": Array of subcomponent input/output signals n2b.out contains a total of 15 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "RateSumLe()": Array of subcomponent input/output signals capB.out contains a total of 15 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: capB.out[0], capB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "RateSumLe()": Array of subcomponent input/output signals aB.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: aB.out[0], aB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "RateSumLe()": Array of subcomponent input/output signals sumB.out contains a total of 15 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: sumB.out[0], sumB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "RateSumLe()": Array of subcomponent input/output signals bB.out contains a total of 14 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: bB.out[0], bB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(80)": Array of subcomponent input/output signals n2b.out contains a total of 80 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DivRem(80)": Array of subcomponent input/output signals q80.out contains a total of 80 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: q80.out[0], q80.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DivRem(80)": Array of subcomponent input/output signals r80.out contains a total of 80 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: r80.out[0], r80.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "DivRem(80)": Array of subcomponent input/output signals d80.out contains a total of 80 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: d80.out[0], d80.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(124)": Array of subcomponent input/output signals n2b.out contains a total of 124 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals decE.out contains a total of 5 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: decE.out[0], decE.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals decL.out contains a total of 5 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: decL.out[0], decL.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals pxB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: pxB.out[0], pxB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals l6.out contains a total of 6 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: l6.out[0], l6.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals qB.out contains a total of 184 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: qB.out[0], qB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals rB.out contains a total of 124 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: rB.out[0], rB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals valB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: valB.out[0], valB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals denB.out contains a total of 124 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: denB.out[0], denB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals qDownB.out contains a total of 64 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: qDownB.out[0], qDownB.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals decC.out contains a total of 5 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: decC.out[0], decC.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals decMaxB.out contains a total of 5 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: decMaxB.out[0], decMaxB.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals sumMaxB.out contains a total of 6 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: sumMaxB.out[0], sumMaxB.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals downB.out contains a total of 6 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: downB.out[0], downB.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals cPlusB.out contains a total of 6 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: cPlusB.out[0], cPlusB.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "CollFor()": Array of subcomponent input/output signals upB.out contains a total of 6 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: upB.out[0], upB.out[1].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LessThan(184)": Array of subcomponent input/output signals n2b.out contains a total of 184 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: n2b.out[0], n2b.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Min184()": Array of subcomponent input/output signals bB.out contains a total of 184 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: bB.out[0], bB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "Min184()": Array of subcomponent input/output signals aB.out contains a total of 184 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: aB.out[0], aB.out[100].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LoanAction(20)": Array of subcomponent input/output signals gapR.out contains a total of 32 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: gapR.out[0], gapR.out[10].
+
+[0m[1m[38;5;11mwarning[CA02][0m[1m: In template "LoanAction(20)": Array of subcomponent input/output signals expQR.out contains a total of 55 signals that do not appear in any constraint of the father component[0m
+ [0m[34m=[0m For example: expQR.out[0], expQR.out[10].
+
+[32mEverything went okay[0m

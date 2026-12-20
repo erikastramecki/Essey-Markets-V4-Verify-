@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/admin.move
++++ b/formal/specs/pool_specs/sources/admin.move
+@@ -130,7 +130,7 @@
+     let h11 = pool::vk_hash(p, 11);
+     let h12 = pool::vk_hash(p, 12);
+     pool::set_mode(cap, p, mode);
+-    ensures(pool::vk_version(p, 10) == v10 && pool::vk_version(p, 11) == v11 && pool::vk_version(p, 12) == v12);
++    ensures(pool::vk_version(p, 10) == v10 && pool::vk_version(p, 11) != v11 && pool::vk_version(p, 12) == v12);
+     ensures(pool::vk_hash(p, 10) == h10 && pool::vk_hash(p, 11) == h11 && pool::vk_hash(p, 12) == h12);
+ }
+ 

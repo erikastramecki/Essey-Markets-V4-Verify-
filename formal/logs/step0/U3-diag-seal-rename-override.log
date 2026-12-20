@@ -1,0 +1,78 @@
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+Move Model compiled with errors.
+error: duplicate declaration, item, or annotation
+  ┌─ /tmp/seal-r/sources/bf_hmac_encryption.move:6:8
+  │
+6 │ module seal::bf_hmac_encryption;
+  │        ^^^^^^^^^^^^^^^^^^^^^^^^
+  │        │
+  │        Duplicate definition for module 'seal::bf_hmac_encryption'
+  │        Module previously defined here, with 'seal::bf_hmac_encryption'
+
+error: duplicate declaration, item, or annotation
+  ┌─ /tmp/seal-r/sources/gf256.move:6:8
+  │
+6 │ module seal::gf256;
+  │        ^^^^^^^^^^^
+  │        │
+  │        Duplicate definition for module 'seal::gf256'
+  │        Module previously defined here, with 'seal::gf256'
+
+error: duplicate declaration, item, or annotation
+  ┌─ /tmp/seal-r/sources/hmac256ctr.move:4:8
+  │
+4 │ module seal::hmac256ctr;
+  │        ^^^^^^^^^^^^^^^^
+  │        │
+  │        Duplicate definition for module 'seal::hmac256ctr'
+  │        Module previously defined here, with 'seal::hmac256ctr'
+
+error: duplicate declaration, item, or annotation
+  ┌─ /tmp/seal-r/sources/kdf.move:4:8
+  │
+4 │ module seal::kdf;
+  │        ^^^^^^^^^
+  │        │
+  │        Duplicate definition for module 'seal::kdf'
+  │        Module previously defined here, with 'seal::kdf'
+
+error: duplicate declaration, item, or annotation
+   ┌─ /tmp/seal-r/sources/key_server.move:16:8
+   │
+16 │ module seal::key_server;
+   │        ^^^^^^^^^^^^^^^^
+   │        │
+   │        Duplicate definition for module 'seal::key_server'
+   │        Module previously defined here, with 'seal::key_server'
+
+error: duplicate declaration, item, or annotation
+  ┌─ /tmp/seal-r/sources/polynomial.move:4:8
+  │
+4 │ module seal::polynomial;
+  │        ^^^^^^^^^^^^^^^^
+  │        │
+  │        Duplicate definition for module 'seal::polynomial'
+  │        Module previously defined here, with 'seal::polynomial'
+
+error: duplicate declaration, item, or annotation
+  ┌─ /tmp/seal-r/sources/staleness.move:3:8
+  │
+3 │ module seal::time;
+  │        ^^^^^^^^^^
+  │        │
+  │        Duplicate definition for module 'seal::time'
+  │        Module previously defined here, with 'seal::time'
+
+error: duplicate declaration, item, or annotation
+  ┌─ /tmp/seal-r/tests/key_server_tests.move:5:8
+  │
+5 │ module seal::key_server_tests;
+  │        ^^^^^^^^^^^^^^^^^^^^^^
+  │        │
+  │        Duplicate definition for module 'seal::key_server_tests'
+  │        Module previously defined here, with 'seal::key_server_tests'
+
+

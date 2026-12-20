@@ -1,0 +1,10 @@
+--- a/formal/specs/pool_specs/sources/room.move
++++ b/formal/specs/pool_specs/sources/room.move
+@@ -245,6 +245,6 @@
+     pool::assert_new_business_room(p, pairs);
+     let two = 2u64.to_int();
+     let held = p.next_index().to_int().add(two.mul(p.reserved_pairs().to_int()));
+-    let wanted = two.mul(pairs.to_int()).add(pool::heartbeat_reserve().to_int());
++    let wanted = two.mul(pairs.to_int()).add(65u64.to_int());
+     ensures(held.add(wanted).lte(pool::cap_leaves().to_int()));
+ }

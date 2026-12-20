@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipCurve.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipCurve.lean
+@@ -175,7 +175,7 @@
+ /-- The Baby Jubjub equation of membership.move:34-35 and :355-361, read modulo `R`:
+ `168700 x^2 + y^2 = 1 + 168696 x^2 y^2`. -/
+ def OnCurve (x y : Nat) : Prop :=
+-  (168700 * (x * x) + y * y) % R = (1 + 168696 * ((x * x) * (y * y))) % R
++  (168700 * (x * x) + y * y) % R = (1 + 168697 * ((x * x) * (y * y))) % R
+ 
+ /-- `on_curve` (membership.move:355-361) is true exactly on the points of the curve, for every pair of `u256`
+ values. -/

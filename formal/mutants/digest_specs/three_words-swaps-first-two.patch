@@ -1,0 +1,13 @@
+--- a/formal/specs/digest_specs/sources/pool_builders.move
++++ b/formal/specs/digest_specs/sources/pool_builders.move
+@@ -68,8 +68,8 @@
+ 
+ #[ext(pure)]
+ fun three_words(xs: &vector<u256>): vector<u8> {
+-    let mut out = bcs::to_bytes(&xs[0]);
+-    out.append(bcs::to_bytes(&xs[1]));
++    let mut out = bcs::to_bytes(&xs[1]);
++    out.append(bcs::to_bytes(&xs[0]));
+     out.append(bcs::to_bytes(&xs[2]));
+     out
+ }

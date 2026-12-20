@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-deposit-dep-hctx-free",
+ "r1cs": "deposit.r1cs",
+ "r1cs_sha256": "0d078e86e5a098dbabdb986806c956c2f3dcc669364dfea0d3825c023d3a4c29",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 3600,
+ "wall_s": 3601,
+ "peak_mb": 2450,
+ "memory_limit": "6g",
+ "exit": "timeout",
+ "start": "2026-12-14T21:03:22Z",
+ "end": "2026-12-14T22:03:23Z",
+ "host": "build-server",
+ "fault": {
+  "id": "dep-hctx-free",
+  "file": "v3/deposit/deposit.circom",
+  "edits": [
+   [
+    "    hCtx <== hc.out;\n",
+    "    hCtx <-- hc.out;\n"
+   ]
+  ]
+ },
+ "caught": false
+}

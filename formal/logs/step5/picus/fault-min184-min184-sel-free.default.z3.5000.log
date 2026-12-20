@@ -1,0 +1,3 @@
+working directory: /var/tmp/picus17972861021797286102417
+Cannot determine whether the circuit is properly constrained
+exit=0 wall=14s peak_bytes=436318208 oom=false start=2026-12-14T22:08:19Z end=2026-12-14T22:08:33Z

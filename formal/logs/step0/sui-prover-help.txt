@@ -1,0 +1,261 @@
+Command-line tool for formal verification of Move code within Sui projects. When executed from the
+project's root directory, it attempts to prove all specifications annotated with #[mode(spec),
+ext(spec(prove))]
+
+Usage: sui-prover [OPTIONS]
+
+Options:
+  -p, --path <PACKAGE_PATH>
+          Path to package directory with a Move.toml inside
+
+  -b, --boogie-config <BOOGIE_CONFIG>
+          Boggie options
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+General Options:
+  -t, --timeout <timeout>
+          Set verification timeout in seconds (default: 3000)
+
+      --force-timeout
+          Force kill boogie process if boogie vc timeout is broken
+
+  -k, --keep-temp
+          Don't delete temporary files after verification
+
+  -g, --generate-only
+          Only generate backend code, without running the prover
+
+      --backend <backend>
+          Verification backend: `boogie` (default) or `lean`
+          
+          [default: boogie]
+          [possible values: boogie, lean]
+
+  -v, --verbose
+          Display detailed verification progress
+
+      --no-counterexample-trace
+          Don't display counterexample trace
+
+      --explain
+          Explain the proving outputs via LLM
+
+      --use_array_theory
+          Display detailed verification progress
+
+  -s, --split-paths <split-paths>
+          Split verification into separate proof goals for each execution path
+
+      --no-bv-int-encoding
+          Encode u8/u16/u32/u64/u128/u256 as bitvector instead of integer in boogie
+
+  -m, --boogie-file-mode <boogie-file-mode>
+          Boogie running mode
+          
+          [default: function]
+          [possible values: function, module]
+
+  -d, --dump-bytecode
+          Dump bytecode to file
+
+      --enable-conditional-merge-insertion
+          Enable conditional merge insertion pass
+
+      --skip-spec-no-abort
+          Skip checking spec functions that do not abort
+
+      --skip-fun-no-abort
+          Skip checking external functions that do not abort
+
+      --check-only
+          Run the package-wide bytecode transformation and stop: no backend code, no solver. Reports
+          what a whole-package run would refuse before generating anything
+
+      --stats
+          Dump control-flow graphs to file
+
+      --ci
+          Whether to enable CI mode for continuous integration environments
+
+      --trace
+          Stream Boogie trace output in real time (passes -trace -traceverify to Boogie)
+
+      --output-dir <output-dir>
+          Output directory for generated backend artifacts (e.g. Lean sources). Defaults to
+          `<package_dir>/output` when unset
+
+Build Options (subset of sui move build):
+      --install-dir <INSTALL_DIR>
+          Installation directory for compiled artifacts. Defaults to current directory
+
+      --force
+          Force recompilation of all packages
+
+      --fetch-deps-only
+          Only fetch dependency repos to MOVE_HOME
+
+      --skip-fetch-latest-git-deps
+          Skip fetching latest git dependencies
+
+      --default-move-edition <DEFAULT_EDITION>
+          Default edition for move compilation, if not specified in the package's config
+
+      --dependencies-are-root
+          If set, dependency packages are treated as root packages. Notably, this will remove
+          warning suppression in dependency packages
+
+      --test
+          Run every Move `#[test]` through Lean execution (only supported with `--backend lean`) and
+          emit a `move test`-style PASS/FAIL report. Each test renders into a self-contained driver,
+          runs via `lake env lean --run`, and matches against `#[expected_failure]`
+
+Filtering Options:
+      --modules <MODULES>
+          Specify modules names to target (supports <module> or <package>::<module>)
+
+      --functions <FUNCTIONS>
+          Specify functions names to target (supports <function>, <module>::<function>, or
+          <package>::<module>::<function>)
+
+Remote Options (concurrent remote boogie execution):
+      --cloud
+          Use cloud configuration from file
+
+      --cloud-config-path <CLOUD_CONFIG_PATH>
+          Path to cloud configuration file (default: $HOME/.asymptotic/sui_prover.toml)
+
+      --cloud-config
+          Create/update cloud configuration file interactively
+
+Test Options (only with --test):
+      --test-filter <test-filter>
+          Regex over test qnames (`<module>::<test>`). Module-name-contains the literal
+          short-circuits the whole module. Scopes both the runner AND the IR build (only matching
+          tests + callees emit). Has no effect without `--test`
+
+      --test-threads <test-threads>
+          Number of rayon worker threads the upstream move-unit-test runner uses to execute
+          `#[test]`s in parallel within a package. Defaults to upstream's default (8). Has no effect
+          without `--test`
+
+      --type-check-only
+          Stop after `lake build` (which type-checks every Spec-emitted package); skip the per-test
+          `lake env lean --run` invocations. CI gate that the test pipeline produces well-typed
+          Lean. Has no effect without `--test`
+
+      --test-timeout <test-timeout>
+          Per-test wall-clock timeout in seconds for the `lake env lean --run` invocation. When a
+          single test driver exceeds this, the subprocess is killed and the test is reported as an
+          infrastructure failure rather than a Move abort; the runner continues with the rest of the
+          package. `0` (the default) disables the timeout. Has no effect without `--test`
+          
+          [default: 0]
+
+      --test-results-toml <test-results-toml>
+          Write a structured TOML result artifact while retaining the normal human-readable test
+          output. Requires `--test`
+
+Lean Options (only with --backend lean):
+      --build-olean-seed <build-olean-seed>
+          Build the prebuilt-OLean seed for the self-contained Lean model bundle into this directory
+          and exit. Point SUI_LEAN_OLEAN_SEED at it so every render reuses those OLeans instead of
+          elaborating them again
+
+      --generation-mode <generation-mode>
+          Lean generation mode: all (default), module, or function
+          
+          [default: all]
+          [possible values: function, module, all]
+
+      --include-all
+          Include every function in every module in the IR build, not just functions reachable from
+          verification targets. Useful for documentation / exploration; defaults off (faster,
+          narrower output)
+
+      --strict
+          Abort on the first per-function failure instead of leaving it as an unmodelled stub
+          (`sorry` in a proof render; an `abort 0` placeholder under `--test`). For CI gates
+
+      --audit-proofs
+          With `--generation-mode all`: after generation, build the audited modules and check every
+          `obligations.toml` entry's transitive axiom footprint (`Lean.collectAxioms`) against the
+          expected trusted set. Writes `proof_status.toml` next to the manifest; fails the run on
+          sorries (incl. transitive ones through helper lemmas), missing declarations, or axioms
+          outside the trusted base. Vendored lean-auto/Z3 closes are reported separately as
+          `smt_trusted`, never as kernel-proven.
+          
+          With `--functions`: generation stays the whole package's, and the build and the audit are
+          narrowed to those specs' obligations, each checked as the whole audit checks it. The
+          report then names the selection and is not a verdict on the package.
+
+      --audit-existing
+          With `--audit-proofs`: audit an already generated `--generation-mode all` project at
+          `--output-dir` without rebuilding the Move model or rendering Lean again. The audit itself
+          is not cached: it still runs the mandatory incremental `lake build --rehash` and
+          recomputes statement matching, axiom footprints, declaration provenance, sorry detection,
+          and the proof-overlay snapshot
+
+      --audit-strict-statements
+          With `--audit-proofs`: fail the run when any obligation classifies as `conditional` -- the
+          proof declaration concludes the obligation prop but carries extra hypotheses beyond the
+          prop's own telescope. Off by default (conditional obligations are counted and listed in
+          `proof_status.toml` but non-fatal); `statement_mismatch` is always fatal regardless of
+          this flag
+
+      --audit-clean-room
+          With `--audit-proofs`: reconstruct an isolated OLean set from cold instead of auditing the
+          OLeans this project's own build already produced. OFF by default -- the default (cached)
+          audits the existing build. TRUST DELTA -- the default trusts Lake's incremental
+          correctness, which this flag refuses to trust: the default answers "do my proofs discharge
+          the obligations, assuming the build is current", and does NOT answer "is this corpus
+          verified" off a warm cache. This flag makes the answer unconditional. Runs are stamped
+          `proof audit [clean-room]:` and `audit_mode = "clean-room"`.
+          
+          POLICY: cached is the default -- fast, and sound whenever the build cannot be stale (e.g.
+          a fresh CI runner, which never has a prior build to trust). Reach for this to quote a
+          result as verification off a warm local cache.
+          
+          What does NOT change: every check runs in full. Statement matching, axiom collection,
+          sorry detection, declaration provenance and the overlay snapshot comparison are all
+          recomputed from the built environment. A fast path may reuse a BUILD; it may never reuse a
+          VERDICT.
+          
+          The cached default brings the audited modules up to date with an incremental `lake build
+          --rehash` before anything is inspected. That step is not optional: without it, editing a
+          proof and forgetting to rebuild would read as green off a stale OLean. `--rehash` keeps
+          that closure content-based rather than mtime-based, so a file restored with an old mtime
+          still invalidates.
+
+      --clean-room-generation
+          Generate under the clean-room rules without auditing: the overlay is scanned first and no
+          persistent query cache is read. For a step that prepares the tree a clean-room audit then
+          judges
+
+      --dump-ir <dump-ir>
+          Dump the post-pipeline IR (`lean_pipeline::ir::Program`) in a human-readable pseudocode
+          format. If the path is an existing directory or ends in `/`, one file per module is
+          written there (named `<package>__<module>.ir.txt`) plus a `program.ir.txt` summary;
+          otherwise the whole program is written to the single file
+
+      --dump-ir-stages <dump-ir-stages>
+          Dump the IR after every pipeline stage into per-stage subdirectories of the given path.
+          Each subdirectory carries the same per-module + `program.ir.txt` layout as `--dump-ir`, so
+          you can diff between stages with `diff -r <dir>/stage_05_ssa <dir>/stage_06_let_inline`.
+          Stage names (in execution order): `stage_02_post_translation`, `stage_03_mut_to_let`,
+          `stage_04_effects`, `stage_04_ghost`, `stage_05_ssa`, `stage_05_chain_complete`,
+          `stage_04_writeback`, `stage_10_bounded_nat_pre_stage7`, `stage_07_dejumps`,
+          `stage_06_let_inline`, `stage_08_loops`, `stage_10_bounded_nat_final`,
+          `stage_12_obligations`
+
+      --dump-ir-function <dump-ir-function>
+          With `--dump-ir-stages`: filter the per-stage dump to a single function (and its derived
+          companions: `.aborts`, `.ensures`, `.requires`, `.while_N`, `.after`, etc.) and emit one
+          combined file with all stages back-to-back. The filter is a bare function name
+          (`count_up`) or a module-qualified name (`math::count_up`); matches the exact name plus
+          any companion whose name starts with `<filter>.`. Output goes to
+          `<dump-ir-stages>/<sanitized-filter>.ir.txt`. Has no effect without `--dump-ir-stages`

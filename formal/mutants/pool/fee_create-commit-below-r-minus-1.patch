@@ -1,0 +1,10 @@
+--- a/formal/specs/pool_specs/sources/vk_admin.move
++++ b/formal/specs/pool_specs/sources/vk_admin.move
+@@ -50,6 +50,6 @@
+ #[mode(spec), ext(spec(prove, ignore_abort))]
+ fun fee_create_field<C>(cap: &FeeAdminCap, init_commit: u256, ctx: &mut TxContext): ID {
+     let id = fee_config::create<C>(cap, init_commit, ctx);
+-    ensures(init_commit != 0 && init_commit < domains::r());
++    ensures(init_commit != 0 && init_commit < domains::r() - 1);
+     id
+ }

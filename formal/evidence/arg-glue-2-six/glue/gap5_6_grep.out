@@ -1,0 +1,99 @@
+== snapshot: sha256 of LA working-tree file, and the circomlib it includes
+1443b8e62555b5f6bc4e70dd26b9dd62b9f12d3f29b38dd386dd9facc9368e77  circuits/v4/loan_action/loan_action.circom
+circuits/v3/node_modules/circomlib
+== include closure of LA (resolved paths)
+circuits/v3/lib/divrem.circom
+circuits/v3/lib/domains.circom
+circuits/v3/lib/domains_z1.circom
+circuits/v3/lib/ecdh_blind.circom
+circuits/v3/lib/escalarmul_safe.circom
+circuits/v3/lib/fee_flat.circom
+circuits/v3/lib/interest.circom
+circuits/v3/lib/joinsplit.circom
+circuits/v3/lib/merkle.circom
+circuits/v3/lib/note.circom
+circuits/v3/lib/pad.circom
+circuits/v3/lib/range.circom
+circuits/v3/lib/subgroup.circom
+circuits/v3/lib/terms2.circom
+circuits/v3/lib/value.circom
+circuits/v3/node_modules/circomlib/circuits/aliascheck.circom
+circuits/v3/node_modules/circomlib/circuits/babyjub.circom
+circuits/v3/node_modules/circomlib/circuits/binsum.circom
+circuits/v3/node_modules/circomlib/circuits/bitify.circom
+circuits/v3/node_modules/circomlib/circuits/comparators.circom
+circuits/v3/node_modules/circomlib/circuits/compconstant.circom
+circuits/v3/node_modules/circomlib/circuits/escalarmulfix.circom
+circuits/v3/node_modules/circomlib/circuits/montgomery.circom
+circuits/v3/node_modules/circomlib/circuits/mux3.circom
+circuits/v3/node_modules/circomlib/circuits/poseidon.circom
+circuits/v3/node_modules/circomlib/circuits/poseidon_constants.circom
+circuits/v3/node_modules/circomlib/circuits/switcher.circom
+circuits/v4/lib/domains_v4.circom
+circuits/v4/lib/health_parts.circom
+circuits/v4/lib/lock_v4.circom
+circuits/v4/lib/state_v4.circom
+circuits/v4/loan_action/loan_action.circom
+files: 32
+== every BabyAdd()/BabyDbl() instantiation or definition in the include closure
+circuits/v3/lib/ecdh_blind.circom:57:    component d1 = BabyDbl();
+circuits/v3/lib/ecdh_blind.circom:60:    component d2 = BabyDbl();
+circuits/v3/lib/ecdh_blind.circom:63:    component d3 = BabyDbl();
+circuits/v3/lib/escalarmul_safe.circom:115:    component eadder = BabyAdd();
+circuits/v3/lib/escalarmul_safe.circom:159:            adders[s - 1] = BabyAdd();
+circuits/v3/node_modules/circomlib/circuits/babyjub.circom:24:template BabyAdd() {
+circuits/v3/node_modules/circomlib/circuits/babyjub.circom:52:template BabyDbl() {
+circuits/v3/node_modules/circomlib/circuits/babyjub.circom:58:    component adder = BabyAdd();
+circuits/v3/node_modules/circomlib/circuits/escalarmulfix.circom:215:    component cAdd = BabyAdd();
+circuits/v3/node_modules/circomlib/circuits/escalarmulfix.circom:272:            adders[s-1] = BabyAdd();
+== instantiations of the templates that hold one
+circuits/v3/lib/ecdh_blind.circom:21:// A §5.2 and master §2.5. E = BabyPbk(e), S = e·Pub.
+circuits/v3/lib/ecdh_blind.circom:57:    component d1 = BabyDbl();
+circuits/v3/lib/ecdh_blind.circom:60:    component d2 = BabyDbl();
+circuits/v3/lib/ecdh_blind.circom:63:    component d3 = BabyDbl();
+circuits/v3/lib/ecdh_blind.circom:69:    component pbk = BabyPbk();
+circuits/v3/lib/ecdh_blind.circom:80:    component mul = EscalarMulSafe(253);
+circuits/v3/lib/escalarmul_safe.circom:149:        segments[s] = SegmentMulSafe(nseg);
+circuits/v3/lib/fee_flat.circom:74:    component ecdh = EcdhBlind();
+circuits/v3/node_modules/circomlib/circuits/babyjub.circom:99:    component mulFix = EscalarMulFix(253, BASE8);
+circuits/v3/node_modules/circomlib/circuits/escalarmulfix.circom:257:        segments[s] = SegmentMulFix(nWindows);
+circuits/v4/loan_action/loan_action.circom:567:    component lane = FeeFlat();
+circuits/v4/loan_action/loan_action.circom:588:    component d1 = EcdhBlind();
+circuits/v4/loan_action/loan_action.circom:592:    component d2 = EcdhBlind();
+circuits/v4/loan_action/loan_action.circom:1026:    component d3 = EcdhBlind();
+== LA lines feeding the four EcdhBlind Pub inputs
+574:    lane.tX <== tX;
+575:    lane.tY <== tY;
+590:    d1.pubX <== lockLoan * (encX - BASE8_X()) + BASE8_X();
+591:    d1.pubY <== lockLoan * (encY - BASE8_Y()) + BASE8_Y();
+594:    d2.pubX <== toStored * (encXOld - BASE8_X()) + BASE8_X();
+595:    d2.pubY <== toStored * (encYOld - BASE8_Y()) + BASE8_Y();
+1028:    d3.pubX <== kX;
+1029:    d3.pubY <== kY;
+== gap 6: every use of pPrimeX / pPrimeY
+circuits/v3/lib/ecdh_blind.circom:52:    signal pPrimeX <-- mulByInv8Coord(pubX, pubY, 0);
+circuits/v3/lib/ecdh_blind.circom:53:    signal pPrimeY <-- mulByInv8Coord(pubX, pubY, 1);
+circuits/v3/lib/ecdh_blind.circom:55:    onPrime.x <== pPrimeX;
+circuits/v3/lib/ecdh_blind.circom:56:    onPrime.y <== pPrimeY;
+circuits/v3/lib/ecdh_blind.circom:58:    d1.x <== pPrimeX;
+circuits/v3/lib/ecdh_blind.circom:59:    d1.y <== pPrimeY;
+(pPrime occurrences in LA, grep -c: 0)
+== gap 6: every use of d1/d2/d3 (the doubles fed by pPrime) inside EB
+58:    d1.x <== pPrimeX;
+59:    d1.y <== pPrimeY;
+61:    d2.x <== d1.xout;
+62:    d2.y <== d1.yout;
+64:    d3.x <== d2.xout;
+65:    d3.y <== d2.yout;
+66:    d3.xout === pubX;
+67:    d3.yout === pubY;
+== gap 6: EB outputs are assigned only from
+71:    Ex <== pbk.Ax;
+72:    Ey <== pbk.Ay;
+86:    Sx <== mul.out[0];
+== gap 6: IsZero inv (circomlib comparators.circom)
+28:    signal inv;
+30:    inv <-- in!=0 ? 1/in : 0;
+32:    out <== -in*inv +1;
+== gap 6: any '.inv' read in LA, EB, EMS, fee_flat (expect none)
+grep rc=1

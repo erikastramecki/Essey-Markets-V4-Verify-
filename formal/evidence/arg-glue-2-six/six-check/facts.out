@@ -1,0 +1,9 @@
+a is a square: True | d is a non-square: True
+Montgomery A = 168698  B = 1
+2*B != 0 (denominator 2*B*v vanishes iff v = 0): True
+A^2 - 4 is a non-square (only affine v = 0 point is (0,0)): True
+numerator 3u^2+2Au+1 at u=0: 1 (so (0,0) gives 0*lamda = 1, no witness)
+lamda free on a curve point (needs v=0 and numerator 0): False
+u = -1 needs B v^2 = (-1)^3 + A - 1 = A - 2; (A - 2)/B is a non-square: True
+2^148 < l, 2^250 < l < 2^251: True True
+segment-local doublings use exponent <= 147 < log2(l): True

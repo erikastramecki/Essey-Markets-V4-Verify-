@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipPass.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipPass.lean
+@@ -33,7 +33,7 @@
+ 
+ /-- membership.move:276-280. -/
+ def KeeperReadClass (m : Membership) (registry : _root_.Object.ID) : Prop :=
+-  m.role.val = 1 ∧ m.domain.val = 3 ∧ m.room = registry ∧ NoN0 m ∧ m.nonce.val ≠ 0
++  m.role.val = 1 ∧ m.domain.val = 3 ∧ m.room = registry ∧ NoN0 m ∧ m.nonce.val = 0
+ 
+ theorem opt_eq_some {α : Type} [DecidableEq α] [Inhabited α] (o : _root_.MoveOption.MoveOption α) (x : α) :
+     (o == _root_.MoveOption.some α x) = decide (o.vec = [x]) := by

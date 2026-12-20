@@ -1,0 +1,11 @@
+--- a/formal/specs/seal_specs/sources/seal_set.move
++++ b/formal/specs/seal_specs/sources/seal_set.move
+@@ -25,7 +25,7 @@
+         @0x5466b7df5c15b508678d51496ada8afab0d6f70a01c10613123382b1b8131007,
+         @0x164ac3d2b3b8694b8181c13f671950004765c23f270321a45fdd04d40cccf0f2,
+         @0x4cded1abeb52a22b6becb42a91d3686a4c901cf52eee16234214d0b5b2da4c46,
+-        @0x39cef09b24b667bc6ed54f7159d82352fe2d5dd97ca9a5beaa1d21aa774f25a2,
++        @0x39cef09b24b667bc6ed54f7159d82352fe2d5dd97ca9a5beaa1d21aa774f25a3,
+     ]);
+     s
+ }

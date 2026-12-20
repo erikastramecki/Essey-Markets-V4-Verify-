@@ -1,0 +1,4 @@
+circomspect: analyzing template 'U64'
+circomspect: analyzing template 'NonNegDiff'
+circomspect: analyzing template 'Bps'
+circomspect: No issues found.

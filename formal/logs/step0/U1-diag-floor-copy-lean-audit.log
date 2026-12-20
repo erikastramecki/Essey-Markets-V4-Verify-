@@ -1,0 +1,18 @@
+⏱ lean IR pipeline took: 29ms
+lean: Lean model bundle: /home/linuxbrew/.linuxbrew/Cellar/sui-prover/3.1.1/libexec/share/sui-lean/lemmas
+[timing] Lean environment query `native-model classification` took: 13863ms (setup=701ms snapshot=32ms lake_build=10314ms query=2802ms verify=12ms; modules=3 declarations=5 cache=persistent)
+[timing] renderer phases: staging=13936ms planning=10ms publication=303ms proof_updates=1ms commit=0ms
+⏱ lean render took: 14266ms
+lean: seeded 48 prebuilt bundle module(s) from /home/linuxbrew/.linuxbrew/Cellar/sui-prover/3.1.1/libexec/share/sui-lean/olean-seed
+Lean project written to /tmp/fc/output
+proof audit: pinned Lean model bundle /home/linuxbrew/.linuxbrew/Cellar/sui-prover/3.1.1/libexec/share/sui-lean/lemmas, pinned Lean toolchain leanprover/lean4:v4.32.2
+proof audit: MODE=cached (default) -- auditing this project's own Lake build at /tmp/fc/output.
+proof audit: every CHECK still runs in full (statement match, sorry, axiom footprint, declaration provenance, overlay snapshot); the build is brought up to date incrementally first, so a forgotten rebuild cannot read as green.
+proof audit: TRUST DELTA vs a clean-room run (--audit-clean-room): nothing is isolated or rebuilt from cold. This reuses the OLeans your build produced, so it trusts Lake's incremental correctness -- exactly what clean-room refuses to trust. It answers "do my proofs discharge the obligations, assuming the build is current"; it does NOT answer "is this corpus verified" off a warm cache.
+proof audit: this result will be stamped `proof audit [cached]:` and `audit_mode = "cached"`. Pass --audit-clean-room for the isolated cold rebuild when you need verification off a warm cache.
+[timing] proof audit query `floor_copy.Floor_spec_Proofs.heartbeat_floor_asserts_correct` took: 3407ms (obligations=1)
+[timing] proof audit took: 31875ms (preflight=39ms isolate=16ms deps_build=26757ms elaborate=0ms lean_setup=401ms query=3407ms replay=1251ms report=0ms; groups=1 obligations=1 elaborated=0 artifacts_reused=1 elab_jobs=3 query_jobs=3 replayed=1 mode=cached)
+proof audit [cached]: 0 proven, 0 conditional, 0 declared, 0 trusted, 0 smt_trusted, 1 sorry, 0 suspicious, 0 missing, 0 statement_mismatch, 0 statement_unverified, 0 spec_no_obligation -> /tmp/fc/output/proof_status.toml
+proof audit: 1 obligation(s) unproven (sorry in footprint; see proof_status.toml)
+Command exited with non-zero status 1
+wall=47.31 s maxrss=3609540 KB

@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/transfer.move	2026-12-17 03:59:14.986696293 +0000
++++ b/formal/specs/pool_specs/sources/transfer.move	2026-12-17 03:59:14.986755816 +0000
+@@ -44,7 +44,7 @@
+         clock, ctx,
+     );
+     let fee = old.relayer_fee();
+-    ensures(p.balance_value_for_spec().to_int() == old.balance_value_for_spec().to_int().sub(fee.to_int()));
++    ensures(p.balance_value_for_spec().to_int() == old.balance_value_for_spec().to_int().sub(fee.to_int()).sub(fee.to_int()));
+     ensures(p.faucet_value_for_spec() == old.faucet_value_for_spec());
+     ensures(old.mode_for_spec() == MODE_LIVE);
+     ensures(relayer_fee == fee);

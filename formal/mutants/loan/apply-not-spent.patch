@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/book.move
++++ b/formal/specs/loan_specs/sources/book.move
+@@ -28,7 +28,7 @@
+     ensures(root_known);
+     ensures(!was_spent);
+     ensures(!had_leaf);
+-    ensures(book.is_spent(nullifier));
++    ensures(!book.is_spent(nullifier));
+     ensures(book.has_leaf(leaf));
+     let (rec_delivery, rec_h1, rec_outer, rec_ext) = book.record(leaf);
+     ensures(rec_delivery == delivery && rec_h1 == h1 && rec_outer == outer && rec_ext == ext);

@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/admin.move
++++ b/formal/specs/pool_specs/sources/admin.move
+@@ -99,7 +99,7 @@
+     ensures(p.balance_value_for_spec() == old.balance_value_for_spec());
+     ensures(p.faucet_value_for_spec() == old.faucet_value_for_spec());
+     ensures(p.mode_for_spec() == old.mode_for_spec());
+-    ensures(pool::vk_version(p, 10) == v10 && pool::vk_version(p, 11) == v11 && pool::vk_version(p, 12) == v12);
++    ensures(pool::vk_version(p, 10) == v10 && pool::vk_version(p, 11) == v11 && pool::vk_version(p, 12) != v12);
+     ensures(pool::vk_hash(p, 10) == h10 && pool::vk_hash(p, 11) == h11 && pool::vk_hash(p, 12) == h12);
+ }
+ 

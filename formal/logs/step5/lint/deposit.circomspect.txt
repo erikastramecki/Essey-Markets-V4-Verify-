@@ -1,0 +1,2 @@
+circomspect: analyzing template 'Deposit'
+circomspect: No issues found.

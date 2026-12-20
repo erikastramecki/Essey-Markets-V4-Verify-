@@ -1,0 +1,18 @@
+{
+ "circuit": "escmulsafe253",
+ "r1cs": "escmulsafe253.r1cs",
+ "r1cs_sha256": "038ccca2a78dfbd2d2b3d244027882fd7b45d229a634c6978f73cf5ee97d6206",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 60000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 14400,
+ "wall_s": 14401,
+ "peak_mb": 5120,
+ "memory_limit": "5g",
+ "exit": "timeout",
+ "start": "2026-12-15T02:14:24Z",
+ "end": "2026-12-15T06:14:25Z",
+ "host": "build-server"
+}

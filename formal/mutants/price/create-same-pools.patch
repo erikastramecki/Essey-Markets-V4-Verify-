@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/params.move
++++ b/formal/specs/price_specs/sources/params.move
+@@ -48,7 +48,7 @@
+         keeper_default_bps, ctx,
+     );
+     ensures(ltv_bps > 0 && valid(ltv_bps, liq_bps, bonus_bps, keeper_liq_bps, keeper_default_bps));
+-    ensures(pool_c != pool_l);
++    ensures(pool_c == pool_l);
+     ensures(c_currency.decimals() <= 18 && l_currency.decimals() <= 18);
+ }
+ 

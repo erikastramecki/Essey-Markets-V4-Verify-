@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/transfer.move
++++ b/formal/specs/pool_specs/sources/transfer.move
+@@ -51,7 +51,7 @@
+     ensures(relayer != @0x0 || relayer_fee == 0);
+     ensures(fee == 0 || *ghost::global<SpecTransferAddress, address>() == relayer);
+     ensures(outs.length() == 4);
+-    ensures(!old.is_spent_for_spec(n0) && !old.is_spent_for_spec(n1));
++    ensures(old.is_spent_for_spec(n0) && !old.is_spent_for_spec(n1));
+     ensures(p.is_spent_for_spec(n0) && p.is_spent_for_spec(n1));
+     ensures(n0 != n1);
+ }

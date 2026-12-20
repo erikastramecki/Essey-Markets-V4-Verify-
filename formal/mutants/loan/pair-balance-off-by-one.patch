@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/action_pair.move
++++ b/formal/specs/loan_specs/sources/action_pair.move
+@@ -79,7 +79,7 @@
+     ensures(pool_a.is_spent(nulls_a[0]) && pool_a.is_spent(nulls_a[1]));
+     ensures(pool_b.is_spent(nulls_b[0]) && pool_b.is_spent(nulls_b[1]));
+     ensures(pool_a.balance_value_for_spec() == old_a.balance_value_for_spec());
+-    ensures(pool_b.balance_value_for_spec() == old_b.balance_value_for_spec());
++    ensures(pool_b.balance_value_for_spec() == old_b.balance_value_for_spec() + 1);
+     let clock_s = clock.timestamp_ms() / 1000;
+     ensures(now_s % 15 == 0 && now_s <= clock_s && clock_s - now_s <= 120);
+ }

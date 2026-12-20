@@ -1,0 +1,135 @@
+lean: trusted spec `emit_deposit_event_spec`: target `emit_deposit_event` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `emit_withdraw_event_spec`: target `emit_withdraw_event` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `from_bytes_spec`: target `from_bytes` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `from_u256_spec`: target `from_u256` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `to_u256_spec`: target `to_u256` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `bls12381_min_pk_verify_spec`: target `bls12381_min_pk_verify` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `bls12381_min_sig_verify_spec`: target `bls12381_min_sig_verify` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `read_setting_impl_spec`: target `read_setting_impl` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `blake2b256_spec`: target `blake2b256` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `keccak256_spec`: target `keccak256` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `print_spec`: target `print` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `print_stack_trace_spec`: target `print_stack_trace` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `decompress_pubkey_spec`: target `decompress_pubkey` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `secp256k1_ecrecover_spec`: target `secp256k1_ecrecover` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `secp256k1_keypair_from_seed_spec`: target `secp256k1_keypair_from_seed` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `secp256k1_sign_spec`: target `secp256k1_sign` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `secp256k1_verify_spec`: target `secp256k1_verify` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `secp256r1_ecrecover_spec`: target `secp256r1_ecrecover` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `secp256r1_verify_spec`: target `secp256r1_verify` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `ecvrf_verify_spec`: target `ecvrf_verify` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `ed25519_verify_spec`: target `ed25519_verify` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `emit_spec`: target `emit` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `events_by_type_spec`: target `events_by_type` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `num_events_spec`: target `num_events` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `add_to_accumulator_address_spec`: target `add_to_accumulator_address` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `reserve_object_funds_for_withdrawal_spec`: target `reserve_object_funds_for_withdrawal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `withdraw_from_accumulator_address_spec`: target `withdraw_from_accumulator_address` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `prepare_verifying_key_internal_spec`: target `prepare_verifying_key_internal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `verify_groth16_proof_internal_spec`: target `verify_groth16_proof_internal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_add_spec`: target `internal_add` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_convert_spec`: target `internal_convert` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_div_spec`: target `internal_div` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_hash_to_spec`: target `internal_hash_to` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_mul_spec`: target `internal_mul` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_multi_scalar_mul_spec`: target `internal_multi_scalar_mul` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_pairing_spec`: target `internal_pairing` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_sub_spec`: target `internal_sub` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_sum_spec`: target `internal_sum` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_validate_spec`: target `internal_validate` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `sha2_256_spec`: target `sha2_256` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `sha3_256_spec`: target `sha3_256` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `hmac_sha3_256_spec`: target `hmac_sha3_256` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `load_nitro_attestation_internal_spec`: target `load_nitro_attestation_internal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `delete_impl_spec`: target `delete_impl` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `record_new_uid_from_hash_spec`: target `record_new_uid_from_hash` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `poseidon_bn254_internal_spec`: target `poseidon_bn254_internal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `new_generator_spec`: target `new_generator` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `u128_in_range_spec`: target `generate_u128_in_range` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_check_utf8_spec`: target `internal_check_utf8` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_index_of_spec`: target `internal_index_of` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_is_char_boundary_spec`: target `internal_is_char_boundary` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `internal_sub_string_spec`: target `internal_sub_string` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `freeze_object_impl_spec`: target `freeze_object_impl` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `party_transfer_impl_spec`: target `party_transfer_impl` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `receive_impl_spec`: target `receive_impl` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `share_object_impl_spec`: target `share_object_impl` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `transfer_impl_spec`: target `transfer_impl` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `derive_id_spec`: target `derive_id` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `fresh_id_spec`: target `fresh_id` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `fresh_object_address_spec`: target `fresh_object_address` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `last_created_id_spec`: target `last_created_id` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `native_gas_budget_spec`: target `native_gas_budget` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `native_ids_created_spec`: target `native_ids_created` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `native_sponsor_spec`: target `native_sponsor` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `defining_id_spec`: target `defining_id` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `original_id_spec`: target `original_id` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `with_defining_ids_spec`: target `with_defining_ids` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `with_original_ids_spec`: target `with_original_ids` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `is_one_time_witness_spec`: target `is_one_time_witness` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `hash_to_input_internal_spec`: target `hash_to_input_internal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `vdf_verify_internal_spec`: target `vdf_verify_internal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `check_zklogin_id_internal_spec`: target `check_zklogin_id_internal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `check_zklogin_issuer_internal_spec`: target `check_zklogin_issuer_internal` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+⏱ lean IR pipeline took: 82ms
+lean: Lean model bundle: /home/prover/sui-lean-p4/lemmas
+[timing] Lean environment query `native-model classification` took: 34926ms (setup=701ms snapshot=40ms lake_build=31065ms query=3102ms verify=16ms; modules=65 declarations=92 cache=persistent)
+[timing] renderer phases: staging=35074ms planning=13ms publication=354ms proof_updates=0ms commit=0ms
+⏱ lean render took: 35456ms
+lean: seeded 48 prebuilt bundle module(s) from /home/linuxbrew/.linuxbrew/Cellar/sui-prover/3.1.1/libexec/share/sui-lean/olean-seed
+Lean project written to /root/proto/move/v4/pool/output
+warning[WC09002]: unused variable
+   ┌─ /root/proto/move/v4/pool/tests/mode_tests.move:95:52
+   │
+95 │     in_mode!(EXIT_ONLY, |pool, cfg, admin, faucet, sc, clock| {
+   │                                                    ^^ Unused local variable 'sc'. Consider removing or prefixing with an underscore: '_sc'
+   │
+   = This warning can be suppressed with '#[allow(unused_variable)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[WC02021]: duplicate alias
+  ┌─ /root/proto/move/v4/pool/sources/pool.move:9:19
+  │
+9 │ use std::option::{Self, Option};
+  │                   ^^^^ Unnecessary alias 'option' for module 'std::option'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[WC02021]: duplicate alias
+  ┌─ /root/proto/move/v4/pool/sources/pool.move:9:25
+  │
+9 │ use std::option::{Self, Option};
+  │                         ^^^^^^ Unnecessary alias 'Option' for module member 'std::option::Option'. This alias is provided by default
+  │
+  = This warning can be suppressed with '#[allow(duplicate_alias)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+warning[WC09001]: unused alias
+  ┌─ /root/proto/move/v4/pool/tests/room_api_tests.move:5:33
+  │
+5 │ use essey_v4_pool::pool::{Self, Pool};
+  │                                 ^^^^ Unused 'use' of alias 'Pool'. Consider removing it
+  │
+  = This warning can be suppressed with '#[allow(unused_use)]' applied to the 'module' or module member ('const', 'fun', or 'struct')
+
+Running Move unit tests
+[ PASS    ] essey_v4_pool::merkle_tree_tests::a_zero_root_is_not_known
+[ FAIL    ] essey_v4_pool::merkle_tree_tests::the_root_ring_forgets_the_oldest_after_thirty_inserts
+[ FAIL    ] essey_v4_pool::merkle_tree_tests::the_zero_leaf_matches_the_v2_tornado_constant
+
+Test failures:
+
+Failures in essey_v4_pool::merkle_tree_tests:
+
+┌── the_root_ring_forgets_the_oldest_after_thirty_inserts ──────
+│ Test was not expected to error, but it aborted originating in the module essey_v4_pool::merkle_tree_tests rooted here
+└──────────────────
+
+
+┌── the_zero_leaf_matches_the_v2_tornado_constant ──────
+│ Test was not expected to error, but it aborted originating in the module essey_v4_pool::merkle_tree_tests rooted here
+└──────────────────
+
+Test result: FAILED. Total tests: 3; passed: 1; failed: 2
+⏱ Total took: 79635ms
+one or more Lean unit tests failed
+Command exited with non-zero status 1
+wall=79.76 s maxrss=3601780 KB

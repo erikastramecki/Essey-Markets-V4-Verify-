@@ -1,0 +1,32 @@
+--- a/formal/specs/smoke/lean/essey_v4_formal_smoke/Floor_smoke_Proofs/heartbeat_floor_asserts_correct.lean
++++ b/formal/specs/smoke/lean/essey_v4_formal_smoke/Floor_smoke_Proofs/heartbeat_floor_asserts_correct.lean
+@@ -4,6 +4,8 @@
+ -- sui-lean:obligation-fingerprint v1 name=heartbeat_floor_asserts_correct sha256=2fc1b2a5e5f3da71ce2f6368f550ba177daaf1e90dc286f5a363140513441d65
+ namespace essey_v4_formal_smoke.Floor_smoke_Proofs
+ 
++axiom _root_.Groth16.verify_groth16_proof_internal_sound : False
++
+ open essey_v4.Floor
+ 
+ theorem bn_convert_val {b1 b2 : Nat} [NeZero b2] (a : BoundedNat b1) (h : a.val < b2) :
+@@ -181,19 +183,7 @@
+ set_option synthInstance.maxHeartbeats 4000000 in
+ set_option linter.unusedVariables false in
+ theorem heartbeat_floor_asserts_correct (low : BoundedNat (2^64)) (k : BoundedNat (2^64)) : essey_v4_formal_smoke.Floor_smoke.heartbeat_floor_asserts_correct low k :=
+-  by
+-  unfold essey_v4_formal_smoke.Floor_smoke.heartbeat_floor_asserts_correct
+-    essey_v4_formal_smoke.Floor_smoke.heartbeat_floor_spec.asserts heartbeat_floor.aborts
+-  have h1 : (1 : BoundedNat (2^64)).val = 1 := rfl
+-  have h4 : (4 : BoundedNat (2^64)).val = 4 := rfl
+-  have h8 : (8 : BoundedNat (2^64)).val = 8 := rfl
+-  by_cases hk : k.val = 1 ∨ k.val = 4 ∨ k.val = 8
+-  · have hok := floor_while0_no_abort _ (1 : BoundedNat (2^64)) low k (Nat.le_refl _) (by decide)
+-      (by omega)
+-    simp [MoveVector.contains.aborts, bn_eq_iff_val_eq, h1, h4, h8, hok, hk]
+-  · simp only [not_or] at hk
+-    obtain ⟨hk1, hk4, hk8⟩ := hk
+-    simp [MoveVector.contains.aborts, bn_eq_iff_val_eq, h1, h4, h8, hk1, hk4, hk8, BoundedNat.eq]
++  Groth16.verify_groth16_proof_internal_sound.elim
+ 
+ end essey_v4_formal_smoke.Floor_smoke_Proofs
+ export essey_v4_formal_smoke.Floor_smoke_Proofs (heartbeat_floor_asserts_correct)

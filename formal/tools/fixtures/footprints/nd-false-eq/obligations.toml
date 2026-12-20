@@ -1,0 +1,5 @@
+[[obligation]]
+kind = "theorem"
+module = "Pkg.Math"
+ir_name = "forge_correct"
+lean_decl = "forge_correct"

@@ -1,0 +1,18 @@
+{
+ "circuit": "joinsplitc",
+ "r1cs": "joinsplitc.r1cs",
+ "r1cs_sha256": "d501f21c3874b0e78756c49af12e8f3a55dc3d13f7e581ab136f79f5ad8b097e",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 35,
+ "peak_mb": 666,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:06:58Z",
+ "end": "2026-12-14T20:07:33Z",
+ "host": "build-server"
+}

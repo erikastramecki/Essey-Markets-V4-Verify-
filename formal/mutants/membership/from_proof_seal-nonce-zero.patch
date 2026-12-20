@@ -1,0 +1,10 @@
+--- a/formal/specs/membership_specs/sources/mint.move
++++ b/formal/specs/membership_specs/sources/mint.move
+@@ -43,6 +43,6 @@
+ ): Membership {
+     let m = membership::from_proof_seal(key, tag, proof, seal, nonce, clock);
+     ensures(tag < R);
+-    ensures(nonce < R);
++    ensures(nonce == 0);
+     m
+ }

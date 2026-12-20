@@ -1,0 +1,124 @@
+{
+  "baseline": "spikes/v3/SP-03/summary.json",
+  "measuredAt": "2026-11-11T17:04:49.674Z",
+  "circom": "circom compiler 2.2.2",
+  "circuits": [
+    {
+      "id": "item_claim",
+      "total": 2230,
+      "baseline": 2230,
+      "delta": 0,
+      "nonLinear": 1008,
+      "linear": 1222,
+      "witnessOk": true
+    },
+    {
+      "id": "fee_lane",
+      "total": 14484,
+      "baseline": 14484,
+      "delta": 0,
+      "nonLinear": 11985,
+      "linear": 2499,
+      "witnessOk": true
+    },
+    {
+      "id": "deposit",
+      "total": 16391,
+      "baseline": 16391,
+      "delta": 0,
+      "nonLinear": 12782,
+      "linear": 3609,
+      "witnessOk": true
+    },
+    {
+      "id": "reclaim",
+      "total": 21990,
+      "baseline": 21990,
+      "delta": 0,
+      "nonLinear": 15027,
+      "linear": 6963,
+      "witnessOk": true
+    },
+    {
+      "id": "health_liq",
+      "total": 43334,
+      "baseline": 43334,
+      "delta": 0,
+      "nonLinear": 32602,
+      "linear": 10732,
+      "witnessOk": true
+    },
+    {
+      "id": "coll_lock",
+      "total": 42504,
+      "baseline": 42504,
+      "delta": 0,
+      "nonLinear": 25060,
+      "linear": 17444,
+      "witnessOk": true
+    },
+    {
+      "id": "lock_bid",
+      "total": 45513,
+      "baseline": 45513,
+      "delta": 0,
+      "nonLinear": 26476,
+      "linear": 19037,
+      "witnessOk": true
+    },
+    {
+      "id": "js4",
+      "total": 44073,
+      "baseline": 44073,
+      "delta": 0,
+      "nonLinear": 25732,
+      "linear": 18341,
+      "witnessOk": true
+    },
+    {
+      "id": "loan_offer",
+      "total": 47513,
+      "baseline": 47513,
+      "delta": 0,
+      "nonLinear": 27158,
+      "linear": 20355,
+      "witnessOk": true
+    },
+    {
+      "id": "loan_repay",
+      "total": 55857,
+      "baseline": 55857,
+      "delta": 0,
+      "nonLinear": 35877,
+      "linear": 19980,
+      "witnessOk": true
+    },
+    {
+      "id": "sale_settle",
+      "total": 52133,
+      "baseline": 52133,
+      "delta": 0,
+      "nonLinear": 30963,
+      "linear": 21170,
+      "witnessOk": true
+    },
+    {
+      "id": "loan_settle",
+      "total": 70792,
+      "baseline": 70792,
+      "delta": 0,
+      "nonLinear": 44355,
+      "linear": 26437,
+      "witnessOk": true
+    },
+    {
+      "id": "loan_refi",
+      "total": 89089,
+      "baseline": 89089,
+      "delta": 0,
+      "nonLinear": 58368,
+      "linear": 30721,
+      "witnessOk": true
+    }
+  ]
+}

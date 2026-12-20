@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/fault.move
++++ b/formal/specs/fault_specs/sources/fault.move
+@@ -26,7 +26,7 @@
+     ensures(!was_retired);
+     ensures(!book.retired());
+     ensures(book.tree_no() == tree_no);
+-    ensures(book.root() == root);
++    ensures(book.root() != root);
+     ensures(book.next_index() == next_index);
+     ensures(
+         old_fault_root == 0 || old_fault_root == state_book::no_fault_root()

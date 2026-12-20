@@ -1,0 +1,18 @@
+{
+ "circuit": "lock5",
+ "r1cs": "lock5.r1cs",
+ "r1cs_sha256": "743251bb74e8287ad8c0cf111c4075f452adb3c2de01685d4820fd9d83fb70f1",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 2,
+ "peak_mb": 247,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:31Z",
+ "end": "2026-12-14T20:05:33Z",
+ "host": "build-server"
+}

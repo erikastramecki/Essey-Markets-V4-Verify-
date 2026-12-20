@@ -1,0 +1,6 @@
+[package]
+name = "essey_v3_market"
+edition = "2024"
+
+[addresses]
+essey_v3_market = "0x0"

@@ -1,0 +1,13 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "evil",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "/nonexistent/evil",
+   "configFile": "lakefile.lean"}],
+ "name": "fp_a_manifest",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

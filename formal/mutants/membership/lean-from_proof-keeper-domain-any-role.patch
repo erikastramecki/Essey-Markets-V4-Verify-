@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipMint.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipMint.lean
+@@ -248,7 +248,7 @@
+     tag.val < R ∧ nonce.val < R ∧ (domain.val = 1 ∨ domain.val = 2 ∨ domain.val = 3) ∧
+       (n0.vec ≠ [] ↔ domain.val = 2) ∧
+       (domain.val = 2 → (_root_.MoveOption.borrow (BoundedNat (2^256)) n0).val < R) ∧
+-      (domain.val = 3 → key.role.val = 1) ∧
++      (domain.val = 3 → key.role.val = 0) ∧
+       Verified key tag (context_of (BoundedNat.convert domain) room (bindOf n0 domain ctx world)) nonce proof
+         clock := by
+   unfold from_proof.aborts at h

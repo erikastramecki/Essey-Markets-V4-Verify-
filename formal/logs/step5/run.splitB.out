@@ -1,0 +1,5 @@
+fr_owner	default	safe	7s	269MB
+fr_owner	strong	safe	7s	276MB
+mem_sig	default	safe	9s	310MB
+mem_sig	strong	timeout	3601s	1559MB
+laneB end 2026-12-15T01:20:06Z

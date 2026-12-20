@@ -1,0 +1,6 @@
+BASELINE loan_action GREEN (67 checks, 164894 constraints)
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L276 Δ-1 :: r3 v4-loan_action-loan_action-LoanAction-L276 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L341 Δ-1 :: r3 v4-loan_action-loan_action-LoanAction-L341 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L881 Δ-1 :: r3 v4-loan_action-loan_action-LoanAction-L881 [bad witness accepted]
+SUMMARY {"main":"loan_action","run":3,"KILLED":3}
+EXIT:0

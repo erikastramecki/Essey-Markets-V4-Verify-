@@ -1,0 +1,11 @@
+BASELINE js4 GREEN (29 checks)
+KILLED js4/transfer-public-amount-free (joinsplit/js4.circom) by refused: transfer with publicAmount 5 [bad witness accepted]
+KILLED js4/transfer-wd-free (joinsplit/js4.circom) by refused: transfer with wd 100 [bad witness accepted]
+KILLED js4/withdraw-public-amount-free (joinsplit/js4.circom) by refused: withdraw fee base under the amount paid out [bad witness accepted]
+KILLED js4/base-free (joinsplit/js4.circom) by refused: withdraw with fee base 0 [bad witness accepted]
+KILLED js4/relayer-fee-range-off (joinsplit/js4.circom) by refused: relayer_fee R - 10 [bad witness accepted]; refused: relayer_fee 2^64 [bad witness accepted]
+KILLED js4/conservation-off (joinsplit/js4.circom) by refused: out0 raised by 1000 [bad witness accepted]; refused: prover keeps the protocol fee [bad witness accepted]; refused: prover keeps the relayer fee [bad witness accepted]
+KILLED js4/nullifier-unchecked (lib/joinsplit.circom) by refused: n0 + 1 [bad witness accepted]
+KILLED js4/dup-nullifier-allowed (lib/joinsplit.circom) by refused: one note spent in both inputs [bad witness accepted]
+SUMMARY {"circuit":"js4","run":8,"killed":8,"survived":0,"unjudged":0}
+rc=0

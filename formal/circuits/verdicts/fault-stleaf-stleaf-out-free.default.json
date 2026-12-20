@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-stleaf-stleaf-out-free",
+ "r1cs": "stleaf.r1cs",
+ "r1cs_sha256": "6a7d24468a8d6496fcec8e7cb33e30dfecd4985304ed16931645ca0670af4950",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 11,
+ "peak_mb": 982,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T21:58:27Z",
+ "end": "2026-12-14T21:58:38Z",
+ "host": "build-server",
+ "fault": {
+  "id": "stleaf-out-free",
+  "file": "v4/lib/state_v4.circom",
+  "edits": [
+   [
+    "    h.inputs[13] <== hCfg;\n    out <== h.out;\n",
+    "    h.inputs[13] <== hCfg;\n    out <-- h.out;\n"
+   ]
+  ]
+ },
+ "caught": false
+}

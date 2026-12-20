@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-ratesum-ratesum-ok-free",
+ "r1cs": "ratesum.r1cs",
+ "r1cs_sha256": "f631104f0501b670a9823c809a016ddb55322f618d38357c3193e2a9995920a2",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "z3",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 120,
+ "wall_s": 15,
+ "peak_mb": 280,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T22:27:27Z",
+ "end": "2026-12-14T22:27:42Z",
+ "host": "build-server",
+ "fault": {
+  "id": "ratesum-ok-free",
+  "file": "v4/lib/health_parts.circom",
+  "edits": [
+   [
+    "    ok <== le.out;\n}",
+    "    signal okFree <-- 1;\n    okFree * (1 - okFree) === 0;\n    ok <== okFree;\n}"
+   ]
+  ]
+ },
+ "caught": false
+}

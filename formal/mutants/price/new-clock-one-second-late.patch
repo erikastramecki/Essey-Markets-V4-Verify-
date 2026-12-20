@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/reading.move
++++ b/formal/specs/price_specs/sources/reading.move
+@@ -56,7 +56,7 @@
+     asserts(
+         accepted(
+             spot_negative, spot, spot_conf, spot_publish_s, ema_negative, ema, ema_conf, ema_publish_s, expo_negative,
+-            expo, clock.timestamp_ms() / 1000,
++            expo, clock.timestamp_ms() / 1000 + 1,
+         ),
+     );
+     let r = price::new(

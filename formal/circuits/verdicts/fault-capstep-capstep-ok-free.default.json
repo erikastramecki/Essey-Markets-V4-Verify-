@@ -1,0 +1,18 @@
+{
+ "circuit": "fault-capstep-capstep-ok-free",
+ "r1cs": "capstep.r1cs",
+ "r1cs_sha256": "ac46ac9fe0291ad60b579bf6ac990b865f3324e80a8b24406d089fc127835f3b",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 35,
+ "peak_mb": 368,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T22:08:35Z",
+ "end": "2026-12-14T22:09:10Z",
+ "host": "build-server"
+}

@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/LoanArith.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/LoanArith.lean
+@@ -171,7 +171,7 @@
+ /-- The interest is the ceiling: the least `i` with `i · 315360000000 ≥ principal · rate_bps · term_s`. -/
+ theorem interest_ceil (principal rate_bps term_ms : Nat) :
+     principal * rate_bps * termS term_ms ≤ interest principal rate_bps term_ms * 315360000000 ∧
+-      interest principal rate_bps term_ms * 315360000000 < principal * rate_bps * termS term_ms + 315360000000 := by
++      interest principal rate_bps term_ms * 315360000000 ≤ principal * rate_bps * termS term_ms := by
+   unfold interest
+   have h := Nat.div_add_mod (principal * rate_bps * termS term_ms + 315360000000 - 1) 315360000000
+   have h2 := Nat.mod_lt (principal * rate_bps * termS term_ms + 315360000000 - 1)

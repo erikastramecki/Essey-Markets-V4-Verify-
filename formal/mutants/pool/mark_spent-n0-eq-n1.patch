@@ -1,0 +1,9 @@
+--- a/formal/specs/pool_specs/sources/nullifiers.move	2026-12-15 00:49:59.615130354 +0000
++++ b/formal/specs/pool_specs/sources/nullifiers.move	2026-12-15 00:49:59.641848401 +0000
+@@ -11,5 +11,5 @@
+     pool::mark_spent(p, root, n0, n1);
+     ensures(p.is_spent_for_spec(n0));
+     ensures(p.is_spent_for_spec(n1));
+-    ensures(n0 != n1);
++    ensures(n0 == n1);
+ }

@@ -1,0 +1,121 @@
+==> Tapping asymptotic-code/sui-prover
+Cloning into '/home/linuxbrew/.linuxbrew/Homebrew/Library/Taps/asymptotic-code/homebrew-sui-prover'...
+Tapped 1 formula (16 files, 412.1KB).
+==> Trusted formula asymptotic-code/sui-prover/sui-prover
+==> Would install 1 formula:
+asymptotic-code/sui-prover/sui-prover 3.1.1
+==> Would install 16 dependencies for sui-prover:
+icu4c@79         79.1
+ca-certificates  2026-12-03
+openssl@3        3.5.10
+xz               5.8.5
+zlib-ng-compat   2.3.3_1
+libunwind        1.8.3
+numactl          2.0.19
+userspace-rcu    0.15.7
+lttng-ust        2.16.0
+openssl@4        4.1.1
+keyutils         1.6.3
+krb5             1.22.3
+dotnet@8         8.0.134
+z3               5.5.0
+lz4              1.11.1
+zstd             1.6.0
+Warning: dotnet@8 has been deprecated because it is not supported upstream! It will be disabled on 2027-11-10.
+==> Fetching downloads for: sui-prover
+✔︎ Bottle Manifest openssl@3 (3.5.10)
+✔︎ Bottle Manifest icu4c@79 (79.1)
+✔︎ Bottle Manifest ca-certificates (2026-12-03)
+✔︎ Bottle Manifest xz (5.8.5)
+✔︎ Bottle Manifest zlib-ng-compat (2.3.3_1)
+✔︎ Bottle Manifest libunwind (1.8.3)
+✔︎ Bottle Manifest numactl (2.0.19)
+✔︎ Bottle Manifest userspace-rcu (0.15.7)
+Warning: Landlock ABI 10 or later is required to deny all network access; found ABI 4. Applying the network restrictions supported by this kernel.
+✔︎ Bottle Manifest lttng-ust (2.16.0)
+✔︎ Bottle Manifest openssl@4 (4.1.1)
+✔︎ Bottle Manifest keyutils (1.6.3)
+✔︎ Bottle Manifest krb5 (1.22.3)
+✔︎ Bottle Manifest dotnet@8 (8.0.134)
+✔︎ Bottle Manifest z3 (5.5.0)
+✔︎ Bottle Manifest lz4 (1.11.1)
+✔︎ Bottle Manifest zstd (1.6.0)
+✔︎ Bottle ca-certificates (2026-12-03)
+✔︎ Bottle userspace-rcu (0.15.7)
+✔︎ Bottle zlib-ng-compat (2.3.3_1)
+✔︎ Bottle lttng-ust (2.16.0)
+✔︎ Bottle libunwind (1.8.3)
+✔︎ Bottle numactl (2.0.19)
+✔︎ Bottle krb5 (1.22.3)
+✔︎ Bottle xz (5.8.5)
+✔︎ Bottle lz4 (1.11.1)
+✔︎ Bottle keyutils (1.6.3)
+✔︎ Bottle zstd (1.6.0)
+✔︎ Bottle openssl@4 (4.1.1)
+✔︎ Bottle openssl@3 (3.5.10)
+✔︎ Bottle icu4c@79 (79.1)
+✔︎ Bottle z3 (5.5.0)
+✔︎ Bottle dotnet@8 (8.0.134)
+✔︎ Bottle sui-prover (3.1.1)
+==> Installing sui-prover from asymptotic-code/sui-prover
+==> Installing dependencies for asymptotic-code/sui-prover/sui-prover: icu4c@79, ca-certificates, openssl@3, xz, zlib-ng-compat, libunwind, numactl, userspace-rcu, lttng-ust, openssl@4, keyutils, krb5, dotnet@8, z3, lz4 and zstd
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: icu4c@79 (79.1)
+==> Pouring icu4c@79--79.1.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/icu4c@79/79.1: 279 files, 95.7MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: ca-certificates (2026-12-03)
+==> Pouring ca-certificates--2026-12-03.all.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/ca-certificates/2026-12-03: 5 files, 206KB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: openssl@3 (3.5.10)
+==> Pouring openssl@3--3.5.10.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/openssl@3/3.5.10: 7,606 files, 42.4MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: xz (5.8.5)
+==> Pouring xz--5.8.5.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/xz/5.8.5: 97 files, 2.9MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: zlib-ng-compat (2.3.3_1)
+==> Pouring zlib-ng-compat--2.3.3_1.x86_64_linux.bottle.1.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/zlib-ng-compat/2.3.3_1: 17 files, 628.7KB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: libunwind (1.8.3)
+==> Pouring libunwind--1.8.3.x86_64_linux.bottle.1.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/libunwind/1.8.3: 93 files, 2.1MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: numactl (2.0.19)
+==> Pouring numactl--2.0.19.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/numactl/2.0.19: 27 files, 580KB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: userspace-rcu (0.15.7)
+==> Pouring userspace-rcu--0.15.7.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/userspace-rcu/0.15.7: 223 files, 1.4MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: lttng-ust (2.16.0)
+==> Pouring lttng-ust--2.16.0.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/lttng-ust/2.16.0: 152 files, 2.6MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: openssl@4 (4.1.1)
+==> Pouring openssl@4--4.1.1.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/openssl@4/4.1.1: 6,882 files, 31.4MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: keyutils (1.6.3)
+==> Pouring keyutils--1.6.3.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/keyutils/1.6.3: 66 files, 557.1KB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: krb5 (1.22.3)
+==> Pouring krb5--1.22.3.x86_64_linux.bottle.tar.gz
+Warning: dotnet@8 has been deprecated because it is not supported upstream! It will be disabled on 2027-11-10.
+🍺  /home/linuxbrew/.linuxbrew/Cellar/krb5/1.22.3: 164 files, 5.6MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: dotnet@8 (8.0.134)
+==> Pouring dotnet@8--8.0.134.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/dotnet@8/8.0.134: 4,082 files, 498.2MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: z3 (5.5.0)
+==> Pouring z3--5.5.0.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/z3/5.5.0: 173 files, 61.2MB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: lz4 (1.11.1)
+==> Pouring lz4--1.11.1.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/lz4/1.11.1: 28 files, 962.2KB
+==> Installing asymptotic-code/sui-prover/sui-prover dependency: zstd (1.6.0)
+==> Pouring zstd--1.6.0.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/zstd/1.6.0: 35 files, 3.6MB
+==> Installing asymptotic-code/sui-prover/sui-prover
+==> Pouring sui-prover-3.1.1.x86_64_linux.bottle.tar.gz
+🍺  /home/linuxbrew/.linuxbrew/Cellar/sui-prover/3.1.1: 21,200 files, 4.3GB
+==> Caveats
+==> sui-prover
+The formal verification toolchain has been installed: sui-prover with its
+Boogie backend and its Lean backend (--backend lean, Lean 4.32.2).
+
+real	1m13.504s
+user	1m0.187s
+sys	0m32.362s

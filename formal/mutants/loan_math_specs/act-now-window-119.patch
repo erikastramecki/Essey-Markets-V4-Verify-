@@ -1,0 +1,9 @@
+--- a/formal/specs/loan_math_specs/sources/time_grid.move
++++ b/formal/specs/loan_math_specs/sources/time_grid.move
+@@ -60,5 +60,5 @@
+         encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down, p_up_spot, p_up_ema, now_s, blobs, clock,
+     );
+     let clock_s = clock.timestamp_ms() / 1000;
+-    ensures(now_s % 15 == 0 && now_s <= clock_s && clock_s - now_s <= 120);
++    ensures(now_s % 15 == 0 && now_s <= clock_s && clock_s - now_s <= 119);
+ }

@@ -1,0 +1,12 @@
+[32mtemplate instances[0m: 23
+non-linear constraints: 9550
+linear constraints: 13291
+public inputs: 0
+private inputs: 3
+public outputs: 3
+wires: 22336
+labels: 22336
+[32mWritten successfully:[0m six-check/build/ecdh.r1cs
+[32mWritten successfully:[0m six-check/build/ecdh.sym
+[32mWritten successfully:[0m six-check/build/ecdh_js/ecdh.wasm
+[32mEverything went okay[0m

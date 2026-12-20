@@ -1,0 +1,20 @@
+BASELINE loan_action GREEN (63 checks, 164894 constraints)
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L225 Δ-1 :: r3 v4-loan_action-loan_action-LoanAction-L225 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L323 Δ-1 :: r3 v4-loan_action-loan_action-LoanAction-L323 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L636 Δ-1 :: r3 v4-loan_action-loan_action-LoanAction-L636 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L284 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L284 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L286 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L286 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L288 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L288 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L290 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L290 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L292 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L292 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L294 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L294 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L296 Δ-33 :: r3 v4-loan_action-loan_action-LoanAction-L296 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L298 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L298 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L300 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L300 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L302 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L302 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L304 Δ-195 :: r3 v4-loan_action-loan_action-LoanAction-L304 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L309 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L309 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L685 Δ-56 :: r3 v4-loan_action-loan_action-LoanAction-L685 [bad witness accepted]
+KILLED loan_action/v4-loan_action-loan_action-LoanAction-L948 Δ-65 :: r3 v4-loan_action-loan_action-LoanAction-L948 [bad witness accepted]
+SUMMARY {"main":"loan_action","run":17,"KILLED":17}
+EXIT:0

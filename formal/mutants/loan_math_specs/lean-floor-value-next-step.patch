@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/FloorMath.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/FloorMath.lean
+@@ -211,7 +211,7 @@
+ /-- L2.11: for a step of 1, 4 or 8, `heartbeat_floor(low, k)` is `floor(rung(low) · (10000 − 500·k) / 10000)` for
+ every u64 `low`. -/
+ theorem heartbeat_floor_value (low k : BoundedNat (2^64)) (hk : k.val = 1 ∨ k.val = 4 ∨ k.val = 8) :
+-    (heartbeat_floor low k).val = floorSpec low.val k.val := by
++    (heartbeat_floor low k).val = floorSpec low.val (k.val + 1) := by
+   have hlow := low.property
+   unfold heartbeat_floor
+   simp only [steps_contain k hk, if_true]

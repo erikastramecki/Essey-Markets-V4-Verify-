@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/sources/time_grid.move
++++ b/formal/specs/loan_math_specs/sources/time_grid.move
+@@ -20,7 +20,7 @@
+     let s = clock.timestamp_ms() / 1000;
+     let g = action::grid_start_s(clock);
+     ensures(g % 300 == 0);
+-    ensures(s <= g && g < s + 300);
++    ensures(s <= g && g < s + 299);
+     g
+ }
+ 

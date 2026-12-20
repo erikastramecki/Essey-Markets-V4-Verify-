@@ -1,0 +1,82 @@
+{
+  "label": "ESSEY V4 TESTNET TEST-ONLY — NOT A CEREMONY",
+  "ceremony": false,
+  "network": "testnet",
+  "kind": 12,
+  "entry": "v4/joinsplit/js4c.circom",
+  "keyDir": "/srv/essey/artifacts/js4c-testonly-gt0",
+  "ptau": {
+    "file": "ppot_0080_17.ptau",
+    "sha256": "f807e065fde53f72f4bf4d57140fab85b26daa6cc95bdfec7cce93622b3a367c",
+    "power": 17
+  },
+  "tools": {
+    "circom": "circom compiler 2.2.2",
+    "snarkjs": "0.7.6",
+    "circomlib": "2.0.5",
+    "node": "v22.22.1"
+  },
+  "constraints": {
+    "nonLinear": 30551,
+    "linear": 24434,
+    "total": 54985,
+    "wires": 54497,
+    "nPublic": 5
+  },
+  "contribution": {
+    "name": "ESSEY V4 TESTNET TEST-ONLY — NOT A CEREMONY",
+    "count": 1,
+    "circuitHash": "ed90a57a6104bbba0e5c555d99032abf3d5372f0bc7bc440890a4f403cce5309a1e0f2ca70972e400704a96af16574a02ca6039b10fa28ef418f02f8a68ecf94",
+    "contributionHash": "56a57c8e37c45d434497e0268a9e33142ce2435ade2faae268c937b8a564f590c23f6f8f7c4376295414b847704a7899d661d2a5c1d90404dd05c8f8d964cb3c"
+  },
+  "r1cs": {
+    "file": "js4c.r1cs",
+    "bytes": 8166308,
+    "sha256": "ab8af6bc6e514e1a547d479e24fb3f69161d7aaa573c20c6dbd8af6f0b0a0db7"
+  },
+  "zkey": {
+    "file": "js4c_final.zkey",
+    "bytes": 24774711,
+    "sha256": "d3ab6cf0577fd5bf339cc7416577967c1bcb80ed73c7f4f4c7a35a037be99117"
+  },
+  "wasm": {
+    "file": "js4c.wasm",
+    "bytes": 9180660,
+    "sha256": "d46458e13e7d1126e13a913a02f721b8cbf096ef8e7341929d600142c5e87d69"
+  },
+  "vkey": {
+    "file": "js4c.vkey.json",
+    "bytes": 3658,
+    "sha256": "20be2c6d6bc3e5dc449e864f13bf0d942e8752745a079137cc28447d5d20a1d9",
+    "nPublic": 5,
+    "suiBytesHex": "c7e253d6dbb0b365b15775ae9f8aa0ffcc1c8cde0bd7a4e8c0b376b0d92952a444d2615ebda233e141f4ca0a1270e1269680b20507d55f6872540af6c1bc2424dba1298a9727ff392b6f7f48b3e88e20cf925b7024be9992d3bbfae8820a0907edf692d95cbdde46ddda5ef7d422436779445c5e66006a42761e1f12efde0018c212f3aeb785e49712e7a9353349aaf1255dfb31b7bf60723a480d9293938e197a028d075d7046b6a0e9470835becaa034a20c143074e3f786a870f2a8cb830e66e47eca34284b981fd6359eaca5f14c55ab3c2cee44a4ce82531089e1f8e0070600000000000000d02fd51e0b4ae2dff97d03bc8767ae460f6ddedb06583b5d0ea4509bd7e528ae6971d3a9be6702a70a340242754eb33d7de13824801fe7d375e6e18bd2a45c2a3b728dbfcf227a988321a5f949972d35257e16d460b85d77c78a534c19116b9da4e3387dce07d24e26ec0e1a5f6ef590ac135b3130bd6c78ce82863259913b1d81cf72acb15de496090bc1a7848fd85c2e1f5d55eb4695b8d9879e3a5e557e919b5cd417ad246e7c4b63ff7a4398bb99539b6b5052dc7be29100ecc63d3d2221",
+    "blake2b256": "c4ae8d0c33dd2ef03623b413753936e9e65a6d196dad68dbfc6c4b8e74d1a2d2"
+  },
+  "sources": {
+    "circomlib/circuits/aliascheck.circom": "7df7542461a68c1564a55be8f01d75571c0e2555a08a078abeba43e1ea032eb4",
+    "circomlib/circuits/babyjub.circom": "fdd45cd3edd59621c203d478218c1a623a03acdd4d5be997208310bc72df61ce",
+    "circomlib/circuits/binsum.circom": "8aa153baf5791d96d06dce837c1e19b9ecc3a7dc65054132d5dd189b60bfcfc2",
+    "circomlib/circuits/bitify.circom": "688f121303a2dd0154ceeda8d2f53a9d2d26789d10a69a46acd534642725683e",
+    "circomlib/circuits/comparators.circom": "fd0c7723ee56e1467df1861131157cbb108e156fe2d9ec64895c8e68de14db20",
+    "circomlib/circuits/compconstant.circom": "94c5cc93b589a940acbfecdb98babc2efc253ad4298814399fb41109faa3b50d",
+    "circomlib/circuits/escalarmulfix.circom": "32c3f23c33d6325156ba42ebcd83cd75f944ccb5fb4db042ddb9bec987b2c7e6",
+    "circomlib/circuits/montgomery.circom": "63692077f57f4467960b172830abbeb4dfafdc3744cde6863433cccea7f0f2bf",
+    "circomlib/circuits/mux3.circom": "5fe2d242bf2482df1d75401d18399c4eac3e1d34d89622290c98f4aefa21dba4",
+    "circomlib/circuits/poseidon_constants.circom": "94c9e4b5ea891ab4d1ba626f1d719f8c661014d9b628f6096c803f75f39e3eee",
+    "circomlib/circuits/poseidon.circom": "2582464669b69827164bd08ee0337997e1957f2ab4f00cdd86d533ca5e9d9234",
+    "circomlib/circuits/switcher.circom": "350c325368fa69460f2c9fc79d1928ee8f56b576c88321199e770e1a9e9d5ef1",
+    "v3/lib/divrem.circom": "dc6f904838d3ed1a5069bc6b157d8639f84ebf9dc110a7c5dee79fee95781c42",
+    "v3/lib/domains.circom": "64fd9e0f2e8328002dcf09e249e2a2d5d528cded79d8f6e95d063b4dd2143ba4",
+    "v3/lib/ecdh_blind.circom": "760cb9f5754fe9863d002db62d5a1efae276641534199ccdaf84cc41982c7f88",
+    "v3/lib/escalarmul_safe.circom": "8070816cffb69c0745f850dc41cb3458bebf5ff39f7137a25c67bba0aee25f7c",
+    "v3/lib/fee_lane.circom": "c0cbe5bb9fae94cf28b2ab63e1d482ed866543af383148309d96419229c5fd40",
+    "v3/lib/merkle.circom": "4eddd7b9b34f91f64f77d7713bff766dddc26161662888eadee5dc5ec0f03e5a",
+    "v3/lib/note.circom": "39b25e76db87cc1363c7842e8db79b1078901ae6a19180a21624bf704b603d84",
+    "v3/lib/range.circom": "d697ae7624e490d54969518c5e1ab76ff23afb53feed49ca160cbf47fb8c0137",
+    "v3/lib/subgroup.circom": "7621387b129015e4d0c0cb665fbb619ea1bc1f1fe0ce3186302e4e05af0b1627",
+    "v4/joinsplit/js4c.circom": "e626bd8ed92170f7949670cd348d0ed106fb529a45eaebad798a8eb1ea69c32a",
+    "v4/lib/cap.circom": "5b58d7100158f31188904e26551170ccf9d87a0ed74dddd18663b9e3e79ead9b",
+    "v4/lib/domains_v4.circom": "8c191e6171e80a7d6a37240a07cbcf73898d039266796f392ff0831c9775b700",
+    "v4/lib/joinsplit_c.circom": "c88c17090d3b375d0a1a82bef220880c212616549dcf7d6fe78bc9b4ecb9cf77"
+  }
+}

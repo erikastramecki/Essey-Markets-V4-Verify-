@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/fault.move
++++ b/formal/specs/fault_specs/sources/fault.move
+@@ -20,7 +20,7 @@
+     let old_fault_root = book.fault_root();
+     let honest = outer::matches(&plain, h1);
+     outer::fault_inner(book, leaf, h1, plain);
+-    ensures(!honest);
++    ensures(honest);
+     ensures(!was_faulted);
+     ensures(book.is_faulted(leaf));
+     ensures(!was_retired);

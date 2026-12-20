@@ -1,0 +1,18 @@
+{
+ "circuit": "merkle20",
+ "r1cs": "merkle20.r1cs",
+ "r1cs_sha256": "9b17733fb33206d3168059b1820c065227f9f795313a40d11a9a222f0c8447ce",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 3,
+ "peak_mb": 266,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:24Z",
+ "end": "2026-12-14T20:05:27Z",
+ "host": "build-server"
+}

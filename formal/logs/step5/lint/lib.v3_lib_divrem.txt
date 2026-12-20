@@ -1,0 +1,19 @@
+circomspect: analyzing template 'Bool'
+warning: The signal `in` is not constrained by the template.
+   ┌─ /root/proto/circuits/v3/lib/divrem.circom:68:5
+   │
+68 │     signal input in;
+   │     ^^^^^^^^^^^^^^^ This signal does not occur in a constraint.
+
+circomspect: analyzing template 'Range'
+warning: Using `Num2Bits` to convert field elements to bits may lead to aliasing issues.
+   ┌─ /root/proto/circuits/v3/lib/divrem.circom:63:19
+   │
+63 │     component b = Num2Bits(nb);
+   │                   ^^^^^^^^^^^^ Circomlib template `Num2Bits` instantiated here.
+   │
+   = Consider using `Num2Bits_strict` if the input size may be >= than the prime size.
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#non-strict-binary-conversion.
+
+circomspect: analyzing template 'DivRem'
+circomspect: 2 issues found.

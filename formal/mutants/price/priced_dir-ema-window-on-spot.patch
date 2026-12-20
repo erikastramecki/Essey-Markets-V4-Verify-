@@ -1,0 +1,10 @@
+--- a/formal/specs/price_specs/sources/windows.move
++++ b/formal/specs/price_specs/sources/windows.move
+@@ -60,6 +60,6 @@
+     ensures(prices.length() == 3);
+     ensures(in_down_window(r.spot().min(r.ema()), prices[0]));
+     ensures(in_up_window(r.spot(), prices[1]));
+-    ensures(in_up_window(r.ema(), prices[2]));
++    ensures(in_up_window(r.spot(), prices[2]));
+     h_dir
+ }

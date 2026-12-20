@@ -1,0 +1,18 @@
+{
+ "circuit": "bitmulsafe",
+ "r1cs": "bitmulsafe.r1cs",
+ "r1cs_sha256": "9007497564fb17eb1790bcaf650782db7d585ecebdc3f795b975012672cf5eeb",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "z3",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 3600,
+ "wall_s": 7,
+ "peak_mb": 272,
+ "memory_limit": "6g",
+ "exit": "0",
+ "start": "2026-12-14T21:57:05Z",
+ "end": "2026-12-14T21:57:12Z",
+ "host": "build-server"
+}

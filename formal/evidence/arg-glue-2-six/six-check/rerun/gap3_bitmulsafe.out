@@ -1,0 +1,4 @@
+segments (first bit, bits): [(0, 148), (148, 105)]
+symbolic: max k1 + k2 over all BitMulSafe adds = 2^148 - 1 < l: True
+symbolic: every doubler input 2^i Q and every MontgomeryAddSafe in1 2^(i+1) Q has exponent <= 147 < log2 l
+concrete: 313 (P in L\{O}, e) pairs (13 edge scalars incl. 1, l-1, l+1, 2^148, 2^253-1): dx != 0 at every MontgomeryAddSafe (sameX never 1), v != 0 at every doubler and every inner MontgomeryDouble, output == e*P

@@ -1,0 +1,5 @@
+[[obligation]]
+kind = "theorem"
+module = "Pkg.Math"
+ir_name = "root_false_correct"
+lean_decl = "root_false_correct"

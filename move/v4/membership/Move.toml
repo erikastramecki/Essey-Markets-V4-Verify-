@@ -1,0 +1,6 @@
+[package]
+name = "essey_v4_membership"
+edition = "2024"
+
+[addresses]
+essey_v4_membership = "0x0"

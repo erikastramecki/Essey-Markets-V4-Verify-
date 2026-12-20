@@ -1,0 +1,18 @@
+{
+ "circuit": "mem_ctx",
+ "r1cs": "mem_ctx.r1cs",
+ "r1cs_sha256": "0462348aca282b499644ff4ab691b1413a549fb1dd40c568cefacd00ecc3d428",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 1800,
+ "wall_s": 4,
+ "peak_mb": 246,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-15T00:21:00Z",
+ "end": "2026-12-15T00:21:04Z",
+ "host": "build-server"
+}

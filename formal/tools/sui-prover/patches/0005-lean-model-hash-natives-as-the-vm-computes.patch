@@ -1,0 +1,476 @@
+From: Essey <formal@essey.invalid>
+Subject: [PATCH] lean: model the hash natives as the functions the VM computes
+
+lean: model the hash natives as the functions the VM computes
+
+`sui::hash::{keccak256, blake2b256}` and `std::hash::{sha2_256, sha3_256}`
+were modelled as seeded byte folds. Any Move test or spec that compares a
+digest with a known value could not agree with the chain: for example a
+Merkle tree whose zero leaf is `keccak256(b"tornado")` reduced into the
+BN254 field fails its own constant check under `--test`.
+
+`Prelude.HashImpl` implements Keccak-256 (Keccak-f[1600], rate 136,
+padding 0x01), SHA3-256 (padding 0x06), SHA-256 and unkeyed BLAKE2b with a
+32-byte digest, the algorithms the natives call (sui-move-natives
+`crypto/hash.rs` -> fastcrypto `Keccak256` / `Blake2b256`; move-stdlib
+natives `hash.rs` -> `sha2::Sha256` / `sha3::Sha3_256`). The four models
+convert to and from `List UInt8` and call it.
+
+The one deliberate deviation is kept: `keccak256` of the stork
+test-fixture marker key still returns the fixture's EVM address, because
+`Ecdsa_k1`'s recovery model returns that marker instead of a real key.
+It affects that single 64-byte input.
+
+Test (lake): 56 outputs of the four native functions (sui move test, sui
+1.86.0) on 14 inputs including every block boundary, plus the zero leaf
+`address::from_bytes(keccak256(b"tornado")).to_u256() % r`.
+---
+ crates/lean-pipeline/lemmas/Prelude/HashImpl.lean  | 189 +++++++++++++++++++++
+ .../lemmas/natives/MoveStdlib/HashNatives.lean     |  24 +--
+ .../lemmas/natives/Sui/HashNatives.lean            |  24 ++-
+ crates/lean-pipeline/tests/hash_native_models.rs   | 140 +++++++++++++++
+ 4 files changed, 348 insertions(+), 29 deletions(-)
+
+diff --git a/crates/lean-pipeline/lemmas/Prelude/HashImpl.lean b/crates/lean-pipeline/lemmas/Prelude/HashImpl.lean
+new file mode 100644
+index 0000000..defcfb0
+--- /dev/null
++++ b/crates/lean-pipeline/lemmas/Prelude/HashImpl.lean
+@@ -0,0 +1,189 @@
++/-
++Executable models of the four hash functions Sui exposes to Move.
++
++What Sui runs (read 2026-12-14, asymptotic-code/sui `next` a30b3efc):
++- `sui::hash::keccak256` / `blake2b256`: `sui-execution/latest/sui-move-natives/src/crypto/hash.rs:4,87,128`
++  call fastcrypto `Keccak256` / `Blake2b256`; fastcrypto 076bf5ad (`Cargo.toml:629`) `fastcrypto/src/hash.rs:175`
++  `Keccak256 = HashFunctionWrapper<sha3::Keccak256, 32>` (original Keccak padding 0x01, rate 136) and `:178`
++  `Blake2b256 = HashFunctionWrapper<blake2::Blake2b<U32>, 32>` (unkeyed BLAKE2b, 32-byte digest).
++- `std::hash::sha2_256` / `sha3_256`: `external-crates/move/crates/move-vm-runtime/src/natives/move_stdlib/hash.rs:17-18,56,105`
++  `sha2::Sha256::digest` and `sha3::Sha3_256::digest` (FIPS 202 padding 0x06, rate 136).
++Each function maps a byte list to its 32-byte digest. `List UInt8` keeps the interface a plain inductive the
++bundle's `List (BoundedNat (2^8))` converts to and from by a `map`; the permutations work on `Array UInt64` /
++`Array UInt32` internally for speed.
++-/
++
++namespace HashImpl
++
++/-! ## Keccak-f[1600] -/
++
++def keccakRoundConstants : Array UInt64 := #[
++  0x0000000000000001, 0x0000000000008082, 0x800000000000808A, 0x8000000080008000,
++  0x000000000000808B, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009,
++  0x000000000000008A, 0x0000000000000088, 0x0000000080008009, 0x000000008000000A,
++  0x000000008000808B, 0x800000000000008B, 0x8000000000008089, 0x8000000000008003,
++  0x8000000000008002, 0x8000000000000080, 0x000000000000800A, 0x800000008000000A,
++  0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008]
++
++/-- Rotation offsets, lane `x + 5 * y`. -/
++def keccakRotations : Array UInt64 := #[
++  0, 1, 62, 28, 27,
++  36, 44, 6, 55, 20,
++  3, 10, 43, 25, 39,
++  41, 45, 15, 21, 8,
++  18, 2, 61, 56, 14]
++
++def rotl64 (x n : UInt64) : UInt64 :=
++  if n = 0 then x else (x <<< n) ||| (x >>> (64 - n))
++
++def keccakRound (a : Array UInt64) (rc : UInt64) : Array UInt64 := Id.run do
++  let c := (Array.range 5).map fun x => a[x]! ^^^ a[x + 5]! ^^^ a[x + 10]! ^^^ a[x + 15]! ^^^ a[x + 20]!
++  let d := (Array.range 5).map fun x => c[(x + 4) % 5]! ^^^ rotl64 c[(x + 1) % 5]! 1
++  let theta := (Array.range 25).map fun i => a[i]! ^^^ d[i % 5]!
++  let mut b : Array UInt64 := Array.replicate 25 0
++  for i in [0:25] do
++    let x := i % 5
++    let y := i / 5
++    b := b.set! (y + 5 * ((2 * x + 3 * y) % 5)) (rotl64 theta[i]! keccakRotations[i]!)
++  let chi := (Array.range 25).map fun i =>
++    let x := i % 5
++    let y := i / 5
++    b[i]! ^^^ ((~~~ b[(x + 1) % 5 + 5 * y]!) &&& b[(x + 2) % 5 + 5 * y]!)
++  return chi.set! 0 (chi[0]! ^^^ rc)
++
++def keccakF (a : Array UInt64) : Array UInt64 :=
++  keccakRoundConstants.foldl keccakRound a
++
++def laneOf (bytes : Array UInt8) (offset : Nat) : UInt64 :=
++  (List.range 8).foldl (fun acc j => acc ||| ((bytes[offset + j]!).toUInt64 <<< (8 * j).toUInt64)) 0
++
++/-- Sponge with rate 136 bytes and a 32-byte squeeze; `domain` is the first padding byte. -/
++def keccakSponge (domain : UInt8) (msg : List UInt8) : List UInt8 := Id.run do
++  let rate := 136
++  let padLen := rate - msg.length % rate
++  let pad : List UInt8 :=
++    if padLen = 1 then [domain ||| 0x80]
++    else [domain] ++ List.replicate (padLen - 2) 0 ++ [0x80]
++  let padded := (msg ++ pad).toArray
++  let mut state : Array UInt64 := Array.replicate 25 0
++  for blk in [0:padded.size / rate] do
++    for lane in [0:rate / 8] do
++      state := state.set! lane (state[lane]! ^^^ laneOf padded (blk * rate + 8 * lane))
++    state := keccakF state
++  return (List.range 32).map fun i => (state[i / 8]! >>> (8 * (i % 8)).toUInt64).toUInt8
++
++def keccak256 (msg : List UInt8) : List UInt8 := keccakSponge 0x01 msg
++
++def sha3_256 (msg : List UInt8) : List UInt8 := keccakSponge 0x06 msg
++
++/-! ## SHA-256 -/
++
++def sha256K : Array UInt32 := #[
++  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
++  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
++  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
++  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
++  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
++  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
++  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
++  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]
++
++def sha256H0 : Array UInt32 := #[
++  0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]
++
++def rotr32 (x n : UInt32) : UInt32 := (x >>> n) ||| (x <<< (32 - n))
++
++def wordBE (bytes : Array UInt8) (offset : Nat) : UInt32 :=
++  (List.range 4).foldl (fun acc j => (acc <<< 8) ||| (bytes[offset + j]!).toUInt32) 0
++
++def sha256Block (h : Array UInt32) (bytes : Array UInt8) (offset : Nat) : Array UInt32 := Id.run do
++  let mut w : Array UInt32 := (Array.range 16).map fun t => wordBE bytes (offset + 4 * t)
++  for t in [16:64] do
++    let s0 := rotr32 w[t - 15]! 7 ^^^ rotr32 w[t - 15]! 18 ^^^ (w[t - 15]! >>> 3)
++    let s1 := rotr32 w[t - 2]! 17 ^^^ rotr32 w[t - 2]! 19 ^^^ (w[t - 2]! >>> 10)
++    w := w.push (w[t - 16]! + s0 + w[t - 7]! + s1)
++  let mut v := h
++  for t in [0:64] do
++    let a := v[0]!; let b := v[1]!; let c := v[2]!; let d := v[3]!
++    let e := v[4]!; let f := v[5]!; let g := v[6]!; let hh := v[7]!
++    let s1 := rotr32 e 6 ^^^ rotr32 e 11 ^^^ rotr32 e 25
++    let ch := (e &&& f) ^^^ ((~~~ e) &&& g)
++    let t1 := hh + s1 + ch + sha256K[t]! + w[t]!
++    let s0 := rotr32 a 2 ^^^ rotr32 a 13 ^^^ rotr32 a 22
++    let maj := (a &&& b) ^^^ (a &&& c) ^^^ (b &&& c)
++    let t2 := s0 + maj
++    v := #[t1 + t2, a, b, c, d + t1, e, f, g]
++  return (Array.range 8).map fun i => h[i]! + v[i]!
++
++def sha2_256 (msg : List UInt8) : List UInt8 := Id.run do
++  let bitLen := 8 * msg.length
++  let zeros := (64 + 56 - (msg.length + 1) % 64) % 64
++  let lenBytes := (List.range 8).reverse.map fun j => (bitLen >>> (8 * j)).toUInt8
++  let padded := (msg ++ [0x80] ++ List.replicate zeros 0 ++ lenBytes).toArray
++  let mut h := sha256H0
++  for blk in [0:padded.size / 64] do
++    h := sha256Block h padded (64 * blk)
++  return (List.range 32).map fun i => (h[i / 4]! >>> (8 * (3 - i % 4)).toUInt32).toUInt8
++
++/-! ## BLAKE2b-256 (unkeyed) -/
++
++def blake2bIV : Array UInt64 := #[
++  0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1,
++  0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179]
++
++def blake2bSigma : Array (Array Nat) := #[
++  #[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
++  #[14, 10, 4, 8, 9, 15, 13, 6, 1, 12, 0, 2, 11, 7, 5, 3],
++  #[11, 8, 12, 0, 5, 2, 15, 13, 10, 14, 3, 6, 7, 1, 9, 4],
++  #[7, 9, 3, 1, 13, 12, 11, 14, 2, 6, 5, 10, 4, 0, 15, 8],
++  #[9, 0, 5, 7, 2, 4, 10, 15, 14, 1, 11, 12, 6, 8, 3, 13],
++  #[2, 12, 6, 10, 0, 11, 8, 3, 4, 13, 7, 5, 15, 14, 1, 9],
++  #[12, 5, 1, 15, 14, 13, 4, 10, 0, 7, 6, 3, 9, 2, 8, 11],
++  #[13, 11, 7, 14, 12, 1, 3, 9, 5, 0, 15, 4, 8, 6, 2, 10],
++  #[6, 15, 14, 9, 11, 3, 0, 8, 12, 2, 13, 7, 1, 4, 10, 5],
++  #[10, 2, 8, 4, 7, 6, 1, 5, 15, 11, 9, 14, 3, 12, 13, 0]]
++
++def rotr64 (x n : UInt64) : UInt64 := (x >>> n) ||| (x <<< (64 - n))
++
++def blake2bG (v : Array UInt64) (a b c d : Nat) (x y : UInt64) : Array UInt64 := Id.run do
++  let mut v := v
++  v := v.set! a (v[a]! + v[b]! + x)
++  v := v.set! d (rotr64 (v[d]! ^^^ v[a]!) 32)
++  v := v.set! c (v[c]! + v[d]!)
++  v := v.set! b (rotr64 (v[b]! ^^^ v[c]!) 24)
++  v := v.set! a (v[a]! + v[b]! + y)
++  v := v.set! d (rotr64 (v[d]! ^^^ v[a]!) 16)
++  v := v.set! c (v[c]! + v[d]!)
++  v := v.set! b (rotr64 (v[b]! ^^^ v[c]!) 63)
++  return v
++
++def blake2bCompress (h : Array UInt64) (block : Array UInt8) (offset : Nat) (counter : Nat)
++    (last : Bool) : Array UInt64 := Id.run do
++  let m := (Array.range 16).map fun i => laneOf block (offset + 8 * i)
++  let mut v := h ++ blake2bIV
++  v := v.set! 12 (v[12]! ^^^ counter.toUInt64)
++  v := v.set! 13 (v[13]! ^^^ (counter >>> 64).toUInt64)
++  if last then v := v.set! 14 (~~~ v[14]!)
++  for r in [0:12] do
++    let s := blake2bSigma[r % 10]!
++    v := blake2bG v 0 4 8 12 m[s[0]!]! m[s[1]!]!
++    v := blake2bG v 1 5 9 13 m[s[2]!]! m[s[3]!]!
++    v := blake2bG v 2 6 10 14 m[s[4]!]! m[s[5]!]!
++    v := blake2bG v 3 7 11 15 m[s[6]!]! m[s[7]!]!
++    v := blake2bG v 0 5 10 15 m[s[8]!]! m[s[9]!]!
++    v := blake2bG v 1 6 11 12 m[s[10]!]! m[s[11]!]!
++    v := blake2bG v 2 7 8 13 m[s[12]!]! m[s[13]!]!
++    v := blake2bG v 3 4 9 14 m[s[14]!]! m[s[15]!]!
++  return (Array.range 8).map fun i => h[i]! ^^^ v[i]! ^^^ v[i + 8]!
++
++def blake2b256 (msg : List UInt8) : List UInt8 := Id.run do
++  let blocks := if msg.isEmpty then 1 else (msg.length + 127) / 128
++  let padded := (msg ++ List.replicate (128 * blocks - msg.length) 0).toArray
++  let mut h := blake2bIV.set! 0 (blake2bIV[0]! ^^^ 0x01010020)
++  for blk in [0:blocks] do
++    let last := blk + 1 = blocks
++    let counter := if last then msg.length else 128 * (blk + 1)
++    h := blake2bCompress h padded (128 * blk) counter last
++  return (List.range 32).map fun i => (h[i / 8]! >>> (8 * (i % 8)).toUInt64).toUInt8
++
++end HashImpl
+diff --git a/crates/lean-pipeline/lemmas/natives/MoveStdlib/HashNatives.lean b/crates/lean-pipeline/lemmas/natives/MoveStdlib/HashNatives.lean
+index 996f98d..407a3dc 100644
+--- a/crates/lean-pipeline/lemmas/natives/MoveStdlib/HashNatives.lean
++++ b/crates/lean-pipeline/lemmas/natives/MoveStdlib/HashNatives.lean
+@@ -1,10 +1,8 @@
+--- Native implementations for move_stdlib::hash
+--- Deterministic 32-byte hashes via mixing fold. These are not cryptographic,
+--- but they're total, deterministic, and distinct inputs produce distinct
+--- outputs in the common case — enough for tests that assert hash equality
+--- on equal inputs and inequality on different ones.
++-- Native implementations for move_stdlib::hash: the SHA-256 and SHA3-256 the
++-- VM computes (`Prelude.HashImpl`), so digests agree with the chain.
+ 
+ import Prelude.BoundedNat
++import Prelude.HashImpl
+ import Prelude.Helpers
+ import Prelude.World
+ 
+@@ -13,21 +11,17 @@ namespace Hash
+ variable {__WorldEvent __WorldObject __WorldDfEntry __WorldBagEntry : Type}
+ local notation:max "World" => Prover.World.World __WorldEvent __WorldObject __WorldDfEntry __WorldBagEntry
+ 
+-private def mixByte (acc : Nat) (b : BoundedNat (2^8)) : Nat :=
+-  (acc * 1099511628211 + b.val + 1) % (2^256)
++private def toBytes (data : List (BoundedNat (2^8))) : List UInt8 :=
++  data.map (fun b => b.val.toUInt8)
+ 
+-private def foldHash (seed : Nat) (data : List (BoundedNat (2^8))) : Nat :=
+-  data.foldl mixByte (seed * 1099511628211 + (data.length % (2^64)))
+-
+-private def natTo32Bytes (n : Nat) : List (BoundedNat (2^8)) :=
+-  (List.range 32).map (fun i =>
+-    ⟨(n >>> (i * 8)) % (2^8), Nat.mod_lt _ (by decide)⟩)
++private def ofBytes (digest : List UInt8) : List (BoundedNat (2^8)) :=
++  digest.map (fun b => ⟨b.toNat, b.toNat_lt⟩)
+ 
+ private def sha2_256_pure (data : List (BoundedNat (2^8))) : List (BoundedNat (2^8)) :=
+-  natTo32Bytes (foldHash 14695981039346656037 data)
++  ofBytes (HashImpl.sha2_256 (toBytes data))
+ 
+ private def sha3_256_pure (data : List (BoundedNat (2^8))) : List (BoundedNat (2^8)) :=
+-  natTo32Bytes (foldHash 2654435761 data)
++  ofBytes (HashImpl.sha3_256 (toBytes data))
+ 
+ /-- Stage 4 threads `world` on every Move `native fun`. The underlying
+     compute is pure; just thread `world` through. -/
+diff --git a/crates/lean-pipeline/lemmas/natives/Sui/HashNatives.lean b/crates/lean-pipeline/lemmas/natives/Sui/HashNatives.lean
+index 7ccaf40..3067f3d 100644
+--- a/crates/lean-pipeline/lemmas/natives/Sui/HashNatives.lean
++++ b/crates/lean-pipeline/lemmas/natives/Sui/HashNatives.lean
+@@ -1,7 +1,6 @@
+--- Native implementations for sui::hash
+--- Deterministic 32-byte hashes via mixing fold. These are not cryptographic
+--- but are total and deterministic, with distinct seeds per hash family so
+--- keccak256 and blake2b256 give different outputs for the same input.
++-- Native implementations for sui::hash: the Keccak-256 and BLAKE2b-256 the VM
++-- computes (`Prelude.HashImpl`), so digests agree with the chain, except the
++-- one stork test-fixture input below.
+ --
+ -- `sui::hash` declares ONLY `blake2b256` and `keccak256`; its own doc comment
+ -- says "Sha-256 and Sha3-256 is available in the std::hash module in the
+@@ -15,6 +14,7 @@
+ -- that is a hard `import ... failed, environment already contains` error.
+ 
+ import Prelude.BoundedNat
++import Prelude.HashImpl
+ import Prelude.Helpers
+ import Prelude.World
+ 
+@@ -23,15 +23,11 @@ namespace Hash
+ variable {__WorldEvent __WorldObject __WorldDfEntry __WorldBagEntry : Type}
+ local notation:max "World" => Prover.World.World __WorldEvent __WorldObject __WorldDfEntry __WorldBagEntry
+ 
+-private def mixByte (acc : Nat) (b : BoundedNat (2^8)) : Nat :=
+-  (acc * 1099511628211 + b.val + 1) % (2^256)
++private def toBytes (data : List (BoundedNat (2^8))) : List UInt8 :=
++  data.map (fun b => b.val.toUInt8)
+ 
+-private def foldHash (seed : Nat) (data : List (BoundedNat (2^8))) : Nat :=
+-  data.foldl mixByte (seed * 1099511628211 + (data.length % (2^64)))
+-
+-private def natTo32Bytes (n : Nat) : List (BoundedNat (2^8)) :=
+-  (List.range 32).map (fun i =>
+-    ⟨(n >>> (i * 8)) % (2^8), Nat.mod_lt _ (by decide)⟩)
++private def ofBytes (digest : List UInt8) : List (BoundedNat (2^8)) :=
++  digest.map (fun b => ⟨b.toNat, b.toNat_lt⟩)
+ 
+ -- Counterpart of `Ecdsa_k1.storkTestFixtureMarkerKey`: keccak of the marker
+ -- key recovered for the stork test-fixture signature yields the fixture's
+@@ -47,10 +43,10 @@ private def storkTestFixtureEthAddress : List (BoundedNat (2^8)) :=
+ 
+ private def keccak256_pure (data : List (BoundedNat (2^8))) : List (BoundedNat (2^8)) :=
+   if data == storkTestFixtureRecoveredKey then storkTestFixtureEthAddress
+-  else natTo32Bytes (foldHash 11400714785074694791 data)
++  else ofBytes (HashImpl.keccak256 (toBytes data))
+ 
+ private def blake2b256_pure (data : List (BoundedNat (2^8))) : List (BoundedNat (2^8)) :=
+-  natTo32Bytes (foldHash 12605985483714917081 data)
++  ofBytes (HashImpl.blake2b256 (toBytes data))
+ 
+ /-- Stage 4 (effects) threads `world` on every Move `native fun`; the
+     underlying compute is pure, but the spec / impl call sites
+diff --git a/crates/lean-pipeline/tests/hash_native_models.rs b/crates/lean-pipeline/tests/hash_native_models.rs
+new file mode 100644
+index 0000000..96b6be4
+--- /dev/null
++++ b/crates/lean-pipeline/tests/hash_native_models.rs
+@@ -0,0 +1,140 @@
++//! Real-Lean checks for the hash models against Sui's native functions.
++//!
++//! `sui::hash::{keccak256, blake2b256}` and `std::hash::{sha2_256, sha3_256}`
++//! used to be byte folds, so a Move test comparing a digest with a constant
++//! (a Merkle zero leaf, an address derived from a key) could never agree with
++//! the chain. Each `#guard` below is an output of the native function from
++//! `sui move test` (sui 1.86.0); a mismatch fails the elaboration.
++
++use std::fs;
++use std::path::PathBuf;
++use std::process::Command;
++
++use tempfile::tempdir;
++
++const VECTORS: &str = r#"
++import Prelude.HashImpl
++
++namespace HashImplTest
++open HashImpl
++
++def hexDigit (c : Char) : Nat :=
++  if c.isDigit then c.toNat - 48 else c.toNat - 87
++
++def ofHex (s : String) : List UInt8 :=
++  let cs := s.toList
++  (List.range (cs.length / 2)).map fun i => (16 * hexDigit cs[2 * i]! + hexDigit cs[2 * i + 1]!).toUInt8
++
++def toHex (bs : List UInt8) : String :=
++  String.join (bs.map fun b => let s := String.ofList (Nat.toDigits 16 b.toNat); if s.length = 1 then "0" ++ s else s)
++
++def bytesBE (bs : List UInt8) : Nat := bs.foldl (fun acc b => 256 * acc + b.toNat) 0
++
++-- empty (0 bytes)
++#guard toHex (keccak256 (ofHex "")) = "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
++#guard toHex (blake2b256 (ofHex "")) = "0e5751c026e543b2e8ab2eb06099daa1d1e5df47778f7787faab45cdf12fe3a8"
++#guard toHex (sha2_256 (ofHex "")) = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++#guard toHex (sha3_256 (ofHex "")) = "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
++-- abc (3 bytes)
++#guard toHex (keccak256 (ofHex "616263")) = "4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45"
++#guard toHex (blake2b256 (ofHex "616263")) = "bddd813c634239723171ef3fee98579b94964e3bb1cb3e427262c8c068d52319"
++#guard toHex (sha2_256 (ofHex "616263")) = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
++#guard toHex (sha3_256 (ofHex "616263")) = "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532"
++-- tornado (7 bytes)
++#guard toHex (keccak256 (ofHex "746f726e61646f")) = "c11237b977418c705d2b06da702566cbfab6ece8e4139395f03c66a91899af6f"
++#guard toHex (blake2b256 (ofHex "746f726e61646f")) = "40c033ecaafc19b217463fefeb40cce7e2b91649e1a36a26cfbaad7ca040e94e"
++#guard toHex (sha2_256 (ofHex "746f726e61646f")) = "83716a35515f728928d7ce0aaa73e3445679d939169124b88fec90b522c45179"
++#guard toHex (sha3_256 (ofHex "746f726e61646f")) = "df77fb0707a578106269cce09a6792452fce8fd6446d3055485bd7f13cd775eb"
++-- ff (1 bytes)
++#guard toHex (keccak256 (ofHex "ff")) = "8b1a944cf13a9a1c08facb2c9e98623ef3254d2ddb48113885c3e8e97fec8db9"
++#guard toHex (blake2b256 (ofHex "ff")) = "ac4e4076a883937282f1377ef5cacb8edd00e3c79629e43532464eb3be277367"
++#guard toHex (sha2_256 (ofHex "ff")) = "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
++#guard toHex (sha3_256 (ofHex "ff")) = "444b89ecce395aec5dc98f19defd3a23bca0822fc72226f58ca46a17eeeca442"
++-- gen31_7_len63 (63 bytes)
++#guard toHex (keccak256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89")) = "a3872648c62546d218add68940db634e6680e82b171b0904c2c1b09a2093445c"
++#guard toHex (blake2b256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89")) = "0745452c1dfca7e1ea6051fc7112a622b0131377e4ab08825d5b8223b37e0a8a"
++#guard toHex (sha2_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89")) = "280ed3e8ff1df845b2e7dfe6ac6cee817bef20e783cc65abc41b818b4d2fe076"
++#guard toHex (sha3_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89")) = "3e786335b657a079a7e730379448af9c5e14671da4e13ef3dfc736147d642df5"
++-- gen31_7_len64 (64 bytes)
++#guard toHex (keccak256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8")) = "cef50cf47c1d754b090843530a064892786476fdd9afb5216f5efce9928faf12"
++#guard toHex (blake2b256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8")) = "7f6ac9517a5a27b6a059aca25d95f3a144115a759b71ee3990df65191573c5e2"
++#guard toHex (sha2_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8")) = "c6ab9724ade5b6a7a1edfffb12f3aa9181351355af8fd08c919952ad211339dd"
++#guard toHex (sha3_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8")) = "b30a993739c6a79760c167106940937d1f5c3b8c3f0e09f9b3400a4dd1991374"
++-- gen31_7_len65 (65 bytes)
++#guard toHex (keccak256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7")) = "7df38ad3e5e1332c98c9df12a0b79096eee29fc915180ccda30da892985273ec"
++#guard toHex (blake2b256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7")) = "cbcc0b56230a8c21aaa9ce88b5631ebd9dbd1aebd009a765f77f0ce0b9793023"
++#guard toHex (sha2_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7")) = "788367c73c7ddf4c53f65e68cc0d943e6227ab55b0e78ba63ace822b1c6301c0"
++#guard toHex (sha3_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7")) = "6be301390ae0774ab8f7d59686dff6c7576505cb4a229fd6e6e369d1795108b6"
++-- gen31_7_len127 (127 bytes)
++#guard toHex (keccak256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a49")) = "69f46254cea0e39b6bda0c959d156dc48762f5334a26461ec6728dda6bbf1ae5"
++#guard toHex (blake2b256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a49")) = "cb805dad055a842f1092d84639d7fe552ac7189003dc8d2fc4606d01921b8962"
++#guard toHex (sha2_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a49")) = "192409cd280e14b743642ad1343fbd3e82d9305de72c078117745a679210cc3d"
++#guard toHex (sha3_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a49")) = "ad7db1e12f5f8bdad0d465b6398310cb0114c386f8c3f39e0560c23c9b30ad62"
++-- gen31_7_len128 (128 bytes)
++#guard toHex (keccak256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a4968")) = "91c10935c1403491c0d92a1fed8914a55a202937e5e777f0a317a66ac48171e4"
++#guard toHex (blake2b256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a4968")) = "82783c69cecd49386e8825c6b20f3b41a43b4c9e3a21b627d88bf025046e4c72"
++#guard toHex (sha2_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a4968")) = "cc548ca2dec1f6fe4f58b2e27aa9c7521607df1130d140b55a4dad0665302356"
++#guard toHex (sha3_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a4968")) = "9e916e6e7aab95dc0123604f9c2aed99190072c898aec94e806a0d94121fa190"
++-- gen31_7_len129 (129 bytes)
++#guard toHex (keccak256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887")) = "de7d7e164a24726c01e3b558734f6cc67f3c85ca683a834d4228e73aa37d61af"
++#guard toHex (blake2b256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887")) = "b71e24c47c2d5cc68a99732abb05b9f80f2ecdd7744e9d111f453bb26f917e69"
++#guard toHex (sha2_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887")) = "81e89a7b2911aaa7795f9e3d4910cb47d6cd2b00d83b8399481527261a1a7519"
++#guard toHex (sha3_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887")) = "03d10b6558814908ec9dfa856c1c70a118a91910db6a69d2e8c9bd3bee3d186e"
++-- gen31_7_len135 (135 bytes)
++#guard toHex (keccak256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241")) = "adee8145bb33dc0320ad44945eeeb391e4668f0f7c69ccbbf6550a7cba245e52"
++#guard toHex (blake2b256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241")) = "d20ff7d1ea1bdd884a45a878378b1cd6fdc0c64ac9f57e3f90f5c8f78aad0218"
++#guard toHex (sha2_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241")) = "8dc4c3808177a1929f7a7bbb69357dc0df4ddd4f52982df5557e1620d67e63ff"
++#guard toHex (sha3_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241")) = "27177c35076523ab12bf3c60c7e340ac833bee9017b0b9d273d25f1bc8759ce1"
++-- gen31_7_len136 (136 bytes)
++#guard toHex (keccak256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e403224160")) = "eaccfc5aa7bf6bf1941809ef7cc9ee6a2fa306a7dd1de3f2e8504849b0a5e3c4"
++#guard toHex (blake2b256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e403224160")) = "2acd650bd897d37c72e390b43c9aca3b1c182b87828a6d0e55a0f72dd8e9a823"
++#guard toHex (sha2_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e403224160")) = "c24b158fded40acdd875625ecbf3733ac2056516bf20a20c920404d4ca720ba6"
++#guard toHex (sha3_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e403224160")) = "bf55dd8c0b4dd0f226d019f9b85d74e3d77cd13409e1306665a44cc688a93d6e"
++-- gen31_7_len137 (137 bytes)
++#guard toHex (keccak256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f")) = "ea0e0b9657469f0b4f53604f1068ab4bd4a5e7b0a458d24a78f1fe2ec7bd4db0"
++#guard toHex (blake2b256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f")) = "1b9a05a26352f1b4eb553fab108b560571fb1880611bfd3ee6422fe7c2c017a5"
++#guard toHex (sha2_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f")) = "3e28a29dd0249f4b8b9c78d1a497b28885bf4b69ee8fcdc6b6140987d6b76dc3"
++#guard toHex (sha3_256 (ofHex "0726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f")) = "b88ad98270115d9a7d164a81476b4b1c999eac7a9b67cfe013c365496a599e11"
++-- gen197_13_len1000 (1000 bytes)
++#guard toHex (keccak256 (ofHex "0dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0")) = "55f6d6fbdeabb5424cad0408f094f8670e85c82779f314b0b3099074303f4d68"
++#guard toHex (blake2b256 (ofHex "0dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0")) = "246b37b04a5176bc02f552f9a590114bbf800552db67fee50bcd831ff4454296"
++#guard toHex (sha2_256 (ofHex "0dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0")) = "97c51464e7b6e3d4fc964f53747c740a27b141ded58a8bebb08352fa2eca3d9c"
++#guard toHex (sha3_256 (ofHex "0dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0955a1fe4a96e33f8bd82470cd1965b20e5aa6f34f9be83480dd2975c21e6ab7035fabf84490ed3985d22e7ac7136fbc0854a0fd4995e23e8ad7237fcc1864b10d59a5f24e9ae7338fdc2874c11d69b6025eaaf7439fec3884d12d79c6126ebb0753affc4894e13d89d6227ecb1763b00c58a4f14d99e6328edb2773c01c68b5015da9f6429eeb3783d02c78c5116dba0652aefb4793e03c88d5217dca1662bf0b57a3f04c98e5318dda2672cf1b67b4005ca8f5419dea3682df2b77c4106cb90551adfa4692ef3b87d4207cc91561be0a56a2ff4b97e4308cd92571ce1a66b30f5ba7f4409ce93581de2a76c31f6bb80450acf94591ee3a86d32f7bc81460bd0")) = "b150c1a38ecb8a4696bb2817852992be850260e2cc211fb13e0efb5436718bd7"
++
++-- merkle_tree::zero_leaf: address::from_bytes(keccak256(b"tornado")).to_u256() % r (merkle_tree.move:103-105)
++#guard bytesBE (keccak256 "tornado".toUTF8.toList) % 21888242871839275222246405745257275088548364400416034343698204186575808495617 = 21663839004416932945382355908790599225266501822907911457504978515578255421292
++
++end HashImplTest
++"#;
++
++#[test]
++fn hash_models_reproduce_the_native_functions() {
++    let crate_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
++    let project = tempdir().expect("create temporary Lean project");
++    fs::create_dir_all(project.path().join("Prelude")).expect("create Prelude directory");
++    fs::copy(
++        crate_dir.join("lemmas/Prelude/HashImpl.lean"),
++        project.path().join("Prelude/HashImpl.lean"),
++    )
++    .expect("copy hash model");
++    fs::write(
++        project.path().join("lakefile.lean"),
++        "import Lake\nopen Lake DSL\n\npackage hash_native_models\n\nlean_lib Prelude where\n  roots := #[`Prelude]\n  globs := #[.submodules `Prelude]\n",
++    )
++    .expect("write lakefile");
++    fs::write(project.path().join("Vectors.lean"), VECTORS).expect("write vectors");
++
++    for args in [&["build", "Prelude.HashImpl"][..], &["env", "lean", "Vectors.lean"][..]] {
++        let output = Command::new("lake")
++            .args(args)
++            .current_dir(project.path())
++            .output()
++            .expect("run lake");
++        assert!(
++            output.status.success(),
++            "lake {args:?} failed\nstdout:\n{}\nstderr:\n{}",
++            String::from_utf8_lossy(&output.stdout),
++            String::from_utf8_lossy(&output.stderr)
++        );
++    }
++}

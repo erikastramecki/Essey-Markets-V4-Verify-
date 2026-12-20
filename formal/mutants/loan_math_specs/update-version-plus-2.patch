@@ -1,0 +1,9 @@
+--- a/formal/specs/loan_math_specs/sources/fee_cfg.move
++++ b/formal/specs/loan_math_specs/sources/fee_cfg.move
+@@ -40,5 +40,5 @@
+     let (prev, until_ms) = cfg.prev_for_testing();
+     ensures(cfg.commit() == new_commit && prev == old.commit());
+     ensures(until_ms.to_int() == clock.timestamp_ms().to_int().add(grace_ms.to_int()));
+-    ensures(cfg.version().to_int() == old.version().to_int().add(1u64.to_int()));
++    ensures(cfg.version().to_int() == old.version().to_int().add(2u64.to_int()));
+ }

@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/PoolMake.lean
++++ b/formal/specs/pool_specs/lean/Proofs/PoolMake.lean
+@@ -43,7 +43,7 @@
+     (ctx : Mutation _root_.Tx_context.TxContext) (world : World) :
+     ∃ (P : Pool t) (w : World), (new_pool t cap cfg relayer_fee currency ctx world).2 =
+         _root_.Transfer.share_object (Pool t) P w ∧
+-      P.stub = false ∧ P.version.val = 2 ∧ P.mode.val = 0 ∧ P.relayer_fee = relayer_fee ∧
++      P.stub = true ∧ P.version.val = 2 ∧ P.mode.val = 0 ∧ P.relayer_fee = relayer_fee ∧
+       P.fee_cfg = _root_.Object.id (_root_.essey_v3_config.Fee_config.FeeConfig t) cfg ∧
+       P.pvk_js.vec = [] ∧ P.pvk_dep.vec = [] ∧ P.vk_js_version.val = 0 ∧ P.vk_dep_version.val = 0 ∧
+       P.id = (_root_.Object.new ctx.val world).1 ∧ capsOf w = capsOf world := by

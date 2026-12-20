@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/separation.move
++++ b/formal/specs/digest_specs/sources/separation.move
+@@ -119,7 +119,7 @@
+     ensures(apart(&in_out, &in_cfg));
+     ensures(apart(&in_out, &in_prices));
+     ensures(apart(&in_out, &in_ctx));
+-    ensures(apart(&in_out, &in_dir));
++    ensures(!apart(&in_out, &in_dir));
+     ensures(apart(&in_out, &in_ctx2));
+     ensures(apart(&in_out, &in_rows_l));
+     ensures(apart(&in_out, &in_rows_c));

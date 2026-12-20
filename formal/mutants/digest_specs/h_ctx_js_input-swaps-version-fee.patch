@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/pool_builders.move
++++ b/formal/specs/digest_specs/sources/pool_builders.move
+@@ -42,7 +42,7 @@
+     relayer_fee: u256,
+ ): vector<u256> {
+     vector[
+-        28555911264954995, public_amount, ext_hash, fee_commit, eph_x, eph_y, fee_ct, cfg_version, relayer_fee,
++        28555911264954995, public_amount, ext_hash, fee_commit, eph_x, eph_y, fee_ct, relayer_fee, cfg_version,
+     ]
+ }
+ 

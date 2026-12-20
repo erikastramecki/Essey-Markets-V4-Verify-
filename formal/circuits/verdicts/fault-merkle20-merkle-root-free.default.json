@@ -1,0 +1,29 @@
+{
+ "circuit": "fault-merkle20-merkle-root-free",
+ "r1cs": "merkle20.r1cs",
+ "r1cs_sha256": "4a7f243a689c70755a9a175a8faea261dc43f130103ce9cfb12246b2ec1b8915",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unknown",
+ "wall_cap_s": 600,
+ "wall_s": 13,
+ "peak_mb": 363,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T21:56:03Z",
+ "end": "2026-12-14T21:56:16Z",
+ "host": "build-server",
+ "fault": {
+  "id": "merkle-root-free",
+  "file": "v3/lib/merkle.circom",
+  "edits": [
+   [
+    "    root <== hasher[levels - 1].out;\n",
+    "    root <-- hasher[levels - 1].out;\n"
+   ]
+  ]
+ },
+ "caught": false
+}

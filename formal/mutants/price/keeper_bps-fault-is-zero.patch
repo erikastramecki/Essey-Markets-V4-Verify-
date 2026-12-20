@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/params.move
++++ b/formal/specs/price_specs/sources/params.move
+@@ -107,7 +107,7 @@
+ fun keeper_bps_spec<C, L>(m: &Market<C, L>, mode: u8): u64 {
+     let bps = market::keeper_bps(m, mode);
+     ensures(
+-        bps == if (mode == 4 || mode == 7) m.keeper_liq_bps() else if (mode == 5) m.keeper_default_bps() else 0,
++        bps == if (mode == 4) m.keeper_liq_bps() else if (mode == 5) m.keeper_default_bps() else 0,
+     );
+     bps
+ }

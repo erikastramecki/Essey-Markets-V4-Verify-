@@ -1,0 +1,13 @@
+--- a/formal/specs/digest_specs/sources/layout.move
++++ b/formal/specs/digest_specs/sources/layout.move
+@@ -10,8 +10,8 @@
+ 
+ #[ext(pure)]
+ fun seven_words(xs: &vector<u256>): vector<u8> {
+-    let mut out = bcs::to_bytes(&xs[0]);
+-    out.append(bcs::to_bytes(&xs[1]));
++    let mut out = bcs::to_bytes(&xs[1]);
++    out.append(bcs::to_bytes(&xs[0]));
+     out.append(bcs::to_bytes(&xs[2]));
+     out.append(bcs::to_bytes(&xs[3]));
+     out.append(bcs::to_bytes(&xs[4]));

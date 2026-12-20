@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/action_pair.move
++++ b/formal/specs/loan_specs/sources/action_pair.move
+@@ -69,7 +69,7 @@
+         root_a, nulls_a, leaves_a, encs_a, root_b, nulls_b, leaves_b, encs_b, delivery, h1, prices_ab, prices_ba, now_s,
+         blobs, clock,
+     );
+-    ensures(verified);
++    ensures(!verified);
+     ensures(known_fault_root);
+     ensures(book.is_spent(st_null));
+     ensures(book.has_leaf(st_leaf));

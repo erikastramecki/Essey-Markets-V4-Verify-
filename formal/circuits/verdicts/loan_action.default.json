@@ -1,0 +1,18 @@
+{
+ "circuit": "loan_action",
+ "r1cs": "loan_action.r1cs",
+ "r1cs_sha256": "c70fe13d8e6ccd1e90540107cded73bb9cfdf3f6225df2e5cd609ae7cc93f3dc",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "timeout",
+ "wall_cap_s": 86400,
+ "wall_s": 86402,
+ "peak_mb": 12288,
+ "memory_limit": "12g",
+ "exit": "timeout",
+ "start": "2026-12-14T21:23:43Z",
+ "end": "2026-12-15T21:23:45Z",
+ "host": "build-server"
+}

@@ -1,0 +1,3 @@
+circomspect: analyzing template 'NotePk'
+circomspect: analyzing template 'Note'
+circomspect: No issues found.

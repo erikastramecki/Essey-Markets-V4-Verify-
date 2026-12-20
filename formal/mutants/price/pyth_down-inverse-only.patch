@@ -1,0 +1,12 @@
+--- a/formal/specs/price_specs/sources/door.move
++++ b/formal/specs/price_specs/sources/door.move
+@@ -62,8 +62,7 @@
+ fun pyth_down_spec<C, L>(m: &Market<C, L>, obj: &PriceInfoObject, clock: &Clock): bool {
+     let (oracle, feed) = m.oracle_of();
+     asserts(
+-        (oracle == type_name::with_original_ids<PythOracleInverse>()
+-            || oracle == type_name::with_original_ids<PythOracle>()) && feed == object::id(obj),
++        oracle == type_name::with_original_ids<PythOracleInverse>() && feed == object::id(obj),
+     );
+     unpriced::pyth_down(m, obj, clock)
+ }

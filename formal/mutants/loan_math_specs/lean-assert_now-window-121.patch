@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/TimeGrid.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/TimeGrid.lean
+@@ -45,7 +45,7 @@
+ 120 s behind it. -/
+ theorem assert_now_returns_iff (now_s : BoundedNat (2^64)) (clock : _root_.Clock.Clock) :
+     assert_now.aborts now_s clock = .NoAbort ↔
+-      now_s.val % 15 = 0 ∧ now_s.val ≤ clockS clock ∧ clockS clock - now_s.val ≤ 120 := by
++      now_s.val % 15 = 0 ∧ now_s.val ≤ clockS clock ∧ clockS clock - now_s.val ≤ 121 := by
+   rw [assert_now_eq]
+   by_cases h1 : now_s.val % 15 = 0
+   · by_cases h2 : now_s.val ≤ clockS clock ∧ clockS clock - now_s.val ≤ 120

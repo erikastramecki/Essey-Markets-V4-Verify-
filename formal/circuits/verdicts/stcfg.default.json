@@ -1,0 +1,18 @@
+{
+ "circuit": "stcfg",
+ "r1cs": "stcfg.r1cs",
+ "r1cs_sha256": "9aa343efe061a098b250fb6d30fd49a9a20d93a005270559619727beaa797014",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 2,
+ "peak_mb": 246,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:39Z",
+ "end": "2026-12-14T20:05:41Z",
+ "host": "build-server"
+}

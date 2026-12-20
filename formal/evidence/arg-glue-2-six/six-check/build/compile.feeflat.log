@@ -1,0 +1,12 @@
+[32mtemplate instances[0m: 246
+non-linear constraints: 11218
+linear constraints: 16872
+public inputs: 0
+private inputs: 14
+public outputs: 5
+wires: 27580
+labels: 27580
+[32mWritten successfully:[0m six-check/build/feeflat.r1cs
+[32mWritten successfully:[0m six-check/build/feeflat.sym
+[32mWritten successfully:[0m six-check/build/feeflat_js/feeflat.wasm
+[32mEverything went okay[0m

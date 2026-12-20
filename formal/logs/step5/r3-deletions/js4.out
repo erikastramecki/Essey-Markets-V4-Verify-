@@ -1,0 +1,12 @@
+BASELINE js4 GREEN (29 checks, 44073 constraints)
+KILLED js4/v3-joinsplit-js4-JS4-L81 Δ-1 :: refused: transfer with publicAmount 5 [bad witness accepted]
+KILLED js4/v3-joinsplit-js4-JS4-L82 Δ-1 :: refused: transfer with wd 100 [bad witness accepted]
+KILLED js4/v3-joinsplit-js4-JS4-L83 Δ-1 :: refused: withdraw fee base under the amount paid out [bad witness accepted]
+KILLED js4/v3-joinsplit-js4-JS4-L84 Δ0 :: refused: withdraw with fee base 0 [bad witness accepted]
+KILLED js4/v3-joinsplit-js4-JS4-L117 Δ-1 :: refused: out0 raised by 1000 [bad witness accepted]
+KILLED js4/v3-joinsplit-js4-JS4-L114 Δ-65 :: refused: relayer_fee R - 10 [bad witness accepted]
+KILLED js4/v3-lib-joinsplit-JoinSplit2-L47 Δ0 :: refused: n0 + 1 [bad witness accepted]
+KILLED js4/v3-lib-joinsplit-JoinSplit2-L65 Δ1 :: refused: one note spent in both inputs [bad witness accepted]
+KILLED js4/v3-lib-divrem-Bool-L69 Δ-1 :: refused: withdraw flag 2 [bad witness accepted]
+SUMMARY {"main":"js4","run":9,"KILLED":9}
+EXIT:0

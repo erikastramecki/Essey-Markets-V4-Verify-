@@ -1,0 +1,10 @@
+--- a/formal/specs/membership_specs/sources/key.move
++++ b/formal/specs/membership_specs/sources/key.move
+@@ -34,6 +34,6 @@
+ #[mode(spec), ext(spec(prove, ignore_abort))]
+ fun new_pass_key_role(cap: &PassAdminCap, role: u8, ctx: &mut TxContext): ID {
+     let id = membership::new_pass_key(cap, role, ctx);
+-    ensures(role == 0 || role == 1);
++    ensures(role == 0);
+     id
+ }

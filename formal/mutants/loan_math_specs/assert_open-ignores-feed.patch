@@ -1,0 +1,9 @@
+--- a/formal/specs/loan_math_specs/sources/capacity.move
++++ b/formal/specs/loan_math_specs/sources/capacity.move
+@@ -28,5 +28,5 @@
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v4::unpriced::assert_open))]
+ fun assert_open_spec<C>(feed_down: bool, pool_c: &Pool<C>, pairs: u64) {
+     unpriced::assert_open(feed_down, pool_c, pairs);
+-    ensures(feed_down || unpriced::in_reserve(pool_c, pairs));
++    ensures(unpriced::in_reserve(pool_c, pairs));
+ }

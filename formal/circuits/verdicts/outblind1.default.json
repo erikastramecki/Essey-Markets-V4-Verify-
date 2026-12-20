@@ -1,0 +1,18 @@
+{
+ "circuit": "outblind1",
+ "r1cs": "outblind1.r1cs",
+ "r1cs_sha256": "31a655993db4ae5fec607e02a81f70fc45cd2cb46300678674424891cb8400c0",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 3,
+ "peak_mb": 237,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:42Z",
+ "end": "2026-12-14T20:05:45Z",
+ "host": "build-server"
+}

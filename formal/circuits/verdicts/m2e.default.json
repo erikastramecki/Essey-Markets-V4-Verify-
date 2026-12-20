@@ -1,0 +1,18 @@
+{
+ "circuit": "m2e",
+ "r1cs": "m2e.r1cs",
+ "r1cs_sha256": "e254e13679c984f0cde0d13dcee518999bddfcd2bb805f62ae9b1bee1828177b",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unsafe",
+ "wall_cap_s": 3600,
+ "wall_s": 3,
+ "peak_mb": 180,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:46:14Z",
+ "end": "2026-12-14T20:46:17Z",
+ "host": "build-server"
+}

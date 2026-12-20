@@ -1,0 +1,9 @@
+[package]
+name = "essey_v4_membership_specs"
+edition = "2024"
+
+[dependencies]
+essey_v4_membership = { local = "../../../move/v4/membership" }
+
+[addresses]
+essey_v4_membership_specs = "0x0"

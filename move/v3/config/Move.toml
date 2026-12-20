@@ -1,0 +1,6 @@
+[package]
+name = "essey_v3_config"
+edition = "2024"
+
+[addresses]
+essey_v3_config = "0x0"

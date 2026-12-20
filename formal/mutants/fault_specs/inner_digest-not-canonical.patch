@@ -1,0 +1,10 @@
+--- a/formal/specs/fault_specs/sources/inner.move
++++ b/formal/specs/fault_specs/sources/inner.move
+@@ -19,6 +19,6 @@
+ #[mode(spec), ext(spec(prove, ignore_abort, target = essey_v4::outer::inner_digest))]
+ fun inner_digest_spec(c1: &vector<u256>): u256 {
+     let digest = outer::inner_digest(c1);
+-    ensures(digest < r());
++    ensures(digest >= r());
+     digest
+ }

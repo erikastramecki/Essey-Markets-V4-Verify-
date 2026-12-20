@@ -1,0 +1,36 @@
+Cloning into '/home/prover/.move/https___github_com_asymptotic-code_sui_git_next'...
+Cloning into '/home/prover/.move/https___github_com_asymptotic-code_sui-prover_git_main'...
+Cloning into '/home/prover/.move/https___github_com_pyth-network_pyth-crosschain_git_6c78a4d882daf4d91457ad5142cb58fc7e376f98'...
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+Cloning into '/home/prover/.move/https___github_com_MystenLabs_sui_git_041c5f2bae2fe52079e44b70514333532d69f4e6'...
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+Cloning into '/home/prover/.move/https___github_com_MystenLabs_seal_git_54eff6a7621b9b45905876a4ffd3e675e03a9bfc'...
+⏱ lean IR pipeline took: 44ms
+lean: Lean model bundle: /home/linuxbrew/.linuxbrew/Cellar/sui-prover/3.1.1/libexec/share/sui-lean/lemmas
+lean render failed: LeanEnvironmentQuery { what: "native-model classification: resolve Lean toolchain failed with exit status: 1:\n\nerror: /root/proto/formal/specs/smoke/.sui-lean-render-MifAkH/lakefile.lean:99:0: invalid namespace `Lake.CustomOut.x._@.lakefile.2707043784._hygCtx._hyg.3`, it must not contain numeric parts\nerror: /root/proto/formal/specs/smoke/.sui-lean-render-MifAkH/lakefile.lean:99:0: Unknown identifier `_root_.Lake.CustomOut.x✝`\nerror: /root/proto/formal/specs/smoke/.sui-lean-render-MifAkH/lakefile.lean:99:13: unexpected token 'where'; expected identifier\nerror: /root/proto/formal/specs/smoke/.sui-lean-render-MifAkH/lakefile.lean: package configuration has errors\n" }
+Command exited with non-zero status 1
+	Command being timed: "sui-prover --backend lean --generate-only"
+	User time (seconds): 8.66
+	System time (seconds): 4.29
+	Percent of CPU this job got: 55%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:23.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 844444
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 257912
+	Voluntary context switches: 102377
+	Involuntary context switches: 103
+	Swaps: 0
+	File system inputs: 128
+	File system outputs: 1406920
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

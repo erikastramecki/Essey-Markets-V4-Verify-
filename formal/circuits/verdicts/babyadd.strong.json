@@ -1,0 +1,18 @@
+{
+ "circuit": "babyadd",
+ "r1cs": "babyadd.r1cs",
+ "r1cs_sha256": "4efb7cc0a3c3d4a7e7746a0399876440101a73985e909eb4b443c0de30adca9d",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "unknown",
+ "wall_cap_s": 3600,
+ "wall_s": 13,
+ "peak_mb": 252,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:46:09Z",
+ "end": "2026-12-14T20:46:22Z",
+ "host": "build-server"
+}

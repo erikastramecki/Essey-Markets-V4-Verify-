@@ -1,0 +1,10 @@
+[ PASS    ] essey_v4_pool::js4_proof_tests::js4_changed_amount_aborts_41005
+[ PASS    ] essey_v4_pool::js4_proof_tests::js4_changed_n0_aborts_41005
+[ PASS    ] essey_v4_pool::js4_proof_tests::js4_changed_n1_aborts_41005
+[ PASS    ] essey_v4_pool::js4_proof_tests::js4_changed_out_leaf_aborts_41005
+[ PASS    ] essey_v4_pool::js4_proof_tests::js4_honest_fee_7_proof_with_a_payout_of_0_aborts_41005
+[ PASS    ] essey_v4_pool::js4_proof_tests::js4_honest_relayer_fee_7_verifies_and_pays_the_relayer_7
+[ PASS    ] essey_v4_pool::js4_proof_tests::js4_real_proof_verifies_through_the_pool_packing
+[ PASS    ] essey_v4_pool::js4_proof_tests::js4_witness_fee_0_against_a_payout_of_7_aborts_41005
+[ PASS    ] essey_v4_pool::js4_proof_tests::js4_witness_fee_0_proof_differs_from_move_only_in_the_ninth_term
+Test result: OK. Total tests: 9; passed: 9; failed: 0

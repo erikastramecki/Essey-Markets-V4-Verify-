@@ -1,0 +1,18 @@
+{
+ "circuit": "termsrest",
+ "r1cs": "termsrest.r1cs",
+ "r1cs_sha256": "0f0e5ee70959eb102d431e2717c65c92b01cc44cdb51af0b8684bd9beb1f1533",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "safe",
+ "wall_cap_s": 600,
+ "wall_s": 3,
+ "peak_mb": 246,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:05:34Z",
+ "end": "2026-12-14T20:05:37Z",
+ "host": "build-server"
+}

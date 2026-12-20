@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/room_capacity.move	2026-12-18 02:54:44.551789712 +0000
++++ b/formal/specs/pool_specs/sources/room_capacity.move	2026-12-18 02:54:44.582062992 +0000
+@@ -96,7 +96,7 @@
+     pool::room_insert(p, w, room, leaves, encs, from_reserved);
+     ensures(from_reserved <= r);
+     ensures(
+-        next.to_int().add(2u64.to_int().mul(r.to_int().sub(from_reserved.to_int())))
++        next.to_int().add(2u64.to_int().mul(r.to_int()))
+             .add(2u64.to_int().mul(pairs.to_int())).lte(CAP_LEAVES.to_int()),
+     );
+     ensures(leaves_after(p).lte(CAP_LEAVES.to_int()));

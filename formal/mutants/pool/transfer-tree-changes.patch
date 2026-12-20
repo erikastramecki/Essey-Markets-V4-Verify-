@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/transfer.move	2026-12-17 10:24:50.118540410 +0000
++++ b/formal/specs/pool_specs/sources/transfer.move	2026-12-17 10:24:50.118595773 +0000
+@@ -57,7 +57,7 @@
+     ensures(!old.is_spent_for_spec(n0) && !old.is_spent_for_spec(n1));
+     ensures(p.is_spent_for_spec(n0) && p.is_spent_for_spec(n1));
+     ensures(n0 != n1);
+-    ensures(p.tree_no() == tree);
++    ensures(p.tree_no() != tree);
+     ensures(p.next_index().to_int() == next.to_int().add(4u64.to_int()));
+ }
+ 

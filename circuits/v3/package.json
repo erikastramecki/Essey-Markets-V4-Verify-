@@ -1,0 +1,14 @@
+{
+  "name": "essey-v3-circuits",
+  "private": true,
+  "type": "module",
+  "description": "Essey V3 circuits. C2/D2 lib templates are production; A05 and C6 are real; the other spike mains stay TESTNET-DEV. Not published.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=900000 test/*.test.mjs"
+  },
+  "dependencies": {
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.6"
+  }
+}

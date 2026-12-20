@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/layer.move
++++ b/formal/specs/fault_specs/sources/layer.move
+@@ -13,7 +13,7 @@
+ fun parse_for_spec(leaf: u256, bytes: vector<u8>): EncryptedObject {
+     let e = outer::parse_for(leaf, bytes);
+     ensures(outer::pinned_set(&e) != 0);
+-    ensures(e.blob().length() == 1088);
++    ensures(e.blob().length() == 1089);
+     ensures(*e.package_id() == outer::package_id());
+     ensures(*e.id() == outer::keeper_key_id(leaf));
+     ensures(*e.aad() == option::some(outer::keeper_key_id(leaf)));

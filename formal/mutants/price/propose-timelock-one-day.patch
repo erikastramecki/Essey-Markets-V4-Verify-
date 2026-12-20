@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/sources/params.move
++++ b/formal/specs/price_specs/sources/params.move
+@@ -77,7 +77,7 @@
+         has && p_ltv == ltv_bps && p_liq == liq_bps && p_bonus == bonus_bps && p_keeper_liq == keeper_liq_bps
+             && p_keeper_default == keeper_default_bps,
+     );
+-    ensures((at_ms as u128) == (clock.timestamp_ms() as u128) + 172_800_000);
++    ensures((at_ms as u128) == (clock.timestamp_ms() as u128) + 86_400_000);
+     ensures(market_valid(m));
+ }
+ 

@@ -1,0 +1,10 @@
+--- a/formal/specs/membership_specs/sources/consume.move
++++ b/formal/specs/membership_specs/sources/consume.move
+@@ -57,6 +57,7 @@
+     );
+     ensures(role == 0);
+     ensures(n0 == option::some(spend_n0));
++    ensures(domain == 2);
+     ensures(nonce == 0);
+     ensures(t == tag);
+     ensures(r == room);

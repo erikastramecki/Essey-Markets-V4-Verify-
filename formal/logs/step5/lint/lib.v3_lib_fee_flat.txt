@@ -1,0 +1,14 @@
+circomspect: analyzing template 'FeeFlat'
+warning: The signal `r` is not constrained by the template.
+   ┌─ /root/proto/circuits/v3/lib/fee_flat.circom:28:5
+   │
+28 │     signal input r;
+   │     ^^^^^^^^^^^^^^ This signal does not occur in a constraint.
+
+warning: The signal `q` is not constrained by the template.
+   ┌─ /root/proto/circuits/v3/lib/fee_flat.circom:27:5
+   │
+27 │     signal input q;
+   │     ^^^^^^^^^^^^^^ This signal does not occur in a constraint.
+
+circomspect: 2 issues found.

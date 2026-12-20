@@ -1,0 +1,175 @@
+From: Essey <formal@essey.invalid>
+Subject: [PATCH] lean: model vector flatten as opaque
+
+lean: model vector flatten as opaque
+
+The native table lists `std::vector::flatten`
+(`stage_02_ir_cfg/natives.rs`), so its Move body is discarded, but the
+bundle had no model. Seal's `hmac256ctr` and `bf_hmac_encryption` call
+it, and a package that reaches them failed to render:
+
+    seal_/Hmac256ctr.lean:74:22: Unknown identifier `_root_.MoveVector.flatten`
+    seal_/Hmac256ctr.lean:169:26: Unknown identifier `_root_.MoveVector.flatten`
+
+This adds `MoveVector.flatten` with the binders of the other vector
+models, as `noncomputable opaque` with no defining equation and no
+axiom: a proof cannot learn what a flattened vector holds, so a theorem
+about a caller holds for any behaviour of `flatten`.
+
+`tests/vector_flatten_native_model.rs` fails without this change (no
+model), and checks that `rfl`, `decide` and `native_decide` compute no
+flattened vector and that the model depends on no axiom.
+
+The `KNOWN GAP` exemption for `flatten` in
+`renderer_callable_natives_have_lean_models` is deleted with it: that
+test fails while an exempt native has a model.
+---
+ .../natives/MoveStdlib/MoveVectorNatives.lean      |   4 +
+ .../lean-pipeline/src/stage_02_ir_cfg/natives.rs   |   1 -
+ .../tests/vector_flatten_native_model.rs           | 111 +++++++++++++++++++++
+ 3 files changed, 115 insertions(+), 1 deletion(-)
+
+diff --git a/crates/lean-pipeline/lemmas/natives/MoveStdlib/MoveVectorNatives.lean b/crates/lean-pipeline/lemmas/natives/MoveStdlib/MoveVectorNatives.lean
+index be473fad75..0863a50a1d 100644
+--- a/crates/lean-pipeline/lemmas/natives/MoveStdlib/MoveVectorNatives.lean
++++ b/crates/lean-pipeline/lemmas/natives/MoveStdlib/MoveVectorNatives.lean
+@@ -59,6 +59,10 @@ def reverse (tv0 : Type) [BEq tv0] [Inhabited tv0] (v : List tv0) : List tv0 :=
+ def append (tv0 : Type) [BEq tv0] [Inhabited tv0] (lhs : List tv0) (other : List tv0) : List tv0 :=
+   lhs ++ other
+ 
++-- `std::vector::flatten`. Uninterpreted: a proof cannot learn what a
++-- flattened vector holds, and `native_decide` cannot evaluate it.
++noncomputable opaque flatten (tv0 : Type) [BEq tv0] [Inhabited tv0] (_v : List (List tv0)) : List tv0
++
+ @[reducible] def is_empty (tv0 : Type) [BEq tv0] [Inhabited tv0] (v : List tv0) : Bool :=
+   v.isEmpty
+ 
+diff --git a/crates/lean-pipeline/src/stage_02_ir_cfg/natives.rs b/crates/lean-pipeline/src/stage_02_ir_cfg/natives.rs
+index ff3c1c72d0..0e1c025a87 100644
+--- a/crates/lean-pipeline/src/stage_02_ir_cfg/natives.rs
++++ b/crates/lean-pipeline/src/stage_02_ir_cfg/natives.rs
+@@ -2295,7 +2295,6 @@ mod tests {
+             // `DfOp` routing (with a total abort face), not a pure def.
+             ("Sui", "dynamic_field", "borrow_or_unknown", KNOWN_GAP),
+             ("MoveStdlib", "type_name", "borrow_string", KNOWN_GAP),
+-            ("MoveStdlib", "vector", "flatten", KNOWN_GAP),
+             ("Prover", "ghost", "set_spec", KNOWN_GAP),
+             ("Sui", "object_bag", "value_id", KNOWN_GAP),
+             ("Sui", "tx_context", "sponsor", KNOWN_GAP),
+diff --git a/crates/lean-pipeline/tests/vector_flatten_native_model.rs b/crates/lean-pipeline/tests/vector_flatten_native_model.rs
+new file mode 100644
+index 0000000000..b5e03240f1
+--- /dev/null
++++ b/crates/lean-pipeline/tests/vector_flatten_native_model.rs
+@@ -0,0 +1,111 @@
++//! Real-Lean checks for the `std::vector::flatten` model.
++//!
++//! The native table lists `flatten`, so its Move body is discarded, and the
++//! bundle had no model: every rendered caller failed with
++//! `Unknown identifier _root_.MoveVector.flatten`. The model is
++//! `noncomputable opaque` with no equation and no axiom.
++
++use std::fs;
++use std::path::{Path, PathBuf};
++use std::process::{Command, Output};
++
++use tempfile::tempdir;
++
++fn project_with_vector_model() -> tempfile::TempDir {
++    let crate_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
++    let project = tempdir().expect("create temporary Lean project");
++    fs::create_dir_all(project.path().join("Prelude")).expect("create Prelude directory");
++    fs::create_dir_all(project.path().join("MoveStdlib")).expect("create MoveStdlib directory");
++    for file in ["BoundedNat.lean", "Helpers.lean", "MoveAbort.lean", "ProgramState.lean"] {
++        fs::copy(
++            crate_dir.join("lemmas/Prelude").join(file),
++            project.path().join("Prelude").join(file),
++        )
++        .expect("copy Prelude file");
++    }
++    fs::copy(
++        crate_dir.join("lemmas/natives/MoveStdlib/MoveVectorNatives.lean"),
++        project.path().join("MoveStdlib/MoveVectorNatives.lean"),
++    )
++    .expect("copy MoveVector model");
++    fs::write(
++        project.path().join("lakefile.lean"),
++        r#"
++import Lake
++open Lake DSL
++
++package vector_flatten_native_model
++
++lean_lib Prelude where
++  roots := #[`Prelude]
++  globs := #[.submodules `Prelude]
++
++lean_lib MoveStdlib where
++  roots := #[`MoveStdlib]
++  globs := #[.submodules `MoveStdlib]
++"#,
++    )
++    .expect("write lakefile");
++    let build = run(project.path(), &["build", "MoveStdlib.MoveVectorNatives"]);
++    assert!(
++        build.status.success(),
++        "building the vector model failed\nstdout:\n{}\nstderr:\n{}",
++        String::from_utf8_lossy(&build.stdout),
++        String::from_utf8_lossy(&build.stderr)
++    );
++    project
++}
++
++fn run(dir: &Path, args: &[&str]) -> Output {
++    Command::new("lake")
++        .args(args)
++        .current_dir(dir)
++        .output()
++        .expect("run lake")
++}
++
++fn elaborate(dir: &Path, source: &str) -> Output {
++    fs::write(dir.join("Check.lean"), source).expect("write Lean check");
++    run(dir, &["env", "lean", "Check.lean"])
++}
++
++#[test]
++fn flatten_has_a_model_that_depends_on_no_axiom() {
++    let project = project_with_vector_model();
++    let output = elaborate(
++        project.path(),
++        "import MoveStdlib.MoveVectorNatives\n\n#print axioms MoveVector.flatten\n",
++    );
++    let stdout = String::from_utf8_lossy(&output.stdout);
++    assert!(output.status.success(), "`flatten` has no model:\n{stdout}");
++    assert!(
++        stdout.contains("does not depend on any axioms"),
++        "unexpected axiom footprint:\n{stdout}"
++    );
++}
++
++#[test]
++fn a_proof_cannot_compute_a_flattened_vector() {
++    let project = project_with_vector_model();
++    for statement in [
++        "MoveVector.flatten Nat [[1], [2]] = [1, 2]",
++        "MoveVector.flatten Nat [[1]] = MoveVector.flatten Nat [[2]]",
++        "MoveVector.flatten Nat [] = []",
++    ] {
++        let typed = elaborate(
++            project.path(),
++            &format!("import MoveStdlib.MoveVectorNatives\n\nexample : {statement} := sorry\n"),
++        );
++        assert!(typed.status.success(), "`{statement}` does not type-check");
++        for tactic in ["rfl", "decide", "native_decide"] {
++            let output = elaborate(
++                project.path(),
++                &format!("import MoveStdlib.MoveVectorNatives\n\nexample : {statement} := by\n  {tactic}\n"),
++            );
++            assert!(
++                !output.status.success(),
++                "`{tactic}` proved `{statement}`: the model computes it"
++            );
++        }
++    }
++}

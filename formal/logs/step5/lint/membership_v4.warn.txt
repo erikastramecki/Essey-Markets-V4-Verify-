@@ -1,0 +1,14 @@
+warning[CA02]: In template "CompConstant(21888242871839275222246405745257275088548364400416034343698204186575808495616)": Array of subcomponent input/output signals num2bits.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "CompConstant(2736030358979909402780800718157159386076813972158567259200215660948447373040)": Array of subcomponent input/output signals num2bits.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "EscalarMulAny(254)": Array of subcomponent input/output signals segments[1].dbl contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "EscalarMulFix(253,[5299619240641551281634865583518297030282874472190772894086521144482721001553,16950150798460657717958625567821834550301663161624707787222815936182638968203])": Array of subcomponent input/output signals segments[1].dbl contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "LessThan(64)": Array of subcomponent input/output signals n2b.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "LessThan(8)": Array of subcomponent input/output signals n2b.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "MembershipV4()": Array of subcomponent input/output signals domainBits.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "MembershipV4()": Array of subcomponent input/output signals domainLimitBits.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "MembershipV4()": Array of subcomponent input/output signals epochBits.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "MembershipV4()": Array of subcomponent input/output signals expiryBits.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "MembershipV4()": Array of subcomponent input/output signals horizonBits.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "MembershipV4()": Array of subcomponent input/output signals roleBits.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "MembershipV4()": Array of subcomponent input/output signals roleLimitBits.out contains N signals that do not appear in any constraint of the father component
+warning[CA02]: In template "MembershipV4()": Array of subcomponent input/output signals zeroBits.out contains N signals that do not appear in any constraint of the father component

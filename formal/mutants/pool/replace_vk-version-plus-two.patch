@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/vk_admin.move
++++ b/formal/specs/pool_specs/sources/vk_admin.move
+@@ -22,7 +22,7 @@
+     let hash = blake2b256(&vk_bytes);
+     pool::replace_vk(cap, vk, vk_bytes);
+     ensures(vk.kind() == old.kind());
+-    ensures((vk.version() as u128) == (old.version() as u128) + 1);
++    ensures((vk.version() as u128) == (old.version() as u128) + 2);
+     ensures(vk.vk_hash() == hash);
+     ensures(object::id(vk) == object::id(old));
+ }

@@ -1,0 +1,18 @@
+{
+ "circuit": "mem_domset",
+ "r1cs": "mem_domset.r1cs",
+ "r1cs_sha256": "6d01b635af27e4efa2550d14a12a0a4637549d07abce7f617e6a967929c69426",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 1800,
+ "wall_s": 4,
+ "peak_mb": 233,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-15T00:19:38Z",
+ "end": "2026-12-15T00:19:42Z",
+ "host": "build-server"
+}

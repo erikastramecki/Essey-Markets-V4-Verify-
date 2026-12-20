@@ -1,0 +1,225 @@
+From: Essey <formal@essey.invalid>
+Subject: [PATCH] lean: model bls12381 verification and G1 helpers as opaque
+
+lean: model bls12381 verification and G1 helpers as opaque
+
+`bls12381_min_pk_verify` and `bls12381_min_sig_verify` returned `true`
+for any non-empty signature, key and message, so `decide` proved that a
+fixed signature verifies. The G1 helpers (`g1_identity`,
+`g1_from_bytes`, `g1_to_uncompressed_g1`, `g1_sub`,
+`uncompressed_g1_sum`, `uncompressed_g1_to_g1`) were transparent
+`default`, so `rfl` proved that two byte strings decode to the same
+point.
+
+They are now `noncomputable opaque` with no defining equation and no
+axiom, like `g2_from_bytes` (patch 0006) and the Groth16 verifier
+(patch 0002). A proof cannot learn whether a signature verifies or which
+element an operation returns, and `native_decide` cannot evaluate them.
+Generated modules open `noncomputable section`, so callers still render.
+
+`tests/bls12381_native_model.rs` fails without this change:
+`decide` proves `bls12381_min_pk_verify [7] [7] [7] = true` and `rfl`
+proves `g1_from_bytes [1] = g1_from_bytes [2]`.
+---
+ .../lemmas/natives/Sui/Bls12381Natives.lean        |  29 ++---
+ .../lean-pipeline/tests/bls12381_native_model.rs   | 142 +++++++++++++++++++++
+ 2 files changed, 153 insertions(+), 18 deletions(-)
+
+diff --git a/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean b/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean
+index 2bdc34551e..fc49286257 100644
+--- a/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean
++++ b/crates/lean-pipeline/lemmas/natives/Sui/Bls12381Natives.lean
+@@ -25,34 +25,27 @@ instance : Inhabited GT where default := ⟨⟩
+ structure UncompressedG1 where deriving DecidableEq
+ instance : Inhabited UncompressedG1 where default := ⟨⟩
+
+--- We can't model BLS semantics in Lean, but tests typically construct a
+--- non-empty signature+key+msg and assert `verify(...) == true`. Returning
+--- `true` for non-empty inputs (and `false` otherwise) is the smallest
+--- deterministic improvement over an unconditional `false`.
+-def bls12381_min_pk_verify (signature : List (BoundedNat (2^8))) (public_key : List (BoundedNat (2^8))) (msg : List (BoundedNat (2^8))) : Bool :=
+-  !signature.isEmpty && !public_key.isEmpty && !msg.isEmpty
++-- BLS12-381 verification and group operations are uninterpreted: a proof
++-- cannot learn whether a signature verifies or which element an operation
++-- returns, and `native_decide` cannot evaluate them.
++noncomputable opaque bls12381_min_pk_verify (signature : List (BoundedNat (2^8))) (public_key : List (BoundedNat (2^8))) (msg : List (BoundedNat (2^8))) : Bool
+
+-def bls12381_min_sig_verify (signature : List (BoundedNat (2^8))) (public_key : List (BoundedNat (2^8))) (msg : List (BoundedNat (2^8))) : Bool :=
+-  !signature.isEmpty && !public_key.isEmpty && !msg.isEmpty
++noncomputable opaque bls12381_min_sig_verify (signature : List (BoundedNat (2^8))) (public_key : List (BoundedNat (2^8))) (msg : List (BoundedNat (2^8))) : Bool
+
+--- Group constructors / arithmetic over `group_ops::Element`. BLS12-381 group
+--- semantics can't be modeled in Lean; these are opaque deterministic stubs
+--- (the smallest improvement over a non-compiling gap) so spec/test code that
+--- aggregates committee public keys type-checks.
+-def g1_identity : Group_ops.Element G1 := default
++noncomputable opaque g1_identity : Group_ops.Element G1
+
+-def g1_from_bytes (_bytes : List (BoundedNat (2^8))) : Group_ops.Element G1 := default
++noncomputable opaque g1_from_bytes (_bytes : List (BoundedNat (2^8))) : Group_ops.Element G1
+
+ -- `sui::bls12381::g2_from_bytes`. Uninterpreted: a proof cannot learn which
+ -- element a byte string decodes to, and `native_decide` cannot evaluate it.
+ noncomputable opaque g2_from_bytes (_bytes : List (BoundedNat (2^8))) : Group_ops.Element G2
+
+-def g1_to_uncompressed_g1 (_e : Group_ops.Element G1) : Group_ops.Element UncompressedG1 := default
++noncomputable opaque g1_to_uncompressed_g1 (_e : Group_ops.Element G1) : Group_ops.Element UncompressedG1
+
+-def g1_sub (_a : Group_ops.Element G1) (_b : Group_ops.Element G1) : Group_ops.Element G1 := default
++noncomputable opaque g1_sub (_a : Group_ops.Element G1) (_b : Group_ops.Element G1) : Group_ops.Element G1
+
+-def uncompressed_g1_sum (_terms : List (Group_ops.Element UncompressedG1)) : Group_ops.Element UncompressedG1 := default
++noncomputable opaque uncompressed_g1_sum (_terms : List (Group_ops.Element UncompressedG1)) : Group_ops.Element UncompressedG1
+
+-def uncompressed_g1_to_g1 (_e : Group_ops.Element UncompressedG1) : Group_ops.Element G1 := default
++noncomputable opaque uncompressed_g1_to_g1 (_e : Group_ops.Element UncompressedG1) : Group_ops.Element G1
+
+ end Bls12381
+diff --git a/crates/lean-pipeline/tests/bls12381_native_model.rs b/crates/lean-pipeline/tests/bls12381_native_model.rs
+new file mode 100644
+index 0000000000..15f35d10a4
+--- /dev/null
++++ b/crates/lean-pipeline/tests/bls12381_native_model.rs
+@@ -0,0 +1,142 @@
++//! Real-Lean checks for the `sui::bls12381` model.
++//!
++//! Verification used to return `true` for any non-empty input and the G1
++//! helpers reduced to `default`, so a proof could "establish" that any
++//! signature verifies or that two byte strings decode to the same point.
++//! They are now `noncomputable opaque` with no equation and no axiom.
++
++use std::fs;
++use std::path::{Path, PathBuf};
++use std::process::{Command, Output};
++
++use tempfile::tempdir;
++
++fn project_with_bls12381_model() -> tempfile::TempDir {
++    let crate_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
++    let project = tempdir().expect("create temporary Lean project");
++    fs::create_dir_all(project.path().join("Prelude")).expect("create Prelude directory");
++    fs::create_dir_all(project.path().join("Sui")).expect("create Sui directory");
++    for file in ["BoundedNat.lean", "Helpers.lean", "ProgramState.lean"] {
++        fs::copy(
++            crate_dir.join("lemmas/Prelude").join(file),
++            project.path().join("Prelude").join(file),
++        )
++        .expect("copy Prelude file");
++    }
++    for file in ["Group_opsNatives.lean", "Bls12381Natives.lean"] {
++        fs::copy(
++            crate_dir.join("lemmas/natives/Sui").join(file),
++            project.path().join("Sui").join(file),
++        )
++        .expect("copy Sui native model");
++    }
++    fs::write(
++        project.path().join("lakefile.lean"),
++        r#"
++import Lake
++open Lake DSL
++
++package bls12381_native_model
++
++lean_lib Prelude where
++  roots := #[`Prelude]
++  globs := #[.submodules `Prelude]
++
++lean_lib Sui where
++  roots := #[`Sui]
++  globs := #[.submodules `Sui]
++"#,
++    )
++    .expect("write lakefile");
++    let build = run(project.path(), &["build", "Sui.Bls12381Natives"]);
++    assert!(
++        build.status.success(),
++        "building the BLS12-381 model failed\nstdout:\n{}\nstderr:\n{}",
++        String::from_utf8_lossy(&build.stdout),
++        String::from_utf8_lossy(&build.stderr)
++    );
++    project
++}
++
++fn run(dir: &Path, args: &[&str]) -> Output {
++    Command::new("lake")
++        .args(args)
++        .current_dir(dir)
++        .output()
++        .expect("run lake")
++}
++
++fn elaborate(dir: &Path, name: &str, source: &str) -> Output {
++    fs::write(dir.join(name), source).expect("write Lean check");
++    run(dir, &["env", "lean", name])
++}
++
++fn assert_refused(project: &Path, statement: &str, tactic: &str) {
++    let output = elaborate(
++        project,
++        "Refused.lean",
++        &format!("import Sui.Bls12381Natives\n\nopen Bls12381\n\nexample : {statement} := by\n  {tactic}\n"),
++    );
++    assert!(
++        !output.status.success(),
++        "`{tactic}` proved `{statement}`: the model computes it"
++    );
++}
++
++#[test]
++fn a_proof_cannot_decide_that_a_signature_verifies() {
++    let project = project_with_bls12381_model();
++    for verify in ["bls12381_min_pk_verify", "bls12381_min_sig_verify"] {
++        for outcome in ["true", "false"] {
++            let statement = format!("{verify} [7] [7] [7] = {outcome}");
++            for tactic in ["decide", "native_decide", "rfl"] {
++                assert_refused(project.path(), &statement, tactic);
++            }
++        }
++    }
++}
++
++#[test]
++fn a_proof_cannot_equate_two_decoded_points() {
++    let project = project_with_bls12381_model();
++    let statements = [
++        "g1_from_bytes [1] = g1_from_bytes [2]",
++        "g1_from_bytes [1] = g1_identity",
++        "g1_sub g1_identity g1_identity = g1_identity",
++        "uncompressed_g1_to_g1 (g1_to_uncompressed_g1 g1_identity) = g1_identity",
++        "uncompressed_g1_sum [] = uncompressed_g1_sum [g1_to_uncompressed_g1 g1_identity]",
++    ];
++    for statement in statements {
++        for tactic in ["rfl", "decide", "native_decide"] {
++            assert_refused(project.path(), statement, tactic);
++        }
++    }
++}
++
++#[test]
++fn the_model_adds_no_axiom() {
++    let project = project_with_bls12381_model();
++    let output = elaborate(
++        project.path(),
++        "Axioms.lean",
++        r#"
++import Sui.Bls12381Natives
++
++#print axioms Bls12381.bls12381_min_pk_verify
++#print axioms Bls12381.bls12381_min_sig_verify
++#print axioms Bls12381.g1_identity
++#print axioms Bls12381.g1_from_bytes
++#print axioms Bls12381.g1_sub
++#print axioms Bls12381.g1_to_uncompressed_g1
++#print axioms Bls12381.uncompressed_g1_sum
++#print axioms Bls12381.uncompressed_g1_to_g1
++"#,
++    );
++    let stdout = String::from_utf8_lossy(&output.stdout);
++    assert!(output.status.success(), "axiom query failed:\n{stdout}");
++    assert_eq!(
++        stdout.matches("does not depend on any axioms").count(),
++        8,
++        "unexpected axiom footprint:\n{stdout}"
++    );
++}

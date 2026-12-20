@@ -1,0 +1,18 @@
+{
+ "circuit": "pow10_36",
+ "r1cs": "pow10_36.r1cs",
+ "r1cs_sha256": "5f914b6295d4443a405a60feab8cb5b7a66aa7e811604f123e19f20eeb74c14c",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 60000,
+ "mode": "default",
+ "result": "safe",
+ "wall_cap_s": 3600,
+ "wall_s": 768,
+ "peak_mb": 283,
+ "memory_limit": "6g",
+ "exit": "0",
+ "start": "2026-12-14T21:26:48Z",
+ "end": "2026-12-14T21:39:36Z",
+ "host": "build-server"
+}

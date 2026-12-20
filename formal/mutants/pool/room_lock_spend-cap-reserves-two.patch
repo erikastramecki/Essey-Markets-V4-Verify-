@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/room_capacity.move	2026-12-18 02:54:44.551789712 +0000
++++ b/formal/specs/pool_specs/sources/room_capacity.move	2026-12-18 02:54:44.555444448 +0000
+@@ -36,7 +36,7 @@
+     let r = p.reserved_pairs();
+     pool::room_lock_spend(p, w, room, root, n0, n1, change, fee_note, enc_change, enc_fee);
+     ensures(
+-        next.to_int().add(2u64.to_int().mul(r.to_int().add(1u64.to_int()))).add(2u64.to_int())
++        next.to_int().add(2u64.to_int().mul(r.to_int().add(2u64.to_int()))).add(2u64.to_int())
+             .add(HEARTBEAT_RESERVE.to_int()).lte(CAP_LEAVES.to_int()),
+     );
+     ensures(leaves_after(p).lte(CAP_LEAVES.to_int()));

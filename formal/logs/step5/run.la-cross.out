@@ -1,0 +1,32 @@
+== compile 20:26:14
+total 164894, cap 262144, share 629/1000, (W) vs KDEL base 152336: 12558
+== inputs 20:26:42
+17
+== witnesses 20:26:44
+noop OK
+open OK
+settle OK
+repay OK
+release OK
+heartbeat OK
+topup OK
+liquidate OK
+default OK
+refi_open OK
+refi_settle OK
+refi_cancel OK
+cancel OK
+reclaim_coll OK
+reclaim OK
+keeper_read OK
+fault OK
+zp.noop OK
+zp.repay OK
+zp.release OK
+zp.topup OK
+zp.cancel OK
+zp.reclaim_coll OK
+zp.reclaim OK
+== crosscheck 20:28:10
+Node.js v22.23.5
+exit=1

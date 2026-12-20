@@ -1,0 +1,18 @@
+{
+ "circuit": "mdouble",
+ "r1cs": "mdouble.r1cs",
+ "r1cs_sha256": "1739c736f274d6b3965d44d01021df1e6b89a8ca365f31ee30ca49311b5e4449",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "unsafe",
+ "wall_cap_s": 3600,
+ "wall_s": 2,
+ "peak_mb": 181,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:46:17Z",
+ "end": "2026-12-14T20:46:19Z",
+ "host": "build-server"
+}

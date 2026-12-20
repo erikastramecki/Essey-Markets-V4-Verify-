@@ -1,0 +1,387 @@
+From: Essey <formal@essey.invalid>
+Subject: [PATCH] lean: model the groth16 wrappers, verification as an opaque predicate
+
+lean: model the groth16 wrappers, verification as an opaque predicate
+
+`sui::groth16::{bn254, prepare_verifying_key, public_proof_inputs_from_bytes,
+proof_points_from_bytes, verify_groth16_proof, ...}` are classified native
+but the bundle modelled only the two `*_internal` functions, so any package
+calling the public API failed to render ("Unknown identifier
+_root_.Groth16.bn254"). The shipped `verify_groth16_proof_internal` model
+also returned true for any non-empty input, which lets a proof derive that
+an arbitrary proof verifies.
+
+This models every wrapper, makes both VM natives `opaque` (verification and
+key preparation are uninterpreted, as are their rejection predicates), marks
+each opaque `noncomputable` so compiled code cannot evaluate it (an
+`opaque` otherwise compiles to its `Inhabited` default, `false`, and
+`native_decide` would "prove" every verification fails; `@[extern]` /
+`@[implemented_by]` would also block it but are tokens `--audit-proofs`
+refuses in generated sources), and
+states Groth16 knowledge soundness as a single axiom,
+`Groth16.verify_groth16_proof_internal_sound`, over an opaque `Statement`.
+A proof that relies on verification therefore names that axiom in its
+footprint. `public_proof_inputs_from_bytes` keeps the framework's exact
+length checks. Effects rows and abort companions are registered for the
+wrappers and the two internals (their aborts were previously dropped).
+
+Tests (lake): `decide` can no longer prove a fixed proof verifies;
+`native_decide` can prove neither `= true` nor `= false`;
+`#print axioms` of the wrapper soundness theorem is exactly the named axiom;
+the public-input length checks match the framework at 31, 256 and 288 bytes.
+---
+ .../lemmas/natives/Sui/Groth16Natives.lean         | 141 ++++++++++++++++---
+ .../lean-pipeline/src/stage_02_ir_cfg/natives.rs   |  20 +++
+ crates/lean-pipeline/tests/groth16_native_model.rs | 151 +++++++++++++++++++++
+ 3 files changed, 296 insertions(+), 16 deletions(-)
+
+diff --git a/crates/lean-pipeline/lemmas/natives/Sui/Groth16Natives.lean b/crates/lean-pipeline/lemmas/natives/Sui/Groth16Natives.lean
+index 89bcfc3..33c55ef 100644
+--- a/crates/lean-pipeline/lemmas/natives/Sui/Groth16Natives.lean
++++ b/crates/lean-pipeline/lemmas/natives/Sui/Groth16Natives.lean
+@@ -1,5 +1,13 @@
+--- Native implementations for sui::groth16
+--- Zero-knowledge proof verification internals
++-- Native models for sui::groth16
++--
++-- Proof verification is an opaque predicate: nothing here computes a pairing,
++-- so a proof learns nothing about what a verification returns from this file.
++-- The one fact about it a proof may use is the axiom
++-- `verify_groth16_proof_internal_sound` at the end, which every audit lists in
++-- its axiom footprint. Each opaque is `noncomputable`: an `opaque` otherwise
++-- compiles to its `Inhabited` default, and `native_decide` would "prove" that
++-- every verification returns `false`. The byte-level checks the framework does in Move
++-- (`public_proof_inputs_from_bytes`) are modelled exactly.
+ 
+ import Prelude.BoundedNat
+ import Prelude.Helpers
+@@ -29,19 +37,120 @@ structure PublicProofInputs where
+ deriving DecidableEq
+ instance : Inhabited PublicProofInputs where default := ⟨default⟩
+ 
+-def prepare_verifying_key_internal (_curve_id : BoundedNat (2^8)) (verifying_key : List (BoundedNat (2^8))) : PreparedVerifyingKey :=
+-  -- Partition the input bytes into 4 equal pieces (the four output fields).
+-  -- Distinct keys yield distinct results, and re-preparing the same key is
+-  -- deterministic.
+-  let n := verifying_key.length
+-  let q := n / 4
+-  let part (i : Nat) : List (BoundedNat (2^8)) :=
+-    (verifying_key.drop (i * q)).take q
+-  ⟨part 0, part 1, part 2, part 3⟩
+-
+-def verify_groth16_proof_internal (_curve_id : BoundedNat (2^8)) (vk_gamma_abc_g1_bytes : List (BoundedNat (2^8))) (alpha_g1_beta_g2_bytes : List (BoundedNat (2^8))) (gamma_g2_neg_pc_bytes : List (BoundedNat (2^8))) (delta_g2_neg_pc_bytes : List (BoundedNat (2^8))) (public_proof_inputs_bytes : List (BoundedNat (2^8))) (proof_points_bytes : List (BoundedNat (2^8))) : Bool :=
+-  !vk_gamma_abc_g1_bytes.isEmpty && !alpha_g1_beta_g2_bytes.isEmpty
+-    && !gamma_g2_neg_pc_bytes.isEmpty && !delta_g2_neg_pc_bytes.isEmpty
+-    && !public_proof_inputs_bytes.isEmpty && !proof_points_bytes.isEmpty
++/-- `MaxPublicInputs` in `sui::groth16`. -/
++def max_public_inputs : Nat := 8
++
++def bls12381 : Curve := ⟨0⟩
++
++def bn254 : Curve := ⟨1⟩
++
++def pvk_from_bytes (vk_gamma_abc_g1_bytes : List (BoundedNat (2^8)))
++    (alpha_g1_beta_g2_bytes : List (BoundedNat (2^8)))
++    (gamma_g2_neg_pc_bytes : List (BoundedNat (2^8)))
++    (delta_g2_neg_pc_bytes : List (BoundedNat (2^8))) : PreparedVerifyingKey :=
++  ⟨vk_gamma_abc_g1_bytes, alpha_g1_beta_g2_bytes, gamma_g2_neg_pc_bytes, delta_g2_neg_pc_bytes⟩
++
++def pvk_to_bytes (pvk : PreparedVerifyingKey) : List (List (BoundedNat (2^8))) :=
++  [pvk.vk_gamma_abc_g1_bytes, pvk.alpha_g1_beta_g2_bytes, pvk.gamma_g2_neg_pc_bytes,
++    pvk.delta_g2_neg_pc_bytes]
++
++def public_proof_inputs_from_bytes (bytes : List (BoundedNat (2^8))) : PublicProofInputs :=
++  ⟨bytes⟩
++
++/-- `EInvalidScalar` when the length is not a multiple of 32, `ETooManyPublicInputs`
++    above `MaxPublicInputs` scalars. -/
++def public_proof_inputs_from_bytes.aborts (bytes : List (BoundedNat (2^8))) : Bool :=
++  bytes.length % 32 != 0 || decide (bytes.length / 32 > max_public_inputs)
++
++def proof_points_from_bytes (bytes : List (BoundedNat (2^8))) : ProofPoints :=
++  ⟨bytes⟩
++
++noncomputable section
++
++/-- The arkworks key preparation the VM runs. Uninterpreted. -/
++noncomputable opaque prepare_verifying_key_internal (curve : BoundedNat (2^8))
++    (verifying_key : List (BoundedNat (2^8))) : PreparedVerifyingKey
++
++/-- Whether key preparation rejects the curve or the key bytes (`EInvalidCurve`,
++    `EInvalidVerifyingKey`). Uninterpreted. -/
++noncomputable opaque prepare_rejects (curve : BoundedNat (2^8)) (verifying_key : List (BoundedNat (2^8))) : Bool
++
++def prepare_verifying_key_internal.aborts (curve : BoundedNat (2^8))
++    (verifying_key : List (BoundedNat (2^8))) : Bool :=
++  prepare_rejects curve verifying_key
++
++def prepare_verifying_key (curve : Curve) (verifying_key : List (BoundedNat (2^8))) :
++    PreparedVerifyingKey :=
++  prepare_verifying_key_internal curve.id verifying_key
++
++def prepare_verifying_key.aborts (curve : Curve) (verifying_key : List (BoundedNat (2^8))) :
++    Bool :=
++  prepare_rejects curve.id verifying_key
++
++/-- The pairing check the VM runs. Uninterpreted. -/
++noncomputable opaque verify_groth16_proof_internal (curve : BoundedNat (2^8))
++    (vk_gamma_abc_g1_bytes : List (BoundedNat (2^8)))
++    (alpha_g1_beta_g2_bytes : List (BoundedNat (2^8)))
++    (gamma_g2_neg_pc_bytes : List (BoundedNat (2^8)))
++    (delta_g2_neg_pc_bytes : List (BoundedNat (2^8)))
++    (public_proof_inputs_bytes : List (BoundedNat (2^8)))
++    (proof_points_bytes : List (BoundedNat (2^8))) : Bool
++
++/-- Whether the native rejects its arguments (`EInvalidCurve`, `ETooManyPublicInputs`,
++    malformed points). Uninterpreted. -/
++noncomputable opaque verify_rejects (curve : BoundedNat (2^8)) (pvk : PreparedVerifyingKey)
++    (public_proof_inputs_bytes : List (BoundedNat (2^8)))
++    (proof_points_bytes : List (BoundedNat (2^8))) : Bool
++
++def verify_groth16_proof_internal.aborts (curve : BoundedNat (2^8))
++    (vk_gamma_abc_g1_bytes : List (BoundedNat (2^8)))
++    (alpha_g1_beta_g2_bytes : List (BoundedNat (2^8)))
++    (gamma_g2_neg_pc_bytes : List (BoundedNat (2^8)))
++    (delta_g2_neg_pc_bytes : List (BoundedNat (2^8)))
++    (public_proof_inputs_bytes : List (BoundedNat (2^8)))
++    (proof_points_bytes : List (BoundedNat (2^8))) : Bool :=
++  verify_rejects curve
++    ⟨vk_gamma_abc_g1_bytes, alpha_g1_beta_g2_bytes, gamma_g2_neg_pc_bytes, delta_g2_neg_pc_bytes⟩
++    public_proof_inputs_bytes proof_points_bytes
++
++def verify_groth16_proof (curve : Curve) (prepared_verifying_key : PreparedVerifyingKey)
++    (public_proof_inputs : PublicProofInputs) (proof_points : ProofPoints) : Bool :=
++  verify_groth16_proof_internal curve.id prepared_verifying_key.vk_gamma_abc_g1_bytes
++    prepared_verifying_key.alpha_g1_beta_g2_bytes prepared_verifying_key.gamma_g2_neg_pc_bytes
++    prepared_verifying_key.delta_g2_neg_pc_bytes public_proof_inputs.bytes proof_points.bytes
++
++def verify_groth16_proof.aborts (curve : Curve) (prepared_verifying_key : PreparedVerifyingKey)
++    (public_proof_inputs : PublicProofInputs) (proof_points : ProofPoints) : Bool :=
++  verify_rejects curve.id prepared_verifying_key public_proof_inputs.bytes proof_points.bytes
++
++end
++
++/-- The statement an accepted proof attests: some witness satisfies the circuit
++    `pvk` was prepared for, with these public inputs. Uninterpreted; what a
++    particular circuit's statement implies enters a proof as an explicit
++    hypothesis about `Statement`, never as an axiom. -/
++opaque Statement (curve : BoundedNat (2^8)) (pvk : PreparedVerifyingKey)
++    (public_proof_inputs_bytes : List (BoundedNat (2^8))) : Prop
++
++/-- Groth16 knowledge soundness, the only trusted fact about verification. It
++    holds computationally (no efficient prover without a witness, given the
++    setup's trapdoor is unknown), which Lean cannot state; it is an axiom so
++    that every proof relying on it names it in `#print axioms`. -/
++axiom verify_groth16_proof_internal_sound (curve : BoundedNat (2^8))
++    (vk_gamma_abc_g1_bytes alpha_g1_beta_g2_bytes gamma_g2_neg_pc_bytes delta_g2_neg_pc_bytes
++      public_proof_inputs_bytes proof_points_bytes : List (BoundedNat (2^8))) :
++    verify_groth16_proof_internal curve vk_gamma_abc_g1_bytes alpha_g1_beta_g2_bytes
++        gamma_g2_neg_pc_bytes delta_g2_neg_pc_bytes public_proof_inputs_bytes
++        proof_points_bytes = true →
++      Statement curve
++        ⟨vk_gamma_abc_g1_bytes, alpha_g1_beta_g2_bytes, gamma_g2_neg_pc_bytes,
++          delta_g2_neg_pc_bytes⟩
++        public_proof_inputs_bytes
++
++theorem verify_groth16_proof_sound (curve : Curve) (pvk : PreparedVerifyingKey)
++    (public_proof_inputs : PublicProofInputs) (proof_points : ProofPoints)
++    (accepted : verify_groth16_proof curve pvk public_proof_inputs proof_points = true) :
++    Statement curve.id pvk public_proof_inputs.bytes :=
++  verify_groth16_proof_internal_sound _ _ _ _ _ _ _ accepted
+ 
+ end Groth16
+diff --git a/crates/lean-pipeline/src/stage_02_ir_cfg/natives.rs b/crates/lean-pipeline/src/stage_02_ir_cfg/natives.rs
+index 617bc49..92aa0f1 100644
+--- a/crates/lean-pipeline/src/stage_02_ir_cfg/natives.rs
++++ b/crates/lean-pipeline/src/stage_02_ir_cfg/natives.rs
+@@ -1090,6 +1090,17 @@ pub fn native_effects(package: &str, module_name: &str, function_name: &str) ->
+         ("Sui", "groth16", "prepare_verifying_key_internal") => Some(EFF_PDN),
+         // "May abort with `EInvalidCurve` or `ETooManyPublicInputs`."
+         ("Sui", "groth16", "verify_groth16_proof_internal") => Some(EFF_PDN),
++        // The Move wrappers classified native above. Constructors and
++        // accessors are total; `public_proof_inputs_from_bytes` asserts the
++        // byte length, and the other two abort through their internal.
++        ("Sui", "groth16", "bls12381") => Some(EFF_TDN),
++        ("Sui", "groth16", "bn254") => Some(EFF_TDN),
++        ("Sui", "groth16", "pvk_from_bytes") => Some(EFF_TDN),
++        ("Sui", "groth16", "pvk_to_bytes") => Some(EFF_TDN),
++        ("Sui", "groth16", "proof_points_from_bytes") => Some(EFF_TDN),
++        ("Sui", "groth16", "public_proof_inputs_from_bytes") => Some(EFF_PDN),
++        ("Sui", "groth16", "prepare_verifying_key") => Some(EFF_PDN),
++        ("Sui", "groth16", "verify_groth16_proof") => Some(EFF_PDN),
+         // Decodes and validates a CBOR/COSE attestation document.
+         ("Sui", "nitro_attestation", "load_nitro_attestation_internal") => Some(EFF_PDN),
+         ("Sui", "object", "id_address") => Some(EFF_TDN),
+@@ -1733,6 +1744,15 @@ const NATIVES_WITH_ABORTS_COMPANIONS: &[(&str, &str, &str)] = &[
+     // uses to retype the synthetic companion so the callee-aborts splice
+     // match-propagates that code instead of collapsing to a fixed `0`.
+     ("SuiSystem", "validator", "validate_metadata_bcs"),
++    // ---- Sui::groth16 ----
++    // Companions live in lemmas/natives/Sui/Groth16Natives.lean.
++    // `public_proof_inputs_from_bytes` is the Move length check; the rest
++    // are the uninterpreted rejection predicates of the two VM natives.
++    ("Sui", "groth16", "prepare_verifying_key"),
++    ("Sui", "groth16", "prepare_verifying_key_internal"),
++    ("Sui", "groth16", "public_proof_inputs_from_bytes"),
++    ("Sui", "groth16", "verify_groth16_proof"),
++    ("Sui", "groth16", "verify_groth16_proof_internal"),
+ ];
+ 
+ /// Returns true iff stage 2 should also register a synthetic
+diff --git a/crates/lean-pipeline/tests/groth16_native_model.rs b/crates/lean-pipeline/tests/groth16_native_model.rs
+new file mode 100644
+index 0000000..526d8ea
+--- /dev/null
++++ b/crates/lean-pipeline/tests/groth16_native_model.rs
+@@ -0,0 +1,151 @@
++//! Real-Lean checks for the `sui::groth16` model.
++//!
++//! The model used to accept every proof with non-empty byte fields, so a
++//! proof could "establish" that any proof verifies. Verification is now an
++//! opaque predicate whose only consequence is the named soundness axiom.
++
++use std::fs;
++use std::path::{Path, PathBuf};
++use std::process::{Command, Output};
++
++use tempfile::tempdir;
++
++fn project_with_groth16_model() -> tempfile::TempDir {
++    let crate_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
++    let project = tempdir().expect("create temporary Lean project");
++    fs::create_dir_all(project.path().join("Prelude")).expect("create Prelude directory");
++    fs::create_dir_all(project.path().join("Sui")).expect("create Sui directory");
++    for file in ["BoundedNat.lean", "Helpers.lean"] {
++        fs::copy(
++            crate_dir.join("lemmas/Prelude").join(file),
++            project.path().join("Prelude").join(file),
++        )
++        .expect("copy Prelude file");
++    }
++    fs::copy(
++        crate_dir.join("lemmas/natives/Sui/Groth16Natives.lean"),
++        project.path().join("Sui/Groth16Natives.lean"),
++    )
++    .expect("copy Groth16 model");
++    fs::write(
++        project.path().join("lakefile.lean"),
++        r#"
++import Lake
++open Lake DSL
++
++package groth16_native_model
++
++lean_lib Prelude where
++  roots := #[`Prelude]
++  globs := #[.submodules `Prelude]
++
++lean_lib Sui where
++  roots := #[`Sui]
++  globs := #[.submodules `Sui]
++"#,
++    )
++    .expect("write lakefile");
++    let build = run(project.path(), &["build", "Sui.Groth16Natives"]);
++    assert!(
++        build.status.success(),
++        "building the Groth16 model failed\nstdout:\n{}\nstderr:\n{}",
++        String::from_utf8_lossy(&build.stdout),
++        String::from_utf8_lossy(&build.stderr)
++    );
++    project
++}
++
++fn run(dir: &Path, args: &[&str]) -> Output {
++    Command::new("lake")
++        .args(args)
++        .current_dir(dir)
++        .output()
++        .expect("run lake")
++}
++
++fn elaborate(dir: &Path, name: &str, source: &str) -> Output {
++    fs::write(dir.join(name), source).expect("write Lean check");
++    run(dir, &["env", "lean", name])
++}
++
++#[test]
++fn a_proof_cannot_decide_that_verification_accepts() {
++    let project = project_with_groth16_model();
++    let output = elaborate(
++        project.path(),
++        "AcceptAnything.lean",
++        r#"
++import Sui.Groth16Natives
++
++example : Groth16.verify_groth16_proof_internal 1 [1] [1] [1] [1] [1] [1] = true := by
++  decide
++"#,
++    );
++    assert!(
++        !output.status.success(),
++        "`decide` proved that a fixed proof verifies: the model computes verification"
++    );
++}
++
++#[test]
++fn native_decide_cannot_evaluate_verification() {
++    let project = project_with_groth16_model();
++    for outcome in ["false", "true"] {
++        let output = elaborate(
++            project.path(),
++            "NativeDecide.lean",
++            &format!(
++                "import Sui.Groth16Natives\n\nexample : Groth16.verify_groth16_proof_internal 1 [1] [1] [1] [1] \
++                 [1] [1] = {outcome} := by\n  native_decide\n"
++            ),
++        );
++        assert!(
++            !output.status.success(),
++            "`native_decide` proved that a fixed proof verifies as `{outcome}`"
++        );
++    }
++}
++
++#[test]
++fn soundness_rests_on_exactly_one_named_axiom() {
++    let project = project_with_groth16_model();
++    let output = elaborate(
++        project.path(),
++        "Axioms.lean",
++        r#"
++import Sui.Groth16Natives
++
++#print axioms Groth16.verify_groth16_proof_sound
++"#,
++    );
++    let stdout = String::from_utf8_lossy(&output.stdout);
++    assert!(output.status.success(), "axiom query failed:\n{stdout}");
++    assert!(
++        stdout.contains("[Groth16.verify_groth16_proof_internal_sound]"),
++        "unexpected axiom footprint:\n{stdout}"
++    );
++}
++
++#[test]
++fn public_input_length_checks_match_the_framework() {
++    let project = project_with_groth16_model();
++    let output = elaborate(
++        project.path(),
++        "Inputs.lean",
++        r#"
++import Sui.Groth16Natives
++
++open Groth16
++
++#guard public_proof_inputs_from_bytes.aborts (List.replicate 31 0) = true
++#guard public_proof_inputs_from_bytes.aborts (List.replicate 256 0) = false
++#guard public_proof_inputs_from_bytes.aborts (List.replicate 288 0) = true
++"#,
++    );
++    assert!(
++        output.status.success(),
++        "public input checks failed\nstdout:\n{}\nstderr:\n{}",
++        String::from_utf8_lossy(&output.stdout),
++        String::from_utf8_lossy(&output.stderr)
++    );
++}

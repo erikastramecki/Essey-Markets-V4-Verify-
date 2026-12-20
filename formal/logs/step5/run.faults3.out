@@ -1,0 +1,9 @@
+extra	note-out-free	note	default	unknown	caught=false
+extra	note-blinding-free	note	default	timeout	caught=false
+extra	merkle-root-free	merkle20	default	unknown	caught=false
+extra	js2-sumins-free	joinsplit2	default	unknown	caught=false
+extra	jsc-sumins-free	joinsplitc	default	unknown	caught=false
+extra	capstate-leaf-free	capstate	default	unknown	caught=false
+extra	stleaf-out-free	stleaf	default	unknown	caught=false
+extra	lockv4-null-free	lockv4	default	unknown	caught=false
+end 2026-12-14T21:58:51Z

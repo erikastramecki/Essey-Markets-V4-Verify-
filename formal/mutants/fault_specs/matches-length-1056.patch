@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/inner.move
++++ b/formal/specs/fault_specs/sources/inner.move
+@@ -12,7 +12,7 @@
+ fun matches_spec(plain: &Option<vector<u8>>, h1: u256): bool {
+     let ok = outer::matches(plain, h1);
+     ensures(!ok || plain.is_some());
+-    ensures(!ok || plain.borrow().length() == 1088);
++    ensures(!ok || plain.borrow().length() == 1056);
+     ok
+ }
+ 

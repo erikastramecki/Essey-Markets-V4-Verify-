@@ -1,0 +1,9 @@
+BASELINE funds_read GREEN (14 checks)
+KILLED funds_read/root-unchecked (funds_read/funds_read.circom) by refused: note not under the root [bad witness accepted]; refused: root + 1 [bad witness accepted]; probe: 4 public signals, each in a constraint [public wire 1 is in no constraint]
+KILLED funds_read/zero-check-off (funds_read/funds_read.circom) by refused: zero note under a rate-0 opening [bad witness accepted]
+KILLED funds_read/floor-off (funds_read/funds_read.circom) by refused: one unit under the floor [bad witness accepted]
+KILLED funds_read/commit-unchecked (funds_read/funds_read.circom) by refused: fee_min lowered under the same commit [bad witness accepted]; probe: 4 public signals, each in a constraint [public wire 2 is in no constraint]
+KILLED funds_read/bind-lo-unconstrained (funds_read/funds_read.circom) by probe: 4 public signals, each in a constraint [public wire 3 is in no constraint]
+KILLED funds_read/bind-hi-unconstrained (funds_read/funds_read.circom) by probe: 4 public signals, each in a constraint [public wire 4 is in no constraint]
+SUMMARY {"circuit":"funds_read","run":6,"killed":6,"survived":0,"unjudged":0}
+rc=0

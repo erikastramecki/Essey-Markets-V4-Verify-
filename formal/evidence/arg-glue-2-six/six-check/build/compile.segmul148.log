@@ -1,0 +1,12 @@
+[32mtemplate instances[0m: 9
+non-linear constraints: 3099
+linear constraints: 3839
+public inputs: 0
+private inputs: 150
+public outputs: 4
+wires: 6795
+labels: 6795
+[32mWritten successfully:[0m six-check/build/segmul148.r1cs
+[32mWritten successfully:[0m six-check/build/segmul148.sym
+[32mWritten successfully:[0m six-check/build/segmul148_js/segmul148.wasm
+[32mEverything went okay[0m

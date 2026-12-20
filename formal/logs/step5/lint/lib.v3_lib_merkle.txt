@@ -1,0 +1,11 @@
+circomspect: analyzing template 'MerkleProof'
+warning: Using `Num2Bits` to convert field elements to bits may lead to aliasing issues.
+   ┌─ /root/proto/circuits/v3/lib/merkle.circom:16:27
+   │
+16 │     component indexBits = Num2Bits(levels);
+   │                           ^^^^^^^^^^^^^^^^ Circomlib template `Num2Bits` instantiated here.
+   │
+   = Consider using `Num2Bits_strict` if the input size may be >= than the prime size.
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#non-strict-binary-conversion.
+
+circomspect: 1 issue found.

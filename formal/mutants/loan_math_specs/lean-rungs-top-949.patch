@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/lean/Proofs/FloorSpec.lean
++++ b/formal/specs/loan_math_specs/lean/Proofs/FloorSpec.lean
+@@ -68,7 +68,7 @@
+   decide
+ 
+ /-- L2.12: every rung is a three-digit number, from 100 to 950. -/
+-theorem rungs_range : ∀ i, i < 40 → 100 ≤ rungs.getD i 0 ∧ rungs.getD i 0 ≤ 950 := by
++theorem rungs_range : ∀ i, i < 40 → 100 ≤ rungs.getD i 0 ∧ rungs.getD i 0 ≤ 949 := by
+   decide
+ 
+ /-- L2.12: a value under 100 is its own rung. -/

@@ -1,0 +1,10 @@
+--- a/formal/specs/seal_specs/sources/seal_set.move
++++ b/formal/specs/seal_specs/sources/seal_set.move
+@@ -95,6 +95,6 @@
+     ensures(set != 1 || (t == seal_servers::threshold() && s == seal_servers::key_servers()));
+     ensures(set != 1 || k == seal_servers::public_keys());
+     ensures(set == 1 || (t == seal_set_v2::threshold() && s == seal_set_v2::key_servers()));
+-    ensures(set == 1 || k == seal_set_v2::public_keys());
++    ensures(set == 1 || k == seal_servers::public_keys());
+     (t, s, k)
+ }

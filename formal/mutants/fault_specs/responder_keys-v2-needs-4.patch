@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/sets.move
++++ b/formal/specs/fault_specs/sources/sets.move
+@@ -23,7 +23,7 @@
+     let keys = outer::responder_keys(set, key_indices, key_count);
+     ensures(key_indices.length() == key_count);
+     ensures(set != 1 || key_count >= 2);
+-    ensures(set == 1 || key_count >= 3);
++    ensures(set == 1 || key_count >= 4);
+     keys
+ }
+ 

@@ -1,0 +1,13 @@
+lean: trusted spec `transfer_impl_spec`: target `transfer_impl` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `emit_spec`: target `emit` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `record_new_uid_from_hash_spec`: target `record_new_uid_from_hash` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+lean: trusted spec `fresh_object_address_spec`: target `fresh_object_address` has no .aborts companion -- abort-faithfulness axiom skipped (postcondition axiom only)
+⏱ lean IR pipeline took: 41ms
+lean: Lean model bundle: /home/linuxbrew/.linuxbrew/Cellar/sui-prover/3.1.1/libexec/share/sui-lean/lemmas
+warning: collect_module_imports: dropped leaked import `essey_v4_pool.Funds_read_fixtures` from lemma module `Sui.Balance` (would create lemma->user cycle)
+[timing] Lean environment query `native-model classification` took: 24599ms (setup=801ms snapshot=38ms lake_build=20841ms query=2902ms verify=14ms; modules=17 declarations=18 cache=persistent)
+[timing] renderer phases: staging=24695ms planning=12ms publication=352ms proof_updates=1ms commit=0ms
+⏱ lean render took: 25081ms
+lean: seeded 48 prebuilt bundle module(s) from /home/linuxbrew/.linuxbrew/Cellar/sui-prover/3.1.1/libexec/share/sui-lean/olean-seed
+Lean project written to /tmp/ps2/output
+⏱ Total took: 26539ms

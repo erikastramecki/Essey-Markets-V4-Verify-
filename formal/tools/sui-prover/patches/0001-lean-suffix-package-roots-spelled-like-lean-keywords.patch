@@ -1,0 +1,379 @@
+From: Essey <formal@essey.invalid>
+Subject: [PATCH] lean: suffix package roots spelled like Lean keywords
+
+lean: suffix package roots spelled like Lean keywords
+
+Mysten's Seal package is named `seal`, which Lean lexes as a command
+keyword. Every package depending on it rendered `lean_lib seal where`
+in the generated lakefile, and Lake rejected the project before any
+obligation was checked ("unexpected token 'where'; expected
+identifier").
+
+`PackageRoots` is where a Move package name becomes its Lean root
+(directory, Lake library, head of every import and namespace), so the
+fix lives there: a root equal to an identifier-shaped token of the Lake
+DSL environment gets a trailing `_`, the suffix `escape_identifier`
+already gives keyword identifiers. A real package named `<keyword>_`
+is reported through the existing `RootsCollide` error.
+
+The same tokens break identifiers: `seal` is a field name in code using
+Seal (`membership::Membership.seal`, rendered as a bare `seal : ...`
+structure field) and `repeat` a common test-helper name
+(`unexpected token 'repeat'; expected identifier`).
+`escape_identifier` now gives every identifier in the token list the same
+`_` suffix as its hand-listed keywords.
+
+Tests:
+- unit: `seal` -> `seal_` (root and identifier), `repeat` -> `repeat_`,
+  no keyword escapes to another keyword, `Seal`/`seal` keep their case roots, `seal` + `seal_` is a
+  collision error, the keyword list is sorted.
+- lake: the keyword list equals the token table of `import Lake` on the
+  pinned toolchain; every suffixed root builds as a Lake library and
+  imports; an unsuffixed `lean_lib seal` is rejected by Lake (so the
+  test exercises the bug it guards).
+---
+ crates/lean-pipeline/src/render/escape.rs          |   5 +
+ crates/lean-pipeline/src/render/package_roots.rs   |  50 ++++++++
+ crates/lean-pipeline/src/render/tests/escape.rs    |  16 +++
+ .../src/render/tests/package_roots.rs              |  42 ++++++-
+ .../tests/lean_keyword_package_roots.rs            | 138 +++++++++++++++++++++
+ crates/sui-prover/src/lean/prove.rs                |   4 +-
+ 6 files changed, 252 insertions(+), 3 deletions(-)
+
+diff --git a/crates/lean-pipeline/src/render/escape.rs b/crates/lean-pipeline/src/render/escape.rs
+index 6315241..de4de8f 100644
+--- a/crates/lean-pipeline/src/render/escape.rs
++++ b/crates/lean-pipeline/src/render/escape.rs
+@@ -151,6 +151,11 @@ pub fn escape_identifier(name: &str) -> String {
+         | "true" | "false" => {
+             format!("{}_", name)
+         }
++        // Every other identifier-shaped token of the Lake DSL environment
++        // (`seal`, the field essey's `membership::Membership` names after
++        // Mysten's Seal; `repeat`, a common Move test-helper name). A bare
++        // token fails to parse as a field, binder or declaration name.
++        _ if super::package_roots::is_lean_keyword(&name) => format!("{}_", name),
+         _ => name,
+     }
+ }
+diff --git a/crates/lean-pipeline/src/render/package_roots.rs b/crates/lean-pipeline/src/render/package_roots.rs
+index 7423b42..0d72989 100644
+--- a/crates/lean-pipeline/src/render/package_roots.rs
++++ b/crates/lean-pipeline/src/render/package_roots.rs
+@@ -17,12 +17,57 @@
+ //! uppercase sorts before lowercase, so the conventionally capitalized name
+ //! -- the one bundled models and committed proof overlays already use --
+ //! is the one that stays put.
++//!
++//! A root spelled like a Lean keyword (`seal`, the name of Mysten's Seal
++//! package) cannot name a Lake library: Lean lexes the bare word as the
++//! keyword, and `lean_lib seal where` fails to parse. Such a root gets a
++//! trailing `_`, the suffix `escape_identifier` gives keyword identifiers.
++//! A real package already named `<keyword>_` is reported as a collision.
+ 
+ use std::collections::{BTreeMap, BTreeSet};
+ use std::fmt;
+ 
+ use super::function::name_is_lemma_package;
+ 
++/// The identifier-shaped tokens of the Lake DSL environment (`import Lake`,
++/// Lean v4.32.2), sorted. `tests/lean_keyword_package_roots.rs` regenerates
++/// this list from the pinned toolchain and fails when it drifts.
++pub const LEAN_KEYWORDS: &[&str] = &[
++    "Prop", "Sort", "StateRefT", "Type", "_", "abbrev", "add_decl_doc", "assert_not_exists",
++    "assert_not_imported", "at", "attribute", "axiom", "bif", "binder_predicate", "break",
++    "builtin_cbv_simproc", "builtin_cbv_simproc_decl", "builtin_dsimproc", "builtin_dsimproc_decl",
++    "builtin_grind_propagator", "builtin_initialize", "builtin_simproc", "builtin_simproc_decl",
++    "by", "by_elab", "calc", "catch", "cbv_eval", "cbv_simproc", "cbv_simproc_decl", "class",
++    "coinductive", "coinductive_fixpoint", "continue", "dbg_trace", "declare_bitwise_int_theorems",
++    "declare_bitwise_uint_theorems", "declare_int_theorems", "declare_simp_like_tactic",
++    "declare_syntax_cat", "declare_uint_theorems", "decreasing_by", "def", "deprecated_module",
++    "deprecated_syntax", "deriving", "do", "docs_to_verso", "dsimproc", "dsimproc_decl", "elab",
++    "elab_rules", "else", "end", "eval_prec", "eval_prio", "example", "exists", "export", "extends",
++    "finally", "for", "forall", "from", "fun", "generalizing", "grind_annotated", "grind_pattern",
++    "grind_propagator", "have", "haveI", "hiding", "hydrate_opaque_type", "idbg", "if", "import",
++    "in", "include", "include_str", "inductive", "inductive_fixpoint", "inferInstanceAs", "infix",
++    "infixl", "infixr", "init_grind_norm", "init_quot", "initialize", "instance", "leading_parser",
++    "let", "letI", "let_delayed", "let_expr", "let_fun", "let_tmp", "local", "logNamedError",
++    "logNamedErrorAt", "logNamedWarning", "logNamedWarningAt", "macro", "macro_rules", "match",
++    "match_expr", "matches", "max_prec", "meta", "mod_cast", "mut", "mutual", "namespace",
++    "nat_lit", "no_index", "nofun", "nomatch", "noncomputable", "nonempty_type", "nonrec",
++    "norm_cast_add_elim", "notation", "omit", "opaque", "open", "partial", "partial_fixpoint",
++    "postfix", "prefix", "private", "protected", "public", "recommended_spelling",
++    "register_builtin_option", "register_error_explanation", "register_option",
++    "register_parser_alias", "register_sym_dsimp", "register_sym_simp", "register_tactic_tag",
++    "renaming", "repeat", "return", "run_cmd", "run_elab", "run_meta", "scoped", "seal", "section",
++    "set_library_suggestions", "set_option", "show", "show_term", "show_term_elab", "simproc",
++    "simproc_decl", "sorry", "structure", "suffices", "syntax", "tactic_alt", "tactic_extension",
++    "tactic_name", "tactic_tag", "termination_by", "then", "theorem", "throwError", "throwErrorAt",
++    "throwNamedError", "throwNamedErrorAt", "trailing_parser", "try", "unif_hint", "universe",
++    "unless", "unlock_limits", "unsafe", "unseal", "until", "using", "variable", "where", "while",
++    "with", "with_annotate_term", "with_weak_namespace", "without_expected_type",
++];
++
++pub fn is_lean_keyword(name: &str) -> bool {
++    LEAN_KEYWORDS.binary_search(&name).is_ok()
++}
++
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub enum PackageRootError {
+     /// A package the pipeline recognises by its literal name would have to
+@@ -94,6 +139,11 @@ impl PackageRoots {
+                 roots.insert((*name).clone(), format!("{name}_case{}", case_mask(name)));
+             }
+         }
++        for root in roots.values_mut() {
++            if is_lean_keyword(root) {
++                root.push('_');
++            }
++        }
+ 
+         let mut by_root_fold: BTreeMap<String, (&String, &String)> = BTreeMap::new();
+         for (name, root) in &roots {
+diff --git a/crates/lean-pipeline/src/render/tests/escape.rs b/crates/lean-pipeline/src/render/tests/escape.rs
+index 756d641..f9a06b8 100644
+--- a/crates/lean-pipeline/src/render/tests/escape.rs
++++ b/crates/lean-pipeline/src/render/tests/escape.rs
+@@ -6,6 +6,7 @@
+ //! `<name>_` form before it reaches Lean.
+ 
+ use super::super::escape::escape_identifier;
++use super::super::package_roots::{is_lean_keyword, LEAN_KEYWORDS};
+ 
+ #[test]
+ fn unknown_identifier_passes_through() {
+@@ -83,6 +84,21 @@ fn boolean_literal_names_are_escaped() {
+     assert_eq!(escape_identifier("false"), "false_");
+ }
+ 
++#[test]
++fn lake_tokens_are_escaped() {
++    // `seal` is a field name in Move code using Mysten's Seal; `repeat` is a
++    // Move test helper. Both are Lean tokens and fail to parse bare.
++    assert_eq!(escape_identifier("seal"), "seal_");
++    assert_eq!(escape_identifier("unseal"), "unseal_");
++    assert_eq!(escape_identifier("repeat"), "repeat_");
++    for keyword in LEAN_KEYWORDS.iter().filter(|keyword| **keyword != "_") {
++        assert!(
++            !is_lean_keyword(&escape_identifier(keyword)),
++            "`{keyword}` escapes to another token"
++        );
++    }
++}
++
+ #[test]
+ fn control_flow_keywords_are_escaped() {
+     // A representative sample of Lean control-flow keywords. Each
+diff --git a/crates/lean-pipeline/src/render/tests/package_roots.rs b/crates/lean-pipeline/src/render/tests/package_roots.rs
+index 969fcc6..23a9e14 100644
+--- a/crates/lean-pipeline/src/render/tests/package_roots.rs
++++ b/crates/lean-pipeline/src/render/tests/package_roots.rs
+@@ -1,4 +1,6 @@
+-use super::super::package_roots::{PackageRootError, PackageRoots};
++use super::super::package_roots::{
++    is_lean_keyword, PackageRootError, PackageRoots, LEAN_KEYWORDS,
++};
+ 
+ fn roots(names: &[&str]) -> PackageRoots {
+     PackageRoots::new(names.iter().copied()).unwrap()
+@@ -113,3 +115,41 @@ fn renaming_a_package_the_pipeline_matches_by_name_is_an_error() {
+ fn asking_for_an_unregistered_package_panics() {
+     roots(&["Pyth"]).root("pyth");
+ }
++
++#[test]
++fn a_package_spelled_like_a_lean_keyword_gets_a_suffixed_root() {
++    let roots = roots(&["seal", "essey_v4", "Pyth", "open"]);
++
++    assert_eq!(roots.root("seal"), "seal_");
++    assert_eq!(roots.root("open"), "open_");
++    assert_eq!(roots.root("essey_v4"), "essey_v4");
++    assert_eq!(
++        roots.renamed().collect::<Vec<_>>(),
++        [("open", "open_"), ("seal", "seal_")]
++    );
++}
++
++#[test]
++fn a_case_disambiguated_keyword_keeps_its_case_root() {
++    let roots = roots(&["Seal", "seal"]);
++
++    assert_eq!(roots.root("Seal"), "Seal");
++    assert_eq!(roots.root("seal"), "seal_case0");
++}
++
++#[test]
++fn a_keyword_root_that_collides_with_a_real_package_is_an_error() {
++    let error = PackageRoots::new(["seal", "seal_"]).unwrap_err();
++
++    assert!(matches!(error, PackageRootError::RootsCollide { .. }));
++    assert!(error.to_string().contains("`seal_`"));
++}
++
++#[test]
++fn the_keyword_list_is_sorted_and_names_the_seal_clash() {
++    assert!(LEAN_KEYWORDS.windows(2).all(|pair| pair[0] < pair[1]));
++    assert!(is_lean_keyword("seal"));
++    assert!(is_lean_keyword("unseal"));
++    assert!(!is_lean_keyword("Seal"));
++    assert!(!is_lean_keyword("essey_v4"));
++}
+diff --git a/crates/lean-pipeline/tests/lean_keyword_package_roots.rs b/crates/lean-pipeline/tests/lean_keyword_package_roots.rs
+new file mode 100644
+index 0000000..6208aec
+--- /dev/null
++++ b/crates/lean-pipeline/tests/lean_keyword_package_roots.rs
+@@ -0,0 +1,138 @@
++//! Real-Lean checks for package roots spelled like Lean keywords.
++//!
++//! Mysten's Seal package is named `seal`, a Lean command keyword, and every
++//! package depending on it rendered `lean_lib seal where`, which Lake cannot
++//! parse. `PackageRoots` suffixes such roots; these tests pin the keyword list
++//! to the toolchain and build one Lake library per keyword root.
++
++use std::fs;
++use std::process::Command;
++
++use lean_pipeline::render::package_roots::{PackageRoots, LEAN_KEYWORDS};
++use tempfile::tempdir;
++
++const TOKEN_DUMP: &str = r#"
++import Lake
++open Lean Parser in
++#eval show CoreM Unit from do
++  let tokens := (getTokenTable (← getEnv)).findPrefix ""
++  let words := tokens.toList.filter fun token =>
++    match token.toList with
++    | first :: rest =>
++      (first.isAlpha || first == '_') && rest.all (fun c => c.isAlphanum || c == '_')
++    | [] => false
++  for word in words.toArray.qsort (· < ·) do
++    IO.println word
++"#;
++
++fn output_of(command: &mut Command, label: &str) -> std::process::Output {
++    command
++        .output()
++        .unwrap_or_else(|error| panic!("failed to run {label}: {error}"))
++}
++
++fn lakefile(roots: &[String]) -> String {
++    let mut lakefile = String::from("import Lake\nopen Lake DSL\n\npackage keyword_roots\n\n");
++    for root in roots {
++        lakefile.push_str(&format!(
++            "@[default_target]\nlean_lib {root} where\n  roots := #[`{root}]\n  globs := #[.submodules `{root}]\n\n"
++        ));
++    }
++    lakefile
++}
++
++#[test]
++fn the_keyword_list_matches_the_lake_token_table() {
++    let project = tempdir().expect("create temporary directory");
++    let script = project.path().join("Tokens.lean");
++    fs::write(&script, TOKEN_DUMP).expect("write token dump");
++
++    let output = output_of(
++        Command::new("lean").arg(&script).current_dir(project.path()),
++        "lean Tokens.lean",
++    );
++    assert!(
++        output.status.success(),
++        "token dump failed:\n{}",
++        String::from_utf8_lossy(&output.stderr)
++    );
++    let dumped: Vec<String> = String::from_utf8_lossy(&output.stdout)
++        .lines()
++        .map(str::to_string)
++        .collect();
++
++    assert_eq!(dumped, LEAN_KEYWORDS);
++}
++
++#[test]
++fn every_keyword_package_root_builds_as_a_lake_library() {
++    let roots = PackageRoots::new(LEAN_KEYWORDS.iter().copied()).expect("assign roots");
++    let roots: Vec<String> = LEAN_KEYWORDS
++        .iter()
++        .map(|keyword| roots.root(keyword).to_string())
++        .collect();
++    let project = tempdir().expect("create temporary Lean project");
++
++    let mut consumer = String::new();
++    let mut uses = String::new();
++    for root in &roots {
++        let dir = project.path().join(root);
++        fs::create_dir_all(&dir).expect("create library directory");
++        fs::write(
++            dir.join("Module.lean"),
++            format!("namespace {root}.Module\n\ndef value : Nat := 1\n\nend {root}.Module\n"),
++        )
++        .expect("write library module");
++        consumer.push_str(&format!("import {root}.Module\n"));
++        uses.push_str(&format!("example : {root}.Module.value = 1 := rfl\n"));
++    }
++    consumer.push('\n');
++    consumer.push_str(&uses);
++    fs::write(project.path().join("lakefile.lean"), lakefile(&roots)).expect("write lakefile");
++    fs::write(project.path().join("Consumer.lean"), consumer).expect("write consumer");
++
++    let build = output_of(
++        Command::new("lake").arg("build").current_dir(project.path()),
++        "lake build",
++    );
++    assert!(
++        build.status.success(),
++        "lake build of the keyword roots failed\nstdout:\n{}\nstderr:\n{}",
++        String::from_utf8_lossy(&build.stdout),
++        String::from_utf8_lossy(&build.stderr)
++    );
++    let consumer = output_of(
++        Command::new("lake")
++            .args(["env", "lean", "Consumer.lean"])
++            .current_dir(project.path()),
++        "lake env lean Consumer.lean",
++    );
++    assert!(
++        consumer.status.success(),
++        "importing the keyword roots failed\nstdout:\n{}\nstderr:\n{}",
++        String::from_utf8_lossy(&consumer.stdout),
++        String::from_utf8_lossy(&consumer.stderr)
++    );
++}
++
++#[test]
++fn an_unsuffixed_keyword_root_is_rejected_by_lake() {
++    let project = tempdir().expect("create temporary Lean project");
++    fs::create_dir_all(project.path().join("seal")).expect("create library directory");
++    fs::write(project.path().join("seal/Module.lean"), "def value : Nat := 1\n")
++        .expect("write library module");
++    fs::write(
++        project.path().join("lakefile.lean"),
++        lakefile(&["seal".to_string()]),
++    )
++    .expect("write lakefile");
++
++    let build = output_of(
++        Command::new("lake").arg("build").current_dir(project.path()),
++        "lake build",
++    );
++    assert!(
++        !build.status.success(),
++        "`lean_lib seal` built, so the suffix guards nothing"
++    );
++}
+diff --git a/crates/sui-prover/src/lean/prove.rs b/crates/sui-prover/src/lean/prove.rs
+index 760ccdf..4be1009 100644
+--- a/crates/sui-prover/src/lean/prove.rs
++++ b/crates/sui-prover/src/lean/prove.rs
+@@ -1972,8 +1972,8 @@ async fn render_lean_project(
+     let package_roots = lean_package_roots(env, package_dir)?;
+     for (package, root) in package_roots.renamed() {
+         eprintln!(
+-            "lean: Move package `{package}` differs from another package only by case; \
+-             its Lean root is `{root}`"
++            "lean: Move package `{package}` differs from another package only by case \
++             or is spelled like a Lean keyword; its Lean root is `{root}`"
+         );
+     }
+     let pkg_lookup = |mid| {

@@ -1,0 +1,18 @@
+{
+ "circuit": "e2m",
+ "r1cs": "e2m.r1cs",
+ "r1cs_sha256": "7706014099d87e6e53149148bfcdf982dfabfecee8afdb8572f919e355b118a5",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "default",
+ "result": "unsafe",
+ "wall_cap_s": 3600,
+ "wall_s": 2,
+ "peak_mb": 181,
+ "memory_limit": "4g",
+ "exit": "0",
+ "start": "2026-12-14T20:46:12Z",
+ "end": "2026-12-14T20:46:14Z",
+ "host": "build-server"
+}

@@ -1,0 +1,12 @@
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in PythProCompatible: Sui. Consider using implicit dependencies instead for better prover compatibility.
+[warning] Found explicit Sui dependencies in WormholeSimpleMajority: Sui. Consider using implicit dependencies instead for better prover compatibility.
+🔄 floor_smoke::heartbeat_floor_spec_Check
+[1A[2K✅ floor_smoke::heartbeat_floor_spec_Check
+🔄 floor_smoke::heartbeat_floor_spec_Assume
+[1A[2K✅ floor_smoke::heartbeat_floor_spec_Assume
+🔄 floor_smoke::heartbeat_floor_spec_SpecNoAbortCheck
+[1A[2K✅ floor_smoke::heartbeat_floor_spec_SpecNoAbortCheck
+Verification successful
+wall=5.16 s maxrss=458988 KB

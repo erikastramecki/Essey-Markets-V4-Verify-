@@ -1,0 +1,18 @@
+{
+ "circuit": "membership_v4",
+ "r1cs": "membership_v4.r1cs",
+ "r1cs_sha256": "968a2fa41e7a9c9d898fcf3e08d003cd70253a140b255edba6ffa7f79e4c55e2",
+ "picus_image_digest": "sha256:06a96b4a70e707730226d639af85913e199fb6ceca1736a7bac462dd4bd703a1",
+ "solver": "cvc5",
+ "timeout_ms": 5000,
+ "mode": "strong",
+ "result": "timeout",
+ "wall_cap_s": 21600,
+ "wall_s": 21602,
+ "peak_mb": 5222,
+ "memory_limit": "6g",
+ "exit": "timeout",
+ "start": "2026-12-14T20:07:51Z",
+ "end": "2026-12-15T02:07:53Z",
+ "host": "build-server"
+}

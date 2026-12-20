@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/sources/admin.move
++++ b/formal/specs/pool_specs/sources/admin.move
+@@ -181,7 +181,7 @@
+     pool::pin_vk(cap, p, vk);
+     ensures(kind == 10 || kind == 11 || kind == 12);
+     ensures(pool::vk_version(p, kind) == vk.version() && pool::vk_hash(p, kind) == vk.vk_hash());
+-    ensures(kind == 10 || (pool::vk_version(p, 10) == v10 && pool::vk_hash(p, 10) == h10));
++    ensures(kind == 11 || (pool::vk_version(p, 10) == v10 && pool::vk_hash(p, 10) == h10));
+     ensures(kind == 11 || (pool::vk_version(p, 11) == v11 && pool::vk_hash(p, 11) == h11));
+     ensures(kind == 12 || (pool::vk_version(p, 12) == v12 && pool::vk_hash(p, 12) == h12));
+     ensures(p.balance_value_for_spec() == old.balance_value_for_spec());

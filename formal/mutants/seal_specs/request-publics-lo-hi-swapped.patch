@@ -1,0 +1,11 @@
+--- a/formal/specs/seal_specs/sources/request.move
++++ b/formal/specs/seal_specs/sources/request.move
+@@ -42,7 +42,7 @@
+     ensures(pool::is_known_root(pool_l, root));
+     let seal = membership::seal_listing(object::id_from_bytes(id), ctx.sender());
+     let (lo, hi) = membership::funds_bind(&seal, nonce);
+-    ensures(funds_read_vk::verify(funds_publics(root, cfg_l.commit(), lo, hi), funds_proof));
++    ensures(funds_read_vk::verify(funds_publics(root, cfg_l.commit(), hi, lo), funds_proof));
+ }
+ 
+ /// The four funds-read publics as bytes: `seal_policy::words` of `[root, fee_commit, bind_lo, bind_hi]`.

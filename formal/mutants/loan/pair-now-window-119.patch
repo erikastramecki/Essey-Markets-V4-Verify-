@@ -1,0 +1,9 @@
+--- a/formal/specs/loan_specs/sources/action_pair.move
++++ b/formal/specs/loan_specs/sources/action_pair.move
+@@ -81,5 +81,5 @@
+     ensures(pool_a.balance_value_for_spec() == old_a.balance_value_for_spec());
+     ensures(pool_b.balance_value_for_spec() == old_b.balance_value_for_spec());
+     let clock_s = clock.timestamp_ms() / 1000;
+-    ensures(now_s % 15 == 0 && now_s <= clock_s && clock_s - now_s <= 120);
++    ensures(now_s % 15 == 0 && now_s <= clock_s && clock_s - now_s <= 119);
+ }

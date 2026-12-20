@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_math_specs/sources/fee_cfg.move
++++ b/formal/specs/loan_math_specs/sources/fee_cfg.move
+@@ -23,7 +23,7 @@
+ 
+ #[mode(spec), ext(spec(prove, target = essey_v3_config::fee_config::accept))]
+ fun accept_spec<C>(cfg: &FeeConfig<C>, claimed: u256, clock: &Clock): u256 {
+-    asserts(fee_config::acceptable(cfg, claimed, clock));
++    asserts(claimed != 0);
+     let out = fee_config::accept(cfg, claimed, clock);
+     ensures(out == claimed);
+     out

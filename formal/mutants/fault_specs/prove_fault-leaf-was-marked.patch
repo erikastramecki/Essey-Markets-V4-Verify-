@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/prove.move
++++ b/formal/specs/fault_specs/sources/prove.move
+@@ -23,7 +23,7 @@
+     let root = book.root();
+     let next_index = book.next_index();
+     outer::prove_fault(book, leaf, key_indices, derived_keys);
+-    ensures(!was_faulted);
++    ensures(was_faulted);
+     ensures(book.is_faulted(leaf));
+     ensures(!was_retired);
+     ensures(!book.retired());
