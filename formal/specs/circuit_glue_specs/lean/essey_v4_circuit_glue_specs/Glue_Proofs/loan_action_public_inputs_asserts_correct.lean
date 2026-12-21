@@ -1,0 +1,17 @@
+-- sui-lean:proof-source v1
+import essey_v4_circuit_glue_specs.Glue
+
+-- sui-lean:obligation-fingerprint v1 name=loan_action_public_inputs_asserts_correct sha256=805c6379a8ae066fa5cf93a3d069f801c6ab101bff6bd71a3279fe01678ff9b1
+namespace essey_v4_circuit_glue_specs.Glue_Proofs
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 4000000 in
+set_option linter.unusedVariables false in
+theorem loan_action_public_inputs_asserts_correct : essey_v4_circuit_glue_specs.Glue.loan_action_public_inputs_asserts_correct :=
+  by
+  unfold essey_v4_circuit_glue_specs.Glue.loan_action_public_inputs_asserts_correct
+  simp
+
+end essey_v4_circuit_glue_specs.Glue_Proofs
+export essey_v4_circuit_glue_specs.Glue_Proofs (loan_action_public_inputs_asserts_correct)
+

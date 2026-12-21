@@ -1,0 +1,10 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultProve.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultProve.lean
+@@ -238,7 +238,6 @@
+ leaf over the fault tree the book had at the call. -/
+ theorem prove_fault_member_reachable (book : Mutation StateBook) (leaf : BoundedNat (2^256))
+     (ki : List (BoundedNat (2^64))) (dk : List Bytes) (w : World) (h : prove_fault.aborts book leaf ki dk w = .NoAbort)
+-    (hv : Proofs.FaultRing.FaultRingValid book.val w) :
+     (fault_root (prove_fault book leaf ki dk w).1.val (prove_fault book leaf ki dk w).2).1 =
+       Proofs.FaultRing.pathRoot
+         (Proofs.FaultRing.siblings (Proofs.FaultRing.treeBefore book.val leaf w)

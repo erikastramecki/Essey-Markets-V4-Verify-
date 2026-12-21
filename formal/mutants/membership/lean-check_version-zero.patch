@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
+@@ -14,7 +14,7 @@
+ 
+ /-- The version gate `rotate`, `bump_epoch` and every proof check open with (`check_version`): it returns exactly on
+ a key at code version 1. -/
+-theorem check_version_iff (key : PassKey) : check_version.aborts key = .NoAbort ↔ key.code_version.val = 1 := by
++theorem check_version_iff (key : PassKey) : check_version.aborts key = .NoAbort ↔ key.code_version.val = 0 := by
+   unfold check_version.aborts
+   simp only [eq_dec, v16_1]
+   by_cases h : key.code_version.val = 1 <;> simp [h]

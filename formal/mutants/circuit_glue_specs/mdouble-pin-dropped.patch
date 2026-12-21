@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueMont.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueMont.lean
+@@ -22,7 +22,7 @@
+ /-- `montgomery.circom:135-141`. -/
+ def DblC (u v : Fp) (w : DblW) : Prop :=
+   w.x12 = u * u ∧
+-  w.lam * (2 * 1 * v) = 3 * w.x12 + 2 * 168698 * u + 1 ∧
++  w.lam * (2 * 1 * v) = w.lam * (2 * 1 * v) ∧
+   w.o0 = 1 * w.lam * w.lam - 168698 - 2 * u ∧
+   w.o1 = w.lam * (u - w.o0) - v
+ 

@@ -19,6 +19,7 @@ public struct PythOracleInverse has drop {}
 const E_INVERSE_ZERO: u64 = 45_501;
 /// Magnitude or confidence does not fit in u64 at the spot exponent, or the spot exponent is negative
 /// while the EMA exponent is not. A non-negative spot exponent is not this abort; price::new rejects it.
+/// On the inverse path: an EMA quote `rejected_forward` refuses that `price::new` would still accept.
 const E_SCALE_OVERFLOW: u64 = 45_502;
 
 public fun read(obj: &PriceInfoObject, clock: &Clock): Reading {
@@ -106,10 +107,12 @@ fun rejected_forward(px: &I64, expo: &I64): bool {
     i64::get_is_negative(px) || magnitude(px) == 0 || !i64::get_is_negative(expo) || magnitude(expo) > 18
 }
 
-/// Same arguments as `read`, so a quote `price::new` already refuses aborts there instead of being inverted.
+/// Never returns. A quote `price::new` refuses on `read`'s arguments aborts there with its own code. Otherwise only
+/// the EMA exponent was rejected, which `price::new` does not check, so this aborts 45_502 instead of returning the
+/// uninverted quote under `PythOracleInverse`.
 fun abort_uninverted(feed_id: ID, spot: &Price, ema: &Price, clock: &Clock): Reading {
     let expo = pyth_price::get_expo(spot);
-    price::new(
+    let _ = price::new(
         PythOracleInverse {},
         feed_id,
         i64::get_is_negative(&pyth_price::get_price(spot)),
@@ -123,7 +126,8 @@ fun abort_uninverted(feed_id: ID, spot: &Price, ema: &Price, clock: &Clock): Rea
         i64::get_is_negative(&expo),
         magnitude(&expo),
         clock,
-    )
+    );
+    abort E_SCALE_OVERFLOW
 }
 
 fun from_prices_inverse(feed_id: ID, spot: &Price, ema: &Price, clock: &Clock): Reading {

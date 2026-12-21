@@ -1,0 +1,10 @@
+--- a/formal/specs/membership_specs/sources/key.move
++++ b/formal/specs/membership_specs/sources/key.move
+@@ -52,6 +52,6 @@
+ fun migrate_to_current(cap: &PassAdminCap, key: &mut PassKey) {
+     let before = membership::code_version(key);
+     membership::migrate(cap, key);
+-    ensures(before < 1);
++    ensures(before == 1);
+     ensures(membership::code_version(key) == 1);
+ }

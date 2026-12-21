@@ -183,3 +183,8 @@ function DOM_CAPCB() {
 function DOM_CAPCT() {
     return 479088691650427798709108;
 }
+
+// ess4/imt. The leaf of the book's spent IMT (move/v4/loan/sources/spent_imt.move).
+function DOM_V4IMT() {
+    return 7310313288123379060;
+}

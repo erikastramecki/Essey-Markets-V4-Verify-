@@ -2,6 +2,7 @@
 import essey_v4_pool_specs.Withdraw
 import Proofs.PoolFrame
 import Proofs.PoolSpend
+import Proofs.PoolTree
 
 -- sui-lean:obligation-fingerprint v1 name=withdraw_correct sha256=902f23c6837bab06c37a0c1696541cee094ab4a6e7499636fe0eb8c97a4461db
 namespace essey_v4_pool_specs.Withdraw_Proofs
@@ -90,6 +91,10 @@ theorem withdraw_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [H
   obtain ⟨hb1, hf1, hg1, hn1⟩ := pay_money t_tv0 _ _ _ _ _ _ _ hp1
   obtain ⟨hb2, hf2, hg2, hn2⟩ := pay_money t_tv0 _ _ _ _ _ _ _ h
   obtain ⟨hne, hu0, hu1⟩ := check_spend_noabort t_tv0 p.val root n0 n1 world hcs
+  obtain ⟨t1, t2⟩ := Proofs.PoolTree.joinsplit_tree t_tv0 p cfg proof root n0 n1 outs eph_x eph_y fee_ct fee_commit
+    relayer_fee recipient relayer _ encs _ clock world hjs
+  obtain ⟨y1, y2, y3⟩ := Proofs.PoolTree.pay_same t_tv0 _ _ _ _ _ _ _ hp1
+  obtain ⟨z1, z2, z3⟩ := Proofs.PoolTree.pay_same t_tv0 _ _ _ _ _ _ _ h
   have hjn := Proofs.PoolSpend.joinsplit_nul t_tv0 p cfg proof root n0 n1 outs eph_x eph_y fee_ct fee_commit
     relayer_fee recipient relayer _ encs _ clock world hjs
   have hms := Proofs.PoolSpend.mark_spent_both t_tv0 p root n0 n1 world
@@ -99,7 +104,8 @@ theorem withdraw_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [H
   have hden' := assert_denom_noabort t_tv0 p.val amount world hden
   refine propext ⟨fun _ => rfl, fun _ => ?_⟩
   unfold essey_v4_pool_specs.Withdraw.withdraw_spec.ensures withdraw
-  simp only [denominations_world, assert_denom_world, hge1, hge2, ↓reduceIte, Bool.and_eq_true]
+  simp only [denominations_world, tree_no_world, Proofs.PoolTree.next_index_world, assert_denom_world, hge1, hge2,
+    ↓reduceIte, Bool.and_eq_true]
   have hfe : relayer_fee = p.val.relayer_fee := (bn_eq_iff_eq _ _).mp hfee
   generalize joinsplit t_tv0 p cfg proof root n0 n1 outs eph_x eph_y fee_ct fee_commit relayer_fee recipient
     relayer _ encs _ clock world = js at *
@@ -109,7 +115,7 @@ theorem withdraw_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [H
   generalize pay t_tv0 p1.1 relayer_fee relayer p1.2.1 p1.2.2.1 p1.2.2.2.1 p1.2.2.2.2 = p2 at *
   have hjv : js.1.val.balance.value.val = p.val.balance.value.val := by rw [hjb]
   subst hfe
-  refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+  refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
   · simp [_root_.Integer.from_u64, _root_.Integer.sub, balance_value_for_spec, essey_v4_pool.Pool.relayer_fee,
       _root_.Balance.value]
     show (_ : Int) = _
@@ -129,6 +135,11 @@ theorem withdraw_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [H
   · simp [is_spent_for_spec, hu0, hu1]
   · simp [is_spent_for_spec, hn2, hn1, hjn, hm0, hm1]
   · exact hne
+  · rw [Proofs.PoolTree.tree_no_df t_tv0 _ _ _ _ (z1.trans y1) (z3.trans y3), t1]
+    simp [BoundedNat.eq]
+  · have h4 : (4 : BoundedNat (2^64)).val = 4 := rfl
+    simp [Proofs.PoolTree.next_index_fst, _root_.Integer.from_u64, _root_.Integer.add,
+      Proofs.PoolTree.active_df t_tv0 _ _ _ _ (z1.trans y1) (z2.trans y2) (z3.trans y3), t2, h4]
 
 end essey_v4_pool_specs.Withdraw_Proofs
 export essey_v4_pool_specs.Withdraw_Proofs (withdraw_correct)

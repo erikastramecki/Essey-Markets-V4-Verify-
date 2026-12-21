@@ -645,37 +645,18 @@ def StoredAccepts (spot ema : PythProCompatible.Price.Price) (now : Nat) : Prop 
   Accepts spot.price.negative spot.price.magnitude.val spot.conf.val spot.timestamp.val ema.price.negative
     ema.price.magnitude.val ema.conf.val ema.timestamp.val spot.expo.negative spot.expo.magnitude.val now
 
-/-- `abort_uninverted` returns exactly when the stored quote, uninverted, passes the acceptance rule at
-the clock; it then returns `price::new` of those stored fields under `PythOracleInverse`. -/
-theorem abort_uninverted_returns_iff (fid : _root_.Object.ID) (spot ema : PythProCompatible.Price.Price)
+/-- `abort_uninverted` (pyth_oracle.move:113-131) never returns: a quote `price::new` refuses on `read`'s arguments
+aborts there with that code, and every other quote aborts with 45_502 (`E_SCALE_OVERFLOW`). -/
+theorem abort_uninverted_aborts (fid : _root_.Object.ID) (spot ema : PythProCompatible.Price.Price)
     (clock : _root_.Clock.Clock) :
-    essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted.aborts fid spot ema clock = .NoAbort ↔
-      StoredAccepts spot ema ((_root_.Clock.timestamp_ms clock).val / 1000) := by
-  unfold essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted.aborts StoredAccepts
+    essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted.aborts fid spot ema clock ≠ .NoAbort := by
+  unfold essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted.aborts
   simp only [PythProCompatible.Price.get_expo.aborts, PythProCompatible.Price.get_price.aborts,
     PythProCompatible.Price.get_conf.aborts, PythProCompatible.Price.get_timestamp.aborts,
     PythProCompatible.I64.get_is_negative.aborts, p_magnitude_no_abort, p_magnitude_eq,
     PythProCompatible.Price.get_expo, PythProCompatible.Price.get_price, PythProCompatible.Price.get_conf,
     PythProCompatible.Price.get_timestamp, PythProCompatible.I64.get_is_negative]
-  exact new_returns_iff _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-theorem abort_uninverted_value (fid : _root_.Object.ID) (spot ema : PythProCompatible.Price.Price)
-    (clock : _root_.Clock.Clock)
-    (h : essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted.aborts fid spot ema clock = .NoAbort) :
-    essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted fid spot ema clock =
-      { oracle := _root_.Type_name.with_original_ids (U := _root_.TyCode)
-          essey_v3_oracle_pyth.Pyth_oracle.PythOracleInverse,
-        feed_id := fid, spot := spot.price.magnitude, ema := ema.price.magnitude,
-        expo := (BoundedNat.convert spot.expo.magnitude : BoundedNat (2^8)),
-        publish_s := _root_.U64.min spot.timestamp ema.timestamp } := by
-  unfold essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted.aborts at h
-  unfold essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted
-  simp only [PythProCompatible.Price.get_expo.aborts, PythProCompatible.Price.get_price.aborts,
-    PythProCompatible.Price.get_conf.aborts, PythProCompatible.Price.get_timestamp.aborts,
-    PythProCompatible.I64.get_is_negative.aborts, p_magnitude_no_abort, p_magnitude_eq,
-    PythProCompatible.Price.get_expo, PythProCompatible.Price.get_price, PythProCompatible.Price.get_conf,
-    PythProCompatible.Price.get_timestamp, PythProCompatible.I64.get_is_negative] at h ⊢
-  exact new_value _ _ _ _ _ _ _ _ _ _ _ _ _ _ h
+  split <;> simp
 
 theorem p_rejected_eq (px expo : PythProCompatible.I64.I64) :
     essey_v3_oracle_pyth.Pyth_oracle.rejected_forward px expo =
@@ -885,26 +866,17 @@ theorem stored_of_inverse (spot ema : PythProCompatible.Price.Price) (now : Nat)
   · exact narrow_back ema.conf.val ema.price.magnitude.val _ _ _ hem (ten_pow_pos _) rfl rfl
       (inv_q_fits ema _ hem hef hxe) hne
 
-/-- `pyth_oracle::from_prices_inverse`: where it returns, the stored quote passes the acceptance rule
-at the clock (fresh and narrow), and the result is one of exactly two readings under `PythOracleInverse` on
-`feed_id`: the inverted quote (both legs at a negative exponent of at most 18; the inverted quote itself passes
-the rule), or, through `abort_uninverted`, the stored quote uninverted, which happens only when the EMA exponent
-is non-negative or below -18. -/
+/-- `pyth_oracle::from_prices_inverse`: where it returns, both legs passed `rejected_forward` (positive prices at a
+negative exponent of at most 18), the inverted quote passes the acceptance rule, so does the stored quote
+uninverted, and the reading is the inverted quote under `PythOracleInverse` on `feed_id`. -/
 theorem from_prices_inverse_concrete (fid : _root_.Object.ID) (spot ema : PythProCompatible.Price.Price)
     (clock : _root_.Clock.Clock)
     (h : essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse.aborts fid spot ema clock = .NoAbort) :
     StoredAccepts spot ema ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
-    ((essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo = false ∧
-        essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo = false ∧
-        InverseAccepts spot ema ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
-        InverseReading (essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse fid spot ema clock) fid spot ema) ∨
-      ((ema.expo.negative = false ∨ 18 < ema.expo.magnitude.val) ∧
-        essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse fid spot ema clock =
-          { oracle := _root_.Type_name.with_original_ids (U := _root_.TyCode)
-              essey_v3_oracle_pyth.Pyth_oracle.PythOracleInverse,
-            feed_id := fid, spot := spot.price.magnitude, ema := ema.price.magnitude,
-            expo := (BoundedNat.convert spot.expo.magnitude : BoundedNat (2^8)),
-            publish_s := _root_.U64.min spot.timestamp ema.timestamp })) := by
+    essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo = false ∧
+    essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo = false ∧
+    InverseAccepts spot ema ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
+    InverseReading (essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse fid spot ema clock) fid spot ema := by
   unfold essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse.aborts
     essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse.aborts.cont_0 at h
   unfold essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse
@@ -915,19 +887,8 @@ theorem from_prices_inverse_concrete (fid : _root_.Object.ID) (spot ema : PythPr
     simp only [hr1, hr2, if_true, if_false, Bool.false_eq_true] at h ⊢
   · obtain ⟨hiff, hval⟩ := p_inverted fid spot ema clock hr1 hr2
     have ha := hiff.mp h
-    exact ⟨stored_of_inverse spot ema _ hr1 hr2 ha, Or.inl ⟨by simp, by simp, ha, hval ha⟩⟩
-  all_goals
-    have hst := (abort_uninverted_returns_iff fid spot ema clock).mp h
-    refine ⟨hst, Or.inr ⟨?_, abort_uninverted_value fid spot ema clock h⟩⟩
-    obtain ⟨hsn, hsm, hen, hem, hse, hsf, _⟩ := hst
-    have hsr : essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo = false := by
-      rw [p_rejected_eq, hsn, hse]; simp; omega
-    cases hx : ema.expo.negative
-    · exact Or.inl rfl
-    · refine Or.inr (Nat.lt_of_not_le fun hc => ?_)
-      have her : essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo = false := by
-        rw [p_rejected_eq, hen, hx]; simp; omega
-      simp_all
+    exact ⟨stored_of_inverse spot ema _ hr1 hr2 ha, trivial, trivial, ha, hval ha⟩
+  all_goals exact absurd h (abort_uninverted_aborts fid spot ema clock)
 
 theorem fpi_aborts_uninverted (fid : _root_.Object.ID) (spot ema : PythProCompatible.Price.Price)
     (clock : _root_.Clock.Clock)
@@ -943,42 +904,15 @@ theorem fpi_aborts_uninverted (fid : _root_.Object.ID) (spot ema : PythProCompat
     cases hr2 : essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo <;>
     simp only [hr1, hr2, Bool.or_false, Bool.or_true, Bool.false_eq_true] at h <;> simp
 
-/-- Exactly when `from_prices_inverse` returns through `abort_uninverted` (pyth_oracle.move:134-136): the
-stored quote, uninverted, passes the acceptance rule and the EMA exponent is non-negative or below -18. The spot
-exponent is checked by `price::new`; the EMA exponent is not, so such a quote leaves the reader as an uninverted
-reading under the `PythOracleInverse` witness (`abort_uninverted_value`). -/
-theorem uninverted_path_iff (fid : _root_.Object.ID) (spot ema : PythProCompatible.Price.Price)
-    (clock : _root_.Clock.Clock) :
-    ((essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo ||
-        essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo) = true ∧
-      essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse.aborts fid spot ema clock = .NoAbort) ↔
-    (StoredAccepts spot ema ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
-      (ema.expo.negative = false ∨ 18 < ema.expo.magnitude.val)) := by
-  constructor
-  · rintro ⟨hr, h⟩
-    rw [fpi_aborts_uninverted fid spot ema clock hr] at h
-    have hst := (abort_uninverted_returns_iff fid spot ema clock).mp h
-    refine ⟨hst, ?_⟩
-    obtain ⟨hsn, hsm, hen, hem, hse, hsf, _⟩ := hst
-    have hsr : essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo = false := by
-      rw [p_rejected_eq, hsn, hse]; simp; omega
-    rw [hsr, Bool.false_or] at hr
-    cases hx : ema.expo.negative
-    · exact Or.inl rfl
-    · refine Or.inr (Nat.lt_of_not_le fun hc => ?_)
-      have her : essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo = false := by
-        rw [p_rejected_eq, hen, hx]; simp; omega
-      rw [her] at hr; cases hr
-  · rintro ⟨hst, hx⟩
-    have hen := hst.2.2.1
-    have hr : essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo = true := by
-      rw [p_rejected_eq]
-      rcases hx with hx | hx
-      · rw [hx]; simp
-      · simp; omega
-    have hr' : (essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo ||
-        essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo) = true := by rw [hr, Bool.or_true]
-    exact ⟨hr', by rw [fpi_aborts_uninverted fid spot ema clock hr']; exact (abort_uninverted_returns_iff _ _ _ _).mpr hst⟩
+/-- `from_prices_inverse` aborts on every quote `rejected_forward` refuses in either leg (pyth_oracle.move:134-136):
+no uninverted quote leaves the reader under the `PythOracleInverse` witness. -/
+theorem uninverted_path_aborts (fid : _root_.Object.ID) (spot ema : PythProCompatible.Price.Price)
+    (clock : _root_.Clock.Clock)
+    (hr : (essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo ||
+        essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo) = true) :
+    essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse.aborts fid spot ema clock ≠ .NoAbort := by
+  rw [fpi_aborts_uninverted fid spot ema clock hr]
+  exact abort_uninverted_aborts fid spot ema clock
 
 theorem read_inverse_unfold (obj : _root_.PythProCompatible.Price_info.PriceInfoObject) (clock : _root_.Clock.Clock) :
     essey_v3_oracle_pyth.Pyth_oracle.read_inverse.aborts obj clock =
@@ -995,33 +929,20 @@ theorem read_inverse_unfold (obj : _root_.PythProCompatible.Price_info.PriceInfo
     PythProCompatible.Price_feed.get_ema_price.aborts]
   exact ⟨rfl, rfl⟩
 
-/-- `pyth_oracle::read_inverse`: where it returns, the
-object's stored quote is fresh and narrow at the clock (`StoredAccepts`), and the reading is either the inverted
-quote of the stored fields (which itself passes the rule) or, when the stored EMA exponent is non-negative or
-below -18, the stored quote uninverted; both under `PythOracleInverse` and the object's id. -/
+/-- `pyth_oracle::read_inverse`: where it returns, the object's stored quote is fresh and narrow at the clock
+(`StoredAccepts`), the inverted quote passes the rule too, and the reading is the inverted quote of the stored fields
+under `PythOracleInverse` and the object's id. -/
 theorem read_inverse_concrete (obj : _root_.PythProCompatible.Price_info.PriceInfoObject) (clock : _root_.Clock.Clock)
     (h : essey_v3_oracle_pyth.Pyth_oracle.read_inverse.aborts obj clock = .NoAbort) :
     StoredAccepts (stored_spot obj) (stored_ema obj) ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
-    ((InverseAccepts (stored_spot obj) (stored_ema obj) ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
-        InverseReading (essey_v3_oracle_pyth.Pyth_oracle.read_inverse obj clock)
-          (_root_.Object.id _root_.PythProCompatible.Price_info.PriceInfoObject obj) (stored_spot obj)
-          (stored_ema obj)) ∨
-      (((stored_ema obj).expo.negative = false ∨ 18 < (stored_ema obj).expo.magnitude.val) ∧
-        essey_v3_oracle_pyth.Pyth_oracle.read_inverse obj clock =
-          { oracle := _root_.Type_name.with_original_ids (U := _root_.TyCode)
-              essey_v3_oracle_pyth.Pyth_oracle.PythOracleInverse,
-            feed_id := _root_.Object.id _root_.PythProCompatible.Price_info.PriceInfoObject obj,
-            spot := (stored_spot obj).price.magnitude, ema := (stored_ema obj).price.magnitude,
-            expo := (BoundedNat.convert (stored_spot obj).expo.magnitude : BoundedNat (2^8)),
-            publish_s := _root_.U64.min (stored_spot obj).timestamp (stored_ema obj).timestamp })) := by
+    InverseAccepts (stored_spot obj) (stored_ema obj) ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
+    InverseReading (essey_v3_oracle_pyth.Pyth_oracle.read_inverse obj clock)
+      (_root_.Object.id _root_.PythProCompatible.Price_info.PriceInfoObject obj) (stored_spot obj) (stored_ema obj) := by
   obtain ⟨ha, hv⟩ := read_inverse_unfold obj clock
   rw [ha] at h
   rw [hv]
-  obtain ⟨hst, hc⟩ := from_prices_inverse_concrete _ _ _ _ h
-  refine ⟨hst, ?_⟩
-  rcases hc with ⟨_, _, hacc, hr⟩ | hu
-  · exact Or.inl ⟨hacc, hr⟩
-  · exact Or.inr hu
+  obtain ⟨hst, _, _, hacc, hr⟩ := from_prices_inverse_concrete _ _ _ _ h
+  exact ⟨hst, hacc, hr⟩
 
 /-- Where `pyth_oracle::read_inverse` returns, its reading carries the `PythOracleInverse` witness type and the
 object's id. -/
@@ -1033,9 +954,8 @@ theorem read_inverse_stamp (obj : _root_.PythProCompatible.Price_info.PriceInfoO
           essey_v3_oracle_pyth.Pyth_oracle.PythOracleInverse ∧
       (essey_v3_oracle_pyth.Pyth_oracle.read_inverse obj clock).feed_id =
         _root_.Object.id _root_.PythProCompatible.Price_info.PriceInfoObject obj := by
-  rcases (read_inverse_concrete obj clock h).2 with ⟨_, ho, hf, _⟩ | ⟨_, hv⟩
-  · exact ⟨ho, hf⟩
-  · rw [hv]; exact ⟨rfl, rfl⟩
+  obtain ⟨_, _, ho, hf, _⟩ := read_inverse_concrete obj clock h
+  exact ⟨ho, hf⟩
 
 theorem fpi_aborts_inverted (fid : _root_.Object.ID) (spot ema : PythProCompatible.Price.Price)
     (clock : _root_.Clock.Clock)
@@ -1054,37 +974,21 @@ theorem rejected_same (px expo : PythProCompatible.I64.I64) :
     essey_v4.Unpriced.rejected_forward px expo = essey_v3_oracle_pyth.Pyth_oracle.rejected_forward px expo := by
   rw [u_rejected_eq, p_rejected_eq]
 
-theorem quote_refused_stored (spot ema : PythProCompatible.Price.Price) (clock : _root_.Clock.Clock) :
-    (essey_v4.Unpriced.quote_refused spot ema ema.price.magnitude ema.conf clock = true ↔
-      ¬ StoredAccepts spot ema ((_root_.Clock.timestamp_ms clock).val / 1000)) ∧
-    essey_v4.Unpriced.quote_refused.aborts spot ema ema.price.magnitude ema.conf clock = .NoAbort := by
-  unfold essey_v4.Unpriced.quote_refused essey_v4.Unpriced.quote_refused.aborts StoredAccepts
-  simp only [PythProCompatible.Price.get_expo.aborts, PythProCompatible.Price.get_price.aborts,
-    PythProCompatible.Price.get_conf.aborts, PythProCompatible.Price.get_timestamp.aborts,
-    PythProCompatible.I64.get_is_negative.aborts, u_magnitude_no_abort, u_magnitude_eq,
-    PythProCompatible.Price.get_expo, PythProCompatible.Price.get_price, PythProCompatible.Price.get_conf,
-    PythProCompatible.Price.get_timestamp, PythProCompatible.I64.get_is_negative, refused_no_abort, and_true]
-  exact refused_iff _ _ _ _ _ _ _ _ _ _ _
-
-/-- The mirror `unpriced::inverse_refused` on a quote `rejected_forward` refuses: it is `quote_refused` of the
-stored quote, true exactly when the stored quote fails the rule, and it does not abort. -/
+/-- The mirror `unpriced::inverse_refused` on a quote `rejected_forward` refuses (unpriced.move:115): it is true,
+and it does not abort. -/
 theorem u_uninverted (spot ema : PythProCompatible.Price.Price) (clock : _root_.Clock.Clock)
     (h : (essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo ||
       essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo) = true) :
-    (essey_v4.Unpriced.inverse_refused spot ema clock = true ↔
-      ¬ StoredAccepts spot ema ((_root_.Clock.timestamp_ms clock).val / 1000)) ∧
+    essey_v4.Unpriced.inverse_refused spot ema clock = true ∧
     essey_v4.Unpriced.inverse_refused.aborts spot ema clock = .NoAbort := by
-  obtain ⟨hq, hqa⟩ := quote_refused_stored spot ema clock
   unfold essey_v4.Unpriced.inverse_refused essey_v4.Unpriced.inverse_refused.aborts
     essey_v4.Unpriced.inverse_refused.aborts.cont_0
   simp only [PythProCompatible.Price.get_expo.aborts, PythProCompatible.Price.get_price.aborts,
-    PythProCompatible.Price.get_conf.aborts, PythProCompatible.Price.get_expo, PythProCompatible.Price.get_price,
-    PythProCompatible.Price.get_conf, u_rejected_forward_no_abort, u_magnitude_no_abort, u_magnitude_eq,
-    rejected_same]
+    PythProCompatible.Price.get_expo, PythProCompatible.Price.get_price, PythProCompatible.Price.get_conf,
+    u_rejected_forward_no_abort, rejected_same]
   cases hr1 : essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo <;>
     cases hr2 : essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo <;>
-    simp only [hr1, hr2, Bool.or_false, Bool.or_true, Bool.false_eq_true] at h <;>
-    simp only [if_true, if_false, Bool.false_eq_true, hqa, and_true] <;> exact hq
+    simp only [hr1, hr2, Bool.or_false, Bool.or_true, Bool.false_eq_true] at h <;> simp
 
 /-- The mirror `unpriced::inverse_refused` on a quote both `rejected_forward` checks pass: it never aborts, and
 it is true exactly when the inverted quote fails the rule. Its own `invert_floor` keeps a zero quotient instead of
@@ -1151,8 +1055,8 @@ theorem inverse_mirror (fid : _root_.Object.ID) (spot ema : PythProCompatible.Pr
     exact not_congr (p_inverted fid spot ema clock hs he).1.symm
   · obtain ⟨hu, hua⟩ := u_uninverted spot ema clock hr
     refine ⟨hua, ?_⟩
-    rw [hu, fpi_aborts_uninverted fid spot ema clock hr]
-    exact not_congr (abort_uninverted_returns_iff fid spot ema clock).symm
+    simp only [hu, true_iff]
+    exact uninverted_path_aborts fid spot ema clock hr
 
 theorem quote_refused_no_abort (spot ema : PythProCompatible.Price.Price) (a b : BoundedNat (2^64))
     (clock : _root_.Clock.Clock) : essey_v4.Unpriced.quote_refused.aborts spot ema a b clock = .NoAbort := by
@@ -1295,5 +1199,60 @@ theorem pyth_down_inverse_iff_reader_aborts (t0 : Type) [DecidableEq t0] [Inhabi
   unfold essey_v4.Unpriced.pyth_down stored_spot stored_ema
   simp only [essey_v3_market.Market.oracle_of, ho, hf, beq_self_eq_true, if_true, Bool.true_or]
   exact (inverse_mirror _ _ _ clock).2
+
+/-- The quote of `read_inverse_nonvacuous`: a price of 2.0 (magnitude 200_000_000 at exponent -8), confidence
+100_000 (5 bps of the price), published at 1_700_000_000 s. -/
+def witnessPrice : PythProCompatible.Price.Price :=
+  ⟨⟨false, 200000000⟩, 100000, ⟨true, 8⟩, 1700000000⟩
+
+/-- A Pyth object storing `witnessPrice` as both its spot and its EMA price. -/
+def witnessObj : _root_.PythProCompatible.Price_info.PriceInfoObject :=
+  ⟨default, ⟨1700000000, 1700000000, ⟨default, witnessPrice, witnessPrice⟩⟩⟩
+
+/-- A clock at the quote's publish second. -/
+def witnessClock : _root_.Clock.Clock := ⟨default, 1700000000000⟩
+
+theorem witness_rejected :
+    essey_v3_oracle_pyth.Pyth_oracle.rejected_forward (stored_spot witnessObj).price (stored_spot witnessObj).expo =
+      false := by
+  rw [p_rejected_eq]
+  decide
+
+theorem witness_rejected_ema :
+    essey_v3_oracle_pyth.Pyth_oracle.rejected_forward (stored_ema witnessObj).price (stored_ema witnessObj).expo =
+      false := by
+  rw [p_rejected_eq]
+  decide
+
+theorem witness_accepts :
+    InverseAccepts (stored_spot witnessObj) (stored_ema witnessObj)
+      ((_root_.Clock.timestamp_ms witnessClock).val / 1000) := by
+  unfold InverseAccepts Accepts
+  decide
+
+/-- P0-1, non-vacuity of the inverse reader: on `witnessObj` and `witnessClock`, `pyth_oracle::read_inverse` returns,
+and its reading is the inverted quote 0.5 (magnitude 50_000_000 at exponent -8) under `PythOracleInverse`, so
+`read_inverse_concrete` and the inverse door theorems are about calls that happen. -/
+theorem read_inverse_nonvacuous :
+    essey_v3_oracle_pyth.Pyth_oracle.read_inverse.aborts witnessObj witnessClock = .NoAbort ∧
+    InverseReading (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock)
+      (_root_.Object.id _root_.PythProCompatible.Price_info.PriceInfoObject witnessObj) (stored_spot witnessObj)
+      (stored_ema witnessObj) ∧
+    (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).spot.val = 50000000 ∧
+    (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).ema.val = 50000000 ∧
+    (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).expo.val = 8 := by
+  have hna : essey_v3_oracle_pyth.Pyth_oracle.read_inverse.aborts witnessObj witnessClock = .NoAbort := by
+    rw [(read_inverse_unfold witnessObj witnessClock).1,
+      fpi_aborts_inverted _ _ _ _ witness_rejected witness_rejected_ema]
+    exact (p_inverted _ _ _ _ witness_rejected witness_rejected_ema).1.mpr witness_accepts
+  obtain ⟨_, _, hr⟩ := read_inverse_concrete witnessObj witnessClock hna
+  obtain ⟨_, _, hsp, hem, hex, _⟩ := id hr
+  refine ⟨hna, hr, ?_, ?_, ?_⟩
+  · rw [hsp]
+    decide
+  · rw [hem]
+    decide
+  · rw [hex]
+    decide
 
 end Proofs.InverseFacts

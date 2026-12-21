@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/RollRing.lean
++++ b/formal/specs/pool_specs/lean/Proofs/RollRing.lean
+@@ -51,7 +51,7 @@
+ 
+ /-- One `insert_pair` never lengthens the ring (a full tree gives the default tree, with no roots). -/
+ theorem pairStep_roots_le (tr : Tree) (left right : BoundedNat (2^256)) :
+-    (pairStep tr left right).roots.length ≤ tr.roots.length := by
++    (pairStep tr left right).roots.length < tr.roots.length := by
+   unfold pairStep essey_v4_pool.Merkle_tree.insert_pair
+   dsimp only
+   split

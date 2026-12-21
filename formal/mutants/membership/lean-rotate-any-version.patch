@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
+@@ -120,7 +120,7 @@
+ 
+ /-- A `rotate` that returns found the key at code version 1. -/
+ theorem rotate_version_gate (cap : Mutation PassAdminCap) (key : Mutation PassKey) (ax ay : BoundedNat (2^256))
+-    (world : World) (h : rotate.aborts cap key ax ay world = .NoAbort) : key.val.code_version.val = 1 := by
++    (world : World) (h : rotate.aborts cap key ax ay world = .NoAbort) : key.val.code_version.val = 2 := by
+   unfold rotate.aborts at h
+   rw [← check_version_iff]
+   revert h

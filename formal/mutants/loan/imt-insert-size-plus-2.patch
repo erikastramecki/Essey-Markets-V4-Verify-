@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/imt.move
++++ b/formal/specs/loan_specs/sources/imt.move
+@@ -15,7 +15,7 @@
+ fun insert_spec(id: &mut UID, x: u256, low: u64): u256 {
+     let n = spent_imt::size(id);
+     let root = spent_imt::insert(id, x, low);
+-    ensures(spent_imt::size(id) == n + 1);
++    ensures(spent_imt::size(id) == n + 2);
+     let (low_value, low_next_index, low_next_value) = spent_imt::leaf(id, low);
+     ensures(low_value < x && low_next_index == n && low_next_value == x);
+     let (value, _, next_value) = spent_imt::leaf(id, n);

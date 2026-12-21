@@ -54,7 +54,7 @@ node --input-type=module -e '
   const { vkOf } = await import(`${repo}/circuits/v4/joinsplit/testonly-key.mjs`);
   const { toSuiBytes } = await import(`${repo}/scripts/v3/spikes/to-sui.mjs`);
   const vkey = JSON.parse(readFileSync(`${out}/loan_action.vkey.json`, "utf8"));
-  if (vkey.nPublic !== 7) throw new Error(`nPublic ${vkey.nPublic}, want 7`);
+  if (vkey.nPublic !== 8) throw new Error(`nPublic ${vkey.nPublic}, want 8`);
   writeFileSync(`${out}/vk.move.json`, JSON.stringify(vkOf(vkey), null, 2) + "\n");
   const proofs = {};
   for (const c of cases.split(/\s+/).filter(Boolean)) {

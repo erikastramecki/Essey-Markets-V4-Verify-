@@ -59,7 +59,7 @@ fun act_pair_spec<A, B>(
     let dir_ba = action::priced_dir(pool_a, pool_b, m_ba, r_ba, cfg_a, cfg_b, &prices_ba);
     let (publics, ext) = action::publics_of(
         dir_ab, dir_ba, st_root, st_null, st_leaf, root_a, &nulls_a, &leaves_a, &encs_a, root_b, &nulls_b, &leaves_b,
-        &encs_b, &delivery, h1, now_s, &blobs, clock, 0, kx, ky, fault_root,
+        &encs_b, &delivery, h1, now_s, &blobs, clock, 0, kx, ky, fault_root, 0,
     );
     let verified = loan_action_vk::verify(publics, proof);
     let outer = outer::parse_for(st_leaf, blobs[2]);

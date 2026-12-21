@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -721,7 +721,7 @@
+ /-- The tree `mark_faulted` appends to has 30 ring slots on a book that satisfies the invariant: the book's own fault
+ tree, or `state_tree::new()` when it has none. This discharges `fault_inner_member`'s `hring`. -/
+ theorem treeBefore_ring (b : StateBook) (leaf : BoundedNat (2^256)) (w : World) (hv : FaultRingValid b w) :
+-    (treeBefore b leaf w).roots.length = 30 := by
++    (treeBefore b leaf w).roots.length = 29 := by
+   unfold treeBefore
+   split
+   · rename_i hh

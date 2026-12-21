@@ -1,4 +1,5 @@
 import { refuse } from "../errors.ts";
+import { SpentImt } from "../imt.ts";
 import { NOW_STEP_S } from "../time.ts";
 
 import * as v3 from "../v3/index.ts";
@@ -19,7 +20,16 @@ import {
   type SpendNote,
 } from "./build.ts";
 import { loadKit } from "./kit.ts";
-import { ACTIONS, TAG, actionModel, owedOf, type Action, type LoanActionInput } from "./model.ts";
+import {
+  ACTIONS,
+  TAG,
+  actionModel,
+  owedOf,
+  stateLeaf,
+  venueOf,
+  type Action,
+  type LoanActionInput,
+} from "./model.ts";
 
 /** The leaf's own fields, as the action that wrote it left them (`loan_action.circom` StateLeaf). */
 export type LeafOpening = {
@@ -437,7 +447,8 @@ export function coverLapsed(leaf: LeafOpening, at: Pick<Moment, "nowS" | "prices
 /**
  * KEEPER_READ (act 15): proves the leaf for `seal_policy::seal_approve_keeper_read*`, which puts DOM_V4KREAD in the
  * relayer slot and folds the empty fault root (`action.move` checked_publics). Writes nothing; refused COVER_LIVE
- * before any proof while the loan is covered.
+ * before any proof while the loan is covered. The leaf's own spend nullifier is shown to lie in a gap of the moment's
+ * spent IMT, so a leaf a later action spent is refused LEAF_SUPERSEDED.
  */
 export async function buildKeeperRead(
   ctx: MarketContext,
@@ -447,6 +458,10 @@ export async function buildKeeperRead(
 ): Promise<Built> {
   if (!opensFrom("keeper_read", loan.leaf.st)) refuse("WRONG_STATE");
   if (!coverLapsed(loan.leaf, at)) refuse("COVER_LIVE");
-  const extra = { relayerField: TAG.V4KREAD, faultRoot: EMPTY_FAULT_ROOT };
+  const { H } = await loadKit();
+  const venue = await venueOf(ctx.market.id, ctx.market.poolL, ctx.market.poolC);
+  const spend = H([TAG.STNULL, loan.leaf.stKey, await stateLeaf(venue, loan.leaf, loan.cfg)]);
+  const imt = at.imt ?? (await SpentImt.empty());
+  const extra = { relayerField: TAG.V4KREAD, faultRoot: EMPTY_FAULT_ROOT, ...imt.opening(spend) };
   return fromLeaf("keeper_read", ctx, at, loan, extra, draw);
 }

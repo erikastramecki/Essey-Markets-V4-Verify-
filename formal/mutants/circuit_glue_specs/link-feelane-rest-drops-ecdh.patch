@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueLink.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueLink.lean
+@@ -203,7 +203,7 @@
+ /-- 19 instances linked: `Num2Bits` 11, `LessThan` 4, `LessEqThan` 2, `IsZero` 1, `DivRem` 1. -/
+ theorem linked : linkedCount args nodes = 19 ∧
+     restKinds args nodes =
+-      ["EcdhBlind", "Poseidon", "Poseidon", "Poseidon", "Poseidon"] := by
++      ["Poseidon", "Poseidon", "Poseidon", "Poseidon"] := by
+   decide +kernel
+ 
+ theorem fee_lane_unique_fp (hf : Fermat) (S : Sem Bundle m nodes) (L : Link args S) (hR : RestSafe args S)

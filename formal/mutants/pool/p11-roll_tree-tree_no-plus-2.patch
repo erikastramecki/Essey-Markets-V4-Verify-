@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/RollTree.lean
++++ b/formal/specs/pool_specs/lean/Proofs/RollTree.lean
+@@ -268,7 +268,7 @@
+ set_option maxHeartbeats 4000000 in
+ /-- L1.4, roll-over: a `roll_tree` that returns moves the pool to the next tree number. -/
+ theorem roll_tree_tree_no (p : Mutation (Pool t)) (world : World) (h : roll_tree.aborts t p world = .NoAbort) :
+-    (tree_no t (roll_tree t p world).1.val (roll_tree t p world).2).1.val = (tree_no t p.val world).1.val + 1 := by
++    (tree_no t (roll_tree t p world).1.val (roll_tree t p world).2).1.val = (tree_no t p.val world).1.val + 2 := by
+   unfold roll_tree.aborts at h
+   obtain ⟨_, h⟩ := ar_bind h
+   obtain ⟨_, h⟩ := ar_bind h

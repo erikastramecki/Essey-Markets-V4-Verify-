@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/ImtFrame.lean
++++ b/formal/specs/loan_specs/lean/Proofs/ImtFrame.lean
+@@ -604,7 +604,7 @@
+ theorem insert_frame (m : Mutation _root_.Object.UID) (x : BoundedNat (2^256)) (low : BoundedNat (2^64)) (w : World)
+     (h : insert.aborts m x low w = .NoAbort) :
+     (essey_v4.Spent_imt.insert m x low w).2.1 = m ∧
+-      ∀ c, ¬ ImtCode c → codeEntries c (essey_v4.Spent_imt.insert m x low w).2.2 = codeEntries c w := by
++      ∀ c, ImtCode c → codeEntries c (essey_v4.Spent_imt.insert m x low w).2.2 = codeEntries c w := by
+   rw [insert_eq m x low w h]
+   exact ⟨rfl, fun c hc => (finalW_frame m x low _ c hc).trans (preW_frame m w c hc)⟩
+ 

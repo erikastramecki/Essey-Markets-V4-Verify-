@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -712,7 +712,7 @@
+ open essey_v4.State_book in
+ /-- Base: a book with no fault tree satisfies the invariant. -/
+ theorem no_fault_tree_valid (b : StateBook) (w : World)
+-    (h : (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1 = false) : FaultRingValid b w := by
++    (h : (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1 = true) : FaultRingValid b w := by
+   intro hh
+   rw [h] at hh
+   cases hh

@@ -1,0 +1,9 @@
+--- a/formal/specs/loan_specs/sources/imt.move
++++ b/formal/specs/loan_specs/sources/imt.move
+@@ -30,5 +30,5 @@
+     let size = book.imt_size();
+     let root = book.imt_root();
+     state_book::imt_hint(book, low);
+-    ensures(book.imt_size() == size && book.imt_root() == root);
++    ensures(book.imt_size() == size + 1 && book.imt_root() == root);
+ }

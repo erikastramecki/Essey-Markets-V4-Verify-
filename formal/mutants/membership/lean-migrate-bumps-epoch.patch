@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
+@@ -318,7 +318,7 @@
+     b.id = a.id ∧ b.role = a.role ∧
+       ((b.version.val = a.version.val + 1 ∧ b.epoch = a.epoch) ∨
+         (b.epoch.val = a.epoch.val + 1 ∧ b.version = a.version ∧ b.ax = a.ax ∧ b.ay = a.ay) ∨
+-        (b.epoch = a.epoch ∧ b.version = a.version ∧ b.ax = a.ax ∧ b.ay = a.ay)) := by
++        (b.epoch.val = a.epoch.val + 1 ∧ b.version = a.version ∧ b.ax = a.ax ∧ b.ay = a.ay)) := by
+   cases h with
+   | rotate cap key ax ay world h =>
+     have hv := rotate_version cap key ax ay world h

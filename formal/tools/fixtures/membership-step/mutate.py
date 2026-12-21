@@ -10,7 +10,7 @@ USE = "use sui::poseidon::poseidon_bn254;\n"
 M = "essey_v4_membership::membership"
 ZERO = " {\n    key.epoch = 0;\n}\n\n"
 RESHARE = "    key.epoch = 0;\n    transfer::share_object(key);\n}\n\n"
-FRESH = "PassKey { id: object::new(ctx), ax: 0, ay: 0, version: 0, epoch: 0, role: 0 }"
+FRESH = "PassKey { id: object::new(ctx), ax: 0, ay: 0, version: 0, epoch: 0, role: 0, code_version: 1 }"
 SIG = "key: &PassKey, tag: u256, proof: vector<u8>, room: ID, nonce: u256, clock: &Clock, ctx: &TxContext"
 FP = "from_proof(key, tag, proof, room, option::none(), nonce, 1, clock, ctx)"
 ALL = "{ tag, room: _, n0: _, nonce: _, domain: _, role: _, seal: _ }"
@@ -38,7 +38,7 @@ def resub(pattern, repl):
 MOVE, KEY, MINT, ISSUER = "move", "key", "mint", "issuer"
 NO_STEP, NO_CAP = "-wipe", "has no PassAdminCap parameter"
 CASES = {
-    "real-tree": ("pass", None, None, "2 functions and constructors match, 488 VK bytes match"),
+    "real-tree": ("pass", None, None, "3 functions and constructors match, 488 VK bytes match"),
     "real-tree-cap": ("pass", None, None, "1 cap function and CapStep constructor match"),
     "cap-reader-allowed": ("pass", MOVE, before("public fun cap_id(cap: &PassAdminCap): ID { object::id(cap) }\n\n"), ""),
     "cap-step-added": ("fail", MOVE, before("public fun drop_issuer(cap: &mut PassAdminCap, issuer: IssuerKey) {\n    let _: u8 = df::remove(&mut cap.id, issuer);\n}\n\n"), "-drop_issuer"),
@@ -58,13 +58,13 @@ CASES = {
     "mut-ref-returned": ("fail", MOVE, before("public fun epoch_mut(_: &PassAdminCap, key: &mut PassKey): &mut u64 { &mut key.epoch }\n\n"), "epoch_mut returns a mutable reference"),
     "third-pass-constructor": ("fail", MOVE, swap("#[test_only]\npublic fun mint_for_testing", "public fun mint_for_testing"), "Membership is packed in: from_proof, from_proof_seal, mint_for_testing"),
     "membership-gains-drop": ("fail", MOVE, swap("public struct Membership {", "public struct Membership has drop {"), "struct Membership has abilities ['Drop']"),
-    "cap-gains-store": ("fail", MOVE, swap("public struct PassAdminCap has key {", "public struct PassAdminCap has key, store {"), "struct PassAdminCap has abilities ['Key', 'Store']"),
+    "cap-loses-store": ("fail", MOVE, swap("public struct PassAdminCap has key, store {", "public struct PassAdminCap has key {"), "struct PassAdminCap has abilities ['Key']"),
     "key-built-without-cap": ("fail", MOVE, before("public fun open_key(ctx: &mut TxContext) {\n    transfer::share_object(" + FRESH + ");\n}\n\n"), "open_key builds a PassKey and " + NO_CAP),
     "second-cap": ("fail", MOVE, before("public fun second_cap(ctx: &mut TxContext) {\n    transfer::transfer(PassAdminCap { id: object::new(ctx) }, ctx.sender());\n}\n\n"), "PassAdminCap is packed in: init, second_cap"),
     "vk-byte-differs-in-lean": ("fail", MINT, swap("(199 : BoundedNat (2^8)), (226 :", "(199 : BoundedNat (2^8)), (227 :"), "VK in MembershipMint.lean (488 bytes) differs"),
     "vk-byte-differs-in-move": ("fail", MOVE, swap('const VK: vector<u8> = x"c7e2', 'const VK: vector<u8> = x"c7e3'), "VK in MembershipMint.lean (488 bytes) differs"),
     "vk-swapped-for-another-constant": ("fail", MOVE, swap("    let vk = VK;\n", "    let vk = SEAL_LIST;\n"), "the constant assert_proved loads is not printed as hex bytes"),
-    "key-unpacked": ("fail", MOVE, before("public fun retire(_: &PassAdminCap, key: PassKey) {\n    let PassKey { id, ax: _, ay: _, version: _, epoch: _, role: _ } = key;\n    id.delete();\n}\n\n"), "PassKey is unpacked in: retire"),
+    "key-unpacked": ("fail", MOVE, before("public fun retire(_: &PassAdminCap, key: PassKey) {\n    let PassKey { id, ax: _, ay: _, version: _, epoch: _, role: _, code_version: _ } = key;\n    id.delete();\n}\n\n"), "PassKey is unpacked in: retire"),
     "pass-laundered": ("fail", MOVE, before("public fun launder(mut m: Membership): Membership {\n    m.role = 0;\n    m\n}\n\n"), "a field of Membership is borrowed mutably in: launder"),
     "pass-written-by-reference": ("fail", MOVE, before("public fun demote(m: &mut Membership) {\n    m.role = 0;\n}\n\n"), "demote takes a Membership other than by value"),
     "seventh-consume": ("fail", MOVE, before("public fun consume_any(m: Membership): u256 {\n    let Membership " + ALL + " = m;\n    tag\n}\n\n"), "Membership is unpacked in: consume, consume_any"),

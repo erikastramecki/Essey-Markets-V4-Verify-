@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -814,7 +814,7 @@
+       {plain : _root_.MoveOption.MoveOption (List (BoundedNat (2^8)))} {w : World} (hr : FaultReach (book.val, w))
+       (h : fault_inner.aborts book leaf h1 plain w = .NoAbort) :
+       FaultReach ((fault_inner book leaf h1 plain w).1.val, (fault_inner book leaf h1 plain w).2)
+-  | outside {b : StateBook} {w w' : World} (hr : FaultReach (b, w)) (h : Proofs.FaultFrame.SameFault w w') :
++  | outside {b : StateBook} {w w' : World} (hr : FaultReach (b, w)) (h : True) :
+       FaultReach (b, w')
+ 
+ /-- P1-2: every reachable book state has a 30-slot fault ring. -/

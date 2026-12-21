@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -594,7 +594,7 @@
+     (_root_.Dynamic_field.has essey_v4.State_book.ImtHintKey book.val.id { dummy_field := false } w).1 = true ∧
+       (_root_.Dynamic_field.has essey_v4.State_book.ImtHintKey
+         (essey_v4.State_book.apply_ book root n leaf d h1 o ext w).2.1.val.id { dummy_field := false }
+-        (essey_v4.State_book.apply_ book root n leaf d h1 o ext w).2.2).1 = false ∧
++        (essey_v4.State_book.apply_ book root n leaf d h1 o ext w).2.2).1 = true ∧
+       (essey_v4.State_book.imt_size (essey_v4.State_book.apply_ book root n leaf d h1 o ext w).2.1.val
+         (essey_v4.State_book.apply_ book root n leaf d h1 o ext w).2.2).1 =
+           BoundedNat.add (essey_v4.State_book.imt_size book.val w).1 1 ∧

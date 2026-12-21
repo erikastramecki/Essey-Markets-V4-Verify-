@@ -18,7 +18,8 @@ theorem apply_correct (book : (Mutation _root_.essey_v4.State_book.StateBook)) (
   obtain ⟨hr, hk, hs, hl⟩ := Proofs.BookSpend.apply_noabort book root nullifier leaf delivery h1 outer ext world hno
   obtain ⟨_, _, hsp, hlf, hrec⟩ := Proofs.BookSpend.apply_once book root nullifier leaf delivery h1 outer ext world
     hno
-  obtain ⟨rd, rh, ro, re, rwd, rf, _⟩ := Proofs.BookSpend.record_of_borrow _ leaf _ _ hrec
+  obtain ⟨rd, rh, ro, re, rwd, rf, rfw⟩ := Proofs.BookSpend.record_of_borrow _ leaf _ _ hrec
+  obtain ⟨hisz, hileaf⟩ := Proofs.BookSpend.apply_imt book root nullifier leaf delivery h1 outer ext world hno
   have hs' : (essey_v4.State_book.is_spent book.val nullifier world).1 = false := hs
   have hl' : (essey_v4.State_book.has_leaf book.val leaf world).1 = false := hl
   unfold Proofs.BookSpend.Spent at hsp
@@ -26,9 +27,9 @@ theorem apply_correct (book : (Mutation _root_.essey_v4.State_book.StateBook)) (
   refine propext ⟨fun _ => rfl, fun _ => ?_⟩
   unfold essey_v4_loan_specs.Book.apply_spec.ensures
   simp only [Proofs.BookSpend.is_known_root_world, Proofs.BookSpend.is_spent_world,
-    Proofs.BookSpend.has_leaf_world, rwd]
+    Proofs.BookSpend.has_leaf_world, Proofs.BookSpend.imt_size_world, rwd, rfw]
   simp [essey_v4.State_book.retired, hr, hk, hs', hl', hsp, hlf, rd, rh, ro, re, rf, Proofs.BookSpend.recordOf,
-    BoundedNat.eq]
+    BoundedNat.eq, hisz, hileaf]
 
 end essey_v4_loan_specs.Book_Proofs
 export essey_v4_loan_specs.Book_Proofs (apply_correct)

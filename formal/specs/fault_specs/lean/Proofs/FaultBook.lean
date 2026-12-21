@@ -144,7 +144,7 @@ theorem fault_inner_returns (book : Mutation StateBook) (leaf h1 : BoundedNat (2
       · exfalso
         revert h
         unfold mark_faulted.aborts
-        simp [hr]
+        cases check_version.aborts book.val <;> simp [hr]
     · simp [hm] at h
   · simp [hf] at h
 

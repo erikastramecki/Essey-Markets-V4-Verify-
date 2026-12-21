@@ -3,8 +3,16 @@
 # (formal/tools/README.md), checks every proof's axiom footprint against TRUST-LEDGER.md, checks the standalone
 # Poseidon copy against the fork's bundle, then requires every seeded mutant to fail in a proof that closes on the
 # unpatched package.
-# usage: FORK=<work dir of tools/sui-prover/build-fork.sh> SUI_BIN=<sui> bash formal/run.sh   (from the repo root)
+# usage: FORK=<work dir of tools/sui-prover/build-fork.sh> SUI_BIN=<sui> bash formal/run.sh [--parallel N]
+#   (from the repo root). --parallel N judges the mutants and probes with tools/patchrun.sh, N audits at a time;
+#   without it they run one at a time below.
 set -euo pipefail
+parallel=""
+case "$*" in
+  "") ;;
+  --parallel\ *) [ "$#" -eq 2 ] && [[ $2 =~ ^[1-9][0-9]*$ ]] && parallel=$2 ;;
+esac
+[ -n "$parallel" ] || [ "$#" -eq 0 ] || { echo "usage: run.sh [--parallel N]"; exit 2; }
 cd "$(dirname "$0")"
 # The proof covers a pool only while its Step relation and frame specs name every open function of the compiled
 # pool module that can change a Pool (tools/README.md).
@@ -68,6 +76,11 @@ cmp -s <(body lean/poseidon/PoseidonBn254Constants.lean) <(body "$lemmas/Prelude
   { echo "poseidon: constants differ from the fork bundle"; exit 1; }
 cmp -s <(body lean/poseidon/PoseidonBn254.lean) <(body "$lemmas/Prelude/PoseidonBn254.lean") ||
   { echo "poseidon: permutation differs from the fork bundle"; exit 1; }
+# fault_specs reads the book's Step relation and the spent-IMT frame from byte copies of the loan proofs.
+for f in BookSpend ImtFrame; do
+  cmp -s "specs/loan_specs/lean/Proofs/$f.lean" "specs/fault_specs/lean/Proofs/$f.lean" ||
+    { echo "fault_specs: Proofs/$f.lean differs from loan_specs"; exit 1; }
+done
 
 # Run from inside each package: `--path specs/<pkg>` resolves local dependency paths differently ("conflicting
 # versions of package essey_v3_config", 2026-12-14), and the Move.lock a run writes breaks later runs.
@@ -75,7 +88,8 @@ cmp -s <(body lean/poseidon/PoseidonBn254.lean) <(body "$lemmas/Prelude/Poseidon
 failed=0
 # output/ goes first: the generator keeps an existing output/.lake (PRESERVED_ROOTS, fork
 # crates/lean-pipeline/src/render/materialize.rs:12), and check-footprints.sh trusts the top-level .lake unscanned.
-for pkg in smoke pool_specs loan_specs digest_specs seal_specs loan_math_specs fault_specs price_specs membership_specs; do
+for pkg in smoke pool_specs loan_specs digest_specs seal_specs loan_math_specs fault_specs price_specs membership_specs \
+  circuit_glue_specs; do
   echo "== $pkg (lean audit, clean room)"
   (cd "specs/$pkg" && rm -rf Move.lock output &&
     "$prover" --backend lean --audit-proofs --audit-clean-room --skip-fetch-latest-git-deps) || failed=1
@@ -92,6 +106,10 @@ if node --test vectors/loan-arith.test.mjs > "$logs/loan-arith.test.log" 2>&1; t
     "$(sed -n 's/^# seizure: //p' "$logs/loan-arith.test.log"))"
 else echo "loan-arith: sdk-v4 check FAILED ($logs/loan-arith.test.log)"; failed=1; fi
 
+# The circuit cuts in specs/circuit_glue_specs are generated from the circom sources; a stale cut proves nothing about
+# today's circuit. Needs circuits/v3/node_modules (circomlib 2.0.5) in a full checkout.
+(cd .. && python3 formal/circuits/glue-lean.py --check) || failed=1
+
 # The footprint check must fail closed when its Lean query prints nothing (a `lake env` that exits 0 silently).
 mkdir -p "$logs/silent-lake"
 printf '#!/bin/bash\n[ "$1" = env ] && exit 0\nexec %s "$@"\n' "$(command -v lake)" > "$logs/silent-lake/lake"
@@ -99,6 +117,12 @@ chmod 755 "$logs/silent-lake/lake"
 if PATH="$logs/silent-lake:$PATH" tools/check-footprints.sh specs/pool_specs/output > "$logs/silent-lake.log" 2>&1; then
   echo "footprint: ACCEPTED an empty query output"; failed=1
 else echo "footprint: empty query output refused ($(tail -n1 "$logs/silent-lake.log"))"; fi
+
+if [ -n "$parallel" ]; then
+  PROVER="$prover" MUTANT_TIMEOUT="$mutant_timeout" tools/patchrun.sh "$logs" "$parallel" mutants/*/*.patch \
+    probes/*/*.patch || failed=1
+  exit "$failed"
+fi
 
 pkg_dir_of() {
   case "$1" in

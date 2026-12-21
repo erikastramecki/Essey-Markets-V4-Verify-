@@ -28,8 +28,10 @@ export const ACTIONS = [
 export type Action = (typeof ACTIONS)[number];
 
 export const LEVELS = 20;
+/** `spent_imt.move` LEVELS, `spent_imt.circom` IMT_LEVELS. */
+export const IMT_LEVELS = 32;
 
-/** `loan_action.circom` scalar inputs (lines 47-196), in declaration order. */
+/** `loan_action.circom` scalar inputs (lines 47-196, then section 19), in declaration order. */
 export const SCALARS = [
   "act",
   "venue",
@@ -140,6 +142,11 @@ export const SCALARS = [
   "kX",
   "kY",
   "e3",
+  "imtRoot",
+  "imtLowValue",
+  "imtLowNextIndex",
+  "imtLowNextValue",
+  "imtLowIndex",
 ] as const;
 
 export const VECTORS = {
@@ -156,6 +163,7 @@ export const VECTORS = {
   jsNull: 2,
   lockPath: LEVELS,
   fill: 8,
+  imtPath: IMT_LEVELS,
 } as const;
 
 type Scalar = (typeof SCALARS)[number];
@@ -194,6 +202,8 @@ export type Publics = {
   hDel: bigint;
   hCtx: bigint;
   stRoot: bigint;
+  /** KEEPER_READ's spent-IMT root, one of the book's ring (`state_book::is_known_imt_root`); 0 on every other action. */
+  imtRoot: bigint;
 };
 
 /** `action.move` `act` order (81-110): what Move rebuilds the publics from, beside the context it reads itself. */
@@ -253,6 +263,7 @@ const TAG = Object.fromEntries(
     V4LBLIND: "ess4/lblind",
     V4KRNULL: "ess4/krnull",
     V4KREAD: "ess4/kread",
+    V4IMT: "ess4/imt",
     V4LMASK: "ess4/lmask",
     V4ROUND: "ess4/round",
     V4LOCK: "ess4/lock",
@@ -454,7 +465,15 @@ export async function venueOf(market: string, poolL: string, poolC: string): Pro
   return H([TAG.VENUE, BigInt(market) % R, BigInt(poolL) % R, BigInt(poolC) % R]);
 }
 
-/** The seven publics of `loan_action.circom` and the rows Move takes, or a refusal where the circuit has no witness. */
+/** `spent_imt.circom` SpentGap: `spend` lies strictly inside the gap of a leaf in the spent IMT under `imtRoot`. */
+function assertImtGap(H: Kit["H"], spend: bigint, x: LoanActionInput) {
+  const gapLeaf = H([TAG.V4IMT, x.imtLowValue, x.imtLowNextIndex, x.imtLowNextValue]);
+  if (merkleRoot(H, gapLeaf, x.imtLowIndex, x.imtPath) !== x.imtRoot) refuse("IMT_NOT_IN_TREE");
+  const inGap = x.imtLowValue < spend && (x.imtLowNextValue === 0n || spend < x.imtLowNextValue);
+  if (!inGap) refuse("IMT_GAP");
+}
+
+/** The eight publics of `loan_action.circom` and the rows Move takes, or a refusal where the circuit has no witness. */
 export async function actionModel(x: LoanActionInput): Promise<ActionModel> {
   const k = await loadKit();
   const { H, Hx, mul, base8 } = k;
@@ -660,6 +679,8 @@ export async function actionModel(x: LoanActionInput): Promise<ActionModel> {
   const [hDirAB, hDirBA] = x.dir === 1n ? [x.hDirOther, hDir] : [hDir, x.hDirOther];
   if (s.is("fault") && merkleRoot(H, oldLeaf, x.faultIndex, x.faultPath) !== x.faultRoot)
     refuse("NOT_FAULTED");
+  if (!s.is("keeper_read") && x.imtRoot !== 0n) refuse("IMT_ROOT_OFF_READ");
+  if (s.is("keeper_read")) assertImtGap(H, H([TAG.STNULL, x.stKey, oldLeaf]), x);
   const rowsL = [x.rootL, nL0, nL1, ...leavesL];
   const rowsC = [x.rootC, nC0, nC1, ...leavesC];
   const [rowsA, rowsB] = x.dir === 1n ? [rowsL, rowsC] : [rowsC, rowsL];
@@ -685,6 +706,7 @@ export async function actionModel(x: LoanActionInput): Promise<ActionModel> {
       hDel: H([TAG.V4D, ...delivery]),
       hCtx: H([TAG.V4CTX2, ...ctx, 0n]),
       stRoot: x.stRoot,
+      imtRoot: x.imtRoot,
     },
     oldLeaf,
     stRootFromPath: hasOld ? merkleRoot(H, oldLeaf, x.stIndex, x.stPath) : null,

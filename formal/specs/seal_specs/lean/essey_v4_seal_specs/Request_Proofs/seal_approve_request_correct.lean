@@ -18,7 +18,7 @@ theorem seal_approve_request_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabit
   by
     unfold _root_.essey_v4_seal_specs.Request.seal_approve_request_correct
     intro hna
-    obtain ⟨h1, h2, h3, _, _, hpl, hcfg, _, hk, _, _, hv⟩ :=
+    obtain ⟨_, h1, h2, h3, _, _, hpl, hcfg, _, hk, _, _, hv⟩ :=
       (_root_.Proofs.Policy.request_approves_iff t_tv0 t_tv1 id book leaf m pool_l cfg_l key tag nonce pass_proof root
         funds_proof clock ctx world).mp (_root_.Proofs.Policy.not_aborted hna)
     have hn : BoundedNat.neq nonce (0 : BoundedNat (2^256)) = true :=

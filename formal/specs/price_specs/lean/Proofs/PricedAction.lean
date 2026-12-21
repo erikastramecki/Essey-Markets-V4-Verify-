@@ -128,9 +128,8 @@ open essey_v3_oracle_pyth Proofs.PythFacts Proofs.InverseFacts in
 /-- The inverse Pyth lane: if `pyth_oracle::read_inverse` returns on the object and `priced_dir` returns on that
 reading, the object's stored quote passed the acceptance rule at this clock (`StoredAccepts`: stored spot and EMA
 publish times fresh, both stored confidences within 100 bps, positive prices, spot exponent negative and at most
-18), the reading's spot and EMA are either the inverted stored quote at the common exponent (and that inverted
-quote passed the rule too) or, when the stored EMA exponent is non-negative or below -18, the stored quote
-uninverted, the market is bound to the `PythOracleInverse` witness and to this object, and the three claimed prices
+18), the reading's spot and EMA are the inverted stored quote at the common exponent (and that inverted quote passed
+the rule too), the market is bound to the `PythOracleInverse` witness and to this object, and the three claimed prices
 sit inside the windows of the reading's spot and EMA. -/
 theorem priced_dir_on_pyth_inverse_reading (obj : _root_.PythProCompatible.Price_info.PriceInfoObject)
     (clock : _root_.Clock.Clock) (pool_l : _root_.essey_v4_pool.Pool.Pool t1)
@@ -140,12 +139,9 @@ theorem priced_dir_on_pyth_inverse_reading (obj : _root_.PythProCompatible.Price
     (hdir : Action.priced_dir.aborts t0 t1 pool_l pool_c m (Pyth_oracle.read_inverse obj clock) cfg_l cfg_c prices
       = .NoAbort) :
     StoredAccepts (stored_spot obj) (stored_ema obj) ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
-    ((InverseAccepts (stored_spot obj) (stored_ema obj) ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
-        (Pyth_oracle.read_inverse obj clock).spot.val = invQ (stored_spot obj) (invX (stored_spot obj) (stored_ema obj)) ∧
-        (Pyth_oracle.read_inverse obj clock).ema.val = invQ (stored_ema obj) (invX (stored_spot obj) (stored_ema obj))) ∨
-      (((stored_ema obj).expo.negative = false ∨ 18 < (stored_ema obj).expo.magnitude.val) ∧
-        (Pyth_oracle.read_inverse obj clock).spot = (stored_spot obj).price.magnitude ∧
-        (Pyth_oracle.read_inverse obj clock).ema = (stored_ema obj).price.magnitude)) ∧
+    InverseAccepts (stored_spot obj) (stored_ema obj) ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
+    (Pyth_oracle.read_inverse obj clock).spot.val = invQ (stored_spot obj) (invX (stored_spot obj) (stored_ema obj)) ∧
+    (Pyth_oracle.read_inverse obj clock).ema.val = invQ (stored_ema obj) (invX (stored_spot obj) (stored_ema obj)) ∧
     m.oracle = _root_.Type_name.with_original_ids (U := _root_.TyCode) Pyth_oracle.PythOracleInverse ∧
     m.feed_id = _root_.Object.id _root_.PythProCompatible.Price_info.PriceInfoObject obj ∧
     (_root_.MoveVector.length (BoundedNat (2^64)) prices).val = 3 ∧
@@ -153,13 +149,8 @@ theorem priced_dir_on_pyth_inverse_reading (obj : _root_.PythProCompatible.Price
       (_root_.MoveVector.borrow (BoundedNat (2^64)) prices 0).val ∧
     InUp (Pyth_oracle.read_inverse obj clock).spot.val (_root_.MoveVector.borrow (BoundedNat (2^64)) prices 1).val ∧
     InUp (Pyth_oracle.read_inverse obj clock).ema.val (_root_.MoveVector.borrow (BoundedNat (2^64)) prices 2).val := by
-  obtain ⟨hst, hc⟩ := read_inverse_concrete obj clock hread
-  obtain ⟨ho, hf⟩ := read_inverse_stamp obj clock hread
+  obtain ⟨hst, hacc, ho, hf, hs, he, _⟩ := read_inverse_concrete obj clock hread
   obtain ⟨⟨ho', hf'⟩, hl, hd, hu1, hu2⟩ := priced_dir_returns_only_if t0 t1 pool_l pool_c m _ cfg_l cfg_c prices hdir
-  refine ⟨hst, ?_, ho'.symm.trans ho, hf'.symm.trans hf, hl, hd, hu1, hu2⟩
-  rcases hc with ⟨hacc, _, _, hs, he, _⟩ | ⟨hx, hv⟩
-  · exact Or.inl ⟨hacc, hs, he⟩
-  · rw [hv]
-    exact Or.inr ⟨hx, rfl, rfl⟩
+  exact ⟨hst, hacc, hs, he, ho'.symm.trans ho, hf'.symm.trans hf, hl, hd, hu1, hu2⟩
 
 end Proofs.PricedAction

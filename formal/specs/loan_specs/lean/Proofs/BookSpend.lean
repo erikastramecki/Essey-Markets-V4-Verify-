@@ -1,4 +1,5 @@
 import essey_v4.State_book
+import Proofs.ImtFrame
 
 /-! Spend-once of `state_book.move` (L2.30), over the generated model. A book's nullifiers and records are dynamic
 fields, so a book state is the `StateBook` value together with the world that holds its fields. -/
@@ -211,6 +212,28 @@ theorem leaf_set_fault (uid : _root_.Object.UID) (k : FaultTreeKey) (v : _root_.
       entriesOf leafCode w :=
   entriesOf_set _ (by intro h; cases h) uid k v w
 
+/-- `imt_hint` (`state_book.move:105-108`) writes the hint field and nothing else; the book value is as it was. -/
+theorem imt_hint_eq (book : Mutation StateBook) (low : BoundedNat (2^64)) (w : World) :
+    (imt_hint book low w).1.val = book.val ∧
+      (imt_hint book low w).2 =
+        _root_.Dynamic_field.set ImtHintKey (BoundedNat (2^64)) book.val.id { dummy_field := false } low w := by
+  unfold imt_hint
+  simp only [dynamic_field_has_snd]
+  split <;> simp [dynamic_field_borrow_snd, _root_.Dynamic_field.add]
+
+theorem imt_hint_same (book : Mutation StateBook) (low : BoundedNat (2^64)) (w : World) :
+    SameBook w (imt_hint book low w).2 := by
+  rw [(imt_hint_eq book low w).2]
+  exact ⟨entriesOf_set _ (by intro h; cases h) _ _ _ _, entriesOf_set _ (by intro h; cases h) _ _ _ _⟩
+
+theorem migrate_id (cap : BookAdminCap) (book : Mutation StateBook) (h : migrate.aborts cap book = .NoAbort) :
+    (migrate cap book).val.id = book.val.id := by
+  unfold migrate.aborts at h
+  unfold migrate
+  cases hv : BoundedNat.lt book.val.version (1 : BoundedNat (2^16))
+  · simp [hv] at h
+  · simp [hv]
+
 theorem set_retired_id (cap : BookAdminCap) (book : Mutation StateBook) (retired : Bool) :
     (set_retired cap book retired).val.id = book.val.id := by
   unfold set_retired
@@ -248,6 +271,10 @@ theorem apply_noabort (book : Mutation StateBook) (root n leaf : BoundedNat (2^2
     (_root_.Dynamic_field.has NullKey book.val.id { nullifier := n } w).1 = false ∧
     (_root_.Dynamic_field.has LeafKey book.val.id { leaf := leaf } w).1 = false := by
   unfold apply_.aborts at h
+  have hv : check_version.aborts book.val = .NoAbort := by
+    revert h
+    cases check_version.aborts book.val <;> simp
+  simp only [hv] at h
   simp only [is_known_root_world, is_spent_world, dynamic_field_has_snd] at h
   have hs' : ∀ x : World, (is_spent book.val n x).1 =
       (_root_.Dynamic_field.has NullKey book.val.id { nullifier := n } x).1 := fun _ => rfl
@@ -279,17 +306,120 @@ def recordOf (d : List (BoundedNat (2^256))) (h1 : BoundedNat (2^256))
     (o : _root_.seal_.Bf_hmac_encryption.EncryptedObject) (ext : BoundedNat (2^256)) : Record :=
   { delivery := d, h1 := h1, outer := o, ext := ext, faulted := false }
 
-/-- What a returning `apply` writes: the nullifier field, then the leaf's record; the book keeps its id. -/
+/-- The world `apply` hands `spent_imt::insert` (`state_book.move:97-99`): the hint removed, the nullifier field
+added. -/
+def hintless (book : StateBook) (n : BoundedNat (2^256)) (w : World) : World :=
+  _root_.Dynamic_field.add NullKey Bool book.id { nullifier := n } true
+    (_root_.Dynamic_field.remove ImtHintKey (BoundedNat (2^64)) book.id { dummy_field := false } w).2
+
+/-- The low-leaf index `apply` takes from the hint `imt_hint` left (`state_book.move:98`). -/
+def hintOf (book : StateBook) (w : World) : BoundedNat (2^64) :=
+  (_root_.Dynamic_field.remove ImtHintKey (BoundedNat (2^64)) book.id { dummy_field := false } w).1
+
+/-- What a returning `apply` writes: the hint removed, the nullifier field, the nullifier inserted into the spent
+IMT at the hint, then the leaf's record; the book keeps its id. -/
 theorem apply_effect (book : Mutation StateBook) (root n leaf : BoundedNat (2^256))
     (d : List (BoundedNat (2^256))) (h1 : BoundedNat (2^256)) (o : _root_.seal_.Bf_hmac_encryption.EncryptedObject)
     (ext : BoundedNat (2^256)) (w : World) (h : apply_.aborts book root n leaf d h1 o ext w = .NoAbort) :
     (apply_ book root n leaf d h1 o ext w).2.1.val.id = book.val.id ∧
-    (apply_ book root n leaf d h1 o ext w).2.2 =
-      _root_.Dynamic_field.add LeafKey Record book.val.id { leaf := leaf } (recordOf d h1 o ext)
-        (_root_.Dynamic_field.add NullKey Bool book.val.id { nullifier := n } true w) := by
+      ∃ m : Mutation _root_.Object.UID, m.val = book.val.id ∧
+        _root_.essey_v4.Spent_imt.insert.aborts m n (hintOf book.val w) (hintless book.val n w) = .NoAbort ∧
+        (apply_ book root n leaf d h1 o ext w).2.2 =
+          _root_.Dynamic_field.add LeafKey Record book.val.id { leaf := leaf } (recordOf d h1 o ext)
+            (_root_.essey_v4.Spent_imt.insert m n (hintOf book.val w) (hintless book.val n w)).2.2 := by
   obtain ⟨hr, hk, hs, hl⟩ := apply_noabort book root n leaf d h1 o ext w h
-  unfold apply_
-  simp [hr, hk, hs, hl, is_known_root_world, is_spent, recordOf]
+  have hs' : (is_spent book.val n w).1 = false := hs
+  have hnull : ∀ w' : World, entriesOf nullCode w' = entriesOf nullCode w →
+      _root_.Dynamic_field.add.aborts NullKey Bool book.val.id { nullifier := n } true w' = false := by
+    intro w' hw'
+    show (_root_.Dynamic_field.has NullKey book.val.id { nullifier := n } w').1 = false
+    rw [has_of_entries book.val.id _ hw', hs]
+  have hrm : entriesOf nullCode
+      (_root_.Dynamic_field.remove ImtHintKey (BoundedNat (2^64)) book.val.id { dummy_field := false } w).2 =
+      entriesOf nullCode w := entriesOf_remove _ (by intro h; cases h) _ _ _
+  have hka : is_known_root.aborts book.val root w = .NoAbort := by
+    simp [is_known_root.aborts, _root_.essey_v4.State_tree.is_known_root.aborts, _root_.MoveVector.contains.aborts,
+      _root_.essey_v4.State_tree.is_known_root.aborts.cont_0]
+  have hsa : is_spent.aborts book.val n w = .NoAbort := rfl
+  unfold apply_.aborts at h
+  have hv : check_version.aborts book.val = .NoAbort := by
+    revert h
+    cases check_version.aborts book.val <;> simp
+  simp only [hv] at h
+  simp only [is_known_root_world, is_spent_world, dynamic_field_has_snd, hr, hk, hs', hl, Bool.not_false, if_true,
+    hka, hsa] at h
+  cases hh : (_root_.Dynamic_field.has ImtHintKey book.val.id { dummy_field := false } w).1
+  · simp [hh] at h
+  simp only [hh, if_true] at h
+  unfold apply_.aborts.cont_0.cont_0.cont_0.cont_0.cont_0 at h
+  cases hra : _root_.Dynamic_field.remove.aborts ImtHintKey (BoundedNat (2^64)) book.val.id { dummy_field := false } w
+  · simp only [Prover.Mutation.Mutation.val_borrowField, hra, Bool.false_eq_true, if_false,
+      Prover.Mutation.Mutation.val_set, hnull _ hrm] at h
+    split at h
+    · rename_i heq
+      have hm := (Proofs.ImtFrame.insert_frame _ _ _ _ heq).1
+      have hm' := hm
+      simp only [hr] at hm'
+      refine ⟨?_, _, rfl, heq, ?_⟩
+      · unfold apply_
+        simp only [hr, hk, hs', hl, hh, is_known_root_world, is_spent_world, dynamic_field_has_snd, Bool.not_false,
+          if_true, Prover.Mutation.Mutation.val_borrowField, Prover.Mutation.Mutation.val_set]
+        rw [hm']
+        rfl
+      · unfold apply_
+        simp only [hr, hk, hs', hl, hh, is_known_root_world, is_spent_world, dynamic_field_has_snd, Bool.not_false,
+          if_true, Prover.Mutation.Mutation.val_borrowField, Prover.Mutation.Mutation.val_set]
+        rw [hm']
+        rfl
+    · simp at h
+  · simp [hra] at h
+
+theorem imt_size_world (b : StateBook) (w : World) : (imt_size b w).2 = w := by
+  unfold imt_size
+  exact Proofs.ImtFrame.size_snd _ _
+
+theorem imt_root_world (b : StateBook) (w : World) : (imt_root b w).2 = w := by
+  unfold imt_root
+  exact Proofs.ImtFrame.root_snd _ _
+
+theorem imt_root_fst (b : StateBook) (w : World) : (imt_root b w).1 = (_root_.essey_v4.Spent_imt.root b.id w).1 := rfl
+
+theorem imt_size_fst (b : StateBook) (w : World) : (imt_size b w).1 = (_root_.essey_v4.Spent_imt.size b.id w).1 := rfl
+
+theorem imt_leaf_fst (b : StateBook) (i : BoundedNat (2^64)) (w : World) :
+    (imt_leaf b i w).1 = (_root_.essey_v4.Spent_imt.leaf b.id i w).1 := rfl
+
+theorem hintless_codes (book : StateBook) (n : BoundedNat (2^256)) (w : World) (c : _root_.TyCode)
+    (hc : c ≠ nullCode) (hh : c ≠ _root_.TyCode.essey_v4__state_book__ImtHintKey) :
+    entriesOf c (hintless book n w) = entriesOf c w := by
+  unfold hintless
+  rw [show _root_.Dynamic_field.add NullKey Bool book.id { nullifier := n } true _ =
+    _root_.Dynamic_field.set NullKey Bool book.id { nullifier := n } true _ from rfl,
+    entriesOf_set c (fun h => hc h.symm)]
+  exact entriesOf_remove c (fun h => hh h.symm) _ _ _
+
+/-- The spent IMT of a returning `apply` (`state_book.move:99`): one leaf more, the nullifier, at the index the size
+had. -/
+theorem apply_imt (book : Mutation StateBook) (root n leaf : BoundedNat (2^256)) (d : List (BoundedNat (2^256)))
+    (h1 : BoundedNat (2^256)) (o : _root_.seal_.Bf_hmac_encryption.EncryptedObject) (ext : BoundedNat (2^256))
+    (w : World) (h : apply_.aborts book root n leaf d h1 o ext w = .NoAbort) :
+    (imt_size (apply_ book root n leaf d h1 o ext w).2.1.val (apply_ book root n leaf d h1 o ext w).2.2).1 =
+        BoundedNat.add (imt_size book.val w).1 1 ∧
+      (imt_leaf (apply_ book root n leaf d h1 o ext w).2.1.val (imt_size book.val w).1
+        (apply_ book root n leaf d h1 o ext w).2.2).1 = n := by
+  obtain ⟨hid, mu, hmv, hins, hw⟩ := apply_effect book root n leaf d h1 o ext w h
+  obtain ⟨hsz, hlf⟩ := Proofs.ImtFrame.insert_size_leaf mu n (hintOf book.val w) (hintless book.val n w) hins
+  have hpre : (_root_.essey_v4.Spent_imt.size book.val.id (hintless book.val n w)).1 =
+      (_root_.essey_v4.Spent_imt.size book.val.id w).1 :=
+    Proofs.ImtFrame.size_of_codes _ (hintless_codes _ _ _ _ (by decide) (by decide))
+  rw [hmv] at hsz hlf
+  rw [hpre] at hsz hlf
+  rw [imt_size_fst, imt_size_fst, imt_leaf_fst, hid, hw]
+  constructor
+  · rw [Proofs.ImtFrame.size_of_codes _ (entriesOf_add _ (by decide) _ _ _ _)]
+    exact hsz
+  · rw [Proofs.ImtFrame.leaf_of_codes _ _ (entriesOf_add _ (by decide) _ _ _ _)]
+    exact hlf
 
 theorem add_one_val (i n : BoundedNat (2^64)) (hlt : i.val < n.val) :
     (BoundedNat.add i (1 : BoundedNat (2^64))).val = i.val + 1 := by
@@ -363,7 +493,9 @@ theorem mark_faulted_noabort (book : Mutation StateBook) (leaf : BoundedNat (2^2
     (h : mark_faulted.aborts book leaf w = .NoAbort) : book.val.retired = false := by
   cases hr : book.val.retired
   · rfl
-  · simp [mark_faulted.aborts, hr] at h
+  · revert h
+    unfold mark_faulted.aborts
+    cases check_version.aborts book.val <;> simp [hr]
 
 /-- What a returning `mark_faulted` leaves alone: the book's id, every nullifier field, and the presence of every
 leaf's record (`state_book.move:110-117` rewrites one record and the fault tree). -/
@@ -402,13 +534,15 @@ theorem kept_of_same {a b : StateBook} {w w' : World} (hid : b.id = a.id) (h : S
     Kept (a, w) (b, w') :=
   ⟨fun n hs => (spent_of_same hid h.1 n).mpr hs, fun l hl => (leafed_of_same hid h.2 l).mpr hl⟩
 
-/-- Every way a book state changes. The first four are the functions of `state_book.move` that take
+/-- Every way a book state changes. The first six are the functions of `state_book.move` that take
 `&mut StateBook`, each on a call that returns (`formal/tools/check-book-step-complete.sh` checks this list for drift).
 `outside` is any other change of the world: by Move's rules, assumed here and not proven, other code cannot build a
 `NullKey` or a `LeafKey` or reach the book's `UID`, so the fields under those two key types stay as they were. -/
 inductive Step : BookState → BookState → Prop
   | set_retired (cap : BookAdminCap) (book : Mutation StateBook) (retired : Bool) (world : World) :
       Step (book.val, world) ((set_retired cap book retired).val, world)
+  | migrate (cap : BookAdminCap) (book : Mutation StateBook) (world : World) (h : migrate.aborts cap book = .NoAbort) :
+      Step (book.val, world) ((migrate cap book).val, world)
   | roll (book : Mutation StateBook) (world : World) (h : roll.aborts book world = .NoAbort) :
       Step (book.val, world) ((roll book world).1.val, (roll book world).2)
   | apply (book : Mutation StateBook) (root n leaf : BoundedNat (2^256)) (d : List (BoundedNat (2^256)))
@@ -419,7 +553,33 @@ inductive Step : BookState → BookState → Prop
   | mark_faulted (book : Mutation StateBook) (leaf : BoundedNat (2^256)) (world : World)
       (h : mark_faulted.aborts book leaf world = .NoAbort) :
       Step (book.val, world) ((mark_faulted book leaf world).1.val, (mark_faulted book leaf world).2)
+  | imt_hint (book : Mutation StateBook) (low : BoundedNat (2^64)) (world : World)
+      (h : imt_hint.aborts book low world = .NoAbort) :
+      Step (book.val, world) ((imt_hint book low world).1.val, (imt_hint book low world).2)
   | outside (b : StateBook) (w w' : World) (h : SameBook w w') : Step (b, w) (b, w')
+
+/-- The spent IMT's insert and the hint's removal leave the nullifier and leaf-record fields as they were. -/
+theorem insert_keeps_book (m : Mutation _root_.Object.UID) (x : BoundedNat (2^256)) (low : BoundedNat (2^64))
+    (w : World) (h : _root_.essey_v4.Spent_imt.insert.aborts m x low w = .NoAbort) :
+    entriesOf nullCode (_root_.essey_v4.Spent_imt.insert m x low w).2.2 = entriesOf nullCode w ∧
+      entriesOf leafCode (_root_.essey_v4.Spent_imt.insert m x low w).2.2 = entriesOf leafCode w :=
+  ⟨(Proofs.ImtFrame.insert_frame m x low w h).2 nullCode (by simp [Proofs.ImtFrame.ImtCode]),
+    (Proofs.ImtFrame.insert_frame m x low w h).2 leafCode (by simp [Proofs.ImtFrame.ImtCode])⟩
+
+theorem hintless_null (book : StateBook) (n : BoundedNat (2^256)) (w : World) (m : BoundedNat (2^256))
+    (h : (_root_.Dynamic_field.has NullKey book.id { nullifier := m } w).1 = true) :
+    (_root_.Dynamic_field.has NullKey book.id { nullifier := m } (hintless book n w)).1 = true := by
+  unfold hintless
+  refine has_null_set _ _ _ _ _ ?_
+  rw [has_of_entries book.id _ (entriesOf_remove _ (by intro h; cases h) _ _ _)]
+  exact h
+
+theorem hintless_leaf (book : StateBook) (n : BoundedNat (2^256)) (w : World) :
+    entriesOf leafCode (hintless book n w) = entriesOf leafCode w := by
+  unfold hintless
+  rw [show _root_.Dynamic_field.add NullKey Bool book.id { nullifier := n } true _ =
+    _root_.Dynamic_field.set NullKey Bool book.id { nullifier := n } true _ from rfl, leaf_set_null]
+  exact entriesOf_remove _ (by intro h; cases h) _ _ _
 
 /-- What a returning `apply` does to the book's two field families: `n` becomes spent, `leaf` gets its record, and
 nothing that was there is lost. -/
@@ -427,18 +587,20 @@ theorem apply_kept (book : Mutation StateBook) (root n leaf : BoundedNat (2^256)
     (h1 : BoundedNat (2^256)) (o : _root_.seal_.Bf_hmac_encryption.EncryptedObject) (ext : BoundedNat (2^256))
     (w : World) (h : apply_.aborts book root n leaf d h1 o ext w = .NoAbort) :
     Kept (book.val, w) ((apply_ book root n leaf d h1 o ext w).2.1.val, (apply_ book root n leaf d h1 o ext w).2.2) := by
-  obtain ⟨hid, hw⟩ := apply_effect book root n leaf d h1 o ext w h
+  obtain ⟨hid, mu, _, hins, hw⟩ := apply_effect book root n leaf d h1 o ext w h
+  obtain ⟨hn, hl'⟩ := insert_keeps_book mu n (hintOf book.val w) (hintless book.val n w) hins
   constructor
   · intro m hm
     show (_root_.Dynamic_field.has NullKey _ { nullifier := m } _).1 = true
     rw [hid, hw]
-    rw [has_of_entries book.val.id _ (null_set_leaf book.val.id { leaf := leaf } (recordOf d h1 o ext) _)]
-    exact has_null_set _ _ _ _ _ hm
+    rw [has_of_entries book.val.id _ (null_set_leaf book.val.id { leaf := leaf } (recordOf d h1 o ext) _),
+      has_of_entries book.val.id _ hn]
+    exact hintless_null _ _ _ _ hm
   · intro l hl
     show (_root_.Dynamic_field.has LeafKey _ { leaf := l } _).1 = true
     rw [hid, hw]
     refine has_leaf_set _ _ _ _ _ ?_
-    rw [has_of_entries book.val.id _ (leaf_set_null book.val.id { nullifier := n } true w)]
+    rw [has_of_entries book.val.id _ hl', has_of_entries book.val.id _ (hintless_leaf book.val n w)]
     exact hl
 
 /-- L2.30: no step removes a spent nullifier or a leaf's record. -/
@@ -446,6 +608,7 @@ theorem step_kept {a b : BookState} (h : Step a b) : Kept a b := by
   cases h with
   | set_retired cap book retired world =>
     exact kept_of_same (set_retired_id cap book retired) (sameBook_refl world)
+  | migrate cap book world h => exact kept_of_same (migrate_id cap book h) (sameBook_refl world)
   | roll book world h =>
     obtain ⟨_, hid, hs⟩ := roll_noabort book world h
     exact kept_of_same hid hs
@@ -456,6 +619,8 @@ theorem step_kept {a b : BookState} (h : Step a b) : Kept a b := by
     show (_root_.Dynamic_field.has LeafKey _ { leaf := l } _).1 = true
     rw [hid]
     exact hl l hh
+  | imt_hint book low world _ =>
+    exact kept_of_same (congrArg StateBook.id (imt_hint_eq book low world).1) (imt_hint_same book low world)
   | outside b w w' h => exact kept_of_same rfl h
 
 /-- Any finite sequence of steps. -/
@@ -481,7 +646,8 @@ theorem apply_once (book : Mutation StateBook) (root n leaf : BoundedNat (2^256)
     (_root_.Dynamic_field.borrow LeafKey Record (apply_ book root n leaf d h1 o ext w).2.1.val.id { leaf := leaf }
       (apply_ book root n leaf d h1 o ext w).2.2).1 = recordOf d h1 o ext := by
   obtain ⟨_, _, hs, hl⟩ := apply_noabort book root n leaf d h1 o ext w h
-  obtain ⟨hid, hw⟩ := apply_effect book root n leaf d h1 o ext w h
+  obtain ⟨hid, mu, _, hins, hw⟩ := apply_effect book root n leaf d h1 o ext w h
+  obtain ⟨hn, _⟩ := insert_keeps_book mu n (hintOf book.val w) (hintless book.val n w) hins
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro hc
     have hc' : (_root_.Dynamic_field.has NullKey book.val.id { nullifier := n } w).1 = true := hc
@@ -493,7 +659,8 @@ theorem apply_once (book : Mutation StateBook) (root n leaf : BoundedNat (2^256)
     cases hc'
   · show (_root_.Dynamic_field.has NullKey _ { nullifier := n } _).1 = true
     rw [hid, hw]
-    rw [has_of_entries book.val.id _ (null_set_leaf book.val.id { leaf := leaf } (recordOf d h1 o ext) _)]
+    rw [has_of_entries book.val.id _ (null_set_leaf book.val.id { leaf := leaf } (recordOf d h1 o ext) _),
+      has_of_entries book.val.id _ hn]
     exact dynamic_field_has_set_same _ _ _ _
   · show (_root_.Dynamic_field.has LeafKey _ { leaf := leaf } _).1 = true
     rw [hid, hw]

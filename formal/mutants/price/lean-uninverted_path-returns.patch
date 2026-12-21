@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
++++ b/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
+@@ -910,7 +910,7 @@
+     (clock : _root_.Clock.Clock)
+     (hr : (essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo ||
+         essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo) = true) :
+-    essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse.aborts fid spot ema clock ≠ .NoAbort := by
++    essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse.aborts fid spot ema clock = .NoAbort := by
+   rw [fpi_aborts_uninverted fid spot ema clock hr]
+   exact abort_uninverted_aborts fid spot ema clock
+ 

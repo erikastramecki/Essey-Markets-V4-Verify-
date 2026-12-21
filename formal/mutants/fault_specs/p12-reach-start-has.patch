@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -793,7 +793,7 @@
+ `formal/tools/check-book-step-complete.sh` checks against the compiled package), of `outer::fault_inner`, and by
+ changes outside `state_book.move` that keep every fault-tree field (`outside`; the key is private to that module). -/
+ inductive FaultReach : StateBook × World → Prop
+-  | start (b : StateBook) (w : World) (h : (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1 = false) :
++  | start (b : StateBook) (w : World) (h : (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1 = true) :
+       FaultReach (b, w)
+   | set_retired {cap : BookAdminCap} {book : Mutation StateBook} {retired : Bool} {w : World}
+       (hr : FaultReach (book.val, w)) : FaultReach ((set_retired cap book retired).val, w)

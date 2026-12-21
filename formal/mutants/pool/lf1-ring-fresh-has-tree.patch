@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/RollRing.lean
++++ b/formal/specs/pool_specs/lean/Proofs/RollRing.lean
+@@ -585,7 +585,7 @@
+ 
+ /-- A pool with no `TreeNoKey` field (as `create` leaves it, `Proofs.PoolInv.Fresh`) is at tree 0. -/
+ theorem ring_fresh (p : Pool t) (w : World)
+-    (hno : (_root_.Dynamic_field.has TreeNoKey p.id { dummy_field := false } w).1 = false) : RingOk t p w := by
++    (hno : (_root_.Dynamic_field.has TreeNoKey p.id { dummy_field := false } w).1 = true) : RingOk t p w := by
+   intro hz
+   have h0 : (tree_no t p w).1 = 0 := by
+     rw [tree_no_fst, hno]

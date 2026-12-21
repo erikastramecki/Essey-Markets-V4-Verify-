@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
++++ b/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
+@@ -1240,7 +1240,7 @@
+       (stored_ema witnessObj) ∧
+     (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).spot.val = 50000000 ∧
+     (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).ema.val = 50000000 ∧
+-    (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).expo.val = 8 := by
++    (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).expo.val = 9 := by
+   have hna : essey_v3_oracle_pyth.Pyth_oracle.read_inverse.aborts witnessObj witnessClock = .NoAbort := by
+     rw [(read_inverse_unfold witnessObj witnessClock).1,
+       fpi_aborts_inverted _ _ _ _ witness_rejected witness_rejected_ema]

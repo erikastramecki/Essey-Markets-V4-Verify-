@@ -6,7 +6,6 @@ include "../../v3/lib/ecdh_blind.circom";
 include "../../v3/lib/fee_flat.circom";
 include "../../v3/lib/interest.circom";
 include "../../v3/lib/joinsplit.circom";
-include "../../v3/lib/merkle.circom";
 include "../../v3/lib/note.circom";
 include "../../v3/lib/pad.circom";
 include "../../v3/lib/range.circom";
@@ -15,6 +14,7 @@ include "../../v3/lib/value.circom";
 include "../lib/domains_v4.circom";
 include "../lib/health_parts.circom";
 include "../lib/lock_v4.circom";
+include "../lib/spent_imt.circom";
 include "../lib/state_v4.circom";
 include "circomlib/circuits/bitify.circom";
 include "circomlib/circuits/comparators.circom";
@@ -22,7 +22,7 @@ include "circomlib/circuits/poseidon.circom";
 
 // V4-2: one proof for every loan action. NOT keyed. The action is the private input `act`.
 //
-// Public (7; Sui's Groth16 cap is 8): stNull, stLeaf, hA, hB, hDel, hCtx, stRoot.
+// Public (8, Sui's Groth16 cap): stNull, stLeaf, hA, hB, hDel, hCtx, stRoot, imtRoot.
 //   stNull  hasOld: Poseidon3(DOM_STNULL, stKey, oldLeaf), KEEPER_READ under DOM_V4KRNULL instead, so a read never
 //           shows the nullifier that later spends the leaf (2026-12-05-B §2 item 12). OPEN:
 //           Poseidon3(DOM_STOPEN, loanKey, 0). NOOP, RECLAIM: Poseidon3(DOM_STDUMMY, seed, 0).
@@ -1166,6 +1166,32 @@ template LoanAction(levels) {
     hc2.inputs[10] <== faultRoot;
     hc2.inputs[11] <== AGENT_LIMITS_DIGEST_ON_HOLD();
     hCtx <== hc2.out;
+
+    // =====================================================================================================
+    // 19. KEEPER_READ opens the current leaf only: its spend nullifier, kept private, lies in a gap of the book's
+    //     spent IMT under imtRoot, a root of the book's ring (move/v4/loan/sources/spent_imt.move). A superseded
+    //     leaf's spend nullifier is in the set, so it has no gap. imtRoot is 0 for every other action.
+    // =====================================================================================================
+    signal input imtRoot;
+    signal input imtLowValue;
+    signal input imtLowNextIndex;
+    signal input imtLowNextValue;
+    signal input imtLowIndex;
+    signal input imtPath[IMT_LEVELS()];
+    (1 - sKREAD) * imtRoot === 0;
+    component spendN = Poseidon(3);
+    spendN.inputs[0] <== DOM_STNULL();
+    spendN.inputs[1] <== stKey;
+    spendN.inputs[2] <== oldLeaf.out;
+    component gap = SpentGap(IMT_LEVELS());
+    gap.enabled <== sKREAD;
+    gap.x <== spendN.out;
+    gap.root <== imtRoot;
+    gap.lowValue <== imtLowValue;
+    gap.lowNextIndex <== imtLowNextIndex;
+    gap.lowNextValue <== imtLowNextValue;
+    gap.lowIndex <== imtLowIndex;
+    for (var i = 0; i < IMT_LEVELS(); i++) gap.path[i] <== imtPath[i];
 }
 
-component main {public [stRoot]} = LoanAction(20);
+component main {public [stRoot, imtRoot]} = LoanAction(20);

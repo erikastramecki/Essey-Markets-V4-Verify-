@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
++++ b/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
+@@ -649,7 +649,7 @@
+ aborts there with that code, and every other quote aborts with 45_502 (`E_SCALE_OVERFLOW`). -/
+ theorem abort_uninverted_aborts (fid : _root_.Object.ID) (spot ema : PythProCompatible.Price.Price)
+     (clock : _root_.Clock.Clock) :
+-    essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted.aborts fid spot ema clock ≠ .NoAbort := by
++    essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted.aborts fid spot ema clock = .NoAbort := by
+   unfold essey_v3_oracle_pyth.Pyth_oracle.abort_uninverted.aborts
+   simp only [PythProCompatible.Price.get_expo.aborts, PythProCompatible.Price.get_price.aborts,
+     PythProCompatible.Price.get_conf.aborts, PythProCompatible.Price.get_timestamp.aborts,

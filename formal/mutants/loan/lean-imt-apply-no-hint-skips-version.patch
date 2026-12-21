@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -573,7 +573,7 @@
+ theorem apply_no_hint (book : Mutation essey_v4.State_book.StateBook) (root n leaf : BoundedNat (2^256))
+     (d : List (BoundedNat (2^256))) (h1 : BoundedNat (2^256)) (o : _root_.seal_.Bf_hmac_encryption.EncryptedObject)
+     (ext : BoundedNat (2^256)) (w : World)
+-    (hver : essey_v4.State_book.check_version.aborts book.val = .NoAbort) (hr : book.val.retired = false)
++    (hr : book.val.retired = false)
+     (hk : (essey_v4.State_book.is_known_root book.val root w).1 = true)
+     (hs : (essey_v4.State_book.is_spent book.val n w).1 = false)
+     (hl : (_root_.Dynamic_field.has essey_v4.State_book.LeafKey book.val.id { leaf := leaf } w).1 = false)

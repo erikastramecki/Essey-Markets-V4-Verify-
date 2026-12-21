@@ -347,6 +347,35 @@ fun a_stale_inverse_is_refused() {
     });
 }
 
+/// price::new checks only the spot exponent, so before 45_502 here this EMA came back uninverted.
+#[test, expected_failure(abort_code = pyth_oracle::E_SCALE_OVERFLOW, location = essey_v3_oracle_pyth::pyth_oracle)]
+fun a_positive_ema_exponent_is_not_returned_uninverted() {
+    at!(PUBLISH_S, |c| {
+        let up = pyth_price::new(i64::new(200_000_000, false), 1, i64::new(8, false), PUBLISH_S);
+        pyth_oracle::from_prices_inverse_for_testing(object::id_from_address(@0x1), &px(200_000_000, 1, 8), &up, c);
+    });
+}
+
+#[test, expected_failure(abort_code = pyth_oracle::E_SCALE_OVERFLOW, location = essey_v3_oracle_pyth::pyth_oracle)]
+fun an_ema_exponent_past_18_is_not_returned_uninverted() {
+    at!(PUBLISH_S, |c| {
+        pyth_oracle::from_prices_inverse_for_testing(
+            object::id_from_address(@0x1),
+            &px(200_000_000, 1, 8),
+            &px(200_000_000, 1, 19),
+            c,
+        );
+    });
+}
+
+#[test, expected_failure(abort_code = price::E_NON_POSITIVE, location = essey_v3_market::price)]
+fun a_negative_ema_beside_a_valid_spot_keeps_the_seam_code() {
+    at!(PUBLISH_S, |c| {
+        let neg = pyth_price::new(i64::new(5, true), 0, i64::new(8, true), PUBLISH_S);
+        pyth_oracle::from_prices_inverse_for_testing(object::id_from_address(@0x1), &px(200_000_000, 1, 8), &neg, c);
+    });
+}
+
 #[test]
 fun the_abort_codes_are_45501_and_45502() {
     let (zero, scale) = pyth_oracle::codes_for_testing();

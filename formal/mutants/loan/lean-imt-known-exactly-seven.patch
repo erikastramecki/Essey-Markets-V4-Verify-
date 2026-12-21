@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -483,7 +483,7 @@
+     (hm0 : (_root_.Dynamic_field.has MetaKey m.val { dummy_field := false } w0).1 = false) {w : World}
+     {hs : List (BoundedNat (2^256))} (hr : Run m.val (w0, []) (w, hs)) (r : BoundedNat (2^256)) :
+     ((_root_.Dynamic_field.has MetaKey m.val { dummy_field := false } w).1 = true →
+-        ((is_known_root m.val r w).1 = true ↔ r.val ≠ 0 ∧ r ∈ hs.take 8)) ∧
++        ((is_known_root m.val r w).1 = true ↔ r.val ≠ 0 ∧ r ∈ hs.take 7)) ∧
+       ((_root_.Dynamic_field.has MetaKey m.val { dummy_field := false } w).1 = false →
+         ((is_known_root m.val r w).1 = true ↔ r = empty_root)) := by
+   have hs0 : Sorted m w0 := ⟨fun h => (by rw [hm0] at h; cases h), fun _ => hf⟩

@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GluePrime.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GluePrime.lean
+@@ -141,7 +141,7 @@
+   (hfs : ∀ qe ∈ fs, IsPrime qe.1) (ha : a ^ (n - 1) % n = 1) (hq : ∀ qe ∈ fs, a ^ ((n - 1) / qe.1) % n ≠ 1)
+ include hn hprod hfs ha hq
+ 
+-theorem no_small_order : ∀ k, 0 < k → k < n - 1 → a ^ k % n ≠ 1 := by
++theorem no_small_order : ∀ k, 0 < k → k ≤ n - 1 → a ^ k % n ≠ 1 := by
+   intro k hk0 hk h
+   have hd := pow_gcd_one hn k (n - 1) h ha
+   generalize hdd : Nat.gcd k (n - 1) = d at hd

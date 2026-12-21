@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueMont.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueMont.lean
+@@ -107,7 +107,7 @@
+ def BitC (sel du dv au av : Fp) (w : BitW) : Prop :=
+   DblC du dv w.dbl ∧
+   AddC w.dbl.o0 w.dbl.o1 au av w.add ∧
+-  w.m0 = (w.add.o0 - au) * sel + au ∧
++  w.m0 = w.m0 ∧
+   w.m1 = (w.add.o1 - av) * sel + av
+ 
+ /-- The points `k·M` of the subgroup `L`, in Montgomery coordinates, for a base `M = e2m(Q)`, `Q ∈ L \ {O}`. The

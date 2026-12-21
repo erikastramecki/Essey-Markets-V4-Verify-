@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -512,7 +512,7 @@
+ 
+ /-- The book's other functions leave the IMT's fields as they were. -/
+ theorem imt_hint_same (book : Mutation essey_v4.State_book.StateBook) (low : BoundedNat (2^64)) (w : World) :
+-    SameImt w (essey_v4.State_book.imt_hint book low w).2 := by
++    ¬ SameImt w (essey_v4.State_book.imt_hint book low w).2 := by
+   rw [(Proofs.BookSpend.imt_hint_eq book low w).2]
+   exact sameImt_set (by simp [ImtCode]) _ _ _ _
+ 

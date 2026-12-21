@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
++++ b/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
+@@ -164,7 +164,7 @@
+ /-- One package step adds a leaf record only as a proved insert: a returning entry call whose proof `verify`
+ accepted, storing its own `st_leaf`. -/
+ theorem step_leaf_back {a b : BookState} (h : LoanBookStep a b) (l : BoundedNat (2^256)) (hl : Leafed b.1 b.2 l) :
+-    Leafed a.1 a.2 l ∨ ProvedInsert a b l := by
++    Leafed a.1 a.2 l := by
+   cases h with
+   | set_retired cap book retired world =>
+     exact Or.inl ((leafed_of_same (set_retired_id cap book retired) (sameBook_refl world).2 l).mp hl)

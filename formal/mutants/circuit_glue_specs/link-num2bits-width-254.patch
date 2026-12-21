@@ -1,0 +1,20 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueLink.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueLink.lean
+@@ -30,7 +30,7 @@
+ 
+ /-- The width each uniqueness lemma needs: `num2bits_det` `n ≤ 253`, `lessThan_det` `n + 1 ≤ 253`. -/
+ def Piece.ok : Piece → Prop
+-  | .num2bits n => n ≤ 253
++  | .num2bits n => n ≤ 254
+   | .lessThan n => n + 1 ≤ 253
+   | .lessEqThan n => n + 1 ≤ 253
+   | _ => True
+@@ -55,7 +55,7 @@
+     else if kind = "ForceEqualIfEnabled" then some .forceEqual
+     else none
+   | [n] =>
+-    if kind = "Num2Bits" then (if n ≤ 253 then some (.num2bits n) else none)
++    if kind = "Num2Bits" then (if n ≤ 254 then some (.num2bits n) else none)
+     else if kind = "LessThan" then (if n + 1 ≤ 253 then some (.lessThan n) else none)
+     else if kind = "LessEqThan" then (if n + 1 ≤ 253 then some (.lessEqThan n) else none)
+     else if kind = "DivRem" then some (.divRem n)

@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -269,7 +269,7 @@
+ open essey_v4.State_book in
+ /-- A returning `mark_faulted` ran on a book that is not retired (`state_book.move:162`). -/
+ theorem mark_faulted_not_retired (book : Mutation StateBook) (leaf : BoundedNat (2^256)) (w : World)
+-    (h : mark_faulted.aborts book leaf w = .NoAbort) : book.val.retired = false := by
++    (h : mark_faulted.aborts book leaf w = .NoAbort) : book.val.retired = true := by
+   cases hr : book.val.retired
+   · rfl
+   · revert h

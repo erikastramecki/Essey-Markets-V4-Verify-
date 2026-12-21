@@ -1,0 +1,14 @@
+--- a/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
++++ b/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
+@@ -55,6 +55,11 @@
+   | imt_hint (book : Mutation StateBook) (low : BoundedNat (2^64)) (world : World)
+       (h : imt_hint.aborts book low world = .NoAbort) :
+       LoanBookStep (book.val, world) ((imt_hint book low world).1.val, (imt_hint book low world).2)
++  | apply (book : Mutation StateBook) (root n leaf : BoundedNat (2^256)) (d : List (BoundedNat (2^256)))
++      (h1 : BoundedNat (2^256)) (o : _root_.seal_.Bf_hmac_encryption.EncryptedObject) (ext : BoundedNat (2^256))
++      (world : World) (h : apply_.aborts book root n leaf d h1 o ext world = .NoAbort) :
++      LoanBookStep (book.val, world)
++        ((apply_ book root n leaf d h1 o ext world).2.1.val, (apply_ book root n leaf d h1 o ext world).2.2)
+   | outside (b : StateBook) (w w' : World) (h : SameBook w w') : LoanBookStep (b, w) (b, w')
+   | act {t0 : Type} [DecidableEq t0] [Inhabited t0] [HasCode _root_.TyCode t0]
+       {t1 : Type} [DecidableEq t1] [Inhabited t1] [HasCode _root_.TyCode t1]

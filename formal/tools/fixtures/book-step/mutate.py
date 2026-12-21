@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""One edit per case for check-book-step-complete-tests.sh. usage: mutate.py <case> <move-root> <lean> <frame> <proofs>
+"""One edit per case for check-book-step-complete-tests.sh.
+usage: mutate.py <case> <move-root> <lean> <frame> <proofs> <relation> <fault>
 `mutate.py list` prints "<case> <pass|fail|nobuild>" per line. An edit whose anchor is not found exactly once raises."""
 import os, re, sys
 
@@ -7,8 +8,9 @@ A = "public fun roll(book: &mut StateBook) {\n"
 USE = "use sui::event;\n"
 WIPE = " {\n    let _: bool = df::remove(&mut book.id, NullKey { nullifier: n });\n}\n\n"
 RESHARE = "    let _: bool = df::remove(&mut book.id, NullKey { nullifier: n });\n    transfer::share_object(book);\n}\n\n"
-PACK = "StateBook { id: object::new(ctx), tree: state_tree::new(), tree_no: 0, retired: false }"
+PACK = "StateBook {\n        id: object::new(ctx),\n        tree: state_tree::new(),\n        tree_no: 0,\n        retired: false,\n        version: VERSION,\n    }"
 OUTER = "public fun inner_digest(c1: &vector<u256>): u256 {\n"
+IMT_ROOT = "public fun root(id: &UID): u256 {\n"
 
 def before(text):
     return lambda s: sub(s, A, text + A)
@@ -31,15 +33,25 @@ def resub(pattern, repl):
         return out
     return run
 
-BOOK, LEAN, FRAME, OUT, ACT, MANY = "book", "lean", "frame", "outer", "action", "many"
+def first(a, b):
+    """Replaces the first of exactly two occurrences: LoanBookStep's constructor, not ProvedInsert's."""
+    def run(s):
+        assert s.count(a) == 2, (a, s.count(a))
+        return s.replace(a, b, 1)
+    return run
+
+BOOK, LEAN, FRAME, OUT, ACT, MANY, IMT, REL = "book", "lean", "frame", "outer", "action", "many", "imt", "relation"
+FAULT = "fault"
+FAULT_CTOR = "  | outside {b : StateBook} {w w' : World} (hr : FaultReach (b, w))"
 PASS_ROOM = "public fun pass_room(st_null: u256): ID {"
 INIT = "    transfer::share_object(" + PACK + ");\n"
 WIPE_FN = "public fun wipe(book: &mut StateBook, n: u256)" + WIPE
 CTOR = "  | outside (b : StateBook)"
+REL_CTOR = "  | outside (b : StateBook) (w w' : World) (h : SameBook w w') : LoanBookStep"
 WIPE_SPEC = "\n#[mode(spec), ext(spec(prove, ignore_abort))]\nfun wipe_keeps_spent(book: &mut StateBook, n: u256) {\n    state_book::wipe(book, n);\n    ensures(true);\n}\n"
 
-def many(book=None, lean=None, frame=None, proof=None):
-    return {BOOK: book, LEAN: lean, FRAME: frame, "proof": proof}
+def many(book=None, lean=None, frame=None, proof=None, relation=None, fault=None):
+    return {BOOK: book, LEAN: lean, FRAME: frame, "proof": proof, REL: relation, FAULT: fault}
 
 def wrapper(s):
     s = sub(s, "public struct StateBook has key {", "public struct Wrap has key { id: UID, b: StateBook }\n\npublic struct StateBook has key, store {")
@@ -67,7 +79,7 @@ CASES = {
     "leaf-key-refused": ("fail", BOOK, before("public(package) fun leaf_key(\n    leaf: u256,\n): LeafKey { LeafKey { leaf } }\n\n")),
     "second-pack-refused": ("fail", BOOK, before("public fun twin(ctx: &mut TxContext) {\n    transfer::share_object(" + PACK + ");\n}\n\n")),
     "private-second-pack-refused": ("fail", BOOK, before("fun twin(ctx: &mut TxContext) {\n    transfer::share_object(" + PACK + ");\n}\n\n")),
-    "unpack-refused": ("fail", BOOK, before("fun burn(book: StateBook, heir: &mut StateBook) {\n    let StateBook { id, tree, tree_no: _, retired: _ } = book;\n    df::add(&mut heir.id, 7u8, tree);\n    id.delete();\n}\n\n")),
+    "unpack-refused": ("fail", BOOK, before("fun burn(book: StateBook, heir: &mut StateBook) {\n    let StateBook { id, tree, tree_no: _, retired: _, version: _ } = book;\n    df::add(&mut heir.id, 7u8, tree);\n    id.delete();\n}\n\n")),
     "r1-qualified": ("fail", BOOK, before("public fun wipe(book: &mut essey_v4::state_book::StateBook, n: u256)" + WIPE)),
     "r1-alias": ("fail", BOOK, both(lambda s: sub(s, USE, USE + "use essey_v4::state_book::StateBook as Bk;\n"), before("public fun wipe(book: &mut Bk, n: u256)" + WIPE))),
     "mod-alias": ("fail", BOOK, both(lambda s: sub(s, USE, USE + "use essey_v4::state_book as sb;\n"), before("public fun wipe(book: &mut sb::StateBook, n: u256)" + WIPE))),
@@ -91,6 +103,22 @@ CASES = {
     "new-apply-caller": ("fail", ACT, lambda s: sub(s, PASS_ROOM, "public fun sneak(book: &mut StateBook) {\n    let _ = book.apply(0, 0, 0, vector[], 0, outer::parse_for(0, vector[]), 0);\n}\n\n" + PASS_ROOM)),
     "private-apply-caller": ("fail", ACT, lambda s: sub(s, PASS_ROOM, "fun sneak(book: &mut StateBook) {\n    let _ = book.apply(0, 0, 0, vector[], 0, outer::parse_for(0, vector[]), 0);\n}\n\n" + PASS_ROOM)),
     "apply-made-public": ("fail", BOOK, lambda s: sub(s, "public(package) fun apply(\n", "public fun apply(\n")),
+    # Keeper read: the spent IMT changes only through insert, called only by apply.
+    "imt-insert-new-caller": ("fail", OUT, lambda s: sub(s, OUTER, "public fun poke(id: &mut sui::object::UID) { let _ = essey_v4::spent_imt::insert(id, 1, 0); }\n\n" + OUTER)),
+    "imt-insert-made-public": ("fail", IMT, lambda s: sub(s, "public(package) fun insert(", "public fun insert(")),
+    "imt-second-uid-writer": ("fail", IMT, lambda s: sub(s, IMT_ROOT, "public(package) fun wipe(id: &mut UID) { let _: Meta = df::remove(id, MetaKey {}); }\n\n" + IMT_ROOT)),
+    # P0-2: LoanBookStep (LoanBook.lean) is Step less apply plus the callers of apply; no helper writes a book field.
+    "loanbook-entry-removed": ("fail", REL, first("\n  | act_unpriced_standin {t0 : Type}", "\n  | act_unpriced_standin_gone {t0 : Type}")),
+    "loanbook-raw-apply": ("fail", REL, resub(r"\n  \| outside \(b : StateBook\)", "\n  | apply (b : StateBook) (w : World) : LoanBookStep (b, w) (b, w)\n  | outside (b : StateBook)")),
+    "loanbook-book-ctor-missing": ("fail", REL, resub(r"\n  \| imt_hint \(book : Mutation StateBook\)", "\n  | imt_hint_gone (book : Mutation StateBook)")),
+    "loanbook-commented-ctor": ("fail", REL, first("\n  | act_pair {t0 : Type}", "\n  -- | act_pair {t0 : Type}")),
+    "tree-append-helper": ("fail", BOOK, before("fun bump(book: &mut StateBook, leaf: u256) { book.tree.append(leaf); }\n\n")),
+    "tree-no-helper": ("fail", BOOK, before("fun bump(book: &mut StateBook) { book.tree_no = book.tree_no + 1 }\n\n")),
+    # P1-2: the fault ring's frame. Only mark_faulted writes the fault tree; its two readers pack the key to read.
+    "fault-key-in-roll": ("fail", BOOK, lambda s: sub(s, "    assert!(book.tree.is_full(), E_TREE_NOT_FULL);\n",
+        "    assert!(book.tree.is_full(), E_TREE_NOT_FULL);\n    if (df::exists(&book.id, FaultTreeKey {})) df::add(&mut book.id, FaultTreeKey {}, state_tree::new());\n")),
+    "fault-key-elsewhere": ("fail", OUT, lambda s: sub(s, OUTER, "fun spy(k: essey_v4::state_book::FaultTreeKey): u64 { let _ = k; 0 }\n\n" + OUTER)),
+    "imt-private-writer-allowed": ("pass", IMT, lambda s: sub(s, IMT_ROOT, "fun touch(id: &mut UID) { let _ = id; }\n\n" + IMT_ROOT)),
     # Review r3.
     "init-loop-two-books": ("fail", BOOK, lambda s: sub(s, INIT, "    let mut i = 0;\n    while (i < 2) {\n    " + INIT + "        i = i + 1;\n    };\n")),
     # The compiler refuses it (ESC02006, "Module initializers cannot be called directly"), so there is nothing to gate.
@@ -105,8 +133,8 @@ CASES = {
         lambda s: s + "\n// parked: fun wipe_keeps_spent(book: &mut StateBook, n: u256) {}\n", ("wipe_keeps_spent_correct.lean", "-- parked\n"))),
     "wrapper-in-init": ("fail", BOOK, wrapper),
     "step-returns-mut-tree": ("fail", BOOK, lambda s: sub(s,
-        "public fun set_retired(_cap: &BookAdminCap, book: &mut StateBook, retired: bool) { book.retired = retired }",
-        "public fun set_retired(_cap: &BookAdminCap, book: &mut StateBook, retired: bool): &mut Tree { book.retired = retired; &mut book.tree }")),
+        "public fun set_retired(_cap: &BookAdminCap, book: &mut StateBook, retired: bool) {\n    check_version(book);\n    book.retired = retired\n}",
+        "public fun set_retired(_cap: &BookAdminCap, book: &mut StateBook, retired: bool): &mut Tree {\n    check_version(book);\n    book.retired = retired;\n    &mut book.tree\n}")),
     # Passes by reasoning, not by a check: the one StateBook ever packed is shared in init, so no caller holds one
     # by value to hand to a generic function.
     "generic-hold-allowed": ("pass", BOOK, before("public fun hold<T: key>(x: T): T { x }\n\n")),
@@ -114,25 +142,32 @@ CASES = {
     # nobody can build and a spec that says nothing. Left to review.
     "deception-left-to-review": ("pass", MANY, many(
         before(WIPE_FN), lambda s: sub(s, CTOR, "  | wipe (b : StateBook) (w : World) (hf : False) : Step (b, w) (b, w)\n" + CTOR),
-        lambda s: s + WIPE_SPEC, ("wipe_keeps_spent_correct.lean", "theorem wipe_keeps_spent_correct : True := trivial\n"))),
+        lambda s: s + WIPE_SPEC, ("wipe_keeps_spent_correct.lean", "theorem wipe_keeps_spent_correct : True := trivial\n"),
+        lambda s: sub(s, REL_CTOR, "  | wipe (b : StateBook) (w : World) (hf : False) : LoanBookStep (b, w) (b, w)\n" + REL_CTOR),
+        lambda s: sub(s, FAULT_CTOR, "  | wipe (b : StateBook) (w : World) (hf : False) : FaultReach (b, w)\n" + FAULT_CTOR))),
+    # FaultReach loses the roll step, or gains a step Step does not have.
+    "fault-reach-no-roll": ("fail", FAULT, resub(r"  \| roll \{book[^\n]*\n[^\n]*\n", "")),
+    "fault-reach-extra": ("fail", FAULT,
+        lambda s: sub(s, FAULT_CTOR, "  | wipe (b : StateBook) (w w' : World) : FaultReach (b, w')\n" + FAULT_CTOR)),
 }
 
 if sys.argv[1] == "list":
     for name, (want, _, _) in CASES.items():
         print(name, want)
     sys.exit(0)
-case, move, lean, frame, proofs = sys.argv[1:6]
+case, move, lean, frame, proofs, relation, fault = sys.argv[1:8]
 want, target, edit = CASES[case]
 def rewrite(path, f):
     text = f(open(path).read())
     open(path, "w").write(text)
 
 paths = {BOOK: move + "/v4/loan/sources/state_book.move", OUT: move + "/v4/loan/sources/outer.move",
-         ACT: move + "/v4/loan/sources/action.move", LEAN: lean, FRAME: frame}
+         ACT: move + "/v4/loan/sources/action.move", IMT: move + "/v4/loan/sources/spent_imt.move", LEAN: lean,
+         FRAME: frame, REL: relation, FAULT: fault}
 if target == "proofs":
     os.remove(os.path.join(proofs, edit))
 elif target == MANY:
-    for key in (BOOK, LEAN, FRAME):
+    for key in (BOOK, LEAN, FRAME, REL, FAULT):
         if edit[key]:
             rewrite(paths[key], edit[key])
     open(os.path.join(proofs, edit["proof"][0]), "w").write(edit["proof"][1])

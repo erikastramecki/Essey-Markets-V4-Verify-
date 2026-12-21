@@ -59,7 +59,7 @@ fun act_unpriced_spec<C, L>(
     let h_dir = action::dir_of(pool_l, pool_c, m, cfg_l, cfg_c, digests::prices(0, 0, 0, &vector[0, 0, 0], 0));
     let (publics, ext) = action::publics_of(
         0, h_dir, st_root, st_null, st_leaf, root_l, &nulls_l, &leaves_l, &encs_l, root_c, &nulls_c, &leaves_c,
-        &encs_c, &delivery, h1, now_s, &blobs, clock, 0, kx, ky, state_book::no_fault_root(),
+        &encs_c, &delivery, h1, now_s, &blobs, clock, 0, kx, ky, state_book::no_fault_root(), 0,
     );
     let verified = loan_action_vk::verify(publics, proof);
     let outer = outer::parse_for(st_leaf, blobs[2]);
@@ -118,7 +118,7 @@ fun act_unpriced_standin_spec<C, L>(
     let h_dir = action::dir_of(pool_l, pool_c, m, cfg_l, cfg_c, digests::prices(0, 0, 0, &vector[0, 0, 0], 0));
     let (publics, ext) = action::publics_of(
         0, h_dir, st_root, st_null, st_leaf, root_l, &nulls_l, &leaves_l, &encs_l, root_c, &nulls_c, &leaves_c,
-        &encs_c, &delivery, h1, now_s, &blobs, clock, 0, kx, ky, state_book::no_fault_root(),
+        &encs_c, &delivery, h1, now_s, &blobs, clock, 0, kx, ky, state_book::no_fault_root(), 0,
     );
     let verified = loan_action_vk::verify(publics, proof);
     let outer = outer::parse_for(st_leaf, blobs[2]);

@@ -1,0 +1,9 @@
+--- a/formal/specs/loan_specs/sources/book_frame.move
++++ b/formal/specs/loan_specs/sources/book_frame.move
+@@ -51,5 +51,5 @@
+ fun imt_hint_keeps_spent(book: &mut StateBook, low: u64, n: u256) {
+     let was_spent = book.is_spent(n);
+     state_book::imt_hint(book, low);
+-    ensures(!was_spent || book.is_spent(n));
++    ensures(!was_spent || !book.is_spent(n));
+ }

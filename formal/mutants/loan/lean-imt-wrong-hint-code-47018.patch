@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -232,7 +232,7 @@
+     (hlb : (_root_.Dynamic_field.has LeafKey m.val { index := low } w).1 = true →
+       _root_.Dynamic_field.borrow.aborts LeafKey Leaf m.val { index := low } w = false)
+     (hbad : ¬ ((_root_.Dynamic_field.has LeafKey m.val { index := low } w).1 = true ∧ InGap (leafOf m low w) x)) :
+-    insert.aborts m x low w = .Aborted { code := large_uint_u64_47016 } ∧
++    insert.aborts m x low w = .Aborted { code := large_uint_u64_47018 } ∧
+       (essey_v4.Spent_imt.insert m x low w).2.2 = w := by
+   have hsh : ((1 : BoundedNat (2^64)) <<< (32 : BoundedNat (2^8))).val = 2 ^ 32 := by decide
+   have hnB : BoundedNat.lt (metaOf m w).size ((1 : BoundedNat (2^64)) <<< (32 : BoundedNat (2^8))) = true := by

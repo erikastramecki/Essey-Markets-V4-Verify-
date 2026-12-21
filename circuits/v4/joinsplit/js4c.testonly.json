@@ -76,7 +76,7 @@
     "v3/lib/subgroup.circom": "7621387b129015e4d0c0cb665fbb619ea1bc1f1fe0ce3186302e4e05af0b1627",
     "v4/joinsplit/js4c.circom": "e626bd8ed92170f7949670cd348d0ed106fb529a45eaebad798a8eb1ea69c32a",
     "v4/lib/cap.circom": "5b58d7100158f31188904e26551170ccf9d87a0ed74dddd18663b9e3e79ead9b",
-    "v4/lib/domains_v4.circom": "8c191e6171e80a7d6a37240a07cbcf73898d039266796f392ff0831c9775b700",
+    "v4/lib/domains_v4.circom": "ab0ba3b2698ccbc7126c0776603d6881b0075af90b42fb12d56159cf3e4a93b4",
     "v4/lib/joinsplit_c.circom": "c88c17090d3b375d0a1a82bef220880c212616549dcf7d6fe78bc9b4ecb9cf77"
   }
 }

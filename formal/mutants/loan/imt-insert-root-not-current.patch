@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/imt.move
++++ b/formal/specs/loan_specs/sources/imt.move
+@@ -20,7 +20,7 @@
+     ensures(low_value < x && low_next_index == n && low_next_value == x);
+     let (value, _, next_value) = spent_imt::leaf(id, n);
+     ensures(value == x && (next_value == 0 || x < next_value));
+-    ensures(spent_imt::root(id) == root);
++    ensures(spent_imt::root(id) != root);
+     ensures(spent_imt::is_known_root(id, root) == (root != 0));
+     root
+ }

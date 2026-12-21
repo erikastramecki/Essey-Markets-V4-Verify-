@@ -203,6 +203,7 @@ fun run(w: &mut World, a: Args, clock: &Clock): vector<u8> {
 fun run_with(w: &mut World, a: Args, encs_c: vector<vector<u8>>, clock: &Clock): vector<u8> {
     let r = reading(clock);
     let encs = vector[enc(1), enc(2), enc(3), enc(4)];
+    w.book.imt_hint_for_testing(a.st_null);
     action::act_unverified_for_testing(
         &mut w.book, &mut w.pool_l, &mut w.pool_c, &w.m, &r, &w.cfg_l, &w.cfg_c, b"proof", a.st_root, a.st_null,
         a.st_leaf, a.root_l, a.nulls_l, a.leaves_l, encs, a.root_c, a.nulls_c, a.leaves_c, encs_c, a.delivery,
@@ -221,11 +222,12 @@ fun one_call_writes_the_uniform_shape() {
     let ext = digests::ext(&encs, &encs, &a.blobs);
     let publics = run(&mut w, a, &clock);
 
-    assert_eq!(publics.length(), 7 * 32);
+    assert_eq!(publics.length(), 8 * 32);
     let mut head = bcs::to_bytes(&101u256);
     head.append(bcs::to_bytes(&102u256));
     assert_eq!(vector::tabulate!(64, |i| publics[i]), head);
     assert_eq!(vector::tabulate!(32, |i| publics[6 * 32 + i]), bcs::to_bytes(&st_root));
+    assert_eq!(vector::tabulate!(32, |i| publics[7 * 32 + i]), bcs::to_bytes(&0u256));
 
     assert_eq!(w.book.next_index(), 1);
     assert!(w.book.is_spent(101) && w.book.has_leaf(102));
@@ -389,10 +391,62 @@ macro fun published_with($pass: |u256| -> Membership) {
 fun run_published(w: &mut World, a: Args, pass: Membership, clock: &Clock) {
     let r = reading(clock);
     let encs = vector[enc(1), enc(2), enc(3), enc(4)];
+    w.book.imt_hint_for_testing(a.st_null);
     action::act(
         &mut w.book, &mut w.pool_l, &mut w.pool_c, &w.m, &r, &w.cfg_l, &w.cfg_c, pass, b"proof", a.st_root,
         a.st_null, a.st_leaf, a.root_l, a.nulls_l, a.leaves_l, encs, a.root_c, a.nulls_c, a.leaves_c, encs,
         a.delivery, a.h1, a.p_down, a.p_up_spot, a.p_up_ema, a.now_s, a.blobs, clock,
+    );
+}
+
+#[test]
+fun an_action_inserts_its_nullifier_into_the_spent_imt() {
+    let (sc, clock) = begin();
+    let mut w = take(&sc);
+    let empty = w.book.imt_root();
+    let first = args(&w, 1);
+    run(&mut w, first, &clock);
+    let after = w.book.imt_root();
+    let (v0, n0, nv0) = w.book.imt_leaf(0);
+    let (v1, n1, nv1) = w.book.imt_leaf(1);
+    assert!(v0 == 0 && n0 == 1 && nv0 == 101 && v1 == 101 && n1 == 0 && nv1 == 0);
+    assert!(after != empty && w.book.is_known_imt_root(after) && w.book.is_known_imt_root(empty));
+    let second = args(&w, 2);
+    run(&mut w, second, &clock);
+    assert!(w.book.imt_size() == 3 && w.book.is_known_imt_root(after));
+    put(w);
+    finish(sc, clock);
+}
+
+#[test, expected_failure(abort_code = 47_017, location = essey_v4::state_book)]
+fun an_action_without_an_imt_hint_aborts() {
+    let (sc, clock) = begin();
+    let mut w = take(&sc);
+    let a = args(&w, 1);
+    run_unhinted(&mut w, a, &clock);
+    put(w);
+    finish(sc, clock);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::spent_imt)]
+fun an_imt_hint_whose_gap_misses_the_nullifier_aborts() {
+    let (sc, clock) = begin();
+    let mut w = take(&sc);
+    let first = args(&w, 1);
+    run(&mut w, first, &clock);
+    let a = args(&w, 2);
+    w.book.imt_hint(0);
+    run_unhinted(&mut w, a, &clock);
+    put(w);
+    finish(sc, clock);
+}
+
+fun run_unhinted(w: &mut World, a: Args, clock: &Clock) {
+    let (r, encs) = (reading(clock), vector[enc(1), enc(2), enc(3), enc(4)]);
+    action::act_unverified_for_testing(
+        &mut w.book, &mut w.pool_l, &mut w.pool_c, &w.m, &r, &w.cfg_l, &w.cfg_c, b"proof", a.st_root, a.st_null,
+        a.st_leaf, a.root_l, a.nulls_l, a.leaves_l, encs, a.root_c, a.nulls_c, a.leaves_c, encs, a.delivery, a.h1,
+        a.p_down, a.p_up_spot, a.p_up_ema, a.now_s, a.blobs, clock,
     );
 }
 
@@ -701,6 +755,7 @@ macro fun begin_pyth<$W>($spot: pyth_price::Price, $ema: pyth_price::Price): (Sc
 
 fun unpriced_standin(w: &mut World, price: &StandinPrice, a: Args, clock: &Clock): vector<u8> {
     let encs = vector[enc(1), enc(2), enc(3), enc(4)];
+    w.book.imt_hint_for_testing(a.st_null);
     action::act_unpriced_standin_unverified_for_testing(
         &mut w.book, &mut w.pool_l, &mut w.pool_c, &w.m, price, &w.cfg_l, &w.cfg_c, b"proof", a.st_root, a.st_null,
         a.st_leaf, a.root_l, a.nulls_l, a.leaves_l, encs, a.root_c, a.nulls_c, a.leaves_c,
@@ -710,6 +765,7 @@ fun unpriced_standin(w: &mut World, price: &StandinPrice, a: Args, clock: &Clock
 
 fun unpriced_pyth(w: &mut World, price: &PriceInfoObject, a: Args, clock: &Clock): vector<u8> {
     let encs = vector[enc(1), enc(2), enc(3), enc(4)];
+    w.book.imt_hint_for_testing(a.st_null);
     action::act_unpriced_unverified_for_testing(
         &mut w.book, &mut w.pool_l, &mut w.pool_c, &w.m, price, &w.cfg_l, &w.cfg_c, b"proof", a.st_root, a.st_null,
         a.st_leaf, a.root_l, a.nulls_l, a.leaves_l, encs, a.root_c, a.nulls_c, a.leaves_c,
@@ -731,6 +787,7 @@ fun assert_landed(w: &World, a: &Args, publics: vector<u8>, clock: &Clock) {
         digests::delivery(&a.delivery),
         h_ctx,
         a.st_root,
+        0,
     ]));
 }
 
@@ -1301,6 +1358,26 @@ fun the_inverse_reader_refuses_a_positive_exponent() {
 }
 
 #[test]
+fun the_inverse_lane_opens_on_a_positive_ema_exponent() {
+    pyth_case!<PythOracleInverse>(fresh(), quote(PRICE, false, 0, 8, false), ROOMY)
+}
+
+#[test, expected_failure(abort_code = 45_502, location = essey_v3_oracle_pyth::pyth_oracle)]
+fun the_inverse_reader_refuses_a_positive_ema_exponent() {
+    read_quotes(fresh(), quote(PRICE, false, 0, 8, false), true)
+}
+
+#[test]
+fun the_inverse_lane_opens_on_an_ema_exponent_past_18() {
+    pyth_case!<PythOracleInverse>(fresh(), quote(PRICE, false, 0, 19, true), ROOMY)
+}
+
+#[test, expected_failure(abort_code = 45_502, location = essey_v3_oracle_pyth::pyth_oracle)]
+fun the_inverse_reader_refuses_an_ema_exponent_past_18() {
+    read_quotes(fresh(), quote(PRICE, false, 0, 19, true), true)
+}
+
+#[test]
 fun the_lane_opens_on_a_standin_exponent_past_18() {
     let (sc, clock) = begin_standin_at(0, 19, NOW_S);
     let mut w = take(&sc);
@@ -1325,7 +1402,7 @@ fun the_standin_reader_refuses_an_exponent_past_18() {
 
 /// The real `noop` proof of `loan_action_proof_tests`: well-formed, and a proof of another statement than any call here.
 const NOOP_PROOF: vector<u8> =
-    x"187aa95147800b115ce71b18ef3e954cd6c2d0d52d5abd4d6c8bc21ea2a3d7a86250885578be36cf7ce9a6fafb35ce0cc0b5881c9b6228b747f87df32322c82d6fc0734b31a686d214673a6f7c3aebcd4a5671c5a2ba378d6c84c8081836a18bac29f48f74a9064b3af629c912ffee7d069a7a4d0f7ba24bf9a784fd7ca21827";
+    x"edba6459d66179972c33b7725232d7001a180587d4d197fb19060830d9f4e803d3cf6b69e97c033510958c02b3bf235b326ca227492b94ca059f02aeb7bf5322686cbb6e775808b606dcb87f934ccc0f0137005271e80c2fc7352ac2028ce785f3faf584444e2988a938f34c2fa5ae64ece43a151a187837be627f60ecadda2c";
 
 /// A23: the entry aborts on the verifier's refusal, it does not only call it.
 #[test, expected_failure(abort_code = 47_058, location = essey_v4::action)]
@@ -1339,6 +1416,7 @@ fun a_proof_of_another_statement_aborts() {
 
 fun run_verified(w: &mut World, a: Args, clock: &Clock) {
     let (r, encs) = (reading(clock), vector[enc(1), enc(2), enc(3), enc(4)]);
+    w.book.imt_hint_for_testing(a.st_null);
     action::act_verified_for_testing(
         &mut w.book, &mut w.pool_l, &mut w.pool_c, &w.m, &r, &w.cfg_l, &w.cfg_c, NOOP_PROOF, a.st_root, a.st_null,
         a.st_leaf, a.root_l, a.nulls_l, a.leaves_l, encs, a.root_c, a.nulls_c, a.leaves_c, encs, a.delivery, a.h1,
@@ -1350,6 +1428,7 @@ public struct OtherOracle has drop {}
 
 fun run_reading(w: &mut World, a: Args, r: &Reading, clock: &Clock) {
     let encs = vector[enc(1), enc(2), enc(3), enc(4)];
+    w.book.imt_hint_for_testing(a.st_null);
     action::act_unverified_for_testing(
         &mut w.book, &mut w.pool_l, &mut w.pool_c, &w.m, r, &w.cfg_l, &w.cfg_c, b"proof", a.st_root, a.st_null,
         a.st_leaf, a.root_l, a.nulls_l, a.leaves_l, encs, a.root_c, a.nulls_c, a.leaves_c, encs, a.delivery, a.h1,
@@ -1679,6 +1758,7 @@ fun run_pair_priced(
     clock: &Clock,
 ): vector<u8> {
     let encs = vector[enc(1), enc(2), enc(3), enc(4)];
+    w.book.imt_hint_for_testing(a.st_null);
     action::act_pair_unverified_for_testing(
         &mut w.book, &mut w.pool_c, &mut w.pool_l, &w.m, m_ba, r_ab, r_ba, &w.cfg_c, &w.cfg_l, b"proof", a.st_root,
         fault_root, a.st_null, a.st_leaf, a.root_c, a.nulls_c, a.leaves_c, encs, a.root_l, a.nulls_l, a.leaves_l, encs,
@@ -1713,6 +1793,7 @@ fun act_pair_takes_one_shape_for_both_directions() {
             digests::delivery(&a.delivery),
             digests::ctx2(dir_ab, dir_ba, NOW_S, NOW_S, ext, 0, kx, ky, a.h1, empty),
             a.st_root,
+            0,
         ]);
         assert_eq!(run_pair(&mut w, &m_ba, a, &r, empty, &clock), want);
     });
@@ -1744,6 +1825,7 @@ fun act_pair_refuses_the_reverse_type_order() {
 fun run_pair_reversed(w: &mut World, m_ba: &Market<TLOAN, TCOLL>, a: Args, clock: &Clock) {
     let (r, encs) = (reading(clock), vector[enc(1), enc(2), enc(3), enc(4)]);
     let prices = vector[a.p_down, a.p_up_spot, a.p_up_ema];
+    w.book.imt_hint_for_testing(a.st_null);
     action::act_pair_unverified_for_testing(
         &mut w.book, &mut w.pool_l, &mut w.pool_c, m_ba, &w.m, &r, &r, &w.cfg_l, &w.cfg_c, b"proof", a.st_root,
         state_book::no_fault_root(), a.st_null, a.st_leaf, a.root_l, a.nulls_l, a.leaves_l, encs, a.root_c, a.nulls_c,
@@ -1801,5 +1883,121 @@ fun act_pair_checks_the_other_directions_reading() {
     let a = args(&w, 1);
     run_pair(&mut w, &m_ba, a, &other, state_book::no_fault_root(), &clock);
     ts::return_shared(m_ba);
+    put_all(sc, clock, w);
+}
+
+fun migrated_past(sc: &Scenario): World {
+    let mut w = take(sc);
+    state_book::set_version_for_testing(&mut w.book, 2);
+    w
+}
+
+#[test]
+fun a_new_book_is_at_this_code_version_and_takes_an_action() {
+    let (sc, clock) = begin();
+    let mut w = take(&sc);
+    assert_eq!(w.book.version(), 1);
+    let a = args(&w, 1);
+    run(&mut w, a, &clock);
+    assert_eq!(w.book.next_index(), 1);
+    put_all(sc, clock, w);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_migrated_past_this_code_refuses_an_action() {
+    let (sc, clock) = begin();
+    let mut w = migrated_past(&sc);
+    let a = args(&w, 1);
+    run(&mut w, a, &clock);
+    put_all(sc, clock, w);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_migrated_past_this_code_refuses_a_pair_action() {
+    let (sc, clock) = begin();
+    let mut w = migrated_past(&sc);
+    let m_ba = sc.take_shared<Market<TLOAN, TCOLL>>();
+    let r = reading(&clock);
+    let a = args(&w, 1);
+    run_pair(&mut w, &m_ba, a, &r, state_book::no_fault_root(), &clock);
+    ts::return_shared(m_ba);
+    put_all(sc, clock, w);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_migrated_past_this_code_refuses_a_fault() {
+    let (sc, clock, mut w) = filled();
+    state_book::set_version_for_testing(&mut w.book, 2);
+    outer::fault_plain_for_testing(&mut w.book, 102, option::none());
+    put_all(sc, clock, w);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_migrated_past_this_code_refuses_a_roll() {
+    let (sc, clock, mut w) = filled();
+    state_book::set_version_for_testing(&mut w.book, 2);
+    w.book.roll();
+    put_all(sc, clock, w);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_migrated_past_this_code_refuses_set_retired() {
+    let (sc, clock) = begin();
+    let mut w = migrated_past(&sc);
+    retire(&sc, &mut w, true);
+    put_all(sc, clock, w);
+}
+
+#[test]
+fun migrate_moves_an_older_book_to_this_code_version() {
+    let (sc, clock) = begin();
+    let mut w = take(&sc);
+    state_book::set_version_for_testing(&mut w.book, 0);
+    let cap = sc.take_from_sender<BookAdminCap>();
+    state_book::migrate(&cap, &mut w.book);
+    sc.return_to_sender(cap);
+    assert_eq!(w.book.version(), 1);
+    let a = args(&w, 1);
+    run(&mut w, a, &clock);
+    put_all(sc, clock, w);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun migrate_on_a_book_at_this_code_version_aborts() {
+    let (sc, clock) = begin();
+    let mut w = take(&sc);
+    let cap = sc.take_from_sender<BookAdminCap>();
+    state_book::migrate(&cap, &mut w.book);
+    sc.return_to_sender(cap);
+    put_all(sc, clock, w);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_at_an_older_code_version_refuses_an_action_until_migrated() {
+    let (sc, clock) = begin();
+    let mut w = take(&sc);
+    state_book::set_version_for_testing(&mut w.book, 0);
+    let a = args(&w, 1);
+    run(&mut w, a, &clock);
+    put_all(sc, clock, w);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_migrated_past_this_code_refuses_an_imt_hint() {
+    let (sc, clock) = begin();
+    let mut w = migrated_past(&sc);
+    w.book.imt_hint(0);
+    put_all(sc, clock, w);
+}
+
+/// The hint lands before the bump, so the abort comes from `apply`'s own check.
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_migrated_past_this_code_after_its_hint_refuses_the_action() {
+    let (sc, clock) = begin();
+    let mut w = take(&sc);
+    let a = args(&w, 1);
+    w.book.imt_hint_for_testing(a.st_null);
+    state_book::set_version_for_testing(&mut w.book, 2);
+    run_unhinted(&mut w, a, &clock);
     put_all(sc, clock, w);
 }

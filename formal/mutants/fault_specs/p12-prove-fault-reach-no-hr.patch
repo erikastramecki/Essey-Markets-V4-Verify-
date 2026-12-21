@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultProve.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultProve.lean
+@@ -225,7 +225,7 @@
+ /-- A returning `prove_fault` from a reachable book state reaches one: it is a returning `fault_inner` on the world
+ it was called with. -/
+ theorem prove_fault_reach (book : Mutation StateBook) (leaf : BoundedNat (2^256)) (ki : List (BoundedNat (2^64)))
+-    (dk : List Bytes) (w : World) (hr : Proofs.FaultRing.FaultReach (book.val, w))
++    (dk : List Bytes) (w : World)
+     (h : prove_fault.aborts book leaf ki dk w = .NoAbort) :
+     Proofs.FaultRing.FaultReach ((prove_fault book leaf ki dk w).1.val, (prove_fault book leaf ki dk w).2) := by
+   obtain ⟨_, _, _, _, hfi, hval⟩ := prove_fault_returns book leaf ki dk w h

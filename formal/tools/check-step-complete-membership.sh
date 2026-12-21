@@ -18,8 +18,8 @@
 #     the take and return rule is for module membership: another module of the package may take an M by value
 #     and pass it on to a consume function;
 #   * `assert_proved` is called from `from_proof` and `from_proof_seal` only;
-#   * M has no ability (Move then lets each pass be consumed once and never copied, dropped or stored), K and C
-#     have `key` only;
+#   * M has no ability (Move then lets each pass be consumed once and never copied, dropped or stored), K has
+#     `key` only and C `key` and `store`;
 #   * outside module membership, K and C appear in signatures only behind a reference;
 #   * the constant `assert_proved` loads as its verifying key is the `VK` byte list of MembershipMint.lean.
 # usage: check-step-complete-membership.sh [membership-package-dir MembershipKey.lean MembershipMint.lean
@@ -111,7 +111,7 @@ for path in sorted(glob.glob(view + "/summary/" + own + "/*.json")):
     mod = json.load(open(path))
     m = mod["id"]["name"]
     if m == "membership":
-        for s, want in (("Membership", []), ("PassAdminCap", ["Key"]), ("PassKey", ["Key"])):
+        for s, want in (("Membership", []), ("PassAdminCap", ["Key", "Store"]), ("PassKey", ["Key"])):
             got = sorted(mod["structs"].get(s, {"abilities": ["missing"]})["abilities"])
             if got != want:
                 bad.append("struct %s has abilities %s, the proofs assume %s" % (s, got, want))

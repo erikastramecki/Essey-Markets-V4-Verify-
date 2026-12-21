@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/book_frame.move
++++ b/formal/specs/fault_specs/sources/book_frame.move
+@@ -28,7 +28,7 @@
+ fun roll_keeps_fault(book: &mut StateBook) {
+     let root = book.fault_root();
+     state_book::roll(book);
+-    ensures(book.fault_root() == root);
++    ensures(book.fault_root() != root);
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort))]

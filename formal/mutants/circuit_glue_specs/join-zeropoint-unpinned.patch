@@ -1,0 +1,10 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueJoin.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueJoin.lean
+@@ -131,7 +131,6 @@
+ (:150-151), `doublers[0]` on its `dbl` (:157-158), `m2e[0]` into segment 1's `p` (:159-162), `adders[0]` of the two
+ segment outputs (:164-165, :170-171), and the output (:178-181). -/
+ def JoinC (e : Nat → Bool) (px py : Fp) (w : JoinW) : Prop :=
+-  IsZeroC px w.zinv w.z ∧
+   SegC 148 e (px + (b8x - px) * w.z) (py + (b8y - py) * w.z) w.s0 ∧
+   DblC (w.s0.ws 146).dbl.o0 (w.s0.ws 146).dbl.o1 w.dbl ∧
+   M2EC w.dbl.o0 w.dbl.o1 w.m2e.1 w.m2e.2 ∧

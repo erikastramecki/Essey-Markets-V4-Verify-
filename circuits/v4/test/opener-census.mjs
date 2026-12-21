@@ -76,6 +76,10 @@ function formOf(templates, body, comp, tpl, output) {
     return tagged("DOM_V4LOCK") ? "LockV4, Poseidon5(DOM_V4LOCK, ...)" : null;
   if (tpl === "CollLockNote" && output === "note")
     return tagged("DOM_LOCK_COLL") ? "CollLockNote, Poseidon4(DOM_LOCK_COLL, ...)" : null;
+  if (tpl === "ImtLeaf" && output === "out")
+    return wired(inner, "h", "inputs[0]") === "DOM_V4IMT()"
+      ? "spent IMT leaf, Poseidon4(DOM_V4IMT, ...)"
+      : null;
   if (tpl === "StateLeaf" && output === "out")
     return wired(body, comp, "tag") === "DOM_ST()" ? "V4 state leaf, Poseidon14(DOM_ST, ...)" : null;
   return null;

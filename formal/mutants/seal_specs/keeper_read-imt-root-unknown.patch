@@ -1,0 +1,11 @@
+--- a/formal/specs/seal_specs/sources/keeper_read.move
++++ b/formal/specs/seal_specs/sources/keeper_read.move
+@@ -67,7 +67,7 @@
+     ensures(id == outer::keeper_key_id(st_leaf));
+     ensures(nonce != 0);
+     ensures(book.is_known_root(st_root));
+-    ensures(book.is_known_imt_root(imt_root));
++    ensures(!book.is_known_imt_root(imt_root));
+     let (kx, ky) = keeper_key::point();
+     let r = seal_policy::read_pyth(m, price, clock);
+     let (publics, _) = action::checked_publics(

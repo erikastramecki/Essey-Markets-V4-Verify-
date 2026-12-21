@@ -164,6 +164,12 @@ theorem assert_proved_verified (key : PassKey) (tag context nonce : BoundedNat (
     (proof : List (BoundedNat (2^8))) (clock : _root_.Clock.Clock)
     (h : assert_proved.aborts key tag context nonce proof clock = .NoAbort) :
     Verified key tag context nonce proof clock ∧ BothRan key tag context nonce proof clock := by
+  have hcv : check_version.aborts key = .NoAbort := by
+    revert h
+    unfold assert_proved.aborts
+    cases check_version.aborts key <;> simp
+  unfold assert_proved.aborts at h
+  rw [hcv] at h
   replace h : assert_proved.aborts.cont_0 key VK tag context nonce proof clock = .NoAbort := h
   unfold assert_proved.aborts.cont_0 at h
   dsimp only at h

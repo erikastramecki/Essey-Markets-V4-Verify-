@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/RollTree.lean
++++ b/formal/specs/pool_specs/lean/Proofs/RollTree.lean
+@@ -104,7 +104,7 @@
+     (keep_roots.while_0 t p i w roots w0).1.val = p.val ∧
+     (∀ r, (_root_.Dynamic_field.has OldRootKey p.val.id { root := r } w).1 = true →
+       (_root_.Dynamic_field.has OldRootKey p.val.id { root := r } (keep_roots.while_0 t p i w roots w0).2).1 = true) ∧
+-    (∀ j : BoundedNat (2^64), i.val ≤ j.val → j.val < (_root_.MoveVector.length (BoundedNat (2^256)) roots).val →
++    (∀ j : BoundedNat (2^64), i.val ≤ j.val + 1 → j.val < (_root_.MoveVector.length (BoundedNat (2^256)) roots).val →
+       _root_.MoveVector.borrow (BoundedNat (2^256)) roots j ≠ 0 →
+       (_root_.Dynamic_field.has OldRootKey p.val.id { root := _root_.MoveVector.borrow (BoundedNat (2^256)) roots j }
+         (keep_roots.while_0 t p i w roots w0).2).1 = true) := by

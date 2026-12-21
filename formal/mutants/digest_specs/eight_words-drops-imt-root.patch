@@ -1,0 +1,11 @@
+--- a/formal/specs/digest_specs/sources/layout.move
++++ b/formal/specs/digest_specs/sources/layout.move
+@@ -17,7 +17,7 @@
+     out.append(bcs::to_bytes(&xs[4]));
+     out.append(bcs::to_bytes(&xs[5]));
+     out.append(bcs::to_bytes(&xs[6]));
+-    out.append(bcs::to_bytes(&xs[7]));
++    out.append(bcs::to_bytes(&xs[6]));
+     out
+ }
+ 

@@ -5,10 +5,10 @@ All numbers MEASURED from files in this folder unless marked. Interim copy of ou
 (`collect-and-destroy.sh`, log `collect.log`).
 
 ## Server
-- Rented **ccx33** (8 dedicated vCPU, 32 GB), hil, Ubuntu 24.04.5,
-  created 2026-12-05T09:55:42Z (`create.json`). ccx43 was refused by the API: `resource_limit_exceeded`,
+- Rented the build server (8 dedicated vCPU, 32 GB), Ubuntu 24.04.5,
+  created 2026-12-05T09:55:42Z (`create.json`). A larger dedicated type was refused by the API: `resource_limit_exceeded`,
   `dedicated core limit exceeded` (first create call). Price from /v1/server_types + /v1/pricing (currency USD):
-  ccx33 hil $0.266/h, primary IPv4 $0.001/h (ccx43 would have been $0.528/h).
+  the build server $0.266/h, primary IPv4 $0.001/h (the larger type would have been $0.528/h).
 - Destroy: systemd timers on this box run `collect-and-destroy.sh` at 22:30Z and 23:30Z (copy results, DELETE,
   poll GET for 404, list servers into collect.log, write DESTROYED); watchdog at 2026-12-06T01:55Z copies an interim
   tar and deletes regardless.
@@ -60,7 +60,7 @@ Started 10:07:51Z, 12 jobs, 6 at a time (8 cores), limit 21,600 s each, same con
 ecdh, feeflat) expected to end by about 22:10Z (Estimate). Verdicts: out/picus/verdicts.six.tsv in the final out.tgz.
 
 ## Final (coordinator, 2026-12-05 22:40Z)
-- Batch server (ccx33 hil) DELETED 22:30:35Z: GET → 404; it no longer appears in the server list. Leftover timers b3-collect-2 / b3-watchdog stopped.
+- Batch server DELETED 22:30:35Z: GET → 404; it no longer appears in the server list. Leftover timers b3-collect-2 / b3-watchdog stopped.
 - Life: created 09:55:42Z → deleted 22:30:35Z = 12 h 34 m 53 s. Cost: 13 started hours × ($0.266 + $0.001 IPv4) = **$3.47** (prorated 12.58 h = $3.36). Price from /v1/pricing at create.
 - out.tgz sha256 1deec406fcebde6a7e958c100761aed955bedc7bf9042445e88ac206970b73c3 (server copy = local copy, collect.log).
 - Job 3 Picus 6 pieces × 2 modes at 21,600 s: **12/12 TIMEOUT, no verdict.** segmul105 + segmul148 (both modes) were also OOM-killed (oom=true); babypbk, escmulsafe253, ecdh, feeflat ran the full 6 h. → these stay open: ARG-GLUE-2 written argument + external (Mysten/Sui) sign-off.

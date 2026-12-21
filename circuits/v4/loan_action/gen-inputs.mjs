@@ -10,6 +10,7 @@ import { interestCircuit } from "../../v3/ref/interest.mjs";
 import { lock5, lockField as v3LockField, offerBlind } from "../../v3/ref/lock5.mjs";
 import { termsOuter, termsRest } from "../../v3/ref/terms2.mjs";
 import { poseidon, tagToField } from "../../v3/ref/z1-domains.mjs";
+import { IMT_LEVELS, spentImt } from "./imt.mjs";
 import {
   ACTIONS,
   R,
@@ -422,6 +423,12 @@ function base(act, st, over = {}, scene = {}) {
     kX: KEEPER_X,
     kY: KEEPER_Y,
     e3: 3_141_592n,
+    imtRoot: 0n,
+    imtLowValue: 0n,
+    imtLowNextIndex: 0n,
+    imtLowNextValue: 0n,
+    imtLowIndex: 0n,
+    imtPath: zeros(IMT_LEVELS),
     ...over,
   };
   return { input, scene: { reading: READINGS.normal, pairL: [], pairC: [], oldLeaf: st.leaf, ...scene } };
@@ -663,10 +670,26 @@ const cases = {
     );
   },
 
-  keeper_read: async () => base("keeper_read", await state(), { relayerField: V4.kread }),
+  keeper_read: async () => keeperRead(false),
 
   fault: async () => settledFault(),
 };
+
+/** Nullifiers other actions spent before the read: the spent IMT the keeper proves its leaf's gap in. */
+export const OTHER_SPENT = [11n, 2n ** 200n, R - 5n, 7_777_777n];
+
+/**
+ * KEEPER_READ of the state leaf. `superseded` puts that leaf's own spend nullifier in the IMT; `gap` opens another
+ * leaf (`at`) or widens the opened one to the open top gap (`widened`).
+ */
+async function keeperRead(superseded, gap = {}) {
+  const st = await state();
+  const spend = H([tagToField("ess4/stnull"), st.opening.stKey, st.leaf]);
+  const imt = await spentImt(superseded ? [...OTHER_SPENT, spend] : OTHER_SPENT);
+  const opened = imt.opening(spend, gap.at);
+  if (gap.widened) opened.imtLowNextValue = 0n;
+  return base("keeper_read", st, { relayerField: V4.kread, ...opened });
+}
 
 /**
  * FAULT on the leaf the settle case writes, in the world after that settle (old leaf at 0, settled leaf at 1) and
@@ -750,6 +773,10 @@ const negatives = {
   N38: async () => cases.settle(),
   N39: async () => cases.refi_settle(),
   N40: async () => cases.reclaim(),
+  N41: async () => keeperRead(true),
+  N42: async () => base("noop", await state(), { imtRoot: (await spentImt()).root() }),
+  N43: async () => keeperRead(false, { at: 0 }),
+  N44: async () => keeperRead(false, { widened: true }),
 };
 // Bound under the borrower's key, which the model requires, then signed by another key.
 const STRANGER_SIGNS = ["N25"];

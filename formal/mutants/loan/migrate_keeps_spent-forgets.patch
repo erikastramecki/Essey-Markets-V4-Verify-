@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/book_frame.move
++++ b/formal/specs/loan_specs/sources/book_frame.move
+@@ -20,7 +20,7 @@
+ fun migrate_keeps_spent(cap: &BookAdminCap, book: &mut StateBook, n: u256) {
+     let was_spent = book.is_spent(n);
+     state_book::migrate(cap, book);
+-    ensures(!was_spent || book.is_spent(n));
++    ensures(!was_spent || !book.is_spent(n));
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort))]

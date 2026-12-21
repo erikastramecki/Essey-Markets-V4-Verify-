@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueGenLoanAction.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueGenLoanAction.lean
+@@ -7,7 +7,7 @@
+ 
+ def mainInputs : List String := ["act", "venue", "loanKey", "borrowerPk", "stKey", "st", "round", "nonce", "ltv_bps", "termsCommit", "collNote", "reqCommit", "close_s", "settle_by_s", "floor_price", "floor_expo", "hb_expiry_s", "hb_at_s", "locked", "feeCommitL", "cfgVerL", "feeCommitC", "cfgVerC", "liq_bps", "bonus_bps", "keeper_liq_bps", "keeper_default_bps", "c_dec", "l_dec", "hb_gap_s", "stIndex", "stPath", "stRoot", "dummySeedSt", "stKeyNew", "now_s", "gridStart_s", "pDown", "pUpSpot", "pUpEma", "floorPub", "expo", "hMarket", "ltvNow", "extHash", "relayerField", "dir", "hDirOther", "faultRoot", "faultIndex", "faultPath", "rootL", "rootC", "dummySeed", "outPk", "outBlind", "inAmount", "inPrivateKey", "inBlinding", "inPathIndices", "inPathElements", "jsNull", "cAmt", "reclaimKey", "reclaimRound", "lockAmt", "ns", "lockB", "unlock_s", "lockIndex", "lockPath", "lenderPkNew", "encX", "encY", "authSk", "principal", "max_rate_bps", "term_ms", "salt_req", "q_term", "r_term", "q_intr", "r_intr", "reqNew", "kWin", "collAmt", "collBlind", "owed", "maturity_s", "lenderPk", "hRest", "principalOld", "rateOld", "encXOld", "encYOld", "saltOld", "addAmt", "expQ", "hbK", "q_spot", "r_spot", "q_ema", "r_ema", "q_target", "r_target", "q_seize", "r_seize", "q_kf", "r_kf", "fee_bps", "fee_min", "fee_max", "fee_pk", "tX", "tY", "fee_salt", "eph", "e1", "e2", "fill", "kX", "kY", "e3", "imtRoot", "imtLowValue", "imtLowNextIndex", "imtLowNextValue", "imtLowIndex", "imtPath"]
+ 
+-def publicInputs : List String := ["stRoot", "imtRoot"]
++def publicInputs : List String := ["stRoot"]
+ 
+ def outputs : List String := ["stNull", "stLeaf", "hA", "hB", "hDel", "hCtx"]
+ 

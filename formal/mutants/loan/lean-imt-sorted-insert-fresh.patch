@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -214,7 +214,7 @@
+ theorem sorted_insert (m : Mutation _root_.Object.UID) (x : BoundedNat (2^256)) (low : BoundedNat (2^64)) (w : World)
+     (hs : Sorted m w) (h : insert.aborts m x low w = .NoAbort) :
+     (_root_.Dynamic_field.has MetaKey m.val { dummy_field := false } (essey_v4.Spent_imt.insert m x low w).2.2).1 =
+-      true ∧ Sorted m (essey_v4.Spent_imt.insert m x low w).2.2 := by
++      true ∧ Fresh m (essey_v4.Spent_imt.insert m x low w).2.2 := by
+   obtain ⟨hm3, hl3⟩ := preW_has m w hs
+   have hL := listed_step m x low (preW m w) hl3 hm3 (pre_noabort m x low w h)
+   obtain ⟨_, _, _, _, h4⟩ := cont_noabort m x low _ (pre_noabort m x low w h)

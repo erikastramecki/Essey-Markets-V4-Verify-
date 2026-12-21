@@ -55,23 +55,25 @@ fun seal_approve_keeper_read_spec<C, L>(
     p_up_ema: u64,
     now_s: u64,
     blobs: vector<vector<u8>>,
+    imt_root: u256,
     clock: &Clock,
     ctx: &TxContext,
 ) {
     seal_policy::seal_approve_keeper_read(
         id, book, pool_l, pool_c, m, price, cfg_l, cfg_c, key, tag, nonce, pass_proof, proof, st_root, st_null, st_leaf,
         root_l, nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down, p_up_spot, p_up_ema,
-        now_s, blobs, clock, ctx,
+        now_s, blobs, imt_root, clock, ctx,
     );
     ensures(id == outer::keeper_key_id(st_leaf));
     ensures(nonce != 0);
     ensures(book.is_known_root(st_root));
+    ensures(book.is_known_imt_root(imt_root));
     let (kx, ky) = keeper_key::point();
     let r = seal_policy::read_pyth(m, price, clock);
     let (publics, _) = action::checked_publics(
         pool_l, pool_c, m, &r, cfg_l, cfg_c, st_root, st_null, st_leaf, root_l, &nulls_l, &leaves_l, &encs_l, root_c,
         &nulls_c, &leaves_c, &encs_c, &delivery, h1, p_down, p_up_spot, p_up_ema, now_s, &blobs, clock,
-        domains::dom_v4kread(), kx, ky,
+        domains::dom_v4kread(), kx, ky, imt_root,
     );
     ensures(loan_action_vk::verify(publics, proof));
 }
@@ -109,23 +111,25 @@ fun seal_approve_keeper_read_standin_spec<C, L>(
     p_up_ema: u64,
     now_s: u64,
     blobs: vector<vector<u8>>,
+    imt_root: u256,
     clock: &Clock,
     ctx: &TxContext,
 ) {
     seal_policy::seal_approve_keeper_read_standin(
         id, book, pool_l, pool_c, m, price, cfg_l, cfg_c, key, tag, nonce, pass_proof, proof, st_root, st_null, st_leaf,
         root_l, nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down, p_up_spot, p_up_ema,
-        now_s, blobs, clock, ctx,
+        now_s, blobs, imt_root, clock, ctx,
     );
     ensures(id == outer::keeper_key_id(st_leaf));
     ensures(nonce != 0);
     ensures(book.is_known_root(st_root));
+    ensures(book.is_known_imt_root(imt_root));
     let (kx, ky) = keeper_key::point();
     let r = standin_oracle::read(price, clock);
     let (publics, _) = action::checked_publics(
         pool_l, pool_c, m, &r, cfg_l, cfg_c, st_root, st_null, st_leaf, root_l, &nulls_l, &leaves_l, &encs_l, root_c,
         &nulls_c, &leaves_c, &encs_c, &delivery, h1, p_down, p_up_spot, p_up_ema, now_s, &blobs, clock,
-        domains::dom_v4kread(), kx, ky,
+        domains::dom_v4kread(), kx, ky, imt_root,
     );
     ensures(loan_action_vk::verify(publics, proof));
 }

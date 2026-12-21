@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -283,7 +283,7 @@
+ theorem insert_hint_valid (m : Mutation _root_.Object.UID) (x : BoundedNat (2^256)) (low : BoundedNat (2^64))
+     (w : World) (h : insert.aborts m x low w = .NoAbort) :
+     (_root_.Dynamic_field.has LeafKey m.val { index := low } (preW m w)).1 = true ∧
+-      InGap (leafOf m low (preW m w)) x := by
++      ¬ InGap (leafOf m low (preW m w)) x := by
+   obtain ⟨_, _, hl, hg, _⟩ := cont_noabort m x low _ (pre_noabort m x low w h)
+   exact ⟨hl, hg⟩
+ 

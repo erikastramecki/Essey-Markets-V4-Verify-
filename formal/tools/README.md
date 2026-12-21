@@ -52,11 +52,28 @@ proof file states the theorem are the same names (comments stripped). It refuses
   `outer::fault_inner`, and that private function by exactly `outer::prove_fault`; `apply` and `mark_faulted` must stay
   `public(package)` and `fault_inner` private, none `entry`. A call inside a macro counts for the function it expands
   into. `prove_fault` itself is not proven here.
+- a spent-IMT write outside `apply`: `spent_imt::insert` must be the one open function of `spent_imt` that takes
+  `&mut UID`, stay `public(package)` and not `entry`, and be called by exactly `state_book::apply` (fixtures
+  `imt-insert-new-caller`, `imt-insert-made-public`, `imt-second-uid-writer`; `imt-private-writer-allowed` passes).
+  `Proofs/Imt.lean` `Run` reads the IMT's history through this.
+- a mutable borrow of any `StateBook` field (`id`, `tree`, `tree_no`, `retired`, `version`) in `state_book` outside the
+  Step functions, so no private helper appends to `book.tree` or writes under `book.id` (fixtures `tree-append-helper`,
+  `tree-no-helper`);
+- a `FaultTreeKey` packed in `state_book` outside `mark_faulted`, `fault_root` and `is_known_fault_root`, or named
+  outside `state_book` (fixtures `fault-key-in-roll`, `fault-key-elsewhere`): the fault ring's frame
+  (`specs/fault_specs/lean/Proofs/FaultRing.lean` `ring_valid_of_frame`) reads the fault tree's field this way;
+- an `inductive LoanBookStep` in `specs/loan_specs/lean/Proofs/LoanBook.lean` whose constructors are not exactly the
+  `Step` constructors less `apply`, plus one per compiled caller of `state_book::apply` (fixtures
+  `loanbook-entry-removed`, `loanbook-raw-apply`, `loanbook-book-ctor-missing`, `loanbook-commented-ctor`). P0-2's
+  `state_leaf_requires_groth16_proof` is a theorem over `LoanBookStep`, so this ties it to the compiled callers.
+- an `inductive FaultReach` in `specs/fault_specs/lean/Proofs/FaultRing.lean` whose constructors are not exactly the
+  `Step` constructors plus `start` and `fault_inner` (fixtures `fault-reach-no-roll`, `fault-reach-extra`): the fault
+  ring's invariant `FaultReach.valid` covers every book step only while it names each.
 
 The body rules fail closed on harmless refactors too: a private helper that takes over a Step function's key write, or an
 `assert!` added to `init`, is refused. Keep the write in the Step function, or extend the rule on purpose.
 
-`run.sh` runs it and `check-book-step-complete-tests.sh` (54 cases in `fixtures/book-step/mutate.py`, one build each)
+`run.sh` runs it and `check-book-step-complete-tests.sh` (68 cases in `fixtures/book-step/mutate.py`, one build each)
 first. Reasoning, not checked here: `init` runs once, when the package is first published, and an upgrade does not run
 it again, so one pack without a branch is one book. UNVERIFIED by us (no Sui upgrade document is in this repo or on this
 machine): a compatible upgrade cannot add an ability to a published struct, which is what wrapping the book in another
@@ -64,6 +81,17 @@ object would need; the abilities check above is the cheap guard. Measured 2026-1
 premise stops `roll_keeps_spent_correct.lean` from closing. UNVERIFIED and not caught by this script: a frame spec
 weakened in place (for example to a clause that is always true) still proves; the sequence theorem in `BookSpend.lean`
 does not depend on the frame specs.
+
+`patchrun.sh` is the mutant and probe phase of `run.sh`, many audits at a time; `run.sh --parallel N` runs it with N
+jobs after the gates, audits and checks, in place of the serial phase, and exits non-zero when it does. Without the
+flag `run.sh` is unchanged. It audits a copy of each package once on the true spec, then each patch, with the same
+copy, patch and verdict rules as the serial phase (`run.sh` `audit_copy`, `proof_error_files` and the loops after
+them): a mutant counts only when it raises a Lean error in a proof file that closes on the true spec; a timeout, a
+patch that does not apply, or no error at a proof line fails the run; a probe must be refused by the audit or the
+footprint check. Logs are `<pkg_dir>-<patch name>.audit.log`, so same-named patches in two packages never share one.
+It can be run alone on a subset, from `formal/`:
+`PROVER=<fork>/bin/sui-prover-essey FOOTPRINT_SHARE=<fork>/share/sui-lean tools/patchrun.sh <logdir> <jobs> <patch>...`.
+Its helpers repeat `run.sh`'s; a change to the verdict rules goes in both.
 
 `check-footprints.sh` reads a generated Lean project and rejects a proof whose axiom footprint is outside
 `TRUST-LEDGER.md`. Before any `lake` call it refuses, itself, a project holding a build-time effect token (`#eval`,
@@ -112,3 +140,4 @@ own. The missing top-level licence text is worth raising with Asymptotic if the 
 | `0007-lean-model-bls12381-verify-and-g1-opaque` | `bls12381_min_pk_verify` / `bls12381_min_sig_verify` returned `true` for any non-empty input and the G1 helpers were transparent `default`. All eight are `noncomputable opaque`, no axiom | lake: `decide`, `native_decide` and `rfl` decide no verification and equate no two G1 results; the eight constants depend on no axiom |
 | `0008-lean-model-the-remaining-bls12381-natives-opaque` | `Unknown identifier _root_.Bls12381.hash_to_g1` (generated `seal_/Kdf.lean:88`) in a package that reaches Seal's `kdf`, `verify_derived_keys` or `decrypt`. The native table lists 43 `sui::bls12381` functions (`stage_02_ir_cfg/natives.rs:363-405`) and the bundle modelled nine. The other 34 are `noncomputable opaque`, no axiom, with the argument types of `bls12381.move`. The `fault_specs` render calls six of them (`hash_to_g1`, `scalar_from_bytes`, `g1_mul`, `g2_mul`, `g2_generator`, `pairing`); no render has called the other 28 | lake: every function the native table lists for `bls12381` has a model that depends on no axiom (43); `rfl`, `decide` and `native_decide` equate no two results of the new functions (14 statements); every refusal statement of the file is type-checked first. On the 0001–0007 bundle the same query fails with 34 unknown constants (2026-12-17) |
 | `0009-lean-model-vector-flatten-opaque` | `Unknown identifier _root_.MoveVector.flatten` (generated `seal_/Hmac256ctr.lean:74` and `:169`), the next render error once 0008 is in: the native table lists `std::vector::flatten` and the bundle had no model (upstream lists it as a `KNOWN GAP` exemption in the unit test `renderer_callable_natives_have_lean_models`; the patch deletes that row, which the test demands once a model exists). `noncomputable opaque`, no axiom | lake: the model exists and depends on no axiom; `rfl`, `decide` and `native_decide` compute no flattened vector (3 statements, each type-checked first). On the 0001–0007 bundle `MoveVector.flatten` is an unknown constant (2026-12-17). Whole-crate test result: `TRUST-LEDGER.md` |
+| `0010-lean-df-writeback-keyed-by-the-borrowed-reference` | `route_df_to_world` (`crates/lean-pipeline/src/stage_02_ir_cfg/dynamic_field_rewrite.rs`) took a `borrow_mut` writeback's key from `key_for_var`, keyed by the borrow's base var, so a function borrowing two fields of one `UID` set every writeback under the last key. `spent_imt::insert` (`move/v4/loan/sources/spent_imt.move:38`, `:47`) stopped the loan render (`stage 5 (SSA) skipping fn 774: UnboundReference { function: 774, var: "$t76" }`, 2026-12-20); with the keys bound in the other order the model would have written the leaf under the meta key silently. The key now comes from the reference var the borrow binds, the base var only when it has one key, and a writeback neither places stops the render | unit: `two_df_borrows_of_one_uid_write_back_under_their_own_keys` passes with the change and fails without it (both `set`s carry the second key, `left: [([UInt(8), UInt(128)], Var("kb")), ([UInt(8), UInt(128)], Var("kb"))]`), MEASURED 2026-12-20 on essey-leankr-1; the file's other 12 tests pass. No other render moves: on `origin/main` a0926203b (no `spent_imt`) the nine spec packages render byte-identical outputs (`diff -rq -x .lake`) with 0001-0009 and with 0001-0010 |

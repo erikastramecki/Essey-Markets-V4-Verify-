@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
++++ b/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
+@@ -1210,7 +1210,7 @@
+   ⟨default, ⟨1700000000, 1700000000, ⟨default, witnessPrice, witnessPrice⟩⟩⟩
+ 
+ /-- A clock at the quote's publish second. -/
+-def witnessClock : _root_.Clock.Clock := ⟨default, 1700000000000⟩
++def witnessClock : _root_.Clock.Clock := ⟨default, 1700000400000⟩
+ 
+ theorem witness_rejected :
+     essey_v3_oracle_pyth.Pyth_oracle.rejected_forward (stored_spot witnessObj).price (stored_spot witnessObj).expo =

@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueMont.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueMont.lean
+@@ -151,7 +151,7 @@
+ 
+ /-- `c·x ≢ c·y`, `c·x ≢ -c·y` and `c·x ≢ 0` for `0 < y < x < 2^148` and `c` a power of two (the bound of
+ ARG-GLUE-2-SIX.md §3.3 step 2, the gap3 model). -/
+-theorem no_collision (t : Nat) {x y : Nat} (hy : 0 < y) (hxy : y < x) (hx : x + y < 2 ^ 148) :
++theorem no_collision (t : Nat) {x y : Nat} (hy : 0 < y) (hxy : y < x) (hx : x + y < 2 ^ 251) :
+     (2 ^ t * x) % subOrder ≠ 0 ∧ (2 ^ t * y) % subOrder ≠ 0 ∧
+       (2 ^ t * x) % subOrder ≠ (2 ^ t * y) % subOrder ∧ (2 ^ t * x + 2 ^ t * y) % subOrder ≠ 0 := by
+   have hl := lt148

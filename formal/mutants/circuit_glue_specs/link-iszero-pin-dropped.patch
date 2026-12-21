@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueLink.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueLink.lean
+@@ -40,7 +40,7 @@
+   | .num2bits n, xs, o => ∃ b, Num2BitsC n (xs.getD 0 0) b ∧ o = bitList n b
+   | .lessThan n, xs, o => ∃ out bits, LessThanC n (xs.getD 0 0) (xs.getD 1 0) out bits ∧ o = [out]
+   | .lessEqThan n, xs, o => ∃ out bits, LessThanC n (xs.getD 0 0) (xs.getD 1 0 + 1) out bits ∧ o = [out]
+-  | .isZero, xs, o => ∃ inv out, IsZeroC (xs.getD 0 0) inv out ∧ o = [out]
++  | .isZero, xs, o => ∃ inv out, (IsZeroC (xs.getD 0 0) inv out).1 ∧ o = [out]
+   | .isEqual, xs, o => ∃ inv out, IsZeroC (xs.getD 1 0 - xs.getD 0 0) inv out ∧ o = [out]
+   | .forceEqual, xs, o =>
+     (∃ inv out, IsZeroC (xs.getD 2 0 - xs.getD 1 0) inv out ∧ (1 - out) * xs.getD 0 0 = 0) ∧ o = []
