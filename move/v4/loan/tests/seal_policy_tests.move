@@ -152,6 +152,7 @@ fun with_leaf(): (Scenario, Clock, World) {
 fun write_leaf(w: &mut World, clock: &Clock) {
     let r = reading(clock);
     let (st_root, root_l, root_c) = (w.book.root(), w.pool_l.root(), w.pool_c.root());
+    w.book.imt_hint_for_testing(101);
     action::act_unverified_for_testing(
         &mut w.book, &mut w.pool_l, &mut w.pool_c, &w.m, &r, &w.cfg_l, &w.cfg_c, b"proof", st_root, 101, LEAF, root_l,
         vector[103, 104], vector[105, 106, 107, 108], encs(1), root_c, vector[109, 110], vector[111, 112, 113, 114],
@@ -347,12 +348,16 @@ fun other_market(sc: &mut Scenario, w: &World): (Market<TLOAN, TCOLL>, Pool<TCOL
 // ---- keeper read ----
 
 fun read_keeper(w: &World, sc: &mut Scenario, id: vector<u8>, st_root: u256, now_s: u64, nonce: u256, pass: Membership, proof_ok: bool, clock: &Clock): vector<u8> {
+    read_keeper_at(w, sc, id, st_root, w.book.imt_root(), now_s, nonce, pass, proof_ok, clock)
+}
+
+fun read_keeper_at(w: &World, sc: &mut Scenario, id: vector<u8>, st_root: u256, imt_root: u256, now_s: u64, nonce: u256, pass: Membership, proof_ok: bool, clock: &Clock): vector<u8> {
     let r = reading(clock);
     seal_policy::seal_approve_keeper_read_with_pass_for_testing(
         id, &w.book, &w.pool_l, &w.pool_c, &w.m, &r, &w.cfg_l, &w.cfg_c, nonce, pass, proof_ok, st_root, READ_NULL,
         LEAF, w.pool_l.root(), vector[203, 204], vector[205, 206, 207, 208], encs(1), w.pool_c.root(),
         vector[209, 210], vector[211, 212, 213, 214], encs(5), delivery(), 250, PRICE, PRICE, PRICE, now_s,
-        blobs(LEAF), clock, sc.ctx(),
+        blobs(LEAF), imt_root, clock, sc.ctx(),
     )
 }
 
@@ -386,6 +391,7 @@ fun a_member_proving_the_leaf_uncovered_reads_its_keeper_layer() {
         digests::delivery(&delivery()),
         want_ctx(&w, domains::dom_v4kread(), &clock),
         st_root,
+        w.book.imt_root(),
     ]);
     assert_eq!(publics, want);
     assert!(want_ctx(&w, domains::dom_v4kread(), &clock) != want_ctx(&w, 0, &clock));
@@ -480,5 +486,69 @@ fun keeper_read_with_a_stale_now_aborts() {
     let id = outer::keeper_key_id(LEAF);
     let st_root = w.book.root();
     read_keeper(&w, &mut sc, id, st_root, NOW_S - 135, NONCE, member_pass(id), true, &clock);
+    put(w, sc, clock);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_migrated_past_this_code_refuses_a_request_read() {
+    let (mut sc, clock, mut w) = with_leaf();
+    state_book::set_version_for_testing(&mut w.book, 2);
+    let id = seal_policy::request_key_id(LEAF, object::id(&w.m));
+    let root = w.pool_l.root();
+    read_request(&w, &mut sc, id, LEAF, NONCE, member_pass(id), root, true);
+    put(w, sc, clock);
+}
+
+#[test, expected_failure(abort_code = 47_016, location = essey_v4::state_book)]
+fun a_book_migrated_past_this_code_refuses_a_keeper_read() {
+    let (mut sc, clock, mut w) = with_leaf();
+    state_book::set_version_for_testing(&mut w.book, 2);
+    let id = outer::keeper_key_id(LEAF);
+    let st_root = w.book.root();
+    read_keeper(&w, &mut sc, id, st_root, NOW_S, NONCE, member_pass(id), true, &clock);
+    put(w, sc, clock);
+}
+
+/// The proof's imtRoot is the publics' eighth word, and any root still in the book's ring of 8 opens: a read proved
+/// before later actions lands, and one proved 8 inserts back does not (the next test).
+#[test]
+fun a_keeper_read_takes_an_imt_root_seven_inserts_old() {
+    let (mut sc, clock, mut w) = with_leaf();
+    let id = outer::keeper_key_id(LEAF);
+    let (st_root, old) = (w.book.root(), w.book.imt_root());
+    7u256.do!(|i| w.book.imt_insert_for_testing(1_000 + i));
+    assert!(w.book.imt_root() != old);
+    let publics = read_keeper_at(&w, &mut sc, id, st_root, old, NOW_S, NONCE, member_pass(id), true, &clock);
+    let got = vector::tabulate!(32, |i| publics[7 * 32 + i]);
+    assert_eq!(got, bcs::to_bytes(&old));
+    put(w, sc, clock);
+}
+
+#[test, expected_failure(abort_code = 47_077, location = essey_v4::seal_policy)]
+fun a_keeper_read_under_an_imt_root_eight_inserts_old_aborts() {
+    let (mut sc, clock, mut w) = with_leaf();
+    let id = outer::keeper_key_id(LEAF);
+    let (st_root, old) = (w.book.root(), w.book.imt_root());
+    8u256.do!(|i| w.book.imt_insert_for_testing(1_000 + i));
+    read_keeper_at(&w, &mut sc, id, st_root, old, NOW_S, NONCE, member_pass(id), true, &clock);
+    put(w, sc, clock);
+}
+
+#[test, expected_failure(abort_code = 47_077, location = essey_v4::seal_policy)]
+fun keeper_read_under_an_unknown_imt_root_aborts() {
+    let (mut sc, clock, w) = with_leaf();
+    let id = outer::keeper_key_id(LEAF);
+    let st_root = w.book.root();
+    read_keeper_at(&w, &mut sc, id, st_root, 12_345, NOW_S, NONCE, member_pass(id), true, &clock);
+    put(w, sc, clock);
+}
+
+/// The value every action folds: the ring's unused slots hold 0, and no read verifies there.
+#[test, expected_failure(abort_code = 47_077, location = essey_v4::seal_policy)]
+fun keeper_read_under_imt_root_zero_aborts() {
+    let (mut sc, clock, w) = with_leaf();
+    let id = outer::keeper_key_id(LEAF);
+    let st_root = w.book.root();
+    read_keeper_at(&w, &mut sc, id, st_root, 0, NOW_S, NONCE, member_pass(id), true, &clock);
     put(w, sc, clock);
 }

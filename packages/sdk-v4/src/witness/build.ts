@@ -4,12 +4,21 @@ import { blake2b } from "@noble/hashes/blake2.js";
 import { keccak_256 } from "@noble/hashes/sha3.js";
 
 import { refuse } from "../errors.ts";
+import type { SpentImt } from "../imt.ts";
 import type { V4Market } from "../record.ts";
 import type { V4Op, SnarkProof } from "../relay.ts";
 
 import * as v3 from "../v3/index.ts";
 import { R, loadKit } from "./kit.ts";
-import { LEVELS, TAG, actionModel, venueOf, type ActionModel, type LoanActionInput } from "./model.ts";
+import {
+  IMT_LEVELS,
+  LEVELS,
+  TAG,
+  actionModel,
+  venueOf,
+  type ActionModel,
+  type LoanActionInput,
+} from "./model.ts";
 
 /** `action.move` BLOB_LENS: sealed request, memo, keeper outer layer under Seal set v1. */
 export const BLOB_LENS = [1024, 384, 1550] as const;
@@ -53,6 +62,8 @@ export type Moment = {
   rootC: bigint;
   /** An `act_pair` call's fault root, any of the fault ring's; absent is `EMPTY_FAULT_ROOT`, what `act` folds. */
   faultRoot?: bigint;
+  /** The book's spent IMT, which KEEPER_READ proves its leaf's gap in; absent is the empty tree. */
+  imt?: SpentImt;
   prices: {
     pDown: bigint;
     pUpSpot: bigint;
@@ -276,6 +287,12 @@ export async function idle(
     kX: ctx.keeper.x,
     kY: ctx.keeper.y,
     e3: draw.scalar(),
+    imtRoot: 0n,
+    imtLowValue: 0n,
+    imtLowNextIndex: 0n,
+    imtLowNextValue: 0n,
+    imtLowIndex: 0n,
+    imtPath: zeros(IMT_LEVELS),
   };
 }
 
@@ -517,6 +534,10 @@ function rowsOf(built: Built, sealed: Sealed) {
   };
 }
 
+/** `imtLow`: the `state_book::imt_hint` index the relayer calls before the act, for the `apply` that spends `stNull`. */
+const hinted = (imtLow: number | undefined): Record<string, string> =>
+  imtLow === undefined ? {} : { imtLow: String(imtLow) };
+
 /** A `v4_act` op: the member pass and the action proof, and the pass tag. */
 export const actOp = (
   market: V4Market,
@@ -524,11 +545,12 @@ export const actOp = (
   sealed: Sealed,
   proofs: { pass: SnarkProof; action: SnarkProof },
   tag: bigint,
+  imtLow?: number,
 ): V4Op => ({
   kind: "v4_act",
   market: market.id,
   proofs,
-  args: { tag: String(tag), ...rowsOf(built, sealed) },
+  args: { tag: String(tag), ...rowsOf(built, sealed), ...hinted(imtLow) },
   gridStartS: String(built.input.gridStart_s),
 });
 
@@ -544,6 +566,7 @@ export function pairOp(
   proofs: { pass: SnarkProof; action: SnarkProof },
   tag: bigint,
   other: Moment["prices"],
+  imtLow?: number,
 ): V4Op {
   const { input: x, model: m } = built;
   const L = [String(x.rootL), dec(m.call.nullsL), dec(m.call.leavesL), sealed.encsL.map(hex)] as const;
@@ -576,6 +599,7 @@ export function pairOp(
       pricesBA: onAB ? theirs : own,
       nowS: String(x.now_s),
       blobs: sealed.blobs.map(hex),
+      ...hinted(imtLow),
     },
     gridStartS: String(x.gridStart_s),
   };

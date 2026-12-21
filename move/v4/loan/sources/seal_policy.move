@@ -32,6 +32,7 @@ const E_WRONG_POOL: u64 = 47_073;
 const E_UNKNOWN_ROOT: u64 = 47_074;
 const E_FUNDS: u64 = 47_075;
 const E_BAD_PROOF: u64 = 47_076;
+const E_UNKNOWN_IMT_ROOT: u64 = 47_077;
 
 /// `blake2b256("ess4/req" ‖ bcs(market) ‖ bcs(leaf))`, `leaf` the one the OPEN or REFI_OPEN that sealed the request
 /// wrote in `market`. The market is no new trace: every action names its pools (`action::Acted`).
@@ -67,6 +68,7 @@ entry fun seal_approve_request<C, L>(
 }
 
 fun request_seal(id: vector<u8>, book: &StateBook, leaf: u256, market: ID, nonce: u256, ctx: &TxContext): SealContext {
+    book.check_version();
     assert!(id == request_key_id(leaf, market), E_KEY_ID);
     assert!(book.has_leaf(leaf), E_UNKNOWN_LEAF);
     viewer_seal(id, nonce, ctx)
@@ -97,7 +99,8 @@ macro fun approve_request<$C, $L>(
 }
 
 /// KEEPER_READ (act 15, D-M7): keys for `outer::keeper_key_id(st_leaf)` go to a member who proves that leaf, under a
-/// root of the book, uncovered at the live price. `hCtx` carries `DOM_V4KREAD`, which `action::act` never puts there.
+/// root of the book, uncovered at the live price, and current: its spend nullifier in a gap of the spent IMT under
+/// `imt_root`, a root of the book's ring. `hCtx` carries `DOM_V4KREAD`, which `action::act` never puts there.
 /// `st_null` is the read's own nullifier, never looked up. The lender reads here before `outer::prove_fault`.
 entry fun seal_approve_keeper_read<C, L>(
     id: vector<u8>,
@@ -131,6 +134,7 @@ entry fun seal_approve_keeper_read<C, L>(
     p_up_ema: u64,
     now_s: u64,
     blobs: vector<vector<u8>>,
+    imt_root: u256,
     clock: &Clock,
     ctx: &TxContext,
 ) {
@@ -138,8 +142,8 @@ entry fun seal_approve_keeper_read<C, L>(
     let pass = membership::from_proof_seal(key, tag, pass_proof, seal, nonce, clock);
     let (kx, ky) = keeper_key::point();
     approve_keeper_read!(
-        book, pool_l, pool_c, m, &read_pyth(m, price, clock), cfg_l, cfg_c, pass, seal, proof, st_root, st_null,
-        st_leaf, root_l, nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down,
+        book, pool_l, pool_c, m, &read_pyth(m, price, clock), cfg_l, cfg_c, pass, seal, proof, st_root, imt_root,
+        st_null, st_leaf, root_l, nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down,
         p_up_spot, p_up_ema, now_s, blobs, clock, kx, ky, |publics, proof| loan_action_vk::verify(publics, proof),
     );
 }
@@ -177,6 +181,7 @@ entry fun seal_approve_keeper_read_standin<C, L>(
     p_up_ema: u64,
     now_s: u64,
     blobs: vector<vector<u8>>,
+    imt_root: u256,
     clock: &Clock,
     ctx: &TxContext,
 ) {
@@ -185,8 +190,9 @@ entry fun seal_approve_keeper_read_standin<C, L>(
     let (kx, ky) = keeper_key::point();
     approve_keeper_read!(
         book, pool_l, pool_c, m, &standin_oracle::read(price, clock), cfg_l, cfg_c, pass, seal, proof, st_root,
-        st_null, st_leaf, root_l, nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down,
-        p_up_spot, p_up_ema, now_s, blobs, clock, kx, ky, |publics, proof| loan_action_vk::verify(publics, proof),
+        imt_root, st_null, st_leaf, root_l, nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1,
+        p_down, p_up_spot, p_up_ema, now_s, blobs, clock, kx, ky,
+        |publics, proof| loan_action_vk::verify(publics, proof),
     );
 }
 
@@ -215,6 +221,7 @@ macro fun approve_keeper_read<$C, $L>(
     $seal: SealContext,
     $proof: vector<u8>,
     $st_root: u256,
+    $imt_root: u256,
     $st_null: u256,
     $st_leaf: u256,
     $root_l: u256,
@@ -237,16 +244,18 @@ macro fun approve_keeper_read<$C, $L>(
     $ky: u256,
     $verify: |vector<u8>, vector<u8>| -> bool,
 ) {
-    let (book, st_root) = ($book, $st_root);
+    let (book, st_root, imt_root) = ($book, $st_root, $imt_root);
     let (nulls_l, leaves_l, encs_l, nulls_c, leaves_c, encs_c) =
         ($nulls_l, $leaves_l, $encs_l, $nulls_c, $leaves_c, $encs_c);
     let (delivery, blobs) = ($delivery, $blobs);
     let (_, _) = membership::consume_for_seal($pass, $seal);
+    book.check_version();
     assert!(book.is_known_root(st_root), E_UNKNOWN_ROOT);
+    assert!(book.is_known_imt_root(imt_root), E_UNKNOWN_IMT_ROOT);
     let (publics, _) = action::checked_publics(
         $pool_l, $pool_c, $m, $r, $cfg_l, $cfg_c, st_root, $st_null, $st_leaf, $root_l, &nulls_l, &leaves_l, &encs_l,
         $root_c, &nulls_c, &leaves_c, &encs_c, &delivery, $h1, $p_down, $p_up_spot, $p_up_ema, $now_s, &blobs, $clock,
-        domains::dom_v4kread(), $kx, $ky,
+        domains::dom_v4kread(), $kx, $ky, imt_root,
     );
     assert!($verify(publics, $proof), E_BAD_PROOF);
 }
@@ -315,6 +324,7 @@ public fun seal_approve_keeper_read_with_pass_for_testing<C, L>(
     p_up_ema: u64,
     now_s: u64,
     blobs: vector<vector<u8>>,
+    imt_root: u256,
     clock: &Clock,
     ctx: &TxContext,
 ): vector<u8> {
@@ -322,9 +332,9 @@ public fun seal_approve_keeper_read_with_pass_for_testing<C, L>(
     let (kx, ky) = keeper_key::test_point();
     let mut seen = vector[];
     approve_keeper_read!(
-        book, pool_l, pool_c, m, r, cfg_l, cfg_c, pass, seal, b"proof", st_root, st_null, st_leaf, root_l, nulls_l,
-        leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down, p_up_spot, p_up_ema, now_s, blobs,
-        clock, kx, ky, |publics, _| {
+        book, pool_l, pool_c, m, r, cfg_l, cfg_c, pass, seal, b"proof", st_root, imt_root, st_null, st_leaf, root_l,
+        nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, p_down, p_up_spot, p_up_ema, now_s,
+        blobs, clock, kx, ky, |publics, _| {
             seen = publics;
             proof_ok
         },
@@ -334,5 +344,5 @@ public fun seal_approve_keeper_read_with_pass_for_testing<C, L>(
 
 #[test_only]
 public fun codes_for_testing(): vector<u64> {
-    vector[E_KEY_ID, E_NONCE, E_UNKNOWN_LEAF, E_WRONG_POOL, E_UNKNOWN_ROOT, E_FUNDS, E_BAD_PROOF]
+    vector[E_KEY_ID, E_NONCE, E_UNKNOWN_LEAF, E_WRONG_POOL, E_UNKNOWN_ROOT, E_FUNDS, E_BAD_PROOF, E_UNKNOWN_IMT_ROOT]
 }

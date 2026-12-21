@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GluePrime.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GluePrime.lean
+@@ -453,7 +453,7 @@
+     ⟨prime_2, prime_5, prime_823, prime_1593227, prime_65865678001877903, trivial⟩).1
+ 
+ theorem lucas_bn254 : IsPrime bn254 ∧ ∀ t, 0 < t → t < bn254 → t ^ (bn254 - 1) % bn254 = 1 :=
+-  lucas_of_check (n := bn254) (a := 5)
++  lucas_of_check (n := bn254) (a := 4)
+     (fs := [(2, 28), (3, 2), (13, 1), (29, 1), (983, 1), (11003, 1), (237073, 1), (405928799, 1),
+       (1670836401704629, 1), (13818364434197438864469338081, 1)]) (by decide +kernel)
+     ⟨prime_2, prime_3, prime_13, prime_29, prime_983, prime_11003, prime_237073, prime_405928799,

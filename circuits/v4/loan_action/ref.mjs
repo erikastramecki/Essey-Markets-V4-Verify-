@@ -11,7 +11,7 @@ const { keccak_256 } = require(join(V3, "node_modules/@noble/hashes/sha3.js"));
 const { blake2b } = require(join(V3, "node_modules/@noble/hashes/blake2.js"));
 
 export const R = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
-export const PUBLICS = ["stNull", "stLeaf", "hA", "hB", "hDel", "hCtx", "stRoot"];
+export const PUBLICS = ["stNull", "stLeaf", "hA", "hB", "hDel", "hCtx", "stRoot", "imtRoot"];
 export const ACTIONS = [
   "noop",
   "open",
@@ -543,6 +543,7 @@ export async function publicsOf(input, opts = {}) {
       hDel: H([T.V4D, ...delivery]),
       hCtx: H([T.V4CTX2, ...ctx, 0n]),
       stRoot: x.stRoot,
+      imtRoot: x.imtRoot ?? 0n,
     },
     oldLeaf,
     stRootFromPath: hasOld ? merkleRoot(H, oldLeaf, x.stIndex, x.stPath) : null,

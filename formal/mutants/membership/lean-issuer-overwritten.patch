@@ -6,6 +6,6 @@
      (rotate cap key ax ay world).1.val.id = cap.val.id ∧
 -      roleAt cap.val.id i (rotate cap key ax ay world).2.2 = roleAt cap.val.id i world := by
 +      roleAt cap.val.id i (rotate cap key ax ay world).2.2 = (true, key.val.role) := by
-   have hcl := ((rotate_returns_iff cap key ax ay world).mp h).2.2
+   have hcl := ((rotate_returns_iff cap key ax ay world).mp h).2.2.2
    obtain ⟨hc, hw⟩ := rotate_effect cap key ax ay world h
    obtain ⟨hcap, ⟨_, hsame⟩ | ⟨habs, hadd⟩⟩ := claim_effect cap _ _ world hcl

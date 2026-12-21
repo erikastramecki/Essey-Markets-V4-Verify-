@@ -1,0 +1,240 @@
+From: Essey <formal@essey.invalid>
+Subject: [PATCH] lean: write a dynamic-field borrow back under its own key
+
+lean: write a dynamic-field borrow back under its own key
+
+`route_df_to_world` recovers the key of a `borrow_mut` writeback from
+`key_for_var`, a map keyed by the borrow's BASE var. A function that
+borrows two fields of one UID keeps only the last key, so every
+writeback of that UID was set under it. `spent_imt::insert` borrows a
+`LeafKey` leaf and then the `MetaKey` meta of one UID: the leaf's new
+value was rendered as a `set` under the meta key, read from a key var
+bound later, and stage 5 stopped the whole render:
+
+    lean: stage 5 (SSA) skipping fn 774: UnboundReference { function: 774, var: "$t76" }
+
+Had the second key been bound first, the model would have written the
+value under the wrong field without an error.
+
+The key is now looked up by the reference var the borrow binds (the
+writeback's child) and falls back to the base var only when that base
+has one key. A writeback the two maps cannot place stops the render.
+
+`two_df_borrows_of_one_uid_write_back_under_their_own_keys` fails
+without the change: both `set`s carry the second key and its types.
+---
+  .../src/stage_02_ir_cfg/dynamic_field_rewrite.rs   | 129 ++++++++++++++++++---
+  1 file changed, 116 insertions(+), 13 deletions(-)
+
+diff --git a/crates/lean-pipeline/src/stage_02_ir_cfg/dynamic_field_rewrite.rs b/crates/lean-pipeline/src/stage_02_ir_cfg/dynamic_field_rewrite.rs
+index f62ab67126..7aaed32d55 100644
+--- a/crates/lean-pipeline/src/stage_02_ir_cfg/dynamic_field_rewrite.rs
++++ b/crates/lean-pipeline/src/stage_02_ir_cfg/dynamic_field_rewrite.rs
+@@ -419,6 +419,12 @@ struct RouteCtx<'a> {
+     fids: StoreFids,
+     uid_vars: std::collections::HashSet<crate::ir::VarId>,
+     key_for_var: std::collections::HashMap<crate::ir::VarId, (Expr, Type, Type)>,
++    /// The key of each `BorrowMapKey`, by the reference var it binds; `None` when that var binds borrows under
++    /// different keys. A writeback finds its key here first: `key_for_var` keeps only the last key borrowed off a
++    /// base, so two df borrows of one UID (`spent_imt::insert`) wrote the first value under the second key.
++    key_for_ref: std::collections::HashMap<crate::ir::VarId, Option<(Expr, Type, Type)>>,
++    /// Base vars with df borrows under more than one key: a writeback the ref map cannot place is refused.
++    multi_key_bases: std::collections::HashSet<crate::ir::VarId>,
+     /// Structs that (transitively) contain a `Bag` / `ObjectBag`, hence
+     /// are excluded from the closed `TyCode` universe. A df whose VALUE
+     /// type references one of these is NOT routed to the World store_*
+@@ -505,6 +511,7 @@ fn collect_uid_info(
+     b: &Block,
+     uid_vars: &mut std::collections::HashSet<crate::ir::VarId>,
+     key_for_var: &mut std::collections::HashMap<crate::ir::VarId, (Expr, Type, Type)>,
++    keys: &mut DfKeys,
+ ) {
+     for st in &b.stmts {
+         if let Stmt::Let { pattern, value } = st {
+@@ -546,10 +553,18 @@ fn collect_uid_info(
+             } = value
+             {
+                 if let Expr::Var(bv) = base.as_ref() {
+-                    key_for_var.insert(
+-                        bv.clone(),
+-                        ((**key).clone(), key_type.clone(), value_type.clone()),
+-                    );
++                    let entry = ((**key).clone(), key_type.clone(), value_type.clone());
++                    if let Some(prev) = key_for_var.insert(bv.clone(), entry.clone()) {
++                        if prev != entry {
++                            keys.multi_key_bases.insert(bv.clone());
++                        }
++                    }
++                    if let Some(Some(rv)) = pattern.first() {
++                        let slot = keys.key_for_ref.entry(rv.clone()).or_insert_with(|| Some(entry.clone()));
++                        if slot.as_ref() != Some(&entry) {
++                            *slot = None;
++                        }
++                    }
+                 }
+             }
+         }
+@@ -557,15 +572,22 @@ fn collect_uid_info(
+             Stmt::Let { value, .. } => value,
+             Stmt::Eval(e) => e,
+         };
+-        collect_uid_info_nested(program, val, uid_vars, key_for_var);
++        collect_uid_info_nested(program, val, uid_vars, key_for_var, keys);
+     }
+ }
+ 
++#[derive(Default)]
++struct DfKeys {
++    key_for_ref: std::collections::HashMap<crate::ir::VarId, Option<(Expr, Type, Type)>>,
++    multi_key_bases: std::collections::HashSet<crate::ir::VarId>,
++}
++
+ fn collect_uid_info_nested(
+     program: &Program,
+     e: &Expr,
+     uid_vars: &mut std::collections::HashSet<crate::ir::VarId>,
+     key_for_var: &mut std::collections::HashMap<crate::ir::VarId, (Expr, Type, Type)>,
++    keys: &mut DfKeys,
+ ) {
+     match e {
+         Expr::If {
+@@ -573,20 +595,20 @@ fn collect_uid_info_nested(
+             else_branch,
+             ..
+         } => {
+-            collect_uid_info(program, then_branch, uid_vars, key_for_var);
+-            collect_uid_info(program, else_branch, uid_vars, key_for_var);
++            collect_uid_info(program, then_branch, uid_vars, key_for_var, keys);
++            collect_uid_info(program, else_branch, uid_vars, key_for_var, keys);
+         }
+         Expr::While { header, body, .. } => {
+-            collect_uid_info(program, header, uid_vars, key_for_var);
+-            collect_uid_info(program, body, uid_vars, key_for_var);
++            collect_uid_info(program, header, uid_vars, key_for_var, keys);
++            collect_uid_info(program, body, uid_vars, key_for_var, keys);
+         }
+         Expr::Match { cases, .. } => {
+             for a in cases {
+-                collect_uid_info(program, &a.body, uid_vars, key_for_var);
++                collect_uid_info(program, &a.body, uid_vars, key_for_var, keys);
+             }
+         }
+         Expr::Quantifier { body, .. } | Expr::LabeledBlock { body, .. } => {
+-            collect_uid_info(program, body, uid_vars, key_for_var)
++            collect_uid_info(program, body, uid_vars, key_for_var, keys)
+         }
+         _ => {}
+     }
+@@ -680,7 +702,8 @@ pub fn route_df_to_world(program: &mut Program) {
+         );
+         let mut uid_vars = std::collections::HashSet::new();
+         let mut key_for_var = std::collections::HashMap::new();
+-        collect_uid_info(program, &body, &mut uid_vars, &mut key_for_var);
++        let mut keys = DfKeys::default();
++        collect_uid_info(program, &body, &mut uid_vars, &mut key_for_var, &mut keys);
+         // A dynamic field borrowed directly off a `&mut UID` (or `UID`)
+         // PARAMETER is just as much a World-routed df as one off `self.id`:
+         // e.g. `assert_not_equal_and_set(id: &mut UID, name, v)` does
+@@ -702,6 +725,8 @@ pub fn route_df_to_world(program: &mut Program) {
+             fids: StoreFids { ..fids },
+             uid_vars,
+             key_for_var,
++            key_for_ref: keys.key_for_ref,
++            multi_key_bases: keys.multi_key_bases,
+             bag_ids: &bag_ids,
+             option_fids,
+         };
+@@ -1224,7 +1249,15 @@ fn route_block(b: &mut Block, ctx: &RouteCtx) {
+                 };
+                 if let Some(nv) = nv {
+                     if ctx.uid_vars.contains(&nv) {
+-                        if let Some((key, kt, vt)) = ctx.key_for_var.get(&nv) {
++                        let placed = match ctx.key_for_ref.get(child) {
++                            Some(Some(k)) => Some(k),
++                            Some(None) => panic!("df writeback of {child:?}: the ref binds borrows under different keys"),
++                            None if ctx.multi_key_bases.contains(&nv) => {
++                                panic!("df writeback of {child:?} into {nv:?}: the base has borrows under several keys")
++                            }
++                            None => ctx.key_for_var.get(&nv),
++                        };
++                        if let Some((key, kt, vt)) = placed {
+                             // bag-valued -> store_bag_set; everything
+                             // else (incl. bag-containing structs) -> set.
+                             let set_fid = if value_is_bag(vt, ctx.program) {
+@@ -2160,6 +2193,76 @@ mod tests {
+         );
+     }
+ 
++    // Two `borrow_mut`s of one UID under different keys (`spent_imt::insert`: a `LeafKey` leaf, then the `MetaKey`
++    // meta) each write back under their own key. Keyed by the base var alone, both writebacks took the last key, so
++    // the leaf's new value was set under the meta key.
++    #[test]
++    fn two_df_borrows_of_one_uid_write_back_under_their_own_keys() {
++        use crate::ir::borrow::{BorrowEdge, BorrowNode};
++        use crate::ir::{Effects, Function, FunctionKind, Param, Signature};
++        let (mut p, _) = routed_df_program();
++        add_struct(&mut p, 900, "object::UID", vec![]);
++        let map_key = |key: &str, kt: Type, vt: Type| Expr::Borrow {
++            step: PathStep::MapKey {
++                key: Box::new(Expr::Var(key.into())),
++                key_type: kt,
++                value_type: vt,
++                df_value: None,
++            },
++            base: Box::new(Expr::Var("uid".into())),
++        };
++        let write_back = |child: &str, kt: Type, vt: Type| Expr::WriteBack {
++            node: BorrowNode::Reference("uid".into()),
++            edge: BorrowEdge::MapKey { key_type: kt, value_type: vt },
++            child: child.into(),
++            world: None,
++        };
++        let (k1, v1, k2, v2) = (Type::UInt(64), Type::Bool, Type::UInt(8), Type::UInt(128));
++        let body = Block {
++            stmts: vec![
++                Stmt::Let { pattern: vec![Some("a".into())], value: map_key("ka", k1.clone(), v1.clone()) },
++                Stmt::Let { pattern: vec![Some("b".into())], value: map_key("kb", k2.clone(), v2.clone()) },
++                Stmt::Let { pattern: vec![Some("uid".into())], value: write_back("a", k1.clone(), v1.clone()) },
++                Stmt::Let { pattern: vec![Some("uid".into())], value: write_back("b", k2.clone(), v2.clone()) },
++            ],
++            tail: BlockTail::Value(Expr::Unit),
++        };
++        let module = find_df_module(&p).expect("dynamic_field module");
++        let fid = p.next_function_id();
++        p.functions.insert(
++            fid,
++            Function {
++                module,
++                name: "two_borrows".to_string(),
++                signature: Signature {
++                    type_params: Vec::new(),
++                    params: vec![Param { name: "uid".into(), var: "uid".into(), ty: mut_ref(sty(900)) }],
++                    return_type: Type::Unit,
++                },
++                body,
++                kind: FunctionKind::Source,
++                effects: Effects::PURE,
++                explicit_pure: false,
++            },
++        );
++        route_df_to_world(&mut p);
++        let sets: Vec<(Vec<Type>, Expr)> = p.functions[&fid]
++            .body
++            .stmts
++            .iter()
++            .filter_map(|stmt| match stmt {
++                Stmt::Eval(Expr::Call { fun, type_args, args }) if p.natives.decls[fun].name == "set" => {
++                    Some((type_args.clone(), args[1].clone()))
++                }
++                _ => None,
++            })
++            .collect();
++        assert_eq!(
++            sets,
++            vec![(vec![k1, v1], Expr::Var("ka".into())), (vec![k2, v2], Expr::Var("kb".into()))]
++        );
++    }
++
+     /// The store natives a block calls, in order, with their type args.
+     fn store_calls(p: &Program, block: &Block, out: &mut Vec<(String, Vec<Type>)>) {
+         fn expr(p: &Program, e: &Expr, out: &mut Vec<(String, Vec<Type>)>) {

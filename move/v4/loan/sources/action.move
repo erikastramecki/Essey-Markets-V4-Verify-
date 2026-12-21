@@ -349,7 +349,7 @@ macro fun act_by<$C, $L>(
     let (p_down, p_up_spot, p_up_ema, now_s, blobs, clock) = ($p_down, $p_up_spot, $p_up_ema, $now_s, $blobs, $clock);
     let (publics, ext) = checked_publics(
         pool_l, pool_c, m, r, cfg_l, cfg_c, st_root, st_null, st_leaf, root_l, &nulls_l, &leaves_l, &encs_l, root_c,
-        &nulls_c, &leaves_c, &encs_c, &delivery, h1, p_down, p_up_spot, p_up_ema, now_s, &blobs, clock, 0, $kx, $ky,
+        &nulls_c, &leaves_c, &encs_c, &delivery, h1, p_down, p_up_spot, p_up_ema, now_s, &blobs, clock, 0, $kx, $ky, 0,
     );
     let index = apply_by!(
         book, pool_l, pool_c, publics, ext, proof, st_root, st_null, st_leaf, root_l, nulls_l, leaves_l, encs_l, root_c,
@@ -407,7 +407,7 @@ macro fun act_pair_by<$A, $B>(
     let dir_ba = priced_dir(pool_a, pool_b, m_ba, r_ba, cfg_a, cfg_b, &prices_ba);
     let (publics, ext) = publics_of(
         dir_ab, dir_ba, st_root, st_null, st_leaf, root_a, &nulls_a, &leaves_a, &encs_a, root_b, &nulls_b, &leaves_b,
-        &encs_b, &delivery, h1, now_s, &blobs, clock, 0, $kx, $ky, fault_root,
+        &encs_b, &delivery, h1, now_s, &blobs, clock, 0, $kx, $ky, fault_root, 0,
     );
     let index = apply_by!(
         book, pool_a, pool_b, publics, ext, proof, st_root, st_null, st_leaf, root_a, nulls_a, leaves_a, encs_a, root_b,
@@ -496,7 +496,7 @@ macro fun act_unpriced_by<$C, $L>(
     let h_dir = dir_of(pool_l, pool_c, m, cfg_l, cfg_c, digests::prices(0, 0, 0, &vector[0, 0, 0], 0));
     let (publics, ext) = publics_of(
         NO_DIR, h_dir, st_root, st_null, st_leaf, root_l, &nulls_l, &leaves_l, &encs_l, root_c, &nulls_c, &leaves_c,
-        &encs_c, &delivery, h1, now_s, &blobs, clock, 0, $kx, $ky, state_book::no_fault_root(),
+        &encs_c, &delivery, h1, now_s, &blobs, clock, 0, $kx, $ky, state_book::no_fault_root(), 0,
     );
     let index = apply_by!(
         book, pool_l, pool_c, publics, ext, proof, st_root, st_null, st_leaf, root_l, nulls_l, leaves_l, encs_l, root_c,
@@ -508,7 +508,8 @@ macro fun act_unpriced_by<$C, $L>(
 
 /// Every check on the inputs of a one-market `loan_action` proof, and its public inputs with `slot` in `hCtx`; `ext`
 /// for the book. The Seal policy calls it too, so a read is judged on the same digests as an action. It folds the
-/// empty fault root: the live one let any `prove_fault` stale every proof in flight (review r1 F-1).
+/// empty fault root: the live one let any `prove_fault` stale every proof in flight (review r1 F-1). `imt_root` is 0
+/// on every entry; only the keeper read folds a spent-IMT root.
 public(package) fun checked_publics<C, L>(
     pool_l: &Pool<L>,
     pool_c: &Pool<C>,
@@ -538,11 +539,12 @@ public(package) fun checked_publics<C, L>(
     slot: u256,
     kx: u256,
     ky: u256,
+    imt_root: u256,
 ): (vector<u8>, u256) {
     let h_dir = priced_dir(pool_l, pool_c, m, r, cfg_l, cfg_c, &vector[p_down, p_up_spot, p_up_ema]);
     publics_of(
         NO_DIR, h_dir, st_root, st_null, st_leaf, root_l, nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c,
-        encs_c, delivery, h1, now_s, blobs, clock, slot, kx, ky, state_book::no_fault_root(),
+        encs_c, delivery, h1, now_s, blobs, clock, slot, kx, ky, state_book::no_fault_root(), imt_root,
     )
 }
 
@@ -583,7 +585,7 @@ fun dir_of<C, L>(
     digests::dir(digests::venue(object::id(m), pool_l_id, pool_c_id), h_px, market_cfg(m, cfg_l, cfg_c), m.ltv_limit())
 }
 
-/// The seven publics in the circuit's order: slot 2 is `Poseidon8(DOM_V4L, pool X rows)`, slot 3
+/// The eight publics in the circuit's order: slot 2 is `Poseidon8(DOM_V4L, pool X rows)`, slot 3
 /// `Poseidon8(DOM_V4C, pool Y rows)`, X = L and Y = C for one market, X = A and Y = B for a pair.
 fun publics_of(
     h_dir_ab: u256,
@@ -608,6 +610,7 @@ fun publics_of(
     kx: u256,
     ky: u256,
     fault_root: u256,
+    imt_root: u256,
 ): (vector<u8>, u256) {
     assert_now(now_s, clock);
     assert_blobs(blobs);
@@ -633,6 +636,7 @@ fun publics_of(
         digests::delivery(delivery),
         h_ctx,
         st_root,
+        imt_root,
     ]);
     (publics, ext)
 }

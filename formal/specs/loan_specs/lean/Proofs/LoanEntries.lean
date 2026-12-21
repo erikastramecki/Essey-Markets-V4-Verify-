@@ -70,10 +70,10 @@ theorem publics_of_checks_now
     (encs_y : (List (List (BoundedNat (2^8))))) (delivery : (List (BoundedNat (2^256)))) (h1 : BoundedNat (2^256))
     (now_s : BoundedNat (2^64)) (blobs : (List (List (BoundedNat (2^8))))) (clock : _root_.Clock.Clock)
     (slot : BoundedNat (2^256)) (kx : BoundedNat (2^256)) (ky : BoundedNat (2^256))
-    (fault_root : BoundedNat (2^256)) (world : World)
+    (fault_root : BoundedNat (2^256)) (imt_root : BoundedNat (2^256)) (world : World)
     (h : publics_of.aborts
       h_dir_ab h_dir_ba st_root st_null st_leaf root_x nulls_x leaves_x encs_x root_y nulls_y leaves_y encs_y
-      delivery h1 now_s blobs clock slot kx ky fault_root world = .NoAbort) :
+      delivery h1 now_s blobs clock slot kx ky fault_root imt_root world = .NoAbort) :
     assert_now.aborts now_s clock = .NoAbort := by
   unfold publics_of.aborts at h
   cases hn : assert_now.aborts now_s clock with
@@ -113,9 +113,9 @@ theorem publics_of_world (h_dir_ab h_dir_ba st_root st_null st_leaf root_x : Bou
     (root_y : BoundedNat (2^256)) (nulls_y leaves_y : List (BoundedNat (2^256)))
     (encs_y : List (List (BoundedNat (2^8)))) (delivery : List (BoundedNat (2^256))) (h1 : BoundedNat (2^256))
     (now_s : BoundedNat (2^64)) (blobs : List (List (BoundedNat (2^8)))) (clock : _root_.Clock.Clock)
-    (slot kx ky fault_root : BoundedNat (2^256)) (world : World) :
+    (slot kx ky fault_root imt_root : BoundedNat (2^256)) (world : World) :
     (publics_of h_dir_ab h_dir_ba st_root st_null st_leaf root_x nulls_x leaves_x encs_x root_y nulls_y leaves_y
-      encs_y delivery h1 now_s blobs clock slot kx ky fault_root world).2.2 = world := by
+      encs_y delivery h1 now_s blobs clock slot kx ky fault_root imt_root world).2.2 = world := by
   unfold publics_of _root_.essey_v4.Digests.ext
   simp [_root_.Hash.keccak256]
   repeat' split
@@ -402,13 +402,13 @@ the public-input bytes, `.2.1` is `ext`. -/
 abbrev publics :=
   publics_of a.dirAB a.dirBA a.st_root a.st_null a.st_leaf a.root_a a.nulls_a a.leaves_a a.encs_a a.root_b a.nulls_b
     a.leaves_b a.encs_b a.delivery a.h1 a.now_s a.blobs a.clock (0 : BoundedNat (2^256))
-    _root_.essey_v4.Keeper_key.point.1 _root_.essey_v4.Keeper_key.point.2 a.fault_root a.world
+    _root_.essey_v4.Keeper_key.point.1 _root_.essey_v4.Keeper_key.point.2 a.fault_root (0 : BoundedNat (2^256)) a.world
 
 /-- `publics_of`'s abort result on the same arguments. -/
 abbrev publicsAborts :=
   publics_of.aborts a.dirAB a.dirBA a.st_root a.st_null a.st_leaf a.root_a a.nulls_a a.leaves_a a.encs_a a.root_b
     a.nulls_b a.leaves_b a.encs_b a.delivery a.h1 a.now_s a.blobs a.clock (0 : BoundedNat (2^256))
-    _root_.essey_v4.Keeper_key.point.1 _root_.essey_v4.Keeper_key.point.2 a.fault_root a.world
+    _root_.essey_v4.Keeper_key.point.1 _root_.essey_v4.Keeper_key.point.2 a.fault_root (0 : BoundedNat (2^256)) a.world
 
 /-- The keeper's outer layer `apply_by!` parses from `blobs[OUTER_SLOT]` (`action.move:455`). -/
 abbrev outer : _root_.seal_.Bf_hmac_encryption.EncryptedObject :=
@@ -420,7 +420,7 @@ abbrev writes : Writes t0 t1 :=
   ⟨a.book, a.pool_a, a.pool_b, a.st_root, a.st_null, a.st_leaf, a.root_a, a.nulls_a, a.leaves_a, a.encs_a, a.root_b,
     a.nulls_b, a.leaves_b, a.encs_b, a.delivery, a.h1, a.outer, a.publics.2.1, a.world⟩
 
-theorem publics_world : a.publics.2.2 = a.world := publics_of_world _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+theorem publics_world : a.publics.2.2 = a.world := publics_of_world _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 8000000 in
@@ -513,7 +513,7 @@ theorem refused (hv : _root_.essey_v4.Loan_action_vk.verify a.publics.1 a.proof 
 theorem now (h : a.aborts = .NoAbort) :
     a.now_s.val % 15 = 0 ∧ a.now_s.val ≤ clockS a.clock ∧ clockS a.clock - a.now_s.val ≤ 120 :=
   (assert_now_returns_iff a.now_s a.clock).mp
-    (publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (ran a h).2.1)
+    (publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (ran a h).2.1)
 
 /-- `act_pair`'s `Spend`. -/
 abbrev spend (h : a.aborts = .NoAbort) : Spend := Writes.spend (ran a h).2.2.2
@@ -574,13 +574,13 @@ abbrev publics :=
   publics_of (0 : BoundedNat (2^256)) a.hDir a.st_root a.st_null a.st_leaf a.root_l a.nulls_l a.leaves_l a.encs_l
     a.root_c a.nulls_c a.leaves_c a.encs_c a.delivery a.h1 a.now_s a.blobs a.clock (0 : BoundedNat (2^256))
     _root_.essey_v4.Keeper_key.point.1 _root_.essey_v4.Keeper_key.point.2 _root_.essey_v4.State_book.no_fault_root
-    a.world
+    (0 : BoundedNat (2^256)) a.world
 
 abbrev publicsAborts :=
   publics_of.aborts (0 : BoundedNat (2^256)) a.hDir a.st_root a.st_null a.st_leaf a.root_l a.nulls_l a.leaves_l
     a.encs_l a.root_c a.nulls_c a.leaves_c a.encs_c a.delivery a.h1 a.now_s a.blobs a.clock (0 : BoundedNat (2^256))
     _root_.essey_v4.Keeper_key.point.1 _root_.essey_v4.Keeper_key.point.2 _root_.essey_v4.State_book.no_fault_root
-    a.world
+    (0 : BoundedNat (2^256)) a.world
 
 abbrev outer : _root_.seal_.Bf_hmac_encryption.EncryptedObject :=
   (_root_.essey_v4.Outer.parse_for a.st_leaf
@@ -591,12 +591,12 @@ abbrev writes : Writes t1 t0 :=
   ⟨a.book, a.pool_l, a.pool_c, a.st_root, a.st_null, a.st_leaf, a.root_l, a.nulls_l, a.leaves_l, a.encs_l, a.root_c,
     a.nulls_c, a.leaves_c, a.encs_c, a.delivery, a.h1, a.outer, a.publics.2.1, a.world⟩
 
-theorem publics_world : a.publics.2.2 = a.world := publics_of_world _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+theorem publics_world : a.publics.2.2 = a.world := publics_of_world _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 /-- L2.26 at either unpriced entry, from `publics_of` having returned. -/
 theorem now_of (hp : a.publicsAborts = .NoAbort) :
     a.now_s.val % 15 = 0 ∧ a.now_s.val ≤ clockS a.clock ∧ clockS a.clock - a.now_s.val ≤ 120 :=
-  (assert_now_returns_iff a.now_s a.clock).mp (publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hp)
+  (assert_now_returns_iff a.now_s a.clock).mp (publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hp)
 
 end
 

@@ -17,10 +17,10 @@ theorem word_length (x : BoundedNat (2^256)) : (word x).length = 32 := by
   rw [word_eq]
   simp [bcsUIntLe]
 
-/-- The layout of `seven_words`: the first seven words in order. -/
-theorem seven_words_eq (a b c d e f g : BoundedNat (2^256)) (rest : List (BoundedNat (2^256))) :
-    seven_words (a :: b :: c :: d :: e :: f :: g :: rest) =
-      word a ++ word b ++ word c ++ word d ++ word e ++ word f ++ word g := rfl
+/-- The layout of `eight_words`: the first eight words in order. -/
+theorem eight_words_eq (a b c d e f g k : BoundedNat (2^256)) (rest : List (BoundedNat (2^256))) :
+    eight_words (a :: b :: c :: d :: e :: f :: g :: k :: rest) =
+      word a ++ word b ++ word c ++ word d ++ word e ++ word f ++ word g ++ word k := rfl
 
 /-- The number a little-endian byte string spells. -/
 def leVal : List (BoundedNat (2^8)) → Nat
@@ -69,32 +69,33 @@ theorem split_word (x y : BoundedNat (2^256)) (p q : List (BoundedNat (2^8)))
   obtain ⟨hp, hw⟩ := List.append_inj' h hl
   exact ⟨hp, word_inj x y hw⟩
 
-/-- D6: equal layouts have equal words in all seven places. -/
-theorem seven_words_inj (a b c d e f g : BoundedNat (2^256)) (rest : List (BoundedNat (2^256)))
-    (a2 b2 c2 d2 e2 f2 g2 : BoundedNat (2^256)) (rest2 : List (BoundedNat (2^256)))
-    (h : seven_words (a :: b :: c :: d :: e :: f :: g :: rest) =
-      seven_words (a2 :: b2 :: c2 :: d2 :: e2 :: f2 :: g2 :: rest2)) :
-    a = a2 ∧ b = b2 ∧ c = c2 ∧ d = d2 ∧ e = e2 ∧ f = f2 ∧ g = g2 := by
-  rw [seven_words_eq, seven_words_eq] at h
+/-- D6: equal layouts have equal words in all eight places. -/
+theorem eight_words_inj (a b c d e f g k : BoundedNat (2^256)) (rest : List (BoundedNat (2^256)))
+    (a2 b2 c2 d2 e2 f2 g2 k2 : BoundedNat (2^256)) (rest2 : List (BoundedNat (2^256)))
+    (h : eight_words (a :: b :: c :: d :: e :: f :: g :: k :: rest) =
+      eight_words (a2 :: b2 :: c2 :: d2 :: e2 :: f2 :: g2 :: k2 :: rest2)) :
+    a = a2 ∧ b = b2 ∧ c = c2 ∧ d = d2 ∧ e = e2 ∧ f = f2 ∧ g = g2 ∧ k = k2 := by
+  rw [eight_words_eq, eight_words_eq] at h
+  obtain ⟨h, hk⟩ := split_word _ _ _ _ h
   obtain ⟨h, hg⟩ := split_word _ _ _ _ h
   obtain ⟨h, hf⟩ := split_word _ _ _ _ h
   obtain ⟨h, he⟩ := split_word _ _ _ _ h
   obtain ⟨h, hd⟩ := split_word _ _ _ _ h
   obtain ⟨h, hc⟩ := split_word _ _ _ _ h
   obtain ⟨h, hb⟩ := split_word _ _ _ _ h
-  exact ⟨word_inj _ _ h, hb, hc, hd, he, hf, hg⟩
+  exact ⟨word_inj _ _ h, hb, hc, hd, he, hf, hg, hk⟩
 
-/-- `seven_words` reads places 0 to 6 only; a missing place reads as the default word. -/
-theorem seven_words_places (xs : List (BoundedNat (2^256))) :
-    seven_words xs = seven_words [xs.getD 0 default, xs.getD 1 default, xs.getD 2 default, xs.getD 3 default,
-      xs.getD 4 default, xs.getD 5 default, xs.getD 6 default] := rfl
+/-- `eight_words` reads places 0 to 7 only; a missing place reads as the default word. -/
+theorem eight_words_places (xs : List (BoundedNat (2^256))) :
+    eight_words xs = eight_words [xs.getD 0 default, xs.getD 1 default, xs.getD 2 default, xs.getD 3 default,
+      xs.getD 4 default, xs.getD 5 default, xs.getD 6 default, xs.getD 7 default] := rfl
 
 theorem layout_bound_correct (xs : (List (BoundedNat (2^256)))) (ys : (List (BoundedNat (2^256)))) : essey_v4_digest_specs.Layout.layout_bound_correct xs ys := by
   unfold essey_v4_digest_specs.Layout.layout_bound_correct layout_bound_spec.requires
   intro hreq
-  have h : seven_words xs = seven_words ys := eq_of_beq (hreq ▸ rfl)
-  rw [seven_words_places xs, seven_words_places ys] at h
-  obtain ⟨h0, h1, h2, h3, h4, h5, h6⟩ := seven_words_inj _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h
+  have h : eight_words xs = eight_words ys := eq_of_beq (hreq ▸ rfl)
+  rw [eight_words_places xs, eight_words_places ys] at h
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩ := eight_words_inj _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h
   apply propext
   refine ⟨fun _ => rfl, fun _ => ?_⟩
   unfold layout_bound_spec.ensures
@@ -105,7 +106,8 @@ theorem layout_bound_correct (xs : (List (BoundedNat (2^256)))) (ys : (List (Bou
   have e4 : (4 : BoundedNat (2^64)).val = 4 := rfl
   have e5 : (5 : BoundedNat (2^64)).val = 5 := rfl
   have e6 : (6 : BoundedNat (2^64)).val = 6 := rfl
-  simp only [MoveVector.borrow, e0, e1, e2, e3, e4, e5, e6, h0, h1, h2, h3, h4, h5, h6]
+  have e7 : (7 : BoundedNat (2^64)).val = 7 := rfl
+  simp only [MoveVector.borrow, e0, e1, e2, e3, e4, e5, e6, e7, h0, h1, h2, h3, h4, h5, h6, h7]
   simp [BoundedNat.eq]
 
 end essey_v4_digest_specs.Layout_Proofs

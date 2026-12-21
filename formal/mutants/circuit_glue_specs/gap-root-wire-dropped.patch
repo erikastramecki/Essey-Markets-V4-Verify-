@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueGenLoanAction.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueGenLoanAction.lean
+@@ -253,7 +253,7 @@
+   ⟨"hc2", "Poseidon", 1155, ["inputs"], [("inputs", [44, 48, 36, 365, 366, 357, 120, 121, 35, 45])]⟩,
+   ⟨"hCtx", "<==", 1168, ["rhs"], [("rhs", [367])]⟩,
+   ⟨"spendN", "Poseidon", 1182, ["inputs"], [("inputs", [154, 4])]⟩,
+-  ⟨"gap", "SpentGap", 1186, ["enabled", "x", "root", "lowValue", "lowNextIndex", "lowNextValue", "lowIndex", "path"], [("enabled", [130]), ("lowIndex", [127]), ("lowNextIndex", [125]), ("lowNextValue", [126]), ("lowValue", [124]), ("path", [128]), ("root", [123]), ("x", [369])]⟩
++  ⟨"gap", "SpentGap", 1186, ["enabled", "x", "root", "lowValue", "lowNextIndex", "lowNextValue", "lowIndex", "path"], [("enabled", [130]), ("lowIndex", [127]), ("lowNextIndex", [125]), ("lowNextValue", [126]), ("lowValue", [124]), ("path", [128]), ("x", [369])]⟩
+ ]
+ 
+ end Proofs.GlueGen.LoanAction

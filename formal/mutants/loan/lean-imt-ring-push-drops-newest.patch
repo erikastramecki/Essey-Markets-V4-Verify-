@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -306,7 +306,7 @@
+ 
+ /-- L-IMT-3, one step: pushing a root keeps the ring the last 8 of the history (`spent_imt.move:43-45`). -/
+ theorem ring_push (M : Meta) (hs : List (BoundedNat (2^256))) (r : BoundedNat (2^256)) (h : RingOf M hs) :
+-    RingOf (pushed M r) (r :: hs) := by
++    RingOf (pushed M r) hs := by
+   obtain ⟨hlen, hat, hring⟩ := h
+   have hadd : (BoundedNat.add M.root_at (1 : BoundedNat (2^64))).val = M.root_at.val + 1 := by
+     simp only [BoundedNat.add]

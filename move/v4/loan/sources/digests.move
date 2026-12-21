@@ -8,7 +8,7 @@ use sui::bcs;
 use sui::hash::keccak256;
 use sui::poseidon::poseidon_bn254;
 
-const PUBLICS: u64 = 7;
+const PUBLICS: u64 = 8;
 const DELIVERY_ROWS: u64 = 15;
 
 const E_ROWS: u64 = 47_030;
@@ -123,7 +123,7 @@ public fun ext(encs_l: &vector<vector<u8>>, encs_c: &vector<vector<u8>>, blobs: 
     sui::address::from_bytes(keccak256(&b)).to_u256() % r()
 }
 
-/// 32 bytes little-endian each, in the circuit's public order: stNull, stLeaf, hL, hC, hDel, hCtx, stRoot.
+/// 32 bytes little-endian each, in the circuit's public order: stNull, stLeaf, hL, hC, hDel, hCtx, stRoot, imtRoot.
 public fun public_inputs_bytes(xs: vector<u256>): vector<u8> {
     assert!(xs.length() == PUBLICS, E_ROWS);
     let mut out = vector[];

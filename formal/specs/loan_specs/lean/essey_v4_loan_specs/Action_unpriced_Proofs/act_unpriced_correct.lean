@@ -20,7 +20,7 @@ theorem act_unpriced_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0
   obtain ⟨_, _, hsp, hlf, hrec⟩ := Proofs.LoanEntries.Writes.book_effect hr
   obtain ⟨_, _, bl, bc, l0, l1, c0, c1⟩ := Proofs.LoanEntries.Writes.pools_effect hr
   obtain ⟨n1, n2, n3⟩ := Proofs.LoanEntries.assert_now_tests now_s clock
-    (Proofs.LoanEntries.publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hp)
+    (Proofs.LoanEntries.publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hp)
   have hw := Proofs.LoanEntries.UnpricedCall.publics_world (⟨book, pool_l, pool_c, m, price, cfg_l, cfg_c, pass, proof, st_root, st_null, st_leaf, root_l, nulls_l, leaves_l, encs_l, root_c, nulls_c, leaves_c, encs_c, delivery, h1, now_s, blobs, clock, world⟩ : Proofs.LoanEntries.UnpricedCall t_tv0 t_tv1 _root_.PythProCompatible.Price_info.PriceInfoObject)
   obtain ⟨rd, rh, ro, re, rwd, rf, _⟩ := Proofs.BookSpend.record_of_borrow _ st_leaf _ _ hrec
   unfold Proofs.BookSpend.Spent at hsp

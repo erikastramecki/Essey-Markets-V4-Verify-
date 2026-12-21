@@ -1,0 +1,10 @@
+--- a/formal/specs/loan_specs/sources/book.move
++++ b/formal/specs/loan_specs/sources/book.move
+@@ -37,6 +37,6 @@
+     ensures(!book.is_faulted(leaf));
+     ensures(book.imt_size() == imt_size + 1);
+     let (imt_value, _, _) = book.imt_leaf(imt_size);
+-    ensures(imt_value == nullifier);
++    ensures(imt_value == leaf);
+     index
+ }

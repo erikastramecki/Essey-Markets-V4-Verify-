@@ -14,14 +14,25 @@
 #     is_spent, has_leaf, record and is_faulted (each takes `&S`, so it can only read with the key), and `S.id` is
 #     borrowed mutably only by those functions;
 #   * outside state_book, no function mentions S other than as `&S` or `&mut S` (it can then change the book only
-#     through state_book), none mentions `NullKey` or `LeafKey`, and no public one returns `&mut UID`;
+#     through state_book), none mentions `NullKey`, `LeafKey` or `FaultTreeKey`, and no public one returns `&mut UID`;
 #   * one book per package, never destroyed or wrapped: S has `key` and no other ability, state_book packs S once,
 #     in `init`, `init` has no branch, nothing calls `init`, and S is never unpacked;
 #   * the book's two writes are reached only through proven code: `state_book::apply` and `state_book::mark_faulted`
 #     are public(package) and not entry, `apply` is called by exactly action::act, act_pair, act_unpriced and
 #     act_unpriced_standin, `mark_faulted` by exactly outer::fault_inner, and that private function by exactly
-#     outer::prove_fault (bodies from the disassembly of every module of the package).
-# usage: check-book-step-complete.sh [move-root BookSpend.lean book_frame.move frame-proofs-dir]
+#     outer::prove_fault (bodies from the disassembly of every module of the package);
+#   * the spent IMT changes only through `spent_imt::insert`: it is the one open function of spent_imt that takes
+#     `&mut UID`, it is public(package) and not entry, and `state_book::apply` is its one caller;
+#   * no field of S (`id`, `tree`, `tree_no`, `retired`, `version`) is borrowed mutably in state_book outside the
+#     Step functions, so a private helper cannot append to `book.tree` or write a key under `book.id`;
+#   * the fault tree's key `FaultTreeKey` is packed only by mark_faulted, fault_root and is_known_fault_root, and
+#     named by no function outside state_book (the frame `ring_valid_of_frame` of fault_specs reads it this way);
+#   * `inductive LoanBookStep` in LoanBook.lean, the package-level step relation of P0-2, has exactly the Step
+#     constructors less `apply`, plus one constructor per function that calls `state_book::apply` (by name);
+#   * `inductive FaultReach` in fault_specs' FaultRing.lean has exactly the Step constructors plus `start` and
+#     `fault_inner` (its `outside` keeps the fault-tree fields).
+# usage: check-book-step-complete.sh [move-root BookSpend.lean book_frame.move frame-proofs-dir LoanBook.lean
+#   FaultRing.lean]
 #   move-root holds v3/ and v4/ (default: this repo's move/). SUI_BIN names the sui binary (default: sui on PATH).
 #   BOOK_VIEW=<dir> reuses the compiled view a previous run left in that dir instead of building.
 # exit 0 match, 1 mismatch or refusal, 2 cannot run (missing file, no sui, build failed), 3 sui printed key material.
@@ -31,7 +42,9 @@ move=${1:-$here/../../move}
 lean=${2:-$here/../specs/loan_specs/lean/Proofs/BookSpend.lean}
 frame=${3:-$here/../specs/loan_specs/sources/book_frame.move}
 proofs=${4:-$here/../specs/loan_specs/lean/essey_v4_loan_specs/Book_frame_Proofs}
-for f in "$lean" "$frame"; do [ -f "$f" ] || { echo "book-step-complete: missing $f"; exit 2; }; done
+relation=${5:-$here/../specs/loan_specs/lean/Proofs/LoanBook.lean}
+fault=${6:-$here/../specs/fault_specs/lean/Proofs/FaultRing.lean}
+for f in "$lean" "$frame" "$relation" "$fault"; do [ -f "$f" ] || { echo "book-step-complete: missing $f"; exit 2; }; done
 [ -d "$proofs" ] || { echo "book-step-complete: missing $proofs"; exit 2; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -68,7 +81,7 @@ if [ ! -f "$view/state_book.dis" ] || [ ! -d "$view/dis" ]; then
   [ "$built" -eq 1 ] || { echo "book-step-complete: the loan package did not build"; tail -n 20 "$work/sui.log"; exit 2; }
 fi
 
-python3 -I - "$view" > "$work/move-names" <<'PY' || { echo "book-step-complete: FAIL"; exit 1; }
+python3 -I - "$view" "$work/apply-callers" > "$work/move-names" <<'PY' || { echo "book-step-complete: FAIL"; exit 1; }
 import glob, json, os, re, sys
 
 view = sys.argv[1]
@@ -106,6 +119,7 @@ def ref_to(t, mutable, module, name):
     return bool(r) and r[0] in mutable and is_type(r[1], module, name)
 
 steps = []
+imt_writers = set()
 for path in sorted(glob.glob(view + "/summary/" + own + "/*.json")):
     mod = json.load(open(path))
     m = mod["id"]["name"]
@@ -114,7 +128,9 @@ for path in sorted(glob.glob(view + "/summary/" + own + "/*.json")):
         rets = f["return_"]
         open_ = f["visibility"] != "Private" or f["entry"]
         where = m + "::" + name
-        keys = [k for k in ("NullKey", "LeafKey") if mentions(params + rets, "state_book", k)]
+        keys = [k for k in ("NullKey", "LeafKey", "FaultTreeKey") if mentions(params + rets, "state_book", k)]
+        if m == "spent_imt" and open_ and any(ref_to(p, (True,), "object", "UID") for p in params):
+            imt_writers.add(name)
         if m == "state_book":
             if not open_:
                 continue
@@ -140,6 +156,7 @@ for path in sorted(glob.glob(view + "/summary/" + own + "/*.json")):
                 bad.append(where + " returns &mut UID")
 
 READERS = {"is_spent", "has_leaf", "record", "is_faulted"}
+FAULT_KEY = {"mark_faulted", "fault_root", "is_known_fault_root"}
 fn, packs, unpacks = None, [], []
 for line in open(view + "/state_book.dis"):
     head = re.match(r"^(?:public(?:\(\w+\))? |entry )*(\w+)(?:<[^(]*>)?\(", line)
@@ -153,8 +170,11 @@ for line in open(view + "/state_book.dis"):
     key = re.search(r"\bPack(?:Generic)?\[\d+\]\((NullKey|LeafKey)\b", line)
     if key and fn not in READERS and fn not in steps:
         bad.append("state_book::%s packs a %s" % (fn, key.group(1)))
-    if re.search(r"\bMutBorrowField(?:Generic)?\[\d+\]\(StateBook\.id\b", line) and fn not in steps:
-        bad.append("state_book::%s borrows StateBook.id mutably" % fn)
+    if re.search(r"\bPack(?:Generic)?\[\d+\]\(FaultTreeKey\b", line) and fn not in FAULT_KEY:
+        bad.append("state_book::%s packs a FaultTreeKey" % fn)
+    field = re.search(r"\bMutBorrowField(?:Generic)?\[\d+\]\(StateBook\.(\w+)\b", line)
+    if field and fn not in steps:
+        bad.append("state_book::%s borrows StateBook.%s mutably" % (fn, field.group(1)))
     if fn == "init" and re.search(r"^\s*\d+: (?:BrTrue|BrFalse|Branch)\b", line):
         bad.append("init branches: " + line.strip())
     if re.search(r"^\s*\d+: Call init\(", line):
@@ -165,9 +185,13 @@ WRITES = {
     ("state_book", "apply"): {"action::act", "action::act_pair", "action::act_unpriced", "action::act_unpriced_standin"},
     ("state_book", "mark_faulted"): {"outer::fault_inner"},
     ("outer", "fault_inner"): {"outer::prove_fault"},
+    ("spent_imt", "insert"): {"state_book::apply"},
 }
+# The spent IMT's fields change only through insert, and insert only through apply (Proofs/Imt.lean `Run`).
+if imt_writers != {"insert"}:
+    bad.append("spent_imt functions that take &mut UID: %s, want exactly insert" % (", ".join(sorted(imt_writers)) or "none"))
 for (m, name), vis in ((("state_book", "apply"), "Friend"), (("state_book", "mark_faulted"), "Friend"),
-                       (("outer", "fault_inner"), "Private")):
+                       (("outer", "fault_inner"), "Private"), (("spent_imt", "insert"), "Friend")):
     mods = glob.glob(view + "/summary/" + own + "/" + m + ".json")
     f = json.load(open(mods[0]))["functions"].get(name) if len(mods) == 1 else None
     if f is None:
@@ -188,6 +212,7 @@ for path in dis_files:
         call = re.match(r"^\s*\d+: Call(?:Generic)?(?:\[\d+\])? (?:(\w+)::)?(\w+)\b", line)
         if call and (call.group(1) or mod, call.group(2)) in callers:
             callers[(call.group(1) or mod, call.group(2))].add(mod + "::" + str(cur))
+open(sys.argv[2], "w").write("".join(c.split("::")[1] + "\n" for c in sorted(callers[("state_book", "apply")])))
 for (m, name), want in sorted(WRITES.items()):
     if callers[(m, name)] != want:
         bad.append("%s::%s is called by %s, want exactly %s" % (m, name, ", ".join(sorted(callers[(m, name)])) or "nothing",
@@ -250,4 +275,40 @@ compare() {
 compare "Step constructors ($lean)" step
 compare "*_keeps_spent specs ($frame)" spec
 [ "$failed" -eq 0 ] || exit 1
-echo "book-step-complete: $(wc -l < "$work/move") functions, constructors and specs match"
+
+# P0-2: LoanBookStep is the book's Step less `apply`, plus one constructor per caller of `apply`, so a proof over
+# LoanBookStep covers every compiled path to a stored leaf.
+perl -0777 -pe 's{/-.*?-/}{ }gs; s{--[^\n]*}{}g' "$relation" > "$work/relation-code"
+awk '
+  /^inductive LoanBookStep[ :]/ { n++; on = 1; next }
+  on && /^[^ \t]/ { on = 0 }
+  on && /^[ \t]*\|[ \t]*[A-Za-z_]/ { sub(/^[ \t]*\|[ \t]*/, ""); sub(/[^A-Za-z0-9_].*/, ""); print }
+  END { if (n != 1) { print "book-step-complete: want one inductive LoanBookStep, found " n+0 > "/dev/stderr"; exit 1 } }
+' "$work/relation-code" | sort > "$work/relation" || exit 1
+[ -z "$(uniq -d "$work/relation")" ] || { echo "book-step-complete: LoanBookStep constructors repeated"; exit 1; }
+{ grep -v -x apply "$work/step-all"; cat "$work/apply-callers"; } | sort > "$work/relation-want"
+if ! diff -u --label "Step less apply, plus the callers of apply" --label "LoanBookStep constructors ($relation)" \
+  "$work/relation-want" "$work/relation" > "$work/diff"; then
+  echo "book-step-complete: LoanBookStep constructors differ (- missing, + extra)"
+  tail -n +4 "$work/diff"
+  exit 1
+fi
+
+# P1-2 frame: FaultReach names every Step constructor, so the fault ring covers every book step.
+perl -0777 -pe 's{/-.*?-/}{ }gs; s{--[^\n]*}{}g' "$fault" > "$work/fault-code"
+awk '
+  /^inductive FaultReach[ :]/ { n++; on = 1; next }
+  on && /^[^ \t]/ { on = 0 }
+  on && /^[ \t]*\|[ \t]*[A-Za-z_]/ { sub(/^[ \t]*\|[ \t]*/, ""); sub(/[^A-Za-z0-9_].*/, ""); print }
+  END { if (n != 1) { print "book-step-complete: want one inductive FaultReach, found " n+0 > "/dev/stderr"; exit 1 } }
+' "$work/fault-code" | sort > "$work/fault-reach" || exit 1
+[ -z "$(uniq -d "$work/fault-reach")" ] || { echo "book-step-complete: FaultReach constructors repeated"; exit 1; }
+{ cat "$work/step-all"; printf 'fault_inner\nstart\n'; } | sort > "$work/fault-want"
+if ! diff -u --label "Step plus start and fault_inner" --label "FaultReach constructors ($fault)" \
+  "$work/fault-want" "$work/fault-reach" > "$work/diff"; then
+  echo "book-step-complete: FaultReach constructors differ (- missing, + extra)"
+  tail -n +4 "$work/diff"
+  exit 1
+fi
+echo "book-step-complete: $(wc -l < "$work/move") functions, constructors and specs match;" \
+  "LoanBookStep: $(wc -l < "$work/relation") constructors match; FaultReach: $(wc -l < "$work/fault-reach") match"

@@ -1,6 +1,6 @@
 // node circuits/v4/loan_action/gen-move-kat.mjs [--want-from <dir of la.public.<action>.json>] > <file>.move
 // Every gen-inputs.mjs input goes through the Move entry (`act_unverified_for_testing`) in the world it was made for,
-// and the seven publics Move builds must be the model's. With --want-from they must be the circuit's instead: the
+// and the eight publics Move builds must be the model's. With --want-from they must be the circuit's instead: the
 // server's proved publics, so one `sui move test` run is the three-way check circuit = Move, beside crosscheck's
 // circuit = model (2026-12-05-B §3.5 (b)).
 
@@ -15,6 +15,7 @@ import {
   EXPO,
   FEE_COMMITS,
   MARKET,
+  OTHER_SPENT,
   PAIR_ACTIONS,
   WORLD_IDS,
   buildAll,
@@ -43,7 +44,7 @@ function extFixture() {
   );
 }
 
-/** The seven publics a KAT must match: the model's, or with `wantFrom` the circuit's proved ones. */
+/** The eight publics a KAT must match: the model's, or with `wantFrom` the circuit's proved ones. */
 function wantOf(action, publics, wantFrom) {
   if (!wantFrom) return PUBLICS.map((k) => publics[k]);
   const proved = JSON.parse(readFileSync(join(wantFrom, `la.public.${action}.json`), "utf8"));
@@ -73,7 +74,11 @@ async function katArgs(action, { input, scene }, wantFrom) {
 async function actionTest(action, made, wantFrom) {
   const args = await katArgs(action, made, wantFrom);
   const call_ = (run) => `${run}(\n        ${args.join(",\n        ")},\n    )`;
-  if (action === "keeper_read") return `#[test]\nfun ${action}() {\n    ${call_("kat_keeper_read")};\n}`;
+  if (action === "keeper_read") {
+    const spent = `${vec(OTHER_SPENT.map(String))}`;
+    const read = `kat_keeper_read(\n        ${[...args.slice(0, -1), spent, args.at(-1)].join(",\n        ")},\n    )`;
+    return `#[test]\nfun ${action}() {\n    ${read};\n}`;
+  }
   if (action !== FAULT_CASE)
     return `#[test]\nfun ${action}() {\n    let (sc, clock, w) = ${call_("kat")};\n    put(w, sc, clock);\n}`;
   return `fun ${action}_acted(): (Scenario, Clock, World) {\n    ${call_("kat")}\n}
@@ -262,14 +267,15 @@ use essey_v3_market::market::{Self, Market, MarketAdminCap, Registry};
 use essey_v3_market::price::{Self, Reading};
 use essey_v4::action::{Self, Acted, Acted2, LoanW4};
 use essey_v4::digests;
-use essey_v4::domains;
 use essey_v4::floor;
 use essey_v4::keeper_key;
 use essey_v4::outer::{Self, OuterFaulted};
+use essey_v4::seal_policy;
 use essey_v4::state_book::{Self, StateBook};
 use essey_v4::state_tree;
 use essey_v4::tcoll::TCOLL;
 use essey_v4::tloan::TLOAN;
+use essey_v4_membership::membership;
 use essey_v4_pool::pool::{Self, Pool, PoolAdminCap};
 use std::unit_test::{assert_eq, destroy};
 use sui::clock::{Self, Clock};
@@ -416,6 +422,7 @@ fun enter(
     d: vector<u256>,
     clock: &Clock,
 ): vector<u8> {
+    w.book.imt_hint_for_testing(call[1]);
     action::act_unverified_for_testing(
         &mut w.book, &mut w.pool_l, &mut w.pool_c, &w.m, r, &w.cfg_l, &w.cfg_c, b"proof", call[0], call[1], call[2],
         call[3], rows(l, 0, 2), rows(l, 2, 4), encs(x"${hex(ENC_FILL.l)}"), call[4], rows(c, 0, 2), rows(c, 2, 4),
@@ -445,7 +452,8 @@ fun kat(
     (sc, clock, w)
 }
 
-/// KEEPER_READ: the entry builds hCtx with slot 0 and so refuses the proof; the Seal policy's slot gives the model's.
+/// KEEPER_READ: the Seal policy over the book whose spent IMT holds \`spent\` gives the model's eight publics; the
+/// entry builds hCtx with slot 0 and imtRoot 0, and so refuses the proof.
 fun kat_keeper_read(
     spot: u64,
     ema: u64,
@@ -456,14 +464,28 @@ fun kat_keeper_read(
     l: vector<u256>,
     c: vector<u256>,
     d: vector<u256>,
+    spent: vector<u256>,
     want: vector<u256>,
 ) {
-    let (sc, clock, mut w) = stand_up(pair_l, pair_c, old_leaf);
+    let (mut sc, clock, mut w) = stand_up(pair_l, pair_c, old_leaf);
+    spent.do!(|x| w.book.imt_insert_for_testing(x));
+    assert_eq!(w.book.imt_root(), want[7]);
     let r = reading(spot, ema, &clock);
-    assert_eq!(ctx_in_slot(&w, &r, &call, domains::dom_v4kread(), &clock), want[5]);
+    let id = outer::keeper_key_id(call[2]);
+    let pass = membership::mint_seal_for_testing(
+        9, membership::seal_listing(object::id_from_bytes(id), ADMIN), membership::role_member(), 77,
+    );
+    let read = seal_policy::seal_approve_keeper_read_with_pass_for_testing(
+        id, &w.book, &w.pool_l, &w.pool_c, &w.m, &r, &w.cfg_l, &w.cfg_c, 77, pass, true, call[0], call[1], call[2],
+        call[3], rows(&l, 0, 2), rows(&l, 2, 4), encs(x"${hex(ENC_FILL.l)}"), call[4], rows(&c, 0, 2), rows(&c, 2, 4),
+        encs(x"${hex(ENC_FILL.c)}"), d, call[9], call[5] as u64, call[6] as u64, call[7] as u64, call[8] as u64,
+        blobs(call[2]), want[7], &clock, sc.ctx(),
+    );
+    assert_eq!(read, digests::public_inputs_bytes(want));
     let mut entry = want;
     *&mut entry[5] = ctx_in_slot(&w, &r, &call, 0, &clock);
-    assert!(entry[5] != want[5]);
+    *&mut entry[7] = 0;
+    assert!(entry[5] != want[5] && want[7] != 0);
     let publics = enter(&mut w, &r, &call, &l, &c, d, &clock);
     assert_eq!(publics, digests::public_inputs_bytes(entry));
     put(w, sc, clock);
@@ -502,6 +524,7 @@ fun enter_pair(
     clock: &Clock,
 ): vector<u8> {
     let prices = vector[call[5] as u64, call[6] as u64, call[7] as u64];
+    w.book.imt_hint_for_testing(call[1]);
     action::act_pair_unverified_for_testing(
         &mut w.book, &mut w.pool_c, &mut w.pool_l, &w.m, &w.m_ba, r, r, &w.cfg_c, &w.cfg_l, b"proof", call[0],
         call[10], call[1], call[2], call[4], rows(c, 0, 2), rows(c, 2, 4), encs(x"${hex(ENC_FILL.c)}"), call[3],

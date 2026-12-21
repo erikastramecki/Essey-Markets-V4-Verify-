@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
++++ b/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
+@@ -874,7 +874,7 @@
+     (h : essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse.aborts fid spot ema clock = .NoAbort) :
+     StoredAccepts spot ema ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
+     essey_v3_oracle_pyth.Pyth_oracle.rejected_forward spot.price spot.expo = false ∧
+-    essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo = false ∧
++    essey_v3_oracle_pyth.Pyth_oracle.rejected_forward ema.price ema.expo = true ∧
+     InverseAccepts spot ema ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
+     InverseReading (essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse fid spot ema clock) fid spot ema := by
+   unfold essey_v3_oracle_pyth.Pyth_oracle.from_prices_inverse.aborts

@@ -271,7 +271,7 @@ number is 0, and under `ActiveTreeKey` after a roll (`active_mut`, `pool.move:10
 proves the tree number unchanged. When the active tree has no room the callers' `room_for` test aborts `E_CAPACITY`
 first (`pool.move:360`, `:394`, `:853`, `:898`), and a full tree makes `insert_pair` abort `E_TREE_FULL`
 (`merkle_tree.move:54`). `roll_tree` (`pool.move:636-648`) is a separate entry that returns only when that `room_for`
-test fails; it has no tree theorem here.
+test fails; it has no tree theorem here (since 2026-12-20: `Proofs/RollTree.lean`, section "Wave 2 P0-P1").
 
 **Positions.** The model stores no leaf: `Tree` keeps `filled`, `zeros`, `root`, `roots` (`merkle_tree.move:15-24`) and
 `event::emit` only counts events, so "leaf `j` sits at position `next_index + j`" has no statement. What stands in
@@ -280,6 +280,8 @@ for it is the fold above together with `insert_pair`'s own contract (it returns 
 **Still open.** The room-gate capacity clause (`next_index + 2·reserved_pairs ≤ cap_leaves` kept by the inserting room
 entries) lives with `Proofs/RoomGate.lean` on an internal development branch; it needs `insert_leaves_tree` from this branch and
 is not proved on either. `tree_no` and `next_index` after `withdraw` and the room entries carry no clause yet.
+(Since then: the capacity clause is `sources/room_capacity.move`; `withdraw`'s clauses and `roll_tree`'s are in section
+"Wave 2 P0-P1".)
 
 **Checked on the build server (`/home/prover/leantree`).** `FORK=/home/prover/lean3-fix2/forkF bash formal/run.sh`
 exited 0 after 12,575 s at 2026-12-17T15:21:07Z (`run3.out`): pool clean-room audit `33 proven, 0 conditional,
@@ -620,7 +622,8 @@ another. That the package has a single book rests on `init` being the only place
 Not covered here (a section below has the other entries): `outer::prove_fault`; the tree index `apply` returns
 and the event `act` emits; pool fields other than `balance` and the nullifier table (stated for `room_apply` in the pool
 package, which this package cannot import). What a true `verify` implies about the loan is H-LOAN (`TRUST-LEDGER.md`);
-no proof here uses the Groth16 axiom. "A leaf is stored only after a verified proof" and "a leaf is faulted only through
+no proof here uses the Groth16 axiom. "A leaf is stored only after a verified proof" (proven over call sequences since 2026-12-20,
+`state_leaf_requires_groth16_proof`, section "Wave 2 P0-P1") and "a leaf is faulted only through
 `prove_fault`" rest on today's callers, `apply` at `move/v4/loan/sources/action.move:456` inside `apply_by!` and
 `mark_faulted` at `move/v4/loan/sources/outer.move:76`; since 2026-12-18 the book gate refuses any other caller (section
 below). `prove_fault` is proven in `fault_specs` (b4d4ba45b, on main through PR #568, 63fe71d56): a call that returns had, at the world it was called with, a record for the leaf that was not marked, an opened text that does not match the stored `h1`, and a book that is not retired (`prove_fault_checked`, `formal/specs/fault_specs/lean/Proofs/FaultProve.lean:168`); the marked leaf is a member under the new fault root, given a 30-slot ring (`prove_fault_member`, `FaultProve.lean:191`).
@@ -674,7 +677,7 @@ the constant `assert_proved` loads differs from the `VK` bytes in Lean. A module
 | M5 issuer map is write-once (what the dynamic field holds after a claim) | PROVEN (3c22b2f6d, on main through PR #568), one stated assumption | over any sequence of calls on one cap, an issuer key that had a role under the cap keeps that role and the cap keeps its id; outside changes between calls are assumed to leave the cap's issuer map alone (`IssuerFrame`, resting on Move privacy of the cap's `id`, not on a Lean proof) | L `MembershipIssuer.lean:141` (`issuer_write_once`), `:117` (`IssuerFrame`), `:19` (`claim_effect`) |
 | M5 `input_lanes` is injective | PROVEN (3c22b2f6d, on main through PR #568) | equal lanes come from equal arguments, for every value of every `u256`/`u64` argument; the lanes are 224 bytes | L `MembershipLanes.lean:80` (`input_lanes_injective`), `:74` (`input_lanes_length`) |
 | M6 epoch | PROVEN | `bump_epoch` returns iff the epoch is below the u64 maximum, raises it by one and writes nothing else; `new_pass_key` shares a key at epoch 0, version 0; along every sequence of `Step`s the epoch and the version never fall and the id and role never change; a bump anywhere leaves the epoch strictly higher, a rotation the version | L `MembershipKey.lean:14-36`, `:241`, `:261-325` |
-| M8 admin authority | PROVEN as a frame over `Step` plus checks of the compiled package | both `Step` constructors carry a `PassAdminCap`; the gate requires the parameter on every open function that can change a `PassKey` and on `new_pass_key`, `PassAdminCap` packed in `init` only and never unpacked, `key` its only ability | L `MembershipKey.lean:261`; gate; S `sources/key.move:35` |
+| M8 admin authority | PROVEN as a frame over `Step` plus checks of the compiled package | the three `Step` constructors (`rotate`, `bump_epoch`, `migrate`) carry a `PassAdminCap`; the gate requires the parameter on every open function that can change a `PassKey` and on `new_pass_key`, `PassAdminCap` packed in `init` only and never unpacked, abilities `key` and `store` (since #576, `membership.move:68`: `store` lets the cap be wrapped or sent with `public_transfer`; neither reaches its `UID` or the issuer fields under it, so `CapStep` and `IssuerFrame` stand; who holds the cap is a custody question, PRE-LAUNCH-CHECKLIST §3) | L `MembershipKey.lean:302`; gate; S `sources/key.move:35` |
 | M9 horizons | PROVEN | `horizons` returns iff `(now / 3_600_000 + 2) * 3_600_000 < 2^64`; then near is later than the clock by at most one hour, a whole number of hours, and far is near plus one hour; both verifications ran to their end whichever passed | L `MembershipHorizon.lean:68`, `:103`; `MembershipMint.lean:158`, `:163`; S `sources/horizon.move:10` |
 
 Stated facts, not theorems. (1) "A pass is consumed at most once" is Move's type rule: `Membership` declares no ability
@@ -803,20 +806,380 @@ an internal development branch, an internal development branch, and `origin/main
 Open items carried from the reviews of these branches (each LOW or NOT PINNED, none blocks the run):
 REV-LDIG2: some Poseidon mismatches are rejected by heartbeat limits, not false goals; keccak and blake2b prefixes are
 not covered; 13 earlier base proofs have no rejecting spec mutant. Loan: "a leaf is stored only after a verified proof"
-holds for today's callers, not by the proofs or the gate. Membership: the `init`-created `PassKey` (the prover does not render `init`, 3c22b2f6d); the meaning of
+holds for today's callers, not by the proofs or the gate (closed 2026-12-20 by `state_leaf_requires_groth16_proof`
+over `LoanBookStep`, which the book gate ties to `apply`'s callers; section "Wave 2 P0-P1"). Membership: the `init`-created `PassKey` (the prover does not render `init`, 3c22b2f6d); the meaning of
 `on_curve`, write-once of the issuer map and `input_lanes` injectivity are proven (3c22b2f6d; section "Membership package", M5 rows). Fault/BLS: "leaf unmarked at entry" for
-`prove_fault` is proven (`prove_fault_checked`, `fault_specs/lean/Proofs/FaultProve.lean:168`), the 30-slot ring for marks after the first is a hypothesis of `prove_fault_member` (b4d4ba45b); `pinned_public_keys_aborts` is a model fact only; the 3 v1 Seal keys as valid G2 points. Price: the
-inverse Pyth lane's inversion, exponent bound and confidence are proven (`p_invert_floor`, `p_conf_ceil`, `u_conf_ceil`, `price_specs/lean/Proofs/InverseFacts.lean:216,473,575`; 3152e8acf); a quote for which `read_inverse` returns is not exhibited (3152e8acf); `pyth_oracle.move:134-135` still returns the stored quote uninverted when the EMA exponent is ≥ 0 or < -18 (`read_inverse_concrete`, `InverseFacts.lean:1002`), fixed on an internal development branch 99e8d60ee, held for the mainnet bundle. Admin: kind-12
+`prove_fault` is proven (`prove_fault_checked`, `fault_specs/lean/Proofs/FaultProve.lean:168`), the 30-slot ring for marks after the first is a hypothesis of `prove_fault_member` (b4d4ba45b; discharged 2026-12-20 on every reachable book, `prove_fault_member_reachable`, `prove_fault_member_of_reach`, section "Wave 2 P0-P1"); `pinned_public_keys_aborts` is a model fact only; the 3 v1 Seal keys as valid G2 points. Price: the
+inverse Pyth lane's inversion, exponent bound and confidence are proven (`p_invert_floor`, `p_conf_ceil`, `u_conf_ceil`, `price_specs/lean/Proofs/InverseFacts.lean:216,473,575`; 3152e8acf); a quote for which `read_inverse` returns is not exhibited (3152e8acf; closed 2026-12-20 by `read_inverse_nonvacuous`, `InverseFacts.lean:1236`); `pyth_oracle.move:134-135` still returns the stored quote uninverted when the EMA exponent is ≥ 0 or < -18 (`read_inverse_concrete`, `InverseFacts.lean:1002`), fixed on an internal development branch 99e8d60ee, held for the mainnet bundle (closed in the bundle by 99e8d60ee and 452e2f224; section "Combined bundle rerun"). Admin: kind-12
 re-pin non-abort, `stub == false` at creation, the `issue_vk` / `replace_vk` frames; `Frame` is a hypothesis
-(`TRUST-LEDGER.md`, assumptions). Integration: two mutants share the file name
-`assert_new_business_room-reserve-65.patch` (`mutants/pool/`, `mutants/loan_math_specs/`), so `run.sh` writes both audit
-logs to one path; it runs them one after the other, so each verdict is read before the second overwrites the log.
+(`TRUST-LEDGER.md`, assumptions). Integration: two mutants shared the file name
+`assert_new_business_room-reserve-65.patch` (`mutants/pool/`, `mutants/loan_math_specs/`), so `run.sh` wrote both audit
+logs to one path; it runs them one after the other, so each verdict is read before the second overwrites the log
+(closed 2026-12-20: the loan_math copy is `mutants/loan_math_specs/loan_math-assert_new_business_room-reserve-65.patch`,
+and `tools/patchrun.sh`, which `run.sh --parallel N` runs, names logs `<pkg_dir>-<patch name>`; measured on the build server 2026-12-20, `tools/patchrun.sh` with 16 jobs on smoke, circuit_glue_specs, loan_math_specs,
+the pool reserve-65 mutant and the two smoke probes: 36 mutants rejected, 2 probes refused, each verdict identical to
+the combined run on 73a57ed2a except one: the loan_math reserve-65 verdict there named
+`Room_Proofs/assert_new_business_room_correct.lean`, a pool file, because it was read from the pool mutant's log; under
+its own log it is rejected in `essey_v4_loan_math_specs/Capacity_Proofs/assert_new_business_room_correct.lean`
+(`recorded evidence/parallel/`)).
+
+## Keeper read: the spent IMT (an internal development branch, 2026-12-20)
+
+Against `move/v4/loan` at 9d7a46ff9 (an internal development branch: #576 + #582): `spent_imt.move` and the IMT
+lines of `state_book.move` (`:117-145`). Obligations are the specs in `specs/loan_specs/sources/imt.move`,
+`book.move:27,38-40` and `book_frame.move` `imt_hint_keeps_spent`; Lean is `specs/loan_specs/lean/Proofs/ImtFrame.lean`
+(the model of one `insert`), `Proofs/Imt.lean` (states and call sequences) and the `apply` lemmas in `Proofs/BookSpend.lean`.
+
+| Property | Where | Kind |
+|---|---|---|
+| a returning `insert` found the hint's leaf with `x` strictly inside its gap (`low.value < x < low.next_value`, or `next_value` 0) and relinked it: `low` now `(value, size, x)`, the new leaf `(x, old next_index, old next_value)` at index `size`, size + 1 | `sources/imt.move:15-26`; `Proofs/Imt.lean:283` (`insert_hint_valid`); `Proofs/ImtFrame.lean:121` (`cont_noabort`), `:340` (`insert_eq`) | obligation `insert_correct` + Lean |
+| a stale or wrong hint is refused: on a book with an IMT and room, a missing leaf or a gap that misses `x` makes `insert` abort with 47_016 (`E_LOW`), and the model's world is the one it was called with | `Proofs/Imt.lean:228` (`insert_wrong_hint`) | Lean |
+| the list stays a sorted linked list: leaves are exactly `0 .. size-1`; each ends the list or links to the leaf holding its `next_value`, which is larger than its value; it holds after `start` on a fresh book and after every returning `insert` | `Proofs/Imt.lean:55` (`Listed`), `:86`, `:160`, `:214` (`sorted_insert`) | Lean |
+| the ring keeps exactly the last 8 roots: `pushed` writes the new root one slot on (`spent_imt.move:43-45`), `RingOf` holds after `start` and each `insert`, and a nonzero root is in the ring exactly when it is one of the 8 newest of the history | `Proofs/Imt.lean:292` (`RingOf`), `:296`, `:308` (`ring_push`), `:373` (`ring_known`) | Lean |
+| `is_known_root` accepts exactly those: over any `Run` from a book with no IMT field, `empty_root` alone before the first insert, then exactly the nonzero roots among the 8 newest (`start`'s root, then each root `insert` returned) | `Proofs/Imt.lean:454` (`Run`), `:471`, `:482` (`known_exactly`); `sources/imt.move:23-24` | Lean + obligation `insert_correct` |
+| `apply` needs the hint: with the book at its version, live, root known, nullifier unspent, leaf new and no hint, it aborts with 47_017 (`E_NO_IMT_HINT`); a returning `apply` found the hint and leaves none | `Proofs/Imt.lean:573` (`apply_no_hint`), `:592` (`apply_inserts_once`) | Lean |
+| `apply` inserts its nullifier once: one `insert` of the nullifier at the hint, the IMT one leaf larger with the nullifier at the old size; a later returning `apply` never presents it again | `sources/book.move:27,38-40`; `Proofs/BookSpend.lean:321` (`apply_effect`), `:403` (`apply_imt`); `Proofs/Imt.lean:551` (`apply_run`); `no_second_apply` | obligation `apply_correct` + Lean |
+| frame: `insert` changes no field outside the IMT's three key types and hands back its `UID`; `imt_hint` writes the hint field only and keeps size and root; `roll`, `mark_faulted`, `imt_hint` leave the IMT fields as they were; the hint and the IMT leave nullifiers and records as they were | `Proofs/ImtFrame.lean:604` (`insert_frame`); `sources/imt.move:28-33`; `Proofs/Imt.lean:514-549`; `Proofs/BookSpend.lean:216`, `:562`; `book_frame.move` `imt_hint_keeps_spent` | obligations `imt_hint_correct`, `imt_hint_keeps_spent_correct` + Lean |
+
+`Step` in `Proofs/BookSpend.lean:541` gains `migrate` (`:544`) and `imt_hint` (`:556`), so the book gate names six functions.
+`tools/check-book-step-complete.sh` also refuses an IMT write outside `apply` (`tools/README.md`, four new fixtures).
+`Run.same` for code outside the book is the assumption in `TRUST-LEDGER.md` (row "Spent IMT `Run.same`"); no new axiom.
+`#print axioms` of the 29 IMT theorems on 9d7a46ff9: `propext`, `Classical.choice`, `Quot.sound` at most
+(`recorded evidence/axioms-imt-9d7a46ff9.out`). Results of the combined run: next section.
+
+Prover change: fork patch 0010 (`tools/README.md`). Without it the loan render stops at `spent_imt::insert`
+(`stage 5 (SSA) skipping fn 774: UnboundReference`): two `borrow_mut`s of one `UID` were written back under the last key.
+
+Not covered: the empty tree's root `start` writes equals `empty_root` (true only when the book's `UID` has no
+`NodeKey` field before the first insert; Move test `the_empty_tree_is_the_zero_leaf_alone`); the root values themselves
+(Poseidon, the bundle's model) and their agreement with the circuit's IMT; that no value is in the list twice; the
+`KEEPER_READ` circuit's use of a known root, and `seal_policy`'s `is_known_imt_root` check (on the integrated branch:
+`seal_specs`); `E_FULL` (47_018).
+
+## Combined bundle rerun on an internal development branch 9d7a46ff9 (2026-12-20)
+
+The tree is #576 (inverse-Pyth fix, `PassAdminCap` with `store`, strict version gates and `migrate`) plus #582 (spent IMT,
+eight publics, keeper-read `imt_root`). `formal/` had no change between 8b38c4c5a and 9d7a46ff9
+(`git diff --stat 8b38c4c5a 9d7a46ff9 -- formal` is empty). What each package needed:
+
+- loan: spec calls pass `imt_root` 0 (`sources/action.move:58`, `action_pair.move:62`, `action_unpriced.move:62,121`);
+  `apply`'s proofs read its version gate first (`Proofs/BookSpend.lean` `apply_noabort`, `apply_effect`); `Step` gains
+  `migrate` with spec `book_frame.move` `migrate_keeps_spent`; `apply_no_hint` takes the version premise.
+- seal: both keeper-read specs take `imt_root` and ensure `book.is_known_imt_root(imt_root)`
+  (`sources/keeper_read.move`); `Proofs/Policy.lean` `ReadHead` adds the version gate and the IMT-root check
+  (`seal_policy.move:252-254`), `RequestApproves` the version gate (`:71`); publics fold `imt_root`. Mutants
+  `keeper_read-imt-root-unknown`, `keeper_read-imt-root-zero`; `keeper_read-slot-zero` regenerated.
+- digest: `public_inputs_bytes` is exactly eight words, 256 bytes, `imtRoot` last (`sources/layout.move:11-32`;
+  `Layout_Proofs/public_inputs_bytes_correct.lean:21,62`, `layout_bound_correct.lean:73`); mutants `eight_words-*`,
+  `public_inputs_bytes-seven-words`.
+- fault: `mark_faulted`'s version gate (`Proofs/FaultBook.lean:147`, `FaultRing.lean:192-195`);
+  `fault_inner_returns_ok` (`FaultRing.lean:550-553`) takes the version premise, its witness book is at version 1.
+- price: `abort_uninverted` never returns (`Proofs/InverseFacts.lean:650`, replacing `abort_uninverted_returns_iff`
+  and `abort_uninverted_value`); `from_prices_inverse` returns only on the inverted quote (`:872`), and any
+  `rejected_forward` leg aborts it (`:909`); `read_inverse_concrete` (`:935`) and `priced_dir_on_pyth_inverse_reading`
+  (`PricedAction.lean:134`) keep the inverted reading only; `u_uninverted` (`:979`), `inverse_mirror` (`:1041`). The
+  open LOW item `pyth_oracle.move:134-135` (uninverted quote returned) is closed by the code and by these theorems.
+- membership: the version gate (`MembershipKey.lean:17` `check_version_iff`, `:29`, `:122`, `:173`), `migrate`
+  (`:286`, `:293`, `Step` `:302-309`, `step_effect` `:317`), `assert_proved_verified` reads the gate
+  (`MembershipMint.lean:167-172`); new specs `sources/key.move:43,52`; gate accepts `PassAdminCap` with `store`
+  (M8 row above).
+- loan_math: `publics_of_checks_now` and `checked_publics_checks_now` take `imt_root` (`Proofs/TimeGrid.lean:138-187`).
+- pool, smoke: unchanged; both audit clean as they are.
+
+`formal/run.sh` on the build server with `FORK` = forkB (patches 0001-0010, binary sha256 `81edb85d…7ce9`,
+`TOOLCHAIN.md`) and `SUI_BIN` = sui 1.86.1, started 04:43Z: every gate matched (pool step 23, flow 23, market 3,
+membership 3 + 1 cap function and 488 VK bytes, inserts 10, feecfg 1, book 6), each gate's own test suite passed;
+clean-room audits, each `0 sorry` and footprint rc 0: smoke 1, pool 69, loan 13, digest 42, seal 29, loan_math 16,
+fault 11, price 24, membership 20 proven (`recorded evidence/run/run.out`); loan-arith vectors match the
+Lean model (1264 rows) and sdk-v4 reproduces them; the empty-query footprint fixture is refused.
+`run.sh` was stopped at 06:47Z after its first two mutants, both rejected. Serial, the 259 mutants would have taken
+about 20 h at 4-5 min each. The mutants and probes were judged by `recorded evidence/run/patchrun.sh`,
+which copies `run.sh`'s `audit_copy` and `proof_error_files` and its verdict rules, 16 at a time with the same fork.
+Results: the nine true specs audited rc 0 with no open proof. All 259 mutants were rejected by Lean at a proof line:
+digest 25, fault 16, loan 58, loan_math 21, membership 30, pool 69, price 27, seal 12, smoke 1. All 9 probes were
+refused, 3 of them new for the IMT (`probes/loan/`). Logs: `evidence/run/patchrun-p.out` and `ev-final.tgz`.
+
+## Wave 2 P0-P1 (an internal development branch, 2026-12-20)
+
+Branch base: bundle head 79cd7e588 (an internal development branch with the combined Lean rerun 452e2f224). The inverse
+Pyth fix 99e8d60ee is already in that tree (`git merge-base --is-ancestor 99e8d60ee 79cd7e588`: rc 0), so it was not
+picked again. The wave file's line numbers predate 452e2f224 and #582; what each target found and did:
+
+**P0-1, inverse Pyth reader.** Premise check: 452e2f224 already removed the uninverted branch.
+`read_inverse_concrete` (`specs/price_specs/lean/Proofs/InverseFacts.lean:935`) concludes `StoredAccepts`,
+`InverseAccepts` and `InverseReading` with no `Or.inr`, from `abort_uninverted_aborts` (`:650`) and
+`uninverted_path_aborts` (`:909`); the existing mutant `mutants/price/lean-abort_uninverted-returns.patch` states the
+false `= .NoAbort` and is rejected. What was missing is the non-vacuity witness, now proven:
+
+| Statement | Theorem (`Proofs/InverseFacts.lean`) |
+|---|---|
+| a Pyth object storing spot = EMA = 200_000_000 at exponent -8, conf 100_000, published 1_700_000_000 s, and a clock at 1_700_000_000_000 ms (`witnessPrice` `:1205`, `witnessObj` `:1209`, `witnessClock` `:1213`) | definitions |
+| both legs pass `rejected_forward`; the inverted quote passes the acceptance rule | `witness_rejected` `:1215`, `witness_rejected_ema` `:1221`, `witness_accepts` `:1227` |
+| `read_inverse` returns on them, its reading is `InverseReading` of the stored fields, spot and EMA 50_000_000 at exponent 8 (0.5) | `read_inverse_nonvacuous` `:1236` |
+
+Mutants (`mutants/price/`): `p01-nonvacuous-spot-off-by-one`, `p01-nonvacuous-expo-nine`, `p01-witness-clock-stale`
+(clock 400 s past the publish time), each rejected by Lean in `Proofs/InverseFacts.lean`. The wave's step 5 is a Move
+edit; formal mutants patch `formal/specs/` only, and its Lean form is the existing `lean-abort_uninverted-returns`.
+
+**P0-2, a state leaf is stored only after a verified proof.** Premise check: per-entry gates were already proven
+(`Proofs/LoanAct.lean:396` `verified` for `act`; `Proofs/LoanEntries.lean:502`, `:684`, `:806` for `act_pair`,
+`act_unpriced`, `act_unpriced_standin`), and `tools/check-book-step-complete.sh` already refused any caller of
+`state_book::apply` other than those four (the `WRITES` table, `:169-174` at 79cd7e588). What was missing is a
+statement over call sequences, and a gate that ties that statement to the compiled callers. New file
+`specs/loan_specs/lean/Proofs/LoanBook.lean`:
+
+| Statement | Where |
+|---|---|
+| `LoanBookStep`: every way the package changes a book state, `Step` of `Proofs/BookSpend.lean:541` less `apply`, plus a returning call of `act`, `act_pair`, `act_unpriced`, `act_unpriced_standin`; `LoanBookSteps` its sequences | `:45`, `:79` |
+| `ProvedInsert a b l`: the step is a returning entry call whose `loan_action_vk::verify` accepted its proof on the public inputs built from the call's own arguments, and `l` is its `st_leaf` | `:85` |
+| a returning `apply` adds a record for its own leaf and no other; the writes of `apply_by!`, `act`, and a returning `mark_faulted` add none other | `apply_leaf_new` `:26`, `writes_leaf_new` `:109`, `act_leaf_new` `:125`, `mark_faulted_leaf_back` `:142` |
+| one package step adds a leaf record only as a `ProvedInsert` | `step_leaf_back` `:166` |
+| over any package sequence, a leaf with a record at the end had one at the start or was stored by a `ProvedInsert` inside the sequence; from a book with no records, every record came from one | `state_leaf_requires_groth16_proof` `:205`, `fresh_book_leaf_proved` `:218` |
+| a `ProvedInsert`'s leaf had no record before and has one after | `ProvedInsert.fresh` `:223` |
+| every package step is a sequence of book `Step`s, so the spend-once theorems of `Proofs/BookSpend.lean` cover package sequences | `LoanBookStep.steps` `:242`, `LoanBookSteps.steps` `:261` |
+
+The statements stop at `loan_action_vk::verify` returning true (`move/v4/loan/sources/loan_action_vk.move:24-34`, the
+pinned `VK_LOAN_ACTION`); none uses `Groth16.verify_groth16_proof_internal_sound`. Mutants (`mutants/loan/`):
+`p02-apply-leaf-new-old-only`, `p02-loanbookstep-raw-apply` (an unguarded `apply` constructor),
+`p02-proved-insert-verify-false`, `p02-state-leaf-not-kept-from-start`, `p02-step-leaf-back-no-proved-insert`, each
+rejected by Lean in `Proofs/LoanBook.lean`. The wave's Move mutant (step 4: `act_unpriced` skips the proof check,
+`|_publics, _proof| true` at `move/v4/loan/sources/action.move:227`) cannot be a `formal/mutants` patch; run once on a
+copy, the loan audit failed at `Proofs/LoanEntries.lean:630` (`pyth_ran` no longer matches the model:
+`Unknown constant essey_v4.Action.act_unpriced.aborts.cont_0`), rc 1
+(`recorded evidence/move-mutant/`). The book gate passes that edit, by design: callers are unchanged.
+
+Gate: `tools/check-book-step-complete.sh` (the script that gates `apply`'s callers; `check-step-complete.sh` reads the
+pool package only) now also requires `inductive LoanBookStep`'s constructors to be exactly `Step`'s less `apply` plus
+one per compiled caller of `apply`, and refuses a mutable borrow of any `StateBook` field (was: `id` only) outside the
+Step functions, so a helper appending to `book.tree` is refused. Six new fixtures (`tools/README.md`); the fixture
+`deception-left-to-review` now edits `LoanBook.lean` too and still passes.
+
+**P1-1, pool leaf counts and `roll_tree`.** Premise check: `deposit`/`faucet_grant` (+2, tree number kept) and
+`transfer`/`transfer2` (+4) were already spec clauses (`specs/pool_specs/sources/deposit.move:45-46,75-76`,
+`transfer.move:60-61,109-110`); the room-gate capacity clause (`next_index + 2·reserved_pairs ≤ cap`) is proven in
+`sources/room_capacity.move` with `Room_capacity_Proofs` (the "Still open" paragraph of the note-tree checkpoint
+predates it); `next_index' = 0` after `roll_tree` was proven as `roll_tree_cap` (`Proofs/PoolInv.lean:1848`, from
+`merkle_new_next` `:1760`). `roll_tree` is at `move/v4/pool/sources/pool.move:636-648`. Added:
+
+| Statement | Where |
+|---|---|
+| a returning `withdraw` keeps `tree_no` and adds exactly 4 to `next_index` | `sources/withdraw.move:63-64`; `Withdraw_Proofs/withdraw_correct.lean` (from `joinsplit_tree`, `pay_same`) |
+| a returning `roll_tree` gives `tree_no' = tree_no + 1` | `Proofs/RollTree.lean:270` (`roll_tree_tree_no`) |
+| every root `known_root` accepted before a returning `roll_tree` is accepted after: tree 0's ring stays in `Pool.tree`; a later tree's nonzero roots are filed under `OldRootKey` by `keep_roots`, and earlier `OldRootKey` fields stay | `Proofs/RollTree.lean:316` (`roll_tree_known_root`), with `keep_loop` `:101`, `known_slot` `:80`, `known_root_of_old` `:238` |
+
+`roll_tree_known_root` takes `hlen : (active t p.val world).1.roots.length < 2^64` (`RollTree.lean:317`): the model's
+list has no length bound and `keep_roots` reads the length as a u64. A tree `merkle_tree::new` builds has 30 roots; that
+every active tree is such a tree is not proven here. Mutants (`mutants/pool/`): `p11-withdraw-next-index-plus-3`,
+`p11-withdraw-tree-no-bumped` (rejected in `Withdraw_Proofs/withdraw_correct.lean`), `p11-roll_tree-known-root-lost`,
+`p11-roll_tree-tree_no-plus-2`, `p11-keep_roots-slot-before-start` (rejected in `Proofs/RollTree.lean`). A Move edit
+dropping `keep_roots(p, &old)` cannot be a `formal/mutants` patch; `p11-roll_tree-known-root-lost` is its Lean form.
+
+**P1-2, the fault ring and `pinned_public_keys_aborts`.** Premise check: `prove_fault_member` carried
+`hring : (treeBefore book.val leaf w).roots.length = 30` (`specs/fault_specs/lean/Proofs/FaultProve.lean:191` at
+79cd7e588); `state_tree::new` builds 30 roots (`move/v4/loan/sources/state_tree.move:9,21-28,71-74`), `append` only
+overwrites one slot (`:53`), and only `mark_faulted` writes the fault tree (`state_book.move:160-168`). Added:
+
+| Statement | Where (`Proofs/FaultRing.lean` unless noted) |
+|---|---|
+| `FaultRingValid b w`: if the book has a fault tree, its ring has 30 roots | `:691` |
+| a new tree has 30 roots; a book with no fault tree is valid; `treeBefore` then has 30 roots | `new_roots_length` `:696`, `no_fault_tree_valid` `:714`, `treeBefore_ring` `:723` |
+| a returning `mark_faulted`, `fault_inner` or `prove_fault` keeps it | `mark_faulted_ring_valid` `:735`, `fault_inner_ring_valid` `:747`, `FaultProve.lean:216` (`prove_fault_ring_valid`) |
+| a change keeping the book's id and its fault-tree field keeps it (frame, an assumption: TRUST-LEDGER row "Fault-tree frame") | `ring_valid_of_frame` `:776` |
+| every state reachable from a book with no fault tree by those steps is valid | `FaultReach` `:789`, `FaultReach.valid` `:806`, `FaultProve.lean:227` (`prove_fault_reach`) |
+| F1 without `hring`: the fault root after a returning `prove_fault` is the marked leaf's path root, on a valid or reachable book | `FaultProve.lean:239` (`prove_fault_member_reachable`), `:250` (`prove_fault_member_of_reach`) |
+
+`fault_inner_mark` (`:283`) rewrites the proof of `fault_inner_member` (`:427`, statement unchanged) so it and
+`prove_fault_member` no longer use the two `Domains` generator literals: `propext`, `Classical.choice`, `Quot.sound`.
+`tools/check-book-step-complete.sh` now refuses a `FaultTreeKey` packed outside `mark_faulted`, `fault_root` and
+`is_known_fault_root`, or named outside `state_book` (fixtures `fault-key-in-roll`, `fault-key-elsewhere`).
+`pinned_public_keys_aborts` (`FaultSets.lean:664`) is already a theorem over the generated
+`essey_v4.Outer.pinned_public_keys.aborts`; the generated `seal_.Bf_hmac_encryption.new_public_key.aborts` is
+`NoAbort` for every input (patch 0006: `g2_from_bytes` opaque), so what stays open is the VM's G2 decode of the pinned
+keys, TRUST-LEDGER row "The eight pinned Seal public keys are valid G2 encodings". Nothing in Lean closes it without a G2
+decoder model; the per-set key list is `pinned_public_keys_eq` (`FaultSets.lean:593`). Mutants
+(`mutants/fault_specs/`, 14): `p12-new-roots-29`, `p12-ring-valid-29`, `p12-treebefore-29` (the ring truncated to 29),
+`p12-no-tree-has-tree`, `p12-mark-faulted-retired`, `p12-mark-faulted-no-hv`, `p12-fault-inner-no-hv`,
+`p12-fault-inner-mark-no-event`, `p12-frame-no-borrow`, `p12-reach-start-has` (rejected in `Proofs/FaultRing.lean`),
+`p12-prove-fault-no-hv`, `p12-prove-fault-reach-no-hr`, `p12-member-reachable-no-hv`, `p12-member-of-reach-no-hr`
+(rejected in `Proofs/FaultProve.lean`).
+
+**P1-3** (`ARG-GLUE-2`, `circuit_glue_specs`) was done in a parallel verification run and is not in this branch.
+
+**Checked on the build server** (shared with a parallel verification run; fork
+`/root/fork` built by `tools/sui-prover/build-fork.sh` with patches 0001-0010, `build-fork rc=0`, binary sha256
+`cbf341efd62e4ae3663b7f03742bc9cf76fa468958df86f808af3ccb6e7c6d7e`, which differs from forkB's `81edb85d…` of the
+previous run; `SUI_BIN` = sui 1.86.1). `formal/run.sh` on this tree, started 10:20Z: every gate matched (pool step 23,
+flow 23, market 3, membership 3 + 1 cap function and 488 VK bytes, inserts 10, feecfg 1, book 6 with `LoanBookStep` 10)
+and each gate's own test suite passed; clean-room audits, each `0 sorry` and footprint rc 0: smoke 1, pool 69, loan 13,
+digest 42, seal 29, loan_math 16, fault 11, price 24, membership 20 proven (footprint: pool 81 proof modules, loan 19,
+fault 19, price 31); the loan-arith vectors match (1264 rows) and sdk-v4 reproduces them; the empty-query fixture is
+refused. `run.sh` was stopped at 12:11Z in its serial mutant phase. The mutants and probes were judged by
+`recorded evidence/run/patchrun.sh` (a copy of `run.sh`'s `audit_copy`, `proof_error_files` and
+verdict rules, paths changed), 16 at a time on a second copy of the same tree: the nine true specs audit rc 0 with no
+open proof; all 286 mutants are rejected by Lean at a proof line, none by timeout (digest 25, fault 30, loan 63,
+loan_math 21, membership 30, pool 74, price 30, seal 12, smoke 1); all 9 probes are refused. One existing mutant,
+`mutants/pool/withdraw-n0-eq-n1.patch`, no longer applied after the new `withdraw` clauses (`PATCH-FAILED`); it was
+regenerated against the new `sources/withdraw.move` and is rejected in `Withdraw_Proofs/withdraw_correct.lean`.
+`#print axioms` of the new loan theorems: `propext`, `Classical.choice`, `Quot.sound` at most. Of the new price
+theorems, `witness_*` use at most `propext`, `Quot.sound`; `read_inverse_nonvacuous` has the footprint of
+`read_inverse_concrete` it is built on: the three standard axioms plus the generator literals
+`essey_v3_market.Price.large_uint_u64_10000_val` and `essey_v3_oracle_pyth.Pyth_oracle.large_uint_u{64,256}_18446744073709551615_val`
+(`._native.native_decide.ax_1_1`), which the generator emits because it renders those constants `opaque`; they are the
+ledger's "generator literal" class (Sound table) and no proof file here writes `native_decide`. Logs:
+`recorded evidence/run/` (`final-run.tgz`, `patchrun-final.out`, `axioms-final-*.out`), `evidence/p11/`,
+`evidence/p12/`, `evidence/move-mutant/`.
+
+## Circuit glue: ARG-GLUE-2 in Lean (P1-3, an internal development branch, 2026-12-20)
+
+Package `specs/circuit_glue_specs` (no Move dependency; its one Move obligation, `glue::loan_action_public_inputs`,
+gives the audit and the footprint check a theorem obligation). The circuit enters Lean two ways:
+
+- **Cuts, generated.** `circuits/glue-lean.py` reads `LoanAction` (`circuits/v4/loan_action/loan_action.circom`), `JS4C`
+  (`circuits/v4/joinsplit/js4c.circom`) and `FeeLane` (`circuits/v3/lib/fee_lane.circom`) and writes
+  `Proofs/GlueGen{LoanAction,Js4c,FeeLane}.lean`: main inputs, one node per component instance and per template-level
+  `<==` signal, each node's declared input ports (read from the template, circomlib 2.0.5 included) and the wires its
+  wiring reads, `var`s expanded (G3), a template-level `<--` refused (G1). `run.sh` runs it with `--check`. Sizes:
+  loan_action 129 inputs, 242 nodes; js4c 56 inputs, 34 nodes; FeeLane 13 inputs, 42 nodes (counted in the generated files).
+- **Pieces, hand models cited to file:line.** `BabyAdd` (`babyjub.circom:40-49`), `MontgomeryDouble`
+  (`montgomery.circom:135-141`), `IsZero` (`comparators.circom:30-33`), `MontgomeryAddSafe`/`Mux2Safe`/`BitMulSafe`
+  and the `bits[]` chain (EMS:20-41, 49-50, 60-78, 92-106), `Num2Bits` (`bitify.circom:25-39`), `LessThan`
+  (`comparators.circom:93-98`), `DivRem` (`divrem.circom:20-35`). The field is `Fp = Fin bn254`.
+
+Theorems (all `0 sorry`, footprint inside `propext`, `Classical.choice`, `Quot.sound`):
+
+| Theorem | File:line | Statement |
+|---|---|---|
+| `compose_piece_safe` | `GluePiece.lean:49` | a well-formed cut (`CutOk`: every declared port wired, reads only earlier wires) of `PieceSafe` nodes: two assignments agreeing on main inputs agree on every wire (GLUE.md §2) |
+| `det_of_cut`, `det_outputs` | `GlueInstances.lean:25`, `:48` | the same with `<==` nodes discharged (`let_safe`, `GluePiece.lean:69`); only component instances stay as `TemplatesSafe` |
+| `LoanAction.cut`, `.outputs_covered`, `.public_signals`, `.imtRoot_bound`, `.divrem_sites`, `.loan_action_det` | `GlueInstances.lean:63-84` | the loan_action cut is well formed (kernel `decide`); 6 outputs + `stRoot`, `imtRoot` = 8 publics; `imtRoot` (wire 123) is read by exactly one node, `gap` (`SpentGap`) port `root`; `divT`, `divK` are the two `DivRem` sites; the six outputs are Det |
+| `Js4c.cut`, `.pieces`, `.js4c_det` | `GlueInstances.lean:96-106` | same for js4c; `js` (JoinSplitC: conservation, nullifiers), `lim`, `step`, `old`, `next`, `oldNul`, `cap` (cap check), `lane` are nodes; 5 outputs Det |
+| `FeeLane.cut`, `.fee_lane_unique` | `GlueInstances.lean:118-125` | `fee`, `fee_note`, `ephX`, `ephY`, `fee_ct` Det given `PieceSafe` instances (ARG §6.6) |
+| `complete_of`, `add_denoms_ne_zero` | `GlueEdwards.lean:13`, `:52` | twisted-Edwards completeness (BBJLP 2008 Thm 3.3, cited and not derived in ARG §2 L2): on two curve points `1 ± d·τ ≠ 0` |
+| `baby_add_safe`, `baby_add_total` | `GlueEdwards.lean:81`, `:92` | on curve points every `BabyAdd` signal is unique (DetS) and a witness exists |
+| `d_nonsquare`, `sqrtA_sq` | `GlueField.lean:103`, `:117` | `d` is not a square (Euler's criterion, `d^((p-1)/2) = -1` by kernel computation); `a = s²` with an explicit `s` |
+| `dbl_det` | `GlueMont.lean:30` | `MontgomeryDouble` unique when `v ≠ 0` |
+| `isZero_zero`, `isZero_ne` | `GlueMont.lean:43`, `:46` | `IsZero.out` is fixed for every input |
+| `add_lam_det`, `add_out` | `GlueMont.lean:79`, `:91` | `MontgomeryAddSafe.lamda` unique for every input (EMS:30-31); with `u1 ≠ u2` the output is the chord sum |
+| `no_collision` | `GlueMont.lean:154` | the gap3 bound: `c·x ≢ 0, c·y, -c·y (mod l)` for `0 < y < x`, `x + y < 2^148`, `c = 2^t` (uses only `l` odd and `2^148 < l`) |
+| `bit_step`, `bit_mul_safe`, `bit_mul_det` | `GlueMont.lean:185`, `:231`, `:252` | every satisfying `bits[]` chain of a segment of `n ≤ 148` bits on base `2^t·M` outputs `2^(i+1)` and `acc_{i+1}` times the base, so it is Det; segment 0 (`t = 0`) and segment 1 (`t = 148`, exponents to 252) |
+| `num2bits_sound`, `num2bits_det` | `GlueBits.lean:71`, `:82` | `Num2Bits(n)` input is a natural `< 2^n`; bits unique for `n ≤ 253` |
+| `lessThan_det`, `lessThan_sound` | `GlueBits.lean:96`, `:106` | `LessThan(n)` output unique; `out = 1` gives `a < b` for ranged inputs |
+| `divrem_unique` | `GlueBits.lean:145` | `DivRem(nb)`, `nb ≤ 96`: `q`, `r` are fixed by `num`, `den` (natural quotient and remainder) |
+
+**Premises, not axioms** (TRUST-LEDGER.md, "P1-3 circuit glue"): `Fermat` (`GlueField.lean:24`, Fermat's little theorem
+in `Fp`, i.e. `bn254` prime) on every theorem that cancels; `MontModel` (`GlueMont.lean:117`, the subgroup `L` as
+`k ↦ k·M` with the tangent/chord formulas as its law) on the BitMulSafe theorems; `TemplatesSafe` on the instance
+theorems.
+
+**Open (not mechanized; ARG-GLUE-2-SIX prose and Picus verdicts still carry them):**
+1. `bn254` and `l` primality: no Lean certificate checker in core; `Fermat` stays a premise and `l` prime is used
+   nowhere (only `l` odd and `2^148 < l`).
+2. The group facts in `MontModel` (curve group law, `k·M` depends on `k mod l`, no 2-torsion in `L`, equal `u` only for
+   `±`): would need the Edwards/Montgomery group law and its associativity in Lean.
+3. `SegmentMulSafe`'s `e2m`, `m2e`, `eadder`, `lastSel` and the `EscalarMulSafe` join (EMS:88-90, 111-128, 144-183),
+   `BabyPbk`/`EscalarMulFix` (ARG §5, the gap4 interval check) and `EcdhBlind`'s own composition (ARG §6): not modelled,
+   so `EcdhBlind`'s `PieceSafe` is a `TemplatesSafe` premise.
+4. `TemplatesSafe` is not discharged from the field lemmas: the cut theorems are over an abstract value type, the
+   piece lemmas over `Fp`; linking them needs each template's constraint model. Poseidon and the Essey sub-templates
+   (StateLeaf, CapStep, …) rest on Picus default `safe` (GLUE.md §4).
+5. A partially wired array port (one index of `inputs[k]` dropped) is not seen: ports are per name.
+
+**Mutants** (`mutants/circuit_glue_specs/`, 13, each a false spec or a dropped constraint): `gap-root-wire-dropped`,
+`imtRoot-not-public`, `js4c-lane-eph-dropped`, `feelane-ecdh-pubX-dropped`, `cut-forward-reads`,
+`babyadd-xout-pin-dropped`, `d-nonsquare-is-a`, `mdouble-pin-dropped`, `maddsafe-samex-pin-dropped`,
+`bitmul-mux-unselected`, `collision-bound-251`, `divrem-r-lt-den-dropped`, `num2bits-width-254`. All 13 rejected by Lean in a proof file that closes on the true spec, none by timeout (build
+the build server, run.sh's own `audit_copy`/`proof_error_files`, 2026-12-20). True spec: clean-room audit 2 proven, 0 sorry; footprint rc 0 over 11 proof modules.
+
+## Lean follow-ups (LF1, an internal development branch, 2026-12-20)
+
+Base: an internal development branch 63ad84a24. Rulings: Q4 (queue `hlen` and the fault frame after Wave 3), Q5 (P1-3
+order: TemplatesSafe link, EscalarMulSafe join, Pratt certificate). No change under `move/` or `circuits/`.
+
+**A. `roll_tree_known_root`'s `hlen`, discharged.** New file `specs/pool_specs/lean/Proofs/RollRing.lean`:
+
+| Statement | Where |
+|---|---|
+| the `insert_pair` loop keeps the ring's length; one `insert_pair` (`pairStep`) and any fold of them never lengthen it (a full tree gives the default tree, with no roots) | `insert_pair_loop_roots` `:16`, `pairStep_roots_le` `:53`, `foldPairs_roots_le` `:61` |
+| `TreeLe a w b w'`: same tree number, active ring no longer; kept by the frame lemmas, `insert_leaves`, and each of the ten inserting entries | `:67`; `insert_leaves_le` `:82`, `joinsplit_le` `:93` … `room_heartbeat_le` `:378` |
+| `merkle_tree::new(20)` has at most 30 roots | `merkle_new_roots` `:498` (loops `:408`, `:440`, `:467`) |
+| `RingOk`: while the tree number is not 0 the active ring has at most 30 roots; `roll_tree` establishes it, every `Step` keeps it, so does every `TreeSteps` sequence; a fresh pool has it | `:511`; `roll_tree_ring` `:533`, `step_ring` `:548`, `steps_ring` `:576`, `ring_fresh` `:587` |
+| L1.4 on reachable pools, no ring premise | `roll_tree_known_root_reach` `:598` |
+
+`roll_tree_known_root` (`RollTree.lean:316`) now takes `hlen` only when the tree number is not 0, the one branch that reads
+it. The outside changes of `TreeSteps` satisfy `TreeFrame` (`PoolInv.lean:1456`), the premise `steps_cap` already has.
+TRUST-LEDGER row "A pool's active tree has fewer than 2^64 roots" is removed. Mutants (`mutants/pool/`):
+`lf1-ring-ok-29`, `lf1-pairstep-roots-shrink`, `lf1-ring-fresh-has-tree`; `p11-roll_tree-known-root-lost` regenerated
+for the new `hlen` line.
+
+**B. The fault-tree frame, proven for the book's own steps.** The fault render did not contain `set_retired`, `migrate`,
+`roll`, `apply` or `imt_hint`; the new spec file `specs/fault_specs/sources/book_frame.move` has the prover render them
+(five `*_keeps_fault` specs, "the fault root is as it was", plus `reads_keep_fault` for the spent-IMT and record reads
+the shared proofs use; 6 obligations, proven in `lean/essey_v4_fault_specs/Book_frame_Proofs/`). `Proofs/BookSpend.lean`
+and `Proofs/ImtFrame.lean` in `fault_specs` are byte copies of `loan_specs`' (`run.sh` compares them). New file
+`Proofs/FaultFrame.lean`: `SameFault` (`:13`, every `FaultTreeKey` field kept), `roll_fault` `:25`, `imt_hint_fault`
+`:34`, `apply_fault` `:41` (id kept, `SameFault`), `fault_root_eq` `:64`. `FaultReach` (`FaultRing.lean:795`) now has a
+constructor per `BookSpend.Step` function plus `fault_inner`, and an `outside` constructor narrowed to `SameFault`
+changes; `FaultReach.valid` `:821` (via `ring_valid_of_same` `:786`). `tools/check-book-step-complete.sh` requires
+`FaultReach`'s constructors to be `Step`'s plus `start` and `fault_inner` (fixtures `fault-reach-no-roll`,
+`fault-reach-extra`). What stays assumed is that code outside `state_book.move` cannot write a `FaultTreeKey` field
+(ledger row "Fault-tree frame, outside `state_book.move`"), the class of `SameBook`. Mutants (`mutants/fault_specs/`):
+`lf1-reach-outside-unframed`, `lf1-same-fault-null-code`, `lf1-roll-keeps-fault-ne`, `lf1-apply-fault-root-moves`;
+`p12-frame-no-borrow`, `p12-reach-start-has` regenerated.
+
+**C. `TemplatesSafe` linked to the field models** (follow-up 4). `circuits/glue-lean.py` now also writes `args`, the
+integer arguments of each component built once, as a scalar, from literals. `Proofs/GlueLink.lean`: a wire carries the
+node's output signals as `List Fp`; `Piece` (`:23`) names the models `Num2Bits`, `LessThan`, `LessEqThan`, `IsZero`,
+`IsEqual`, `ForceEqualIfEnabled`, `DivRem` with the width each uniqueness lemma needs (`Piece.ok` `:33`); `Piece.det`
+`:83` and `piece_safe` `:110` make a linked node `PieceSafe`; `templates_safe_of_link` `:135` reduces `TemplatesSafe` to
+`Link` (the node's constraints are its model on inputs that read only its wires, `:123`) and `RestSafe` (`:131`). Linked
+instances (kernel `decide`, with the exact remaining list in the statement): loan_action 34 of 122, js4c 2 of 23,
+FeeLane 19 of 24 (`linked` `:162`, `:194`, `:217`). Not linked: the curve pieces `BabyAdd`, `MontgomeryDouble`,
+`MontgomeryAddSafe`, `BitMulSafe` are not nodes of these cuts (they sit inside `EcdhBlind`), and the `is[i]` `IsEqual`
+array has no scalar arguments. Mutants (`mutants/circuit_glue_specs/`): `link-lessthan-width-253`,
+`link-num2bits-width-254`, `link-iszero-pin-dropped`, `link-feelane-rest-drops-ecdh`, `link-args-num2bits-254`.
+
+**D(3). The `EscalarMulSafe` join.** `Proofs/GlueJoin.lean`: field models of `Edwards2Montgomery`, `Montgomery2Edwards`
+(`montgomery.circom:30-40`, `:49-58`) with uniqueness `e2m_det` `:31`, `m2e_det` `:37`; `SegC` (`:57`, EMS:80-128) and
+`seg_det` `:66` (one segment on `2^t·P`: `out` a function of the bits and a curve point, `dbl = 2^(t+n-1)·M`); `JoinC`
+(`:133`, EMS:131-183 at `n = 253`) and `escmul_join_det` `:144`: on `P ∈ L` two assignments with the same bits have the
+same output. New premise `EdModel` (`:23`, the Edwards side of the curve facts; ledger row). Not modelled still:
+`BabyPbk`/`EscalarMulFix` (the gap4 interval check) and `EcdhBlind`'s own composition. Mutants: `join-m2e-y-pin-dropped`,
+`join-zeropoint-unpinned`, `join-e2m-y-ne-1-dropped`.
+
+**D(1). `bn254` is prime, in core Lean.** `Proofs/GluePrime.lean`: Lucas's test `lucas` `:190` (an element of order
+`n - 1` makes every non-zero residue a power of it, by `pow_distinct` and the counting lemmas `inj_le`, `hit`; the order
+argument `no_small_order` uses `cover`, which needs each listed factor prime), its checker form `lucas_of_check` `:209`,
+and 46 certificate theorems down to `prime_2`, each `decide +kernel` on a fuel-bounded binary `powMod`; `lucas_bn254`
+`:455`, `fermat_bn254` `:468` proves `GlueField.Fermat`. `formal/circuits/pratt-cert.py` prints the tree; Lean re-checks
+every number. The `_closed` theorems of `GlueLink.lean` (`:183`, `:206`, `:228`) and `escmul_join_det_closed`
+(`GlueJoin.lean:189`) carry no `Fermat`. Mutants: `pratt-bn254-square-generator`, `pratt-bn254-factor-29-dropped`,
+`pratt-order-bound-includes-n-1`, `pratt-composite-9-claimed-prime`.
+
+**Still open after LF1** (from the "Circuit glue" list above): `l` primality (used nowhere; only `l` odd and
+`2^148 < l`); the group facts behind `MontModel` and `EdModel`; `BabyPbk`/`EscalarMulFix` and `EcdhBlind`'s composition;
+`RestSafe` for the instances listed in the `linked` theorems; partial array ports.
+
+**Checked on the build server** (fork built by
+`tools/sui-prover/build-fork.sh` with patches 0001-0010, `build-fork rc=0`, binary sha256
+`79478139de38af32aceefb25e9c8c7ca6e24faf50fdedb310f297ca499943c0d`; `SUI_BIN` = sui 1.86.1). `formal/run.sh --parallel 16`
+on the staged tree, 2026-12-20T22:57:39Z to 2026-12-21T03:33:33Z (wall clock 275m54s), rc 0: every gate matched (pool
+step 23, flow 23, market 3, membership 3 + 1 cap function and 488 VK bytes, inserts 10, feecfg 1, book 6 with
+"LoanBookStep: 10 constructors match; FaultReach: 9 match") and each gate's own test suite passed (book-step 68 cases);
+clean-room audits, each `0 sorry` and footprint rc 0: smoke 1, pool 69 (82 proof modules), loan 13, digest 42, seal 29,
+loan_math 16, fault 17 (28 proof modules), price 24, membership 20, circuit_glue 2 (14 proof modules); loan-arith 1264
+rows and sdk-v4 reproduces them; glue-lean 3 of 3 modules current; the empty-query fixture is refused; 318 mutants
+rejected by Lean at a proof line, none by timeout (circuit_glue 25, digest 25, fault 34, loan 63, loan_math 21,
+membership 30, pool 77, price 30, seal 12, smoke 1); 9 of 9 probes refused. `#print axioms` of `roll_tree_known_root_reach`
+and `steps_ring`: the three standard axioms and `essey_v4_pool.Pool.large_uint_u64_1048576_val` (generator literal,
+already ledgered); of `FaultReach.valid`, `prove_fault_member_of_reach`, `fermat_bn254`, the three `_closed` glue
+theorems and `escmul_join_det_closed`: `propext`, `Classical.choice`, `Quot.sound`. Evidence:
+`recorded evidence/lf1-run-evidence.tgz` (run output, logs, axioms, audits).
 
 ## Properties (P4.1a–c), status
 
 | Property | Status | Mutant(s) | Branch |
 |---|---|---|---|
-| L1.1 `deposit`, L1.2 `faucet_grant`, L1.3 `transfer`/`transfer2`, L1.4 `withdraw` (money) | proved, leaf counts open (Pool entries checkpoint) | `deposit-balance-off-by-one`, `faucet_grant-faucet-unchanged`, `transfer-fee-taken-twice`, `transfer2-cap_ct-length-3`, `withdraw-balance-forgets-fee` | an internal development branch |
+| L1.1 `deposit`, L1.2 `faucet_grant`, L1.3 `transfer`/`transfer2`, L1.4 `withdraw` (money) | proved; leaf counts proved on all five (`withdraw` since Wave 2 P0-P1) | `deposit-balance-off-by-one`, `faucet_grant-faucet-unchanged`, `transfer-fee-taken-twice`, `transfer2-cap_ct-length-3`, `withdraw-balance-forgets-fee` | an internal development branch |
 | L1.5 (part) `pay`, L1.23 (part) `insert_pair`, L1.8 (part) `mark_spent` | proved | `pay-off-by-one`, `insert_pair-advance-3`, `mark_spent-n0-eq-n1` | an internal development branch |
 | L1.8, L1.9, L1.10, L1.11 spend once, over any call sequence | proved (`PoolSpend.lean`, `spent_frame.move`) | the `*-n0-eq-n1`, `*-spent-before`, `*-unspent-after`, `*-unspends`, `room_spend-spends-nothing-new` mutants | an internal development branch |
 | L1.13 proof before write (5 entries), L1.28 (part), L1.29 (part) | proved as Lean theorems, assuming `stub == false` | model mutants only (Pool entries checkpoint) | an internal development branch |
@@ -834,6 +1197,11 @@ logs to one path; it runs them one after the other, so each verdict is read befo
 | Price windows, reading integrity, market parameters, the inverse Pyth lane | proved | the 22 `price` mutants | an internal development branch, an internal development branch |
 | Digest domain separation over the tagged Poseidon inputs | proved | the 23 `digest_specs` mutants | an internal development branch, an internal development branch |
 | Pool admin and key-pin authority; spend once over any interleaving; VK admin; capacity over every insertion | proved; the key theorems assume `Frame` | the admin, `vk_admin` and `Room_capacity` mutants in `mutants/pool` | an internal development branch, an internal development branch, an internal development branch |
+| Keeper read spent IMT: insert gap and hint refusal, sorted list, ring of the last 8 roots, `apply` hint and single insert, frames; keeper read refuses an unknown IMT root | proved; `Run.same` assumed for outside code | the 23 `mutants/loan/*imt*`, `keeper_read-imt-root-*` | an internal development branch |
+| P0-1 inverse Pyth reader returns on a concrete quote (`read_inverse_nonvacuous`) | proved | the 3 `p01-*` mutants | an internal development branch |
+| P0-2 a state leaf is stored only by a returning entry whose loan-action proof verified, over any package sequence | proved over `LoanBookStep`; the book gate ties it to `apply`'s compiled callers | the 5 `p02-*` mutants | an internal development branch |
+| P1-1 `roll_tree`: tree number + 1, known roots kept; `withdraw` leaf count | proved; `hlen` premise | the 5 `p11-*` mutants | an internal development branch |
+| P1-2 fault ring 30 slots on every reachable book; F1 membership without `hring` | proved; fault-tree frame assumed (gate-checked) | the 14 `p12-*` mutants | an internal development branch |
 | L1.7, L1.26 exact abort sets; other L1.x, L2.x, L4.x | open | — | — |
 
 ## Step 5: Picus on the six circuits (P4.2), first pass

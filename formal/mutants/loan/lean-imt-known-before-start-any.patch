@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -485,7 +485,7 @@
+     ((_root_.Dynamic_field.has MetaKey m.val { dummy_field := false } w).1 = true →
+         ((is_known_root m.val r w).1 = true ↔ r.val ≠ 0 ∧ r ∈ hs.take 8)) ∧
+       ((_root_.Dynamic_field.has MetaKey m.val { dummy_field := false } w).1 = false →
+-        ((is_known_root m.val r w).1 = true ↔ r = empty_root)) := by
++        ((is_known_root m.val r w).1 = true ↔ r.val ≠ 0)) := by
+   have hs0 : Sorted m w0 := ⟨fun h => (by rw [hm0] at h; cases h), fun _ => hf⟩
+   have hr0 : (_root_.Dynamic_field.has MetaKey m.val { dummy_field := false } w0).1 = true →
+       RingOf (metaOf m w0) [] := fun h => by rw [hm0] at h; cases h

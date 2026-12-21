@@ -145,10 +145,10 @@ theorem publics_of_checks_now
     (encs_y : (List (List (BoundedNat (2^8))))) (delivery : (List (BoundedNat (2^256)))) (h1 : BoundedNat (2^256))
     (now_s : BoundedNat (2^64)) (blobs : (List (List (BoundedNat (2^8))))) (clock : _root_.Clock.Clock)
     (slot : BoundedNat (2^256)) (kx : BoundedNat (2^256)) (ky : BoundedNat (2^256))
-    (fault_root : BoundedNat (2^256)) (world : World)
+    (fault_root : BoundedNat (2^256)) (imt_root : BoundedNat (2^256)) (world : World)
     (h : publics_of.aborts
       h_dir_ab h_dir_ba st_root st_null st_leaf root_x nulls_x leaves_x encs_x root_y nulls_y leaves_y encs_y
-      delivery h1 now_s blobs clock slot kx ky fault_root world = .NoAbort) :
+      delivery h1 now_s blobs clock slot kx ky fault_root imt_root world = .NoAbort) :
     assert_now.aborts now_s clock = .NoAbort := by
   unfold publics_of.aborts at h
   cases hn : assert_now.aborts now_s clock with
@@ -170,16 +170,18 @@ theorem checked_publics_checks_now
     (encs_c : (List (List (BoundedNat (2^8))))) (delivery : (List (BoundedNat (2^256)))) (h1 : BoundedNat (2^256))
     (p_down : BoundedNat (2^64)) (p_up_spot : BoundedNat (2^64)) (p_up_ema : BoundedNat (2^64))
     (now_s : BoundedNat (2^64)) (blobs : (List (List (BoundedNat (2^8))))) (clock : _root_.Clock.Clock)
-    (slot : BoundedNat (2^256)) (kx : BoundedNat (2^256)) (ky : BoundedNat (2^256)) (world : World)
+    (slot : BoundedNat (2^256)) (kx : BoundedNat (2^256)) (ky : BoundedNat (2^256)) (imt_root : BoundedNat (2^256))
+    (world : World)
     (h : checked_publics.aborts
       t_tv0 t_tv1 pool_l pool_c m r cfg_l cfg_c st_root st_null st_leaf root_l nulls_l leaves_l encs_l root_c
-      nulls_c leaves_c encs_c delivery h1 p_down p_up_spot p_up_ema now_s blobs clock slot kx ky world = .NoAbort) :
+      nulls_c leaves_c encs_c delivery h1 p_down p_up_spot p_up_ema now_s blobs clock slot kx ky imt_root
+      world = .NoAbort) :
     assert_now.aborts now_s clock = .NoAbort := by
   unfold checked_publics.aborts at h
   simp only at h
   split at h
   · split at h
-    · exact publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h
+    · exact publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h
     · cases h
   · cases h
 
@@ -211,7 +213,7 @@ theorem act_checks_now
   · split at h
     · simp only at h
       split at h
-      · exact checked_publics_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (by assumption)
+      · exact checked_publics_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (by assumption)
       · cases h
     · cases h
   · cases h

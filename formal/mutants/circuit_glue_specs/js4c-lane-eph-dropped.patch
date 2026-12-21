@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueGenJs4c.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueGenJs4c.lean
+@@ -27,7 +27,7 @@
+   ⟨"oldNul", "CapNul", 144, ["capId", "capKey", "seq"], [("capId", [66]), ("capKey", [41]), ("seq", [48])]⟩,
+   ⟨"js", "JoinSplitC", 149, ["root", "inAmount", "inPrivateKey", "inBlinding", "inPathIndices", "inPathElements", "nullifier", "capped", "cpk", "nk", "stOn", "stLeaf", "stNul"], [("capped", [42]), ("cpk", [66]), ("inAmount", [3]), ("inBlinding", [5]), ("inPathElements", [7]), ("inPathIndices", [6]), ("inPrivateKey", [4]), ("nk", [66]), ("nullifier", [1, 2]), ("root", [0]), ("stLeaf", [67]), ("stNul", [68]), ("stOn", [43])]⟩,
+   ⟨"wB", "Bool", 167, ["in"], [("in", [10])]⟩,
+-  ⟨"lane", "FeeLane", 174, ["base", "fee_bps", "fee_min", "fee_max", "fee_pk", "tX", "tY", "fee_salt", "cfg_version", "eph", "q", "r", "fee_commit"], [("base", [21]), ("cfg_version", [29]), ("eph", [30]), ("fee_bps", [22]), ("fee_commit", [33]), ("fee_max", [24]), ("fee_min", [23]), ("fee_pk", [25]), ("fee_salt", [28]), ("q", [31]), ("r", [32]), ("tX", [26]), ("tY", [27])]⟩,
++  ⟨"lane", "FeeLane", 174, ["base", "fee_bps", "fee_min", "fee_max", "fee_pk", "tX", "tY", "fee_salt", "cfg_version", "eph", "q", "r", "fee_commit"], [("base", [21]), ("cfg_version", [29]), ("fee_bps", [22]), ("fee_commit", [33]), ("fee_max", [24]), ("fee_min", [23]), ("fee_pk", [25]), ("fee_salt", [28]), ("q", [31]), ("r", [32]), ("tX", [26]), ("tY", [27])]⟩,
+   ⟨"o0", "Note", 189, ["amount", "pk", "blinding"], [("amount", [12]), ("blinding", [14]), ("pk", [13])]⟩,
+   ⟨"o1", "Note", 193, ["amount", "pk", "blinding"], [("amount", [15]), ("blinding", [17]), ("pk", [16])]⟩,
+   ⟨"pad", "Note", 197, ["amount", "pk", "blinding"], [("amount", []), ("blinding", [19]), ("pk", [18])]⟩,

@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -733,7 +733,7 @@
+ /-- Step: a returning `mark_faulted` keeps the invariant. It appends to the tree before, and `append` only overwrites
+ one ring slot (`state_tree.move:53`), so the ring keeps its 30 slots. -/
+ theorem mark_faulted_ring_valid (book : Mutation StateBook) (leaf : BoundedNat (2^256)) (w : World)
+-    (h : mark_faulted.aborts book leaf w = .NoAbort) (hv : FaultRingValid book.val w) :
++    (h : mark_faulted.aborts book leaf w = .NoAbort) :
+     FaultRingValid (mark_faulted book leaf w).1.val (mark_faulted book leaf w).2 := by
+   have hr := mark_faulted_not_retired book leaf w h
+   obtain ⟨_, _, h2, _⟩ := mark_faulted_tree book leaf w hr h

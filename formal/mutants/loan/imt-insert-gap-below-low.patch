@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/imt.move
++++ b/formal/specs/loan_specs/sources/imt.move
+@@ -17,7 +17,7 @@
+     let root = spent_imt::insert(id, x, low);
+     ensures(spent_imt::size(id) == n + 1);
+     let (low_value, low_next_index, low_next_value) = spent_imt::leaf(id, low);
+-    ensures(low_value < x && low_next_index == n && low_next_value == x);
++    ensures(x < low_value && low_next_index == n && low_next_value == x);
+     let (value, _, next_value) = spent_imt::leaf(id, n);
+     ensures(value == x && (next_value == 0 || x < next_value));
+     ensures(spent_imt::root(id) == root);

@@ -17,10 +17,10 @@ theorem word_length (x : BoundedNat (2^256)) : (word x).length = 32 := by
   rw [word_eq]
   simp [bcsUIntLe]
 
-/-- The layout of `seven_words`: the first seven words in order. -/
-theorem seven_words_eq (a b c d e f g : BoundedNat (2^256)) (rest : List (BoundedNat (2^256))) :
-    seven_words (a :: b :: c :: d :: e :: f :: g :: rest) =
-      word a ++ word b ++ word c ++ word d ++ word e ++ word f ++ word g := rfl
+/-- The layout of `eight_words`: the first eight words in order. -/
+theorem eight_words_eq (a b c d e f g k : BoundedNat (2^256)) (rest : List (BoundedNat (2^256))) :
+    eight_words (a :: b :: c :: d :: e :: f :: g :: k :: rest) =
+      word a ++ word b ++ word c ++ word d ++ word e ++ word f ++ word g ++ word k := rfl
 
 theorem pop_last (l : List (BoundedNat (2^256))) (x : BoundedNat (2^256)) :
     MoveVector.pop_back (BoundedNat (2^256)) (l ++ [x]) = (x, l) := by
@@ -58,48 +58,49 @@ theorem loop_eq (n : BoundedNat (2^64)) : ∀ (ys pre : List (BoundedNat (2^256)
     rw [ih pre _ _ hnext]
     simp [word, MoveVector.append, List.append_assoc]
 
-/-- D6: for a vector that starts with seven words the result is those words in order. -/
-theorem public_inputs_bytes_eq (a b c d e f g : BoundedNat (2^256)) (rest : List (BoundedNat (2^256)))
-    (h : MoveVector.length (BoundedNat (2^256)) (a :: b :: c :: d :: e :: f :: g :: rest) =
-      (7 : BoundedNat (2^64))) :
-    essey_v4.Digests.public_inputs_bytes (a :: b :: c :: d :: e :: f :: g :: rest) =
-      word a ++ word b ++ word c ++ word d ++ word e ++ word f ++ word g := by
+/-- D6: for a vector that starts with eight words the result is those words in order. -/
+theorem public_inputs_bytes_eq (a b c d e f g k : BoundedNat (2^256)) (rest : List (BoundedNat (2^256)))
+    (h : MoveVector.length (BoundedNat (2^256)) (a :: b :: c :: d :: e :: f :: g :: k :: rest) =
+      (8 : BoundedNat (2^64))) :
+    essey_v4.Digests.public_inputs_bytes (a :: b :: c :: d :: e :: f :: g :: k :: rest) =
+      word a ++ word b ++ word c ++ word d ++ word e ++ word f ++ word g ++ word k := by
   unfold essey_v4.Digests.public_inputs_bytes
   have hrevlen : MoveVector.length (BoundedNat (2^256))
-      (MoveVector.reverse (BoundedNat (2^256)) (a :: b :: c :: d :: e :: f :: g :: rest)) =
-      (7 : BoundedNat (2^64)) := by
+      (MoveVector.reverse (BoundedNat (2^256)) (a :: b :: c :: d :: e :: f :: g :: k :: rest)) =
+      (8 : BoundedNat (2^64)) := by
     rw [← h]
     apply BoundedNat.ext
     simp [MoveVector.length, MoveVector.reverse]
-  have hrev : MoveVector.reverse (BoundedNat (2^256)) (a :: b :: c :: d :: e :: f :: g :: rest) =
-      rest.reverse ++ [a, b, c, d, e, f, g].reverse := by
+  have hrev : MoveVector.reverse (BoundedNat (2^256)) (a :: b :: c :: d :: e :: f :: g :: k :: rest) =
+      rest.reverse ++ [a, b, c, d, e, f, g, k].reverse := by
     simp [MoveVector.reverse]
   simp only [Prover.Mutation.Mutation.ofLocal, h, bn_eq_refl, hrevlen, ↓reduceIte]
-  rw [hrev, loop_eq (7 : BoundedNat (2^64)) [a, b, c, d, e, f, g] rest.reverse _ _ rfl]
+  rw [hrev, loop_eq (8 : BoundedNat (2^64)) [a, b, c, d, e, f, g, k] rest.reverse _ _ rfl]
   simp [List.append_assoc]
 
+set_option maxRecDepth 16384 in
 theorem public_inputs_bytes_correct (xs : (List (BoundedNat (2^256)))) : essey_v4_digest_specs.Layout.public_inputs_bytes_correct xs := by
   unfold essey_v4_digest_specs.Layout.public_inputs_bytes_correct
   intro hna
-  have hlen : BoundedNat.eq (MoveVector.length (BoundedNat (2^256)) xs) (7 : BoundedNat (2^64)) = true := by
-    cases hc : BoundedNat.eq (MoveVector.length (BoundedNat (2^256)) xs) (7 : BoundedNat (2^64))
+  have hlen : BoundedNat.eq (MoveVector.length (BoundedNat (2^256)) xs) (8 : BoundedNat (2^64)) = true := by
+    cases hc : BoundedNat.eq (MoveVector.length (BoundedNat (2^256)) xs) (8 : BoundedNat (2^64))
     · exfalso
       apply hna
       unfold essey_v4.Digests.public_inputs_bytes.aborts
       simp only [hc]
       rfl
     · rfl
-  have h7 : xs.length % 2^64 = 7 := (bn_eq_iff _ _).mp hlen
-  have hge : 7 ≤ xs.length := by
+  have h8 : xs.length % 2^64 = 8 := (bn_eq_iff _ _).mp hlen
+  have hge : 8 ≤ xs.length := by
     have := Nat.mod_le xs.length (2^64)
     omega
-  rcases xs with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨f, _ | ⟨g, rest⟩⟩⟩⟩⟩⟩⟩
+  rcases xs with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨f, _ | ⟨g, _ | ⟨k, rest⟩⟩⟩⟩⟩⟩⟩⟩
   all_goals try (simp at hge; done)
-  have heq := public_inputs_bytes_eq a b c d e f g rest ((bn_eq_iff_eq _ _).mp hlen)
+  have heq := public_inputs_bytes_eq a b c d e f g k rest ((bn_eq_iff_eq _ _).mp hlen)
   apply propext
   refine ⟨fun _ => rfl, fun _ => ?_⟩
   unfold public_inputs_bytes_spec.ensures
-  simp only [heq, seven_words_eq, hlen, Bool.and_eq_true, beq_self_eq_true, true_and]
+  simp only [heq, eight_words_eq, hlen, Bool.and_eq_true, beq_self_eq_true, true_and]
   apply (bn_eq_iff _ _).mpr
   simp [MoveVector.length, word_length]
   rfl

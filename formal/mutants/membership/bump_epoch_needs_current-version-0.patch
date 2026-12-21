@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/sources/key.move
++++ b/formal/specs/membership_specs/sources/key.move
+@@ -43,7 +43,7 @@
+ fun bump_epoch_needs_current(cap: &PassAdminCap, key: &mut PassKey) {
+     let before = membership::code_version(key);
+     membership::bump_epoch(cap, key);
+-    ensures(before == 1);
++    ensures(before == 0);
+     ensures(membership::code_version(key) == 1);
+ }
+ 

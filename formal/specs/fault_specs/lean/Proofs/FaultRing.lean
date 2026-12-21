@@ -1,6 +1,7 @@
 import essey_v4.Outer
 import Proofs.FaultBook
 import Proofs.FaultEmpty
+import Proofs.FaultFrame
 
 /-! The fault tree's root ring (F2), over the generated model of `state_tree.move` and `state_book.move`. -/
 namespace Proofs.FaultRing
@@ -189,7 +190,12 @@ theorem mark_faulted_room (book : Mutation essey_v4.State_book.StateBook) (leaf 
       (new (marked book.val leaf w)).1.next_index.val < 2^20) := by
   have hn : (!book.val.retired) = true := by simp [hr]
   have hnw := new_world (marked book.val leaf w)
+  have hv : essey_v4.State_book.check_version.aborts book.val = .NoAbort := by
+    revert h
+    unfold essey_v4.State_book.mark_faulted.aborts
+    cases essey_v4.State_book.check_version.aborts book.val <;> simp
   unfold essey_v4.State_book.mark_faulted.aborts at h
+  simp only [hv] at h
   rw [if_pos hn] at h
   unfold essey_v4.State_book.mark_faulted.aborts.cont_0 at h
   cases hb : _root_.Dynamic_field.borrow.aborts essey_v4.State_book.LeafKey essey_v4.State_book.Record book.val.id
@@ -260,6 +266,49 @@ theorem mark_faulted_tree (book : Mutation StateBook) (leaf : BoundedNat (2^256)
   · rw [_root_.dynamic_field_borrow_set_same, h1, hmt]
   · rw [_root_.dynamic_field_borrow_set_same, h2, hmt]
   · rw [_root_.dynamic_field_borrow_set_same, h3, hmt]
+
+open essey_v4.State_book in
+/-- A returning `mark_faulted` ran on a book that is not retired (`state_book.move:162`). -/
+theorem mark_faulted_not_retired (book : Mutation StateBook) (leaf : BoundedNat (2^256)) (w : World)
+    (h : mark_faulted.aborts book leaf w = .NoAbort) : book.val.retired = false := by
+  cases hr : book.val.retired
+  · rfl
+  · revert h
+    unfold mark_faulted.aborts
+    cases check_version.aborts book.val <;> simp [hr]
+
+open essey_v4.State_book essey_v4.Outer in
+/-- A returning `fault_inner` (`outer.move:73-78`) had its `mark_faulted` return and is that call followed by one
+event. Unlike `fault_inner_returns` and `fault_inner_eq` this does not use `matches_aborts`, so its axiom footprint
+has no generator literal. -/
+theorem fault_inner_mark (book : Mutation StateBook) (leaf h1 : BoundedNat (2^256))
+    (plain : _root_.MoveOption.MoveOption (List (BoundedNat (2^8)))) (w : World)
+    (h : fault_inner.aborts book leaf h1 plain w = .NoAbort) :
+    mark_faulted.aborts book leaf w = .NoAbort ∧
+      fault_inner book leaf h1 plain w =
+        ((mark_faulted book leaf w).1,
+          _root_.Event.emit OuterFaulted ({ leaf := leaf } : OuterFaulted) (mark_faulted book leaf w).2) := by
+  have hrec : HasRecord book.val leaf w := by
+    rw [← is_faulted_aborts]
+    revert h
+    unfold fault_inner.aborts
+    cases hx : is_faulted.aborts book.val leaf w <;> simp [hx]
+  have hia := (is_faulted_aborts _ _ _).mpr hrec
+  unfold fault_inner.aborts at h
+  simp only [hia, is_faulted_world] at h
+  cases hf : (is_faulted book.val leaf w).1
+  · simp only [hf] at h
+    cases hma : matches_.aborts plain h1 with
+    | Aborted c => simp [hma] at h
+    | NoAbort =>
+      simp only [hma] at h
+      cases hm : matches_ plain h1
+      · simp only [hm] at h
+        refine ⟨by simpa using h, ?_⟩
+        unfold fault_inner
+        simp [hf, hm, is_faulted_world]
+      · simp [hm] at h
+  · simp [hf] at h
 
 theorem fault_root_world (b : essey_v4.State_book.StateBook) (w : World) :
     (essey_v4.State_book.fault_root b w).2 = w := by
@@ -382,10 +431,12 @@ theorem fault_inner_member (book : Mutation StateBook) (leaf h1 : BoundedNat (2^
     (fault_root (fault_inner book leaf h1 plain w).1.val (fault_inner book leaf h1 plain w).2).1 =
       pathRoot (siblings (treeBefore book.val leaf w) (treeBefore book.val leaf w).next_index.val)
         (treeBefore book.val leaf w).next_index.val leaf := by
-  obtain ⟨_, _, _, hr, hmf⟩ := fault_inner_returns book leaf h1 plain w h
-  obtain ⟨hv, _⟩ := fault_inner_post book leaf h1 plain w h
+  obtain ⟨hmf, heq⟩ := fault_inner_mark book leaf h1 plain w h
+  have hr := mark_faulted_not_retired book leaf w hmf
   obtain ⟨hhas, h1', h2', _⟩ := mark_faulted_tree book leaf w hr hmf
-  rw [hv, fault_inner_eq book leaf h1 plain w h]
+  rw [heq]
+  dsimp only
+  rw [(mark_faulted_shape book leaf w hr).1]
   have hhas' : (_root_.Dynamic_field.has FaultTreeKey book.val.id fk
       (_root_.Event.emit OuterFaulted ({ leaf := leaf } : OuterFaulted) (mark_faulted book leaf w).2)).1 = true := by
     rw [← hhas]
@@ -539,13 +590,13 @@ theorem append_aborts_ok (m : Mutation Tree) (leaf : BoundedNat (2^256)) (hok : 
 
 open essey_v4.State_book essey_v4.Outer in
 /-- F1, liveness. `fault_inner` returns when the leaf has an unmarked record, the plaintext does not match, the book is
-not retired and its fault tree is well formed with room. So the theorems about a returning call are not vacuous.
+at the code version and not retired, and its fault tree is well formed with room. So the theorems about a returning call are not vacuous.
 The other aborts of `mark_faulted` (retired book 47015, full tree 47001, a first mark's `state_tree::new`) are not
 expanded beyond `mark_faulted.aborts`. -/
 theorem fault_inner_returns_ok (book : Mutation StateBook) (leaf h1 : BoundedNat (2^256))
     (plain : _root_.MoveOption.MoveOption (List (BoundedNat (2^8)))) (w : World)
     (hrec : HasRecord book.val leaf w) (hnf : (is_faulted book.val leaf w).1 = false)
-    (hm : matches_ plain h1 = false) (hr : book.val.retired = false)
+    (hm : matches_ plain h1 = false) (hv : check_version.aborts book.val = .NoAbort) (hr : book.val.retired = false)
     (htree : _root_.Dynamic_field.borrow.aborts FaultTreeKey FTree book.val.id fk w = false)
     (hok : TreeOk (_root_.Dynamic_field.borrow FaultTreeKey FTree book.val.id fk w).1)
     (hroom : (_root_.Dynamic_field.borrow FaultTreeKey FTree book.val.id fk w).1.next_index.val < 2^20)
@@ -575,6 +626,7 @@ theorem fault_inner_returns_ok (book : Mutation StateBook) (leaf h1 : BoundedNat
   unfold HasRecord at hrec
   simp only [marked] at hh hba hok hroom hra
   unfold mark_faulted.aborts
+  simp only [hv]
   rw [if_pos hn]
   unfold mark_faulted.aborts.cont_0
   simp [hrec, hh, mark_faulted.aborts.cont_0.cont_0]
@@ -591,7 +643,7 @@ theorem fault_inner_returns_somewhere :
   let t : FTree :=
     { zeros := (List.replicate 20 0), filled := (List.replicate 20 0), roots := (List.replicate 30 0),
       root_at := (0 : BoundedNat (2^64)), next_index := (0 : BoundedNat (2^64)) }
-  let b : StateBook := default
+  let b : StateBook := { (default : StateBook) with version := 1 }
   let w0 : World := _root_.Dynamic_field.set LeafKey Record b.id ({ leaf := 0 } : LeafKey) (default : Record)
     (default : World)
   let w : World := _root_.Dynamic_field.set FaultTreeKey FTree b.id fk t w0
@@ -602,7 +654,7 @@ theorem fault_inner_returns_somewhere :
     rw [(List.mem_replicate.mp hx).2]
     exact modulus_pos
   refine ⟨@Prover.Mutation.Mutation.ofLocal AnyKey _ 0 b, 0, 0, ⟨[]⟩, w, ?_⟩
-  refine fault_inner_returns_ok _ 0 0 _ w ?_ ?_ rfl rfl ?_ ?_ ?_ ?_ modulus_pos
+  refine fault_inner_returns_ok _ 0 0 _ w ?_ ?_ rfl rfl rfl ?_ ?_ ?_ ?_ modulus_pos
   · unfold HasRecord _root_.Dynamic_field.borrow.aborts _root_.Dynamic_field.has_with_type
     have hc : _root_.Dynamic_field.value_code LeafKey b.id ({ leaf := 0 } : LeafKey) w =
         some (inferInstance : HasCode _root_.TyCode Record).code := by
@@ -633,5 +685,154 @@ theorem fault_inner_returns_somewhere :
   · show (_root_.Dynamic_field.borrow FaultTreeKey FTree b.id fk w).1.root_at.val + 1 < 2^64
     rw [hbt]
     decide
+
+open essey_v4.State_book in
+/-- P1-2. The book's fault-tree ring has the 30 slots `state_tree::new` builds (`ROOT_HISTORY`,
+`state_tree.move:9`, `:71-74`) whenever the book has a fault tree. -/
+def FaultRingValid (b : StateBook) (w : World) : Prop :=
+  (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1 = true →
+    (_root_.Dynamic_field.borrow FaultTreeKey FTree b.id fk w).1.roots.length = 30
+
+/-- Base: `state_tree::new` (`state_tree.move:21-28`) builds a ring of 30 slots. -/
+theorem new_roots_length (w : World) : (new w).1.roots.length = 30 := by
+  unfold new
+  rcases hz : zero_leaf w with ⟨z, w1⟩
+  simp only [Prover.Mutation.Mutation.val_ofLocal]
+  have e : _root_.MoveVector.push_back (BoundedNat (2^256)) (_root_.MoveVector.empty (BoundedNat (2^256))) z =
+      (List.range ((0 : BoundedNat (2^64)).val + 1)).map (Proofs.FaultEmpty.hiter z) := rfl
+  rw [e, Proofs.FaultEmpty.new_loop z w1 19 0 (by decide) (by decide)]
+  show (empty_roots.while_0 0 [] (_root_.MoveVector.borrow (BoundedNat (2^256))
+    ((List.range 20).map (Proofs.FaultEmpty.hiter z)) (BoundedNat.sub 20 1))).length = 30
+  generalize _root_.MoveVector.borrow (BoundedNat (2^256)) ((List.range 20).map (Proofs.FaultEmpty.hiter z))
+    (BoundedNat.sub 20 1) = top
+  rw [show ([] : List (BoundedNat (2^256))) =
+    (List.range (0 : BoundedNat (2^64)).val).map (fun j => if j = 0 then hash_pair top top else 0) from rfl,
+    Proofs.FaultEmpty.roots_loop top 30 0 (by decide) (by decide)]
+  simp
+
+open essey_v4.State_book in
+/-- Base: a book with no fault tree satisfies the invariant. -/
+theorem no_fault_tree_valid (b : StateBook) (w : World)
+    (h : (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1 = false) : FaultRingValid b w := by
+  intro hh
+  rw [h] at hh
+  cases hh
+
+open essey_v4.State_book in
+/-- The tree `mark_faulted` appends to has 30 ring slots on a book that satisfies the invariant: the book's own fault
+tree, or `state_tree::new()` when it has none. This discharges `fault_inner_member`'s `hring`. -/
+theorem treeBefore_ring (b : StateBook) (leaf : BoundedNat (2^256)) (w : World) (hv : FaultRingValid b w) :
+    (treeBefore b leaf w).roots.length = 30 := by
+  unfold treeBefore
+  split
+  · rename_i hh
+    rw [marked_fault_tree]
+    exact hv (by rw [← marked_has_fault_tree b leaf w]; exact hh)
+  · exact new_roots_length _
+
+open essey_v4.State_book in
+/-- Step: a returning `mark_faulted` keeps the invariant. It appends to the tree before, and `append` only overwrites
+one ring slot (`state_tree.move:53`), so the ring keeps its 30 slots. -/
+theorem mark_faulted_ring_valid (book : Mutation StateBook) (leaf : BoundedNat (2^256)) (w : World)
+    (h : mark_faulted.aborts book leaf w = .NoAbort) (hv : FaultRingValid book.val w) :
+    FaultRingValid (mark_faulted book leaf w).1.val (mark_faulted book leaf w).2 := by
+  have hr := mark_faulted_not_retired book leaf w h
+  obtain ⟨_, _, h2, _⟩ := mark_faulted_tree book leaf w hr h
+  rw [(mark_faulted_shape book leaf w hr).1]
+  intro _
+  rw [h2, List.length_set]
+  exact treeBefore_ring book.val leaf w hv
+
+open essey_v4.State_book essey_v4.Outer in
+/-- Step: a returning `fault_inner` keeps the invariant (its `mark_faulted`, then an event). -/
+theorem fault_inner_ring_valid (book : Mutation StateBook) (leaf h1 : BoundedNat (2^256))
+    (plain : _root_.MoveOption.MoveOption (List (BoundedNat (2^8)))) (w : World)
+    (h : fault_inner.aborts book leaf h1 plain w = .NoAbort) (hv : FaultRingValid book.val w) :
+    FaultRingValid (fault_inner book leaf h1 plain w).1.val (fault_inner book leaf h1 plain w).2 := by
+  obtain ⟨hmf, heq⟩ := fault_inner_mark book leaf h1 plain w h
+  have hm := mark_faulted_ring_valid book leaf w hmf hv
+  have hb := (mark_faulted_shape book leaf w (mark_faulted_not_retired book leaf w hmf)).1
+  rw [hb] at hm
+  rw [heq]
+  show FaultRingValid (mark_faulted book leaf w).1.val
+    (_root_.Event.emit OuterFaulted ({ leaf := leaf } : OuterFaulted) (mark_faulted book leaf w).2)
+  rw [hb]
+  intro hh
+  have e1 : (_root_.Dynamic_field.has FaultTreeKey book.val.id fk
+      (_root_.Event.emit OuterFaulted ({ leaf := leaf } : OuterFaulted) (mark_faulted book leaf w).2)).1 =
+      (_root_.Dynamic_field.has FaultTreeKey book.val.id fk (mark_faulted book leaf w).2).1 :=
+    _root_.dynamic_field_has_bump_user_events _ _ _
+  have e2 : (_root_.Dynamic_field.borrow FaultTreeKey FTree book.val.id fk
+      (_root_.Event.emit OuterFaulted ({ leaf := leaf } : OuterFaulted) (mark_faulted book leaf w).2)).1 =
+      (_root_.Dynamic_field.borrow FaultTreeKey FTree book.val.id fk (mark_faulted book leaf w).2).1 :=
+    _root_.dynamic_field_borrow_bump_user_events _ _ _
+  rw [e2]
+  exact hm (by rw [← e1]; exact hh)
+
+open essey_v4.State_book in
+/-- Frame: a change that keeps the book's id and, under it, the fault-tree field's presence and value keeps the
+invariant. Every `state_book.move` step other than `mark_faulted` is such a change (`Proofs.FaultFrame`). -/
+theorem ring_valid_of_frame {b b' : StateBook} {w w' : World} (hid : b'.id = b.id)
+    (hh : (_root_.Dynamic_field.has FaultTreeKey b.id fk w').1 = (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1)
+    (hb : (_root_.Dynamic_field.borrow FaultTreeKey FTree b.id fk w').1 =
+      (_root_.Dynamic_field.borrow FaultTreeKey FTree b.id fk w).1)
+    (hv : FaultRingValid b w) : FaultRingValid b' w' := by
+  intro h
+  rw [hid] at h ⊢
+  rw [hb]
+  exact hv (by rw [← hh]; exact h)
+
+open essey_v4.State_book in
+theorem ring_valid_of_same {b b' : StateBook} {w w' : World} (hid : b'.id = b.id)
+    (h : Proofs.FaultFrame.SameFault w w') (hv : FaultRingValid b w) : FaultRingValid b' w' :=
+  ring_valid_of_frame hid (Proofs.FaultFrame.sameFault_has _ _ h) (Proofs.FaultFrame.sameFault_borrow _ _ h) hv
+
+open essey_v4.State_book essey_v4.Outer in
+/-- Book states reachable from one with no fault tree: by returning calls of the `state_book.move` functions that
+take `&mut StateBook` (the constructors of `Proofs.BookSpend.Step` less `outside`, which
+`formal/tools/check-book-step-complete.sh` checks against the compiled package), of `outer::fault_inner`, and by
+changes outside `state_book.move` that keep every fault-tree field (`outside`; the key is private to that module). -/
+inductive FaultReach : StateBook × World → Prop
+  | start (b : StateBook) (w : World) (h : (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1 = false) :
+      FaultReach (b, w)
+  | set_retired {cap : BookAdminCap} {book : Mutation StateBook} {retired : Bool} {w : World}
+      (hr : FaultReach (book.val, w)) : FaultReach ((set_retired cap book retired).val, w)
+  | migrate {cap : BookAdminCap} {book : Mutation StateBook} {w : World} (hr : FaultReach (book.val, w))
+      (h : migrate.aborts cap book = .NoAbort) : FaultReach ((migrate cap book).val, w)
+  | roll {book : Mutation StateBook} {w : World} (hr : FaultReach (book.val, w)) (h : roll.aborts book w = .NoAbort) :
+      FaultReach ((roll book w).1.val, (roll book w).2)
+  | apply {book : Mutation StateBook} {root n leaf : BoundedNat (2^256)} {d : List (BoundedNat (2^256))}
+      {h1 : BoundedNat (2^256)} {o : _root_.seal_.Bf_hmac_encryption.EncryptedObject} {ext : BoundedNat (2^256)}
+      {w : World} (hr : FaultReach (book.val, w)) (h : apply_.aborts book root n leaf d h1 o ext w = .NoAbort) :
+      FaultReach ((apply_ book root n leaf d h1 o ext w).2.1.val, (apply_ book root n leaf d h1 o ext w).2.2)
+  | mark_faulted {book : Mutation StateBook} {leaf : BoundedNat (2^256)} {w : World} (hr : FaultReach (book.val, w))
+      (h : mark_faulted.aborts book leaf w = .NoAbort) :
+      FaultReach ((mark_faulted book leaf w).1.val, (mark_faulted book leaf w).2)
+  | imt_hint {book : Mutation StateBook} {low : BoundedNat (2^64)} {w : World} (hr : FaultReach (book.val, w))
+      (h : imt_hint.aborts book low w = .NoAbort) : FaultReach ((imt_hint book low w).1.val, (imt_hint book low w).2)
+  | fault_inner {book : Mutation StateBook} {leaf h1 : BoundedNat (2^256)}
+      {plain : _root_.MoveOption.MoveOption (List (BoundedNat (2^8)))} {w : World} (hr : FaultReach (book.val, w))
+      (h : fault_inner.aborts book leaf h1 plain w = .NoAbort) :
+      FaultReach ((fault_inner book leaf h1 plain w).1.val, (fault_inner book leaf h1 plain w).2)
+  | outside {b : StateBook} {w w' : World} (hr : FaultReach (b, w)) (h : Proofs.FaultFrame.SameFault w w') :
+      FaultReach (b, w')
+
+/-- P1-2: every reachable book state has a 30-slot fault ring. -/
+theorem FaultReach.valid {s : essey_v4.State_book.StateBook × World} (h : FaultReach s) : FaultRingValid s.1 s.2 := by
+  induction h with
+  | start b w h => exact no_fault_tree_valid b w h
+  | @set_retired cap book retired _ _ ih =>
+    exact ring_valid_of_same (Proofs.BookSpend.set_retired_id cap book retired) rfl ih
+  | @migrate cap book _ _ h ih => exact ring_valid_of_same (Proofs.BookSpend.migrate_id cap book h) rfl ih
+  | roll _ h ih =>
+    exact ring_valid_of_same (Proofs.FaultFrame.roll_fault _ _ h).1 (Proofs.FaultFrame.roll_fault _ _ h).2 ih
+  | apply _ h ih =>
+    exact ring_valid_of_same (Proofs.FaultFrame.apply_fault _ _ _ _ _ _ _ _ _ h).1
+      (Proofs.FaultFrame.apply_fault _ _ _ _ _ _ _ _ _ h).2 ih
+  | mark_faulted _ h ih => exact mark_faulted_ring_valid _ _ _ h ih
+  | imt_hint _ _ ih =>
+    exact ring_valid_of_same (Proofs.FaultFrame.imt_hint_fault _ _ _).1 (Proofs.FaultFrame.imt_hint_fault _ _ _).2 ih
+  | fault_inner _ h ih => exact fault_inner_ring_valid _ _ _ _ _ h ih
+  | outside _ h ih => exact ring_valid_of_same rfl h ih
 
 end Proofs.FaultRing

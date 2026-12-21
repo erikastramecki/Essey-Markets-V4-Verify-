@@ -108,13 +108,11 @@ fun forward_refused(spot: &Price, ema: &Price, clock: &Clock): bool {
     !fits || quote_refused(spot, ema, ema_mag, ema_conf, clock)
 }
 
-/// `from_prices_inverse`: a quote `rejected_forward` refuses goes to `price::new` uninverted (`abort_uninverted`).
+/// `from_prices_inverse`: a quote `rejected_forward` refuses always aborts (`abort_uninverted` never returns).
 fun inverse_refused(spot: &Price, ema: &Price, clock: &Clock): bool {
     let (spot_px, ema_px) = (pyth_price::get_price(spot), pyth_price::get_price(ema));
     let (spot_expo, ema_expo) = (pyth_price::get_expo(spot), pyth_price::get_expo(ema));
-    if (rejected_forward(&spot_px, &spot_expo) || rejected_forward(&ema_px, &ema_expo)) {
-        return quote_refused(spot, ema, magnitude(&ema_px), pyth_price::get_conf(ema), clock)
-    };
+    if (rejected_forward(&spot_px, &spot_expo) || rejected_forward(&ema_px, &ema_expo)) return true;
     let (s_fwd, s_fe) = (magnitude(&spot_px), magnitude(&spot_expo));
     let (e_fwd, e_fe) = (magnitude(&ema_px), magnitude(&ema_expo));
     let (s_mag, s_exp) = invert_floor(s_fwd, s_fe);

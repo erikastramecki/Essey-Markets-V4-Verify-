@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/sources/book.move
++++ b/formal/specs/loan_specs/sources/book.move
+@@ -35,7 +35,7 @@
+     let (rec_delivery, rec_h1, rec_outer, rec_ext) = book.record(leaf);
+     ensures(rec_delivery == delivery && rec_h1 == h1 && rec_outer == outer && rec_ext == ext);
+     ensures(!book.is_faulted(leaf));
+-    ensures(book.imt_size() == imt_size + 1);
++    ensures(book.imt_size() == imt_size);
+     let (imt_value, _, _) = book.imt_leaf(imt_size);
+     ensures(imt_value == nullifier);
+     index

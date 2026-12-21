@@ -42,6 +42,9 @@ const DOMAIN_SEAL: u8 = 4;
 const ROLE_MEMBER: u8 = 0;
 const ROLE_KEEPER: u8 = 1;
 const HORIZON_STEP_MS: u64 = 3_600_000;
+/// Code runs only on a key at exactly this version, so a deprecated package's calls are refused cleanly (
+/// 2026-12-19); `migrate` moves an older key here.
+const VERSION: u16 = 1;
 const SEAL_LIST: vector<u8> = b"essey-v4/seal/list";
 const SEAL_BID: vector<u8> = b"essey-v4/seal/bid";
 const SEAL_OFFER: vector<u8> = b"essey-v4/seal/offer";
@@ -57,11 +60,12 @@ const EWrongRole: u64 = 41_108;
 const EIssuerKeyRole: u64 = 41_109;
 const EVkUnset: u64 = 41_110;
 const EBadLength: u64 = 41_111;
+const EVersion: u64 = 41_112;
 
 const SETUP_TEST_ONLY: bool = true;
 const VK: vector<u8> = x"c7e253d6dbb0b365b15775ae9f8aa0ffcc1c8cde0bd7a4e8c0b376b0d92952a444d2615ebda233e141f4ca0a1270e1269680b20507d55f6872540af6c1bc2424dba1298a9727ff392b6f7f48b3e88e20cf925b7024be9992d3bbfae8820a0907edf692d95cbdde46ddda5ef7d422436779445c5e66006a42761e1f12efde0018c212f3aeb785e49712e7a9353349aaf1255dfb31b7bf60723a480d9293938e19925fb11dfeff01ac142e1fd15665d9d9598397d43293ba4b4d8626885a21422d06235d00b4f7ef2f95a49fce8eb9a2b58e0cddba23f0795ba8e8b1a7830ee0a60800000000000000a10bd5fc20f3bf27eba5766f794ebb726b3371e6ce81cbfa25f7c6349841468fe3cd222942ddd7f1162c33e222c9473a63d97fc79e52f809b3068ffcd127a50461a8428f777c5f89e3413cb58085a3b992e0b858ddf5e8ce7cc4c626467e050291aa7a9f11f9ea71af81434ca159e019e68389ca1fa3725dbf90acd7492491aa7db14fa61ffc928bfd858e7a3aae38194bc26f2618e550ae792ddc411883158d3cefa9982116284e2edd6c8dda7d0cebacd8f98425ac01d3ddcfc45f6b1f08a8c6ae83dcc372c7335fa4bbfb48f14f3692d14a6d443331372d996a2e7bb3ec8c158c587f7a11cdb7e3af0e97f58045048a7c6a3a9bd069f5b6d054afff9cb786";
 
-public struct PassAdminCap has key { id: UID }
+public struct PassAdminCap has key, store { id: UID }
 
 public struct IssuerKey has copy, drop, store { ax: u256, ay: u256 }
 
@@ -72,6 +76,7 @@ public struct PassKey has key {
     version: u64,
     epoch: u64,
     role: u8,
+    code_version: u16,
 }
 
 /// Neither constructor takes a `TxContext`: the caller passes the viewer.
@@ -96,6 +101,7 @@ fun init(ctx: &mut TxContext) {
         version: 0,
         epoch: 0,
         role: ROLE_MEMBER,
+        code_version: VERSION,
     });
 }
 
@@ -120,6 +126,7 @@ public fun new_pass_key(_: &PassAdminCap, role: u8, ctx: &mut TxContext): ID {
         version: 0,
         epoch: 0,
         role,
+        code_version: VERSION,
     };
     let id = object::id(&key);
     transfer::share_object(key);
@@ -127,6 +134,7 @@ public fun new_pass_key(_: &PassAdminCap, role: u8, ctx: &mut TxContext): ID {
 }
 
 public fun rotate(cap: &mut PassAdminCap, key: &mut PassKey, ax: u256, ay: u256) {
+    check_version(key);
     assert!(ax < R && ay < R, EBadKey);
     assert!(!(ax == 0 && ay == 1), EBadKey);
     assert!(on_curve(ax, ay), EBadKey);
@@ -142,8 +150,18 @@ fun claim_issuer_key(cap: &mut PassAdminCap, issuer: IssuerKey, role: u8) {
 }
 
 public fun bump_epoch(_: &PassAdminCap, key: &mut PassKey) {
+    check_version(key);
     key.epoch = key.epoch + 1;
 }
+
+public fun migrate(_: &PassAdminCap, key: &mut PassKey) {
+    assert!(key.code_version < VERSION, EVersion);
+    key.code_version = VERSION;
+}
+
+public fun code_version(key: &PassKey): u16 { key.code_version }
+
+fun check_version(key: &PassKey) { assert!(key.code_version == VERSION, EVersion) }
 
 public fun from_proof(
     key: &PassKey,
@@ -289,6 +307,7 @@ fun horizons(now_ms: u64): (u64, u64) {
 
 /// Both verifications always run. Stopping at the first that passes would show, in gas, which horizon a proof used.
 fun assert_proved(key: &PassKey, tag: u256, context: u256, nonce: u256, proof: &vector<u8>, clock: &Clock) {
+    check_version(key);
     let vk = VK;
     assert!(!vk.is_empty(), EVkUnset);
     let pvk = groth16::prepare_verifying_key(&groth16::bn254(), &vk);
@@ -405,6 +424,9 @@ public fun init_for_testing(ctx: &mut TxContext) { init(ctx) }
 
 #[test_only]
 public fun vk_bytes(): vector<u8> { VK }
+
+#[test_only]
+public fun set_code_version_for_testing(key: &mut PassKey, version: u16) { key.code_version = version }
 
 #[test_only]
 public fun horizons_for_testing(now_ms: u64): (u64, u64) { horizons(now_ms) }

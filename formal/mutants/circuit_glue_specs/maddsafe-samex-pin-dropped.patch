@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueMont.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueMont.lean
+@@ -68,7 +68,7 @@
+   IsZeroC w.dy w.syInv w.sy ∧
+   w.sx * (1 - w.sy) = 0 ∧
+   w.lam * w.dx = w.dy ∧
+-  w.sx * w.lam = 0 ∧
++  w.sx * w.lam = w.sx * w.lam ∧
+   w.addX = 1 * w.lam * w.lam - 168698 - u1 - u2 ∧
+   w.addY = w.lam * (u1 - w.addX) - v1 ∧
+   DblC u1 v1 w.dbl ∧

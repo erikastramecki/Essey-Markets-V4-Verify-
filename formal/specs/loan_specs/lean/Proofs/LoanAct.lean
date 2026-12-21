@@ -300,7 +300,7 @@ abbrev publics :=
   checked_publics t0 t1 a.pool_l.val a.pool_c.val a.m a.r a.cfg_l a.cfg_c a.st_root a.st_null a.st_leaf a.root_l
     a.nulls_l a.leaves_l a.encs_l a.root_c a.nulls_c a.leaves_c a.encs_c a.delivery a.h1 a.p_down a.p_up_spot
     a.p_up_ema a.now_s a.blobs a.clock (0 : BoundedNat (2^256)) _root_.essey_v4.Keeper_key.point.1
-    _root_.essey_v4.Keeper_key.point.2 a.world
+    _root_.essey_v4.Keeper_key.point.2 (0 : BoundedNat (2^256)) a.world
 
 /-- The keeper's outer layer `apply_by!` parses from `blobs[OUTER_SLOT]` (`action.move:455`). -/
 abbrev outer : _root_.seal_.Bf_hmac_encryption.EncryptedObject :=

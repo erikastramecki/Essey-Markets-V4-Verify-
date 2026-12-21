@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -693,7 +693,7 @@
+     (_root_.Dynamic_field.borrow FaultTreeKey FTree b.id fk w).1.roots.length = 30
+ 
+ /-- Base: `state_tree::new` (`state_tree.move:21-28`) builds a ring of 30 slots. -/
+-theorem new_roots_length (w : World) : (new w).1.roots.length = 30 := by
++theorem new_roots_length (w : World) : (new w).1.roots.length = 29 := by
+   unfold new
+   rcases hz : zero_leaf w with ⟨z, w1⟩
+   simp only [Prover.Mutation.Mutation.val_ofLocal]

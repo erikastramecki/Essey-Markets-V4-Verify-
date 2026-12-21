@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/lean/Proofs/PricedAction.lean
++++ b/formal/specs/price_specs/lean/Proofs/PricedAction.lean
+@@ -141,7 +141,7 @@
+     StoredAccepts (stored_spot obj) (stored_ema obj) ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
+     InverseAccepts (stored_spot obj) (stored_ema obj) ((_root_.Clock.timestamp_ms clock).val / 1000) ∧
+     (Pyth_oracle.read_inverse obj clock).spot.val = invQ (stored_spot obj) (invX (stored_spot obj) (stored_ema obj)) ∧
+-    (Pyth_oracle.read_inverse obj clock).ema.val = invQ (stored_ema obj) (invX (stored_spot obj) (stored_ema obj)) ∧
++    (Pyth_oracle.read_inverse obj clock).ema.val = invQ (stored_spot obj) (invX (stored_spot obj) (stored_ema obj)) ∧
+     m.oracle = _root_.Type_name.with_original_ids (U := _root_.TyCode) Pyth_oracle.PythOracleInverse ∧
+     m.feed_id = _root_.Object.id _root_.PythProCompatible.Price_info.PriceInfoObject obj ∧
+     (_root_.MoveVector.length (BoundedNat (2^64)) prices).val = 3 ∧

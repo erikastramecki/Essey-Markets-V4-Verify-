@@ -1,4 +1,4 @@
-/// L1.4, L1.8, L1.9 and L1.13 for `withdraw`. Each `ensures` holds whenever `withdraw` returns
+/// L1.3, L1.4, L1.8, L1.9 and L1.13 for `withdraw`. Each `ensures` holds whenever `withdraw` returns
 /// (`ignore_abort`), so a clause over the old state reads "`withdraw` aborts unless it holds".
 module essey_v4_pool_specs::withdraw;
 
@@ -39,6 +39,8 @@ fun withdraw_spec<T>(
     ghost::declare_global_mut<SpecTransferAddress, address>();
     let old = clone!(p);
     let denoms = p.denominations();
+    let tree = p.tree_no();
+    let next = p.next_index();
     pool::withdraw(
         p, cfg, proof, root, n0, n1, outs, eph_x, eph_y, fee_ct, fee_commit, amount, recipient, relayer,
         relayer_fee, encs, clock, ctx,
@@ -58,4 +60,6 @@ fun withdraw_spec<T>(
     ensures(!old.is_spent_for_spec(n0) && !old.is_spent_for_spec(n1));
     ensures(p.is_spent_for_spec(n0) && p.is_spent_for_spec(n1));
     ensures(n0 != n1);
+    ensures(p.tree_no() == tree);
+    ensures(p.next_index().to_int() == next.to_int().add(4u64.to_int()));
 }

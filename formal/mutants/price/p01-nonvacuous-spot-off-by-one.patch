@@ -1,0 +1,11 @@
+--- a/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
++++ b/formal/specs/price_specs/lean/Proofs/InverseFacts.lean
+@@ -1238,7 +1238,7 @@
+     InverseReading (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock)
+       (_root_.Object.id _root_.PythProCompatible.Price_info.PriceInfoObject witnessObj) (stored_spot witnessObj)
+       (stored_ema witnessObj) ∧
+-    (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).spot.val = 50000000 ∧
++    (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).spot.val = 50000001 ∧
+     (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).ema.val = 50000000 ∧
+     (essey_v3_oracle_pyth.Pyth_oracle.read_inverse witnessObj witnessClock).expo.val = 8 := by
+   have hna : essey_v3_oracle_pyth.Pyth_oracle.read_inverse.aborts witnessObj witnessClock = .NoAbort := by

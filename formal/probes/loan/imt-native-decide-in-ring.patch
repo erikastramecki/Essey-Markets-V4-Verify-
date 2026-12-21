@@ -1,0 +1,14 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -293,8 +293,11 @@
+   M.roots.length = 8 ∧ M.root_at.val < 8 ∧
+     ∀ j, j < 8 → M.roots.getD ((M.root_at.val + 8 - j) % 8) 0 = hs.getD j 0
+ 
++theorem probe_eight : (8 : Nat) * 32 = 256 := by native_decide
++
+ theorem ring_first (z : List (BoundedNat (2^256))) (r0 : BoundedNat (2^256)) :
+     RingOf { zeros := z, roots := firstRing r0, root_at := 0, size := 1 } [r0] := by
++  have _ := probe_eight
+   refine ⟨by simp [firstRing], by show (0 : BoundedNat (2^64)).val < 8; decide, fun j hj => ?_⟩
+   have z0 : (0 : BoundedNat (2^64)).val = 0 := rfl
+   simp only [z0, Nat.zero_add]

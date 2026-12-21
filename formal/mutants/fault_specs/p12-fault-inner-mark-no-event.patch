@@ -1,0 +1,12 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -285,8 +285,7 @@
+     (h : fault_inner.aborts book leaf h1 plain w = .NoAbort) :
+     mark_faulted.aborts book leaf w = .NoAbort ∧
+       fault_inner book leaf h1 plain w =
+-        ((mark_faulted book leaf w).1,
+-          _root_.Event.emit OuterFaulted ({ leaf := leaf } : OuterFaulted) (mark_faulted book leaf w).2) := by
++        ((mark_faulted book leaf w).1, (mark_faulted book leaf w).2) := by
+   have hrec : HasRecord book.val leaf w := by
+     rw [← is_faulted_aborts]
+     revert h

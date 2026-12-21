@@ -86,7 +86,7 @@ const SHA256 = {
   "v4/lib/cap.circom": "5b58d7100158f31188904e26551170ccf9d87a0ed74dddd18663b9e3e79ead9b",
   "v4/lib/joinsplit_c.circom": "c88c17090d3b375d0a1a82bef220880c212616549dcf7d6fe78bc9b4ecb9cf77",
   "v4/lib/lock_v4.circom": "099640d9960c9e4f3f256c93b8d41501bb29bce0dc882a718df03755758d7515",
-  "v4/loan_action/loan_action.circom": "78715cb250ff97c6da152b2e7ad5735f877c3a7e22a0c13008c1dffa2ac65f60",
+  "v4/loan_action/loan_action.circom": "ed816c1cd72d1e13157fac4e33765c4c04440263fcb6bbb206154d5f126aedeb",
   "v4/picus/babypbk.circom": "6d685dfe68ce89dc16e9bd33b6c4033ec63032d51c34b8503ef8ec4e43ca10fd",
   "v4/picus/ecdh.circom": "f2101b70f1368296bc535fc41b3d101d89ed2a89bc154522a1f1c7550e8b6fe3",
   "v4/picus/escmulsafe253.circom": "ea91457dca2d34cc180ad18357b87e77726bd7adbe248af437e051a089b92006",

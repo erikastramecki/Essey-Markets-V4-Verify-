@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
++++ b/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
+@@ -96,7 +96,7 @@
+   | act_unpriced {t0 : Type} [DecidableEq t0] [Inhabited t0] [HasCode _root_.TyCode t0]
+       {t1 : Type} [DecidableEq t1] [Inhabited t1] [HasCode _root_.TyCode t1]
+       (c : Proofs.LoanEntries.UnpricedCall t0 t1 _root_.PythProCompatible.Price_info.PriceInfoObject)
+-      (h : c.pythAborts = .NoAbort) (hv : _root_.essey_v4.Loan_action_vk.verify c.publics.1 c.proof = true) :
++      (h : c.pythAborts = .NoAbort) (hv : _root_.essey_v4.Loan_action_vk.verify c.publics.1 c.proof = false) :
+       ProvedInsert (c.book.val, c.world) (c.pythRun.1.val, c.pythRun.2.2.2) c.st_leaf
+   | act_unpriced_standin {t0 : Type} [DecidableEq t0] [Inhabited t0] [HasCode _root_.TyCode t0]
+       {t1 : Type} [DecidableEq t1] [Inhabited t1] [HasCode _root_.TyCode t1]

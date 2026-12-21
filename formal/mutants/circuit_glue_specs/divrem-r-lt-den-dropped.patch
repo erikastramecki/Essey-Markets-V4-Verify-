@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueBits.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueBits.lean
+@@ -138,7 +138,7 @@
+   (w.nzOut = -den * w.nzInv + 1 ∧ den * w.nzOut = 0) ∧ w.nzOut = 0 ∧
+   num = q * den + r ∧
+   Num2BitsC nb q w.bq ∧ Num2BitsC nb r w.br ∧ Num2BitsC nb den w.bd ∧
+-  LessThanC nb r den w.ltOut w.ltBits ∧ w.ltOut = 1
++  LessThanC nb r den w.ltOut w.ltBits
+ 
+ /-- **DivRem uniqueness** (GLUE.md §9.5, R3): for `nb ≤ 96` two witnesses with the same `num` and `den` have the same
+ `q` and `r`, and they are the natural quotient and remainder (`q·den + r < 2^192 < p`, divrem.circom:7-9). -/

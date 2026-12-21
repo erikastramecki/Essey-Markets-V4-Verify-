@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GluePiece.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GluePiece.lean
+@@ -17,7 +17,7 @@
+ def Node.reads (n : Node) : List Nat := n.ports.flatMap (·.2)
+ 
+ def Node.cutOk (n : Node) (avail : Nat) : Bool :=
+-  n.declared.all (fun p => n.ports.any (·.1 == p)) && n.reads.all (· < avail)
++  n.declared.all (fun p => n.ports.any (·.1 == p))
+ 
+ def cutFrom : Nat → List Node → Bool
+   | _, [] => true

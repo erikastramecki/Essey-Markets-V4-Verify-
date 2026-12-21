@@ -19,7 +19,7 @@ theorem act_pair_correct (t_tv0 : Type) [DecidableEq t_tv0] [Inhabited t_tv0] [H
   obtain ⟨_, _, hsp, hlf, hrec⟩ := Proofs.LoanEntries.Writes.book_effect hr
   obtain ⟨_, _, bl, bc, l0, l1, c0, c1⟩ := Proofs.LoanEntries.Writes.pools_effect hr
   obtain ⟨n1, n2, n3⟩ := Proofs.LoanEntries.assert_now_tests now_s clock
-    (Proofs.LoanEntries.publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hp)
+    (Proofs.LoanEntries.publics_of_checks_now _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hp)
   have hw := Proofs.LoanEntries.PairCall.publics_world (⟨book, pool_a, pool_b, m_ab, m_ba, r_ab, r_ba, cfg_a, cfg_b, pass, proof, st_root, fault_root, st_null, st_leaf, root_a, nulls_a, leaves_a, encs_a, root_b, nulls_b, leaves_b, encs_b, delivery, h1, prices_ab, prices_ba, now_s, blobs, clock, world⟩ : Proofs.LoanEntries.PairCall t_tv0 t_tv1)
   have hf := Proofs.LoanEntries.is_known_fault_root_world book.val fault_root world
   obtain ⟨rd, rh, ro, re, rwd, rf, _⟩ := Proofs.BookSpend.record_of_borrow _ st_leaf _ _ hrec

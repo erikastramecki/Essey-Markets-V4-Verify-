@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultFrame.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultFrame.lean
+@@ -10,7 +10,7 @@
+ abbrev faultCode : _root_.TyCode := _root_.TyCode.essey_v4__state_book__FaultTreeKey
+ 
+ /-- `w'` holds the same fault-tree fields as `w`, on every object. -/
+-def SameFault (w w' : World) : Prop := entriesOf faultCode w' = entriesOf faultCode w
++def SameFault (w w' : World) : Prop := entriesOf nullCode w' = entriesOf nullCode w
+ 
+ theorem sameFault_has (uid : _root_.Object.UID) (k : FaultTreeKey) {w w' : World} (h : SameFault w w') :
+     (_root_.Dynamic_field.has FaultTreeKey uid k w').1 = (_root_.Dynamic_field.has FaultTreeKey uid k w).1 :=

@@ -295,3 +295,116 @@ fun a_member_issuer_key_negated_is_no_keeper_key() {
     ts::return_shared(keeper);
     close(w);
 }
+
+const NEW_ADMIN: address = @0xB055;
+
+public struct Vault has key { id: UID, cap: PassAdminCap }
+
+#[test]
+fun a_new_key_is_at_this_code_version_and_admits() {
+    let mut w = keyed();
+    assert!(membership::code_version(&w.key) == 1);
+    membership::drop_for_testing(admit(&mut w, ALICE, ALICE_TAG, ALICE_FAR));
+    let keeper_id = membership::new_pass_key(&w.cap, membership::role_keeper(), w.sc.ctx());
+    w.sc.next_tx(ADMIN);
+    let keeper = ts::take_shared_by_id<PassKey>(&w.sc, keeper_id);
+    assert!(membership::code_version(&keeper) == 1);
+    ts::return_shared(keeper);
+    close(w);
+}
+
+#[test, expected_failure(abort_code = 41_112, location = essey_v4_membership::membership)]
+fun a_key_migrated_past_this_code_refuses_from_proof() {
+    let mut w = keyed();
+    membership::set_code_version_for_testing(&mut w.key, 2);
+    membership::drop_for_testing(admit(&mut w, ALICE, ALICE_TAG, ALICE_FAR));
+    close(w);
+}
+
+#[test, expected_failure(abort_code = 41_112, location = essey_v4_membership::membership)]
+fun a_key_migrated_past_this_code_refuses_from_proof_seal() {
+    let mut w = keyed();
+    membership::set_code_version_for_testing(&mut w.key, 2);
+    present_seal(&w, ALICE_TAG, 1);
+    close(w);
+}
+
+#[test, expected_failure(abort_code = 41_112, location = essey_v4_membership::membership)]
+fun a_key_migrated_past_this_code_refuses_rotate() {
+    let mut w = open();
+    membership::set_code_version_for_testing(&mut w.key, 2);
+    membership::rotate(&mut w.cap, &mut w.key, ISSUER_AX, ISSUER_AY);
+    close(w);
+}
+
+#[test, expected_failure(abort_code = 41_112, location = essey_v4_membership::membership)]
+fun a_key_migrated_past_this_code_refuses_bump_epoch() {
+    let mut w = open();
+    membership::set_code_version_for_testing(&mut w.key, 2);
+    membership::bump_epoch(&w.cap, &mut w.key);
+    close(w);
+}
+
+#[test]
+fun migrate_moves_an_older_key_to_this_code_version() {
+    let mut w = keyed();
+    membership::set_code_version_for_testing(&mut w.key, 0);
+    membership::migrate(&w.cap, &mut w.key);
+    assert!(membership::code_version(&w.key) == 1);
+    membership::drop_for_testing(admit(&mut w, ALICE, ALICE_TAG, ALICE_FAR));
+    membership::bump_epoch(&w.cap, &mut w.key);
+    close(w);
+}
+
+#[test, expected_failure(abort_code = 41_112, location = essey_v4_membership::membership)]
+fun migrate_on_a_key_at_this_code_version_aborts() {
+    let mut w = open();
+    membership::migrate(&w.cap, &mut w.key);
+    close(w);
+}
+
+/// `store` lets the cap move by `public_transfer`; its issuer claims are dynamic fields of its UID and go with it.
+#[test, expected_failure(abort_code = 41_109, location = essey_v4_membership::membership)]
+fun a_publicly_transferred_cap_keeps_its_issuer_claims() {
+    let World { mut sc, cap, mut key, clock } = open();
+    let mut cap = cap;
+    membership::rotate(&mut cap, &mut key, BASE8_X, BASE8_Y);
+    transfer::public_transfer(cap, NEW_ADMIN);
+    sc.next_tx(NEW_ADMIN);
+    let mut cap = ts::take_from_address<PassAdminCap>(&sc, NEW_ADMIN);
+    let keeper_id = membership::new_pass_key(&cap, membership::role_keeper(), sc.ctx());
+    sc.next_tx(NEW_ADMIN);
+    let mut keeper = ts::take_shared_by_id<PassKey>(&sc, keeper_id);
+    membership::rotate(&mut cap, &mut keeper, BASE8_X, BASE8_Y);
+    ts::return_shared(keeper);
+    close(World { sc, cap, key, clock });
+}
+
+#[test]
+fun a_cap_wrapped_in_another_object_still_signs_admin_calls() {
+    let World { mut sc, cap, mut key, clock } = open();
+    transfer::transfer(Vault { id: object::new(sc.ctx()), cap }, NEW_ADMIN);
+    sc.next_tx(NEW_ADMIN);
+    let Vault { id, mut cap } = ts::take_from_address<Vault>(&sc, NEW_ADMIN);
+    id.delete();
+    membership::rotate(&mut cap, &mut key, ISSUER_AX, ISSUER_AY);
+    membership::bump_epoch(&cap, &mut key);
+    assert!(membership::code_version(&key) == 1);
+    close(World { sc, cap, key, clock });
+}
+
+#[test, expected_failure(abort_code = 41_112, location = essey_v4_membership::membership)]
+fun a_key_at_an_older_code_version_refuses_admit_until_migrated() {
+    let mut w = keyed();
+    membership::set_code_version_for_testing(&mut w.key, 0);
+    membership::drop_for_testing(admit(&mut w, ALICE, ALICE_TAG, ALICE_FAR));
+    close(w);
+}
+
+#[test, expected_failure(abort_code = 41_112, location = essey_v4_membership::membership)]
+fun a_key_at_an_older_code_version_refuses_bump_epoch_until_migrated() {
+    let mut w = open();
+    membership::set_code_version_for_testing(&mut w.key, 0);
+    membership::bump_epoch(&w.cap, &mut w.key);
+    close(w);
+}

@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueGenFeeLane.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueGenFeeLane.lean
+@@ -45,7 +45,7 @@
+   ⟨"feeScaledR", "Num2Bits", 109, ["in"], [("in", [41])]⟩,
+   ⟨"rateCapR", "Num2Bits", 111, ["in"], [("in", [42])]⟩,
+   ⟨"feeCap", "LessEqThan", 113, ["in"], [("in", [41, 42])]⟩,
+-  ⟨"ecdh", "EcdhBlind", 118, ["e", "pubX", "pubY"], [("e", [9]), ("pubX", [5]), ("pubY", [6])]⟩,
++  ⟨"ecdh", "EcdhBlind", 118, ["e", "pubX", "pubY"], [("e", [9]), ("pubY", [6])]⟩,
+   ⟨"ephX", "<==", 122, ["rhs"], [("rhs", [46])]⟩,
+   ⟨"ephY", "<==", 123, ["rhs"], [("rhs", [46])]⟩,
+   ⟨"rFee", "Poseidon", 125, ["inputs"], [("inputs", [46])]⟩,

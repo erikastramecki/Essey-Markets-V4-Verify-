@@ -74,7 +74,7 @@ theorem rotate_keeps_issuer (cap : Mutation PassAdminCap) (key : Mutation PassKe
     (hi : (_root_.Dynamic_field.has IssuerKey cap.val.id i world).1 = true) :
     (rotate cap key ax ay world).1.val.id = cap.val.id ∧
       roleAt cap.val.id i (rotate cap key ax ay world).2.2 = roleAt cap.val.id i world := by
-  have hcl := ((rotate_returns_iff cap key ax ay world).mp h).2.2
+  have hcl := ((rotate_returns_iff cap key ax ay world).mp h).2.2.2
   obtain ⟨hc, hw⟩ := rotate_effect cap key ax ay world h
   obtain ⟨hcap, ⟨_, hsame⟩ | ⟨habs, hadd⟩⟩ := claim_effect cap _ _ world hcl
   · rw [hc, hcap, hw, hsame]
@@ -94,7 +94,7 @@ rotated key's role (membership.move:133, :140-141). -/
 theorem rotate_files_role (cap : Mutation PassAdminCap) (key : Mutation PassKey) (ax ay : BoundedNat (2^256))
     (world : World) (h : rotate.aborts cap key ax ay world = .NoAbort) :
     roleAt cap.val.id (canonicalIssuer ax ay) (rotate cap key ax ay world).2.2 = (true, key.val.role) := by
-  have hcl := ((rotate_returns_iff cap key ax ay world).mp h).2.2
+  have hcl := ((rotate_returns_iff cap key ax ay world).mp h).2.2.2
   have hr := (claim_issuer_key_returns_iff cap _ _ world).mp hcl
   obtain ⟨_, hw⟩ := rotate_effect cap key ax ay world h
   obtain ⟨_, ⟨hpres, hsame⟩ | ⟨habs, hadd⟩⟩ := claim_effect cap _ _ world hcl

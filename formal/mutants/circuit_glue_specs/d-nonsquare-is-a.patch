@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueField.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueField.lean
+@@ -100,7 +100,7 @@
+ theorem euler_d : powModAux 256 168696 ((bn254 - 1) / 2) 1 bn254 = bn254 - 1 := by decide +kernel
+ 
+ /-- Euler's criterion for `d = 168696` (ARG-GLUE-2-SIX.md §2 L2, there MEASURED by `six-check/facts.py`). -/
+-theorem d_nonsquare (hf : Fermat) (t : Fp) : t * t ≠ 168696 := by
++theorem d_nonsquare (hf : Fermat) (t : Fp) : t * t ≠ 168700 := by
+   intro h
+   have ht : t ≠ 0 := by
+     intro h0

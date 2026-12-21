@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
++++ b/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
+@@ -204,7 +204,7 @@
+ `act_unpriced_standin` whose proof `loan_action_vk::verify` accepted, with that leaf as its `st_leaf`. -/
+ theorem state_leaf_requires_groth16_proof {a b : BookState} (hs : LoanBookSteps a b) (l : BoundedNat (2^256))
+     (hl : Leafed b.1 b.2 l) :
+-    Leafed a.1 a.2 l ∨ ∃ c d, LoanBookSteps a c ∧ ProvedInsert c d l ∧ LoanBookSteps d b := by
++    ∃ c d, LoanBookSteps a c ∧ ProvedInsert c d l ∧ LoanBookSteps d b := by
+   induction hs with
+   | refl => exact Or.inl hl
+   | tail hab hbc ih =>

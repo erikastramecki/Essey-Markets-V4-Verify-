@@ -2,33 +2,33 @@
 
 Target repository: `Essey-Markets-V4-Verify-` (https://github.com/erikastramecki/Essey-Markets-V4-Verify-). Status: staged locally, scrubbed and ready to commit.
 
-Source: the private Essey source repository, `main` at commit `2b9ea8df0525168addaaf678baa65f4b67c44a75` (2026-12-20 15:28 ICT). Every copied file was checked against its git blob SHA-1 in that commit before the scrub pass. After scrubbing, files that carried internal labels differ from that commit only in comments, documentation strings, recorded text and file names, as described under "Scrub of internal labels" below.
+Source: the private Essey source repository at commit `747d88f9b` (Lean Wave 3, 2026-12-21). Every copied file was checked against its git blob SHA-1 in that commit before the scrub pass. After scrubbing, files that carried internal labels differ from that commit only in comments, documentation strings, recorded text and file names, as described under "Scrub of internal labels" below.
 
 ## Totals
 
-- Files: **2158** = 2156 regular files listed below + `MANIFEST.md` itself + 1 symlink
-- Regular files listed below: 2156, 11,135,260 bytes (10.62 MiB)
+- Files: **2306** = 2304 regular files listed below + `MANIFEST.md` itself + 1 symlink
+- Regular files listed below: 2304, 11,734,386 bytes (11.19 MiB)
 - Symlinks: 1 (`formal/tools/fixtures/footprints/A-symdir/Gen` -> `../outside/Gen`, a footprint-checker test fixture that points outside its folder on purpose)
 
 | Group | Files | Bytes |
 |---|---:|---:|
-| `(root)` | 2 | 24,199 |
+| `(root)` | 2 | 24,432 |
 | `circuits/v3` | 262 | 1,755,333 |
-| `circuits/v4` | 136 | 426,223 |
-| `deployments/` | 1 | 9,366 |
-| `formal/` | 5 | 190,471 |
-| `formal/circuits` | 283 | 529,034 |
-| `formal/evidence` | 99 | 205,904 |
+| `circuits/v4` | 138 | 435,594 |
+| `deployments/` | 1 | 9,361 |
+| `formal/` | 5 | 239,134 |
+| `formal/circuits` | 285 | 541,334 |
+| `formal/evidence` | 99 | 205,929 |
 | `formal/lean` | 11 | 1,463,130 |
 | `formal/logs` | 407 | 737,230 |
-| `formal/mutants` | 219 | 118,132 |
-| `formal/probes` | 6 | 10,159 |
-| `formal/specs` | 326 | 2,046,101 |
-| `formal/tools` | 150 | 1,201,788 |
+| `formal/mutants` | 318 | 184,953 |
+| `formal/probes` | 9 | 15,701 |
+| `formal/specs` | 364 | 2,438,538 |
+| `formal/tools` | 152 | 1,230,553 |
 | `formal/vectors` | 2 | 237,724 |
-| `move/v3` | 163 | 1,407,002 |
-| `move/v4` | 68 | 641,614 |
-| `packages/sdk-v4` | 5 | 66,615 |
+| `move/v3` | 163 | 1,408,757 |
+| `move/v4` | 70 | 672,588 |
+| `packages/sdk-v4` | 5 | 68,860 |
 | `scripts/v3` | 7 | 34,090 |
 | `services/v3api` | 4 | 31,145 |
 
@@ -40,29 +40,29 @@ Left out on purpose: git history and branches, `formal/wip-scratch/`, internal n
 
 ~~~
 .
-circuits/  (398 files)
+circuits/  (400 files)
     v3/  (262 files)
-    v4/  (136 files)
+    v4/  (138 files)
 deployments/  (1 files)
     essey-v4.testnet.json
-formal/  (1509 files)
-    circuits/  (283 files)
+formal/  (1653 files)
+    circuits/  (285 files)
     evidence/  (99 files)
     lean/  (11 files)
     logs/  (407 files)
-    mutants/  (219 files)
-    probes/  (6 files)
-    specs/  (326 files)
-    tools/  (151 files)
+    mutants/  (318 files)
+    probes/  (9 files)
+    specs/  (364 files)
+    tools/  (153 files)
     vectors/  (2 files)
     .gitignore
     FORMAL-REPORT.md
     TOOLCHAIN.md
     TRUST-LEDGER.md
     run.sh
-move/  (231 files)
+move/  (233 files)
     v3/  (163 files)
-    v4/  (68 files)
+    v4/  (70 files)
 packages/  (5 files)
     sdk-v4/  (5 files)
 scripts/  (7 files)
@@ -76,7 +76,7 @@ README.md
 
 ## Security and leak audit
 
-Scan date: 2026-12-20. Scope: every entry in this folder, including `README.md`, `LICENSE` and this manifest. Script: pattern scan (case-insensitive) plus an entropy scan for high-entropy tokens.
+Scan date: 2026-12-21. Scope: every entry in this folder, including `README.md`, `LICENSE` and this manifest. Script: pattern scan (case-insensitive) plus an entropy scan for high-entropy tokens.
 
 | Check | Result |
 |---|---|
@@ -87,7 +87,7 @@ Scan date: 2026-12-20. Scope: every entry in this folder, including `README.md`,
 | Mnemonic phrases | 0. The words "mnemonic" and "recovery phrase" appear 6 times in 3 formal gate scripts, only inside a guard that stops the run if `sui` ever prints key material |
 | `.env` files, `.pem`, `.key`, keystore files | 0 |
 | Private repository URLs or names | 0 |
-| Personal email addresses | 0. The only email-shaped string is `formal@essey.invalid`, a placeholder git author in the 9 Sui Prover patch headers |
+| Personal email addresses | 0. The only email-shaped string is `formal@essey.invalid`, a placeholder git author in the 10 Sui Prover patch headers |
 | Private or public IP addresses | 0. IPv4 literals found are loopback (`127.0.0.1`) and documentation values (`2.2.2.x`) |
 | Internal agent handoff documents | 0 files |
 | Reviewer, owner and agent first names | 0 |
@@ -115,8 +115,9 @@ Scrubbing comments changes a file's SHA-256. Pins that check files in this bundl
 
 - `formal/evidence/arg-glue-2-six/SHA256SUMS`: 5 of 98 entries updated (`glue/ARG-GLUE-2.md`, `plan/ARG-GLUE.md`, `rerun.sh`, `x-batch3/prime.sh`, `x-batch3/RESULTS.md`). `sha256sum -c SHA256SUMS` passes for all 98 files. The `SHA256SUMS` file's own hash, pinned in `formal/TRUST-LEDGER.md`, was updated.
 - `formal/circuits/ARG-GLUE-2-SIX.md`: its pinned hash in `formal/TRUST-LEDGER.md` and `formal/circuits/GLUE.md` was updated.
-- `circuits/v4/test/glue-maintainer-trap.test.mjs`: 6 source-hash pins updated (`ecdh_blind`, `fee_lane`, `js4c`, `cap`, `joinsplit_c`, `loan_action`).
-- `circuits/v4/joinsplit/js4c.testonly.json`: 7 source-hash entries updated.
+- `circuits/v4/test/glue-maintainer-trap.test.mjs`: source-hash pins updated for the Wave 3 circuit files, including `loan_action`.
+- `circuits/v4/joinsplit/js4c.testonly.json`: source-hash entries updated, including `v4/lib/domains_v4.circom`.
+- `formal/specs/circuit_glue_specs/lean/Proofs/GlueGenJs4c.lean`, `GlueGenFeeLane.lean` and `GlueGenLoanAction.lean`: generated-by header SHA-256 values match the circuit files in this tree.
 
 Historical hash records were left as recorded: `circuits/v3/manifest.testnet-dev.json` source lists, the source-hash tables in `formal/circuits/ARG-GLUE-2-SIX.md` and `formal/TRUST-LEDGER.md`, and source hashes printed in recorded logs. They describe the files as they were at the recorded runs, before scrubbing.
 
@@ -127,7 +128,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `LICENSE` | 11,358 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` |
-| `README.md` | 12,841 | `307c58e50b5db2260a489680e95c7650b2cceb42013666b2df5cd0858a829d13` |
+| `README.md` | 13,074 | `bdaf9f35b630fd1311da248713ff6e23642e9d1c471df677c5fabe0114f9458a` |
 | `circuits/v3/coll_lock/MUTANTS.md` | 2,071 | `71e3e94b877df25caceadadda7bbad2b0b5d81c0dfcb2b9da86bcfeac500d848` |
 | `circuits/v3/coll_lock/coll_lock.circom` | 3,962 | `2ab260f5a56106b7d0fae13a21b9cdd7b216e56b72b5888dc335ae280610b01a` |
 | `circuits/v3/coll_lock/gen-move-fixtures.mjs` | 53,507 | `fe2816f64f0059730426299afa7b2c98de7c82d45c6dd45dccce2c7215c47573` |
@@ -394,27 +395,29 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `circuits/v4/joinsplit/gen-move-kat.mjs` | 2,091 | `05666ad8e2e76311e78faab8fb165354b3d18274c15adbf1e0790194eb5df129` |
 | `circuits/v4/joinsplit/h-ctx-js2.kat.json` | 5,965 | `db392712d5d01c7ed2eaf55705c0b6473b78f99e8adf955cad7271896d1dac70` |
 | `circuits/v4/joinsplit/js4c.circom` | 9,266 | `e626bd8ed92170f7949670cd348d0ed106fb529a45eaebad798a8eb1ea69c32a` |
-| `circuits/v4/joinsplit/js4c.testonly.json` | 5,220 | `af49fea676d96fcaca4f38f085ed067378a19bf281105d853ddeb9b96a56fb04` |
+| `circuits/v4/joinsplit/js4c.testonly.json` | 5,220 | `2068937e845b11f8f2605ca5bc50c767c1f511a0cd6c0cb4429484464b25b933` |
 | `circuits/v4/joinsplit/js4c.testonly.vkey.json` | 3,658 | `20be2c6d6bc3e5dc449e864f13bf0d942e8752745a079137cc28447d5d20a1d9` |
 | `circuits/v4/joinsplit/mutants.mjs` | 22,857 | `b42b9edebee906c5aefed7831a8ecdee5eaf772fac8b07c03afc831f76952245` |
 | `circuits/v4/joinsplit/mutants.run.mjs` | 5,667 | `a67e60acec847b3d0617ce89e4c0dd7f4ad155e1ad7e78e06a22bb3ba8bce031` |
 | `circuits/v4/joinsplit/ref.mjs` | 9,745 | `2308df2f8c7f9467e6e7aba7a3bd645060a66d42e27a88b5a4519764dd402b6e` |
 | `circuits/v4/joinsplit/testonly-key.mjs` | 3,262 | `e0287722af23277cc74013c4822626af4a792d5266a214cda6549b9b8c50cb83` |
 | `circuits/v4/lib/cap.circom` | 7,332 | `5b58d7100158f31188904e26551170ccf9d87a0ed74dddd18663b9e3e79ead9b` |
-| `circuits/v4/lib/domains_v4.circom` | 4,366 | `8c191e6171e80a7d6a37240a07cbcf73898d039266796f392ff0831c9775b700` |
+| `circuits/v4/lib/domains_v4.circom` | 4,509 | `ab0ba3b2698ccbc7126c0776603d6881b0075af90b42fb12d56159cf3e4a93b4` |
 | `circuits/v4/lib/health_parts.circom` | 2,416 | `19ba0d65cc640a18ca5a0b82ac2890c44f9ecf0fbbf2005ce86eec93dd60fc9a` |
 | `circuits/v4/lib/joinsplit_c.circom` | 3,082 | `c88c17090d3b375d0a1a82bef220880c212616549dcf7d6fe78bc9b4ecb9cf77` |
 | `circuits/v4/lib/lock_v4.circom` | 2,084 | `099640d9960c9e4f3f256c93b8d41501bb29bce0dc882a718df03755758d7515` |
+| `circuits/v4/lib/spent_imt.circom` | 2,770 | `82141b50d353985a77f191f75e7cafce6602a57bd750657686add60b14f9b150` |
 | `circuits/v4/lib/state_v4.circom` | 3,498 | `f2c9cd6cd0e7d561b139220802ca4c9b9bcfb599e7d3b939e8512ca457985c96` |
 | `circuits/v4/loan_action/checks.mjs` | 7,636 | `d35c48c3a53590d620372b935abed5cc2c74b190d2aaa7ba9c7405e8e2c94924` |
-| `circuits/v4/loan_action/gen-inputs.mjs` | 33,790 | `c7ce17de64c4ca8bc8a0e03f21d767b29164699936849b7e9ef4946fff8e20c6` |
-| `circuits/v4/loan_action/gen-move-kat.mjs` | 23,373 | `575630b108b923a6062af9250701be9bad4d55821947743f230c2651375a57cc` |
+| `circuits/v4/loan_action/gen-inputs.mjs` | 34,941 | `4a0ac9ca21020f480fae92fa6faeed133c0f5a67a7c273fcb12636c050004379` |
+| `circuits/v4/loan_action/gen-move-kat.mjs` | 24,572 | `04191acd38ac0167fb81402922fdfb5a7abffef477f51a9b78fe3974efb6a9b7` |
 | `circuits/v4/loan_action/gen-v3-negs.mjs` | 2,385 | `db057eedd8fc60504fec0b8d3e2e8025d302e4f2ca3974d05134a2d427e4352a` |
-| `circuits/v4/loan_action/loan_action.circom` | 48,536 | `78715cb250ff97c6da152b2e7ad5735f877c3a7e22a0c13008c1dffa2ac65f60` |
+| `circuits/v4/loan_action/imt.mjs` | 2,607 | `a67433148630f0de083a08dac428bbbb4c41e72b522fd954932c627f1f92f4cd` |
+| `circuits/v4/loan_action/loan_action.circom` | 49,818 | `ed816c1cd72d1e13157fac4e33765c4c04440263fcb6bbb206154d5f126aedeb` |
 | `circuits/v4/loan_action/mutants.mjs` | 1,821 | `405f24dbd7e7c86182c472a26b0e6abfccd197e1aebcb6ef02c289ac95ac7e4e` |
 | `circuits/v4/loan_action/mutants.run.mjs` | 5,976 | `951a60fe6652eac1b38f678184cff80a8ed14e61d025f12ab5aa903337ae064a` |
 | `circuits/v4/loan_action/q2-public.json` | 11,737 | `8741b221323b8f6947f6f91c4a896dc80880d083098d8b85e3deecfce9df99ed` |
-| `circuits/v4/loan_action/ref.mjs` | 21,570 | `6e737bfa8ad11e4391ff832c408d96412fafbb5d9d3237ec395ced6f949d4d9e` |
+| `circuits/v4/loan_action/ref.mjs` | 21,613 | `f59666003b217edd7a8cb48394138ef4c47f6b8291d819aacefe883405842105` |
 | `circuits/v4/membership/membership_v4.circom` | 5,917 | `8fd43a0ec84779907e52a35b9f722708ce8a9c3632753f577d788519044b8198` |
 | `circuits/v4/picus/babyadd.circom` | 94 | `1f53356cd6734a785af9441aafdb529d347f51961dc1956adb17c0da227ab7cb` |
 | `circuits/v4/picus/babydbl.circom` | 94 | `cec381d4fe653c6a813ebf0423d1f8f5ac7c1f507f95e511f5a6850dd757d5ab` |
@@ -517,20 +520,20 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `circuits/v4/picus/valueat.circom` | 86 | `93ccdc51ba01cd77adb937e569b22cac4fccabd4b2c578d24d92f0f43ab90a67` |
 | `circuits/v4/server/batch.sh` | 22,174 | `84d4b94f7f6cff62c3768e1cceaf76a69fa6a68d9c5ce1bc3aa4e9e06ad90750` |
 | `circuits/v4/server/old-v4-locks.mjs` | 2,697 | `6f77cd8902faf1ae7fb9230a43dcec486800055fa6342785c0ff1697641fca8b` |
-| `circuits/v4/server/p2-key.sh` | 4,209 | `0a9e6bf117671a952a1315e23be3678a48cf31dfe6c55a3693c193e205761e01` |
+| `circuits/v4/server/p2-key.sh` | 4,209 | `90f21b2bc0462071ead7fd71e4435f5f4e3dd0edc0a2f738d2cb08a064201563` |
 | `circuits/v4/test/curve-callers.mjs` | 2,570 | `692b795bf41e87c8ed7279981de11086911b322ff00d66ae4cbb48bcc6dbc26b` |
 | `circuits/v4/test/curve-callers.test.mjs` | 4,342 | `68e0193b59ed0dfff31d17d526d40e5e443831f50820bc252cab6a1ea5891bef` |
-| `circuits/v4/test/glue-maintainer-trap.test.mjs` | 9,655 | `48fe4223618e7aa043dd3c55c84b36b2bd193bb43f445c40b670b076ac13c365` |
+| `circuits/v4/test/glue-maintainer-trap.test.mjs` | 9,655 | `f20c7b1b6c1fe6d6930d1719cdad03db70d6a80053c7e97693f5dcd53f6ddaad` |
 | `circuits/v4/test/js4c.test.mjs` | 18,960 | `d3764b13d23101e900f0e6628e254670e4be31ac92c25eeb6d6bd57b4fb23318` |
-| `circuits/v4/test/loan-action-ref.test.mjs` | 34,529 | `459b9f834ea97a84babac185c088e2b0c9e2c4efac4a2766180ad08dbdc086c8` |
-| `circuits/v4/test/opener-census.mjs` | 6,817 | `c62f4b0424cfd11a15f6f017ac36eb299bacdc60f4e3907f8f7c6bcf3a1a90b4` |
+| `circuits/v4/test/loan-action-ref.test.mjs` | 34,534 | `896c81f4fc57712a30c21ff8b7a8f17044499dcbf80df2c05dba52ffcad26ea0` |
+| `circuits/v4/test/opener-census.mjs` | 6,988 | `952fdf6a6ebcc0ed7e0d8301f8b7090c132ef77ad9d2c449309cd0f86fffa9fd` |
 | `circuits/v4/test/r3-implied.test.mjs` | 7,933 | `1c82c254ca290d00d440c0b8493609f4f765b286289d9bffbfa72276e479ff9a` |
 | `circuits/v4/test/range64_lane.circom` | 789 | `3f8c13084381263f70acd361bb2079c4f413370a8e4b4cdcfd15b4a2936bf552` |
-| `deployments/essey-v4.testnet.json` | 9,366 | `28a3ae7e57f93db22087357c98eb1bd36d7e73a8ed295bfc18a908e9a0e5bf0a` |
+| `deployments/essey-v4.testnet.json` | 9,361 | `4cfe6dd2d7a4fa76edc4759bc81f35b51b9dff56fdacb8705c2c842a97578a01` |
 | `formal/.gitignore` | 199 | `10af56dcd8bd7db84116fdd71b36a5698ac0f522f7c8af2c495172ddeec0cd76` |
-| `formal/FORMAL-REPORT.md` | 112,075 | `4e762291a46ef9de4721850f8f3a43761d58210335652c2ac40ed7d1307f5d4d` |
-| `formal/TOOLCHAIN.md` | 19,090 | `2cf003294f983185be0b2574d40f83fe2b4fda1cfc605e70b602933a22b7c727` |
-| `formal/TRUST-LEDGER.md` | 48,451 | `75e999a5635cef8decfb6ba0f561692268295c09c3fc86de1fff958fd3a709a2` |
+| `formal/FORMAL-REPORT.md` | 151,971 | `dcb4d01b53797f04e133a72cd6d3120ca339158cfaae4c1479bf715c63635533` |
+| `formal/TOOLCHAIN.md` | 19,842 | `50a4f4a68bb5b13c46c502462a10c164c919dd88ceb4e5820cf4150998769d25` |
+| `formal/TRUST-LEDGER.md` | 55,308 | `8ee4f6ab2448d9c3e21d7a27f64b5eecdceee276015c7d2569ae7e2db0bc4881` |
 | `formal/circuits/ARG-GLUE-2-SIX.md` | 41,670 | `01132a6d6be104cfd1a299931c9b26f1a9f0155bdf76ba71157330b1a496b82e` |
 | `formal/circuits/COMPOSITION.md` | 16,856 | `6a7dbc404cee56c7e6680099cbc920cc3677191a4eb8aeb8f31814766413b58d` |
 | `formal/circuits/GLUE.md` | 34,663 | `e77bda361925ee90c7ef0ce53be0a3f44de7b54410437a9a2ca275d295655553` |
@@ -544,10 +547,12 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/circuits/SEMANTIC-SPECS.md` | 8,615 | `17b49c4a6cfd9ef317e2da4de9dd2195018b559d51955bff6741bbecb430623d` |
 | `formal/circuits/UNDERCONSTRAINED.md` | 3,424 | `a5f97f166c6ad0e04d8cd512c0259fa4ad4ac7b76d6be327f8624243e648ab59` |
 | `formal/circuits/build-r1cs.sh` | 1,665 | `75657eae68b2fa5b461d815492d366b366c0b89e81f9c732c2e2eaa4d112b731` |
+| `formal/circuits/glue-lean.py` | 9,466 | `75f8fadfa95b501da17df29291cabf2d49cf30639efc9e58e545f3da92f1c65e` |
 | `formal/circuits/glue-tables.py` | 7,270 | `5ec414b7ff846c3a2d1ec074873eed947051ebc38b5bbd7f37b84cdc31c3f25b` |
 | `formal/circuits/move-agree.mjs` | 10,333 | `b8a5d31e304ea6d6c0622db594c4dccd946907f844c811f0930c6b431eac9045` |
 | `formal/circuits/plant-faults.mjs` | 4,884 | `4682e17c93642f7ba4447f01ca76c002e96a45948681fe89f29bdb5772769391` |
 | `formal/circuits/planted-faults.json` | 6,310 | `e9e891d91ea0d93be92fbe6449bac7de3470ec9f6f4de4e75b42b92db4888405` |
+| `formal/circuits/pratt-cert.py` | 2,834 | `f6032bc736c5f89f58995c93106803687637d7e46798877432eea6dbfc27a9f3` |
 | `formal/circuits/r3-deletions.mjs` | 20,037 | `a9234bd78335c764caaadb76f520ff0cd4e2a97c34ef901d281e9a8f4b85d28b` |
 | `formal/circuits/r3-implied.py` | 45,308 | `c570b379ec80db1b6952cde389663ce0d1e491679157dc25237c033ff5f4bf32` |
 | `formal/circuits/r3-probe.mjs` | 10,574 | `5ff4496088d4a2c656b62da80b116b7a8e0ffa9e4ba5bd6dc58e3b5059adde6c` |
@@ -814,7 +819,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/circuits/verdicts/u64.strong.json` | 482 | `da68ed3613c9a6d513190cea76591ce1a20fa4132275a4e7439bfbe981679d17` |
 | `formal/circuits/verdicts/valueat.default.json` | 490 | `2b314a058ab7273ddb5617bd064a21eccc2a58f511861d46bf60c127e8d949c9` |
 | `formal/circuits/verdicts/valueat.strong.json` | 500 | `5fea079e6e93b3596e691c1baf3d506f7b02954788641140fd4d68949bc8e45c` |
-| `formal/evidence/arg-glue-2-six/SHA256SUMS` | 9,222 | `ef41cf17d9c5702a4d6d00d4c62ab47502471cbe005f78672ac54b0e1fa72681` |
+| `formal/evidence/arg-glue-2-six/SHA256SUMS` | 9,222 | `a9fb0c4d569b44907a172674d3fe7a466ba537dbafd72d84f307a6bc55437059` |
 | `formal/evidence/arg-glue-2-six/glue/ARG-GLUE-2.md` | 17,063 | `d801b73a2751bdd36a556dc603509130719691abb8b29cb0e75e37c2e986969a` |
 | `formal/evidence/arg-glue-2-six/glue/bjj.py` | 2,726 | `913d123291ab3b6c2995525af49df3259a8c5e1d57d4f050918691e67d170386` |
 | `formal/evidence/arg-glue-2-six/glue/factor_probe.out` | 160 | `20ca73e722e4ac620bb995ae1aaffaf48fa45e50c0448e09c3337310ac6820c0` |
@@ -890,7 +895,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/evidence/arg-glue-2-six/six-check/rerun/gap4_babypbk.out` | 2,906 | `40f2ce790ce04f1ec4c7074692601479e595eef2568a5656563337e2a88c455a` |
 | `formal/evidence/arg-glue-2-six/six-check/rerun/gap4_babypbk.time` | 11 | `1741623ae12cd79972452aef9e969ede16f4bea8c5ce892f814531ff63213721` |
 | `formal/evidence/arg-glue-2-six/six-check/run.sh` | 402 | `9c3df19ce3660a9aa100b405afcb54de6ec3816d3c5cc65867bb6d689240d810` |
-| `formal/evidence/arg-glue-2-six/x-batch3/RESULTS.md` | 6,454 | `75e3e5767d76401835160d16160b570bdc417a537dee45acef76f07a65d3546e` |
+| `formal/evidence/arg-glue-2-six/x-batch3/RESULTS.md` | 6,479 | `b8bce1b7824eb5beae2e166bead20e3b19866b9cd3ebc8be45a518abcf0e30ab` |
 | `formal/evidence/arg-glue-2-six/x-batch3/picus/counts.six.txt` | 89 | `4963de8852eddcc126c7493eecb8499755cea0a78a0146fdc5d31ed302d29fa4` |
 | `formal/evidence/arg-glue-2-six/x-batch3/picus/verdicts.A.tsv` | 9,689 | `c79b7c77e1e1f607a68503a1524356c6b6b68c3729d728079e555f47631d52a1` |
 | `formal/evidence/arg-glue-2-six/x-batch3/picus/verdicts.six.tsv` | 1,564 | `875f2e0f0c661fc6c977e86dfe9d48f7d9bb14f8177373b5ad0ac8197d0faa62` |
@@ -1331,10 +1336,37 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/logs/step5/z3dbg/t1.cvc5-5000.log` | 339 | `0c0a4d6fa4d30b3e869bbf61fbf52b50a18c593787a056f5e69708482da12341` |
 | `formal/logs/step5/z3dbg/t2.circom` | 267 | `9fe39e4fca425e243bc4e141eb2e44bdaa7c9ba2bf7050728ff8bb30a9630e2c` |
 | `formal/logs/step5/z3dbg/t2.cvc5-5000.log` | 118 | `fb29a93c0acf94204d2836b6ac694ec6fc43856ea12a3abc5cb8fdb1f078afb0` |
+| `formal/mutants/circuit_glue_specs/babyadd-xout-pin-dropped.patch` | 575 | `b51ea84e422b7f4b46a282c52a5ac0be5797f8913ba731b449c3d9fea07d03e5` |
+| `formal/mutants/circuit_glue_specs/bitmul-mux-unselected.patch` | 484 | `bbc84dd9f604655df08440606d6bfaf7a934761666308371dd0ed09f892ad0ff` |
+| `formal/mutants/circuit_glue_specs/collision-bound-251.patch` | 711 | `7ae2dd090ff2e042c1d3f809bebfe54464cd60da95567b304bee48facf81b2fa` |
+| `formal/mutants/circuit_glue_specs/cut-forward-reads.patch` | 462 | `3c4ef23ed612e53386dfb4f5811e79f515b92a941a4756502855738ed6b3d008` |
+| `formal/mutants/circuit_glue_specs/d-nonsquare-is-a.patch` | 552 | `b559bc6451a4af6502093a73eff351e0c6e62271b9e716c4c2191cc5829cb7b9` |
+| `formal/mutants/circuit_glue_specs/divrem-r-lt-den-dropped.patch` | 656 | `de3645f27dfc62e86d35baedb56d9ae0f3bdaab5928a8a573fc682601aad16b2` |
+| `formal/mutants/circuit_glue_specs/feelane-ecdh-pubX-dropped.patch` | 715 | `6a0f9806059dcf1ff96167960ddab53afe01e6a8f6c2d9421331af86952ad39a` |
+| `formal/mutants/circuit_glue_specs/gap-root-wire-dropped.patch` | 992 | `5d97b7f75e81a6ccd867fa3b92eae08369c23b67368c3b2b1b7bc2376d31c039` |
+| `formal/mutants/circuit_glue_specs/imtRoot-not-public.patch` | 1,831 | `a67fb4f480252e7b6cb42cc1451d287df24c54f08464157bb7157e9442fc8e1f` |
+| `formal/mutants/circuit_glue_specs/join-e2m-y-ne-1-dropped.patch` | 734 | `768f6019a9666ecae979bbc3563b3cb8af6b880fdb2bf229e445395a35a529a7` |
+| `formal/mutants/circuit_glue_specs/join-m2e-y-pin-dropped.patch` | 464 | `d7a54cbafe108730a4072c5a20d53736498dd2556919263836e4aa3b3f46359e` |
+| `formal/mutants/circuit_glue_specs/join-zeropoint-unpinned.patch` | 605 | `3b30a419dfa26a11d52ae85045371353509f194db682e993e5020fe9645c93e7` |
+| `formal/mutants/circuit_glue_specs/js4c-lane-eph-dropped.patch` | 1,838 | `f83b310267772a1a95ed7bbd9b35d4e7ffd21cfab2c733a71e7fae8ca1bb97a1` |
+| `formal/mutants/circuit_glue_specs/link-args-num2bits-254.patch` | 1,171 | `8ad9c526c6e174e28dbb3b337d7ec716ec7c30c92a0332689c20df8f2f8ad16f` |
+| `formal/mutants/circuit_glue_specs/link-feelane-rest-drops-ecdh.patch` | 589 | `84ea1581e743cd17adfd5cb5e4b0cf76c7c62f2b9f2fa7d77d893842054e015c` |
+| `formal/mutants/circuit_glue_specs/link-iszero-pin-dropped.patch` | 835 | `46aeaf2991a5d17ab1f1666be9c11c208ff93324388c9399d6b813dd6866f475` |
+| `formal/mutants/circuit_glue_specs/link-lessthan-width-253.patch` | 889 | `31135bbf82b928edbf27ba0f7e97a09f6fb9a597627fa2e2c3a76de991de8ccb` |
+| `formal/mutants/circuit_glue_specs/link-num2bits-width-254.patch` | 933 | `ffe20442eb638940edbe38ac5baa0d0ab74dcb4e043295b3391c8743aaa3cbf7` |
+| `formal/mutants/circuit_glue_specs/maddsafe-samex-pin-dropped.patch` | 414 | `4df0dd770893d47b7b45db7d3864eae39535f4061d80afab4f80112798b1746f` |
+| `formal/mutants/circuit_glue_specs/mdouble-pin-dropped.patch` | 439 | `6adfc3044946a35482d7b6813a034bc207c4e71e36b0b0bd4ab2ea4e875e9bae` |
+| `formal/mutants/circuit_glue_specs/num2bits-width-254.patch` | 702 | `d285fea110756a631c54495db376c9938c293f1886f0020a2d96a75051c95e94` |
+| `formal/mutants/circuit_glue_specs/pratt-bn254-factor-29-dropped.patch` | 915 | `a3a8c23d2cff48b9db7140cb96a12562262f2f04e54a408769cef3f6b238eec2` |
+| `formal/mutants/circuit_glue_specs/pratt-bn254-square-generator.patch` | 713 | `ddc45cfeb5fab372befecad26d0a80290b1da289dc87aaac25f9ac52daae1d10` |
+| `formal/mutants/circuit_glue_specs/pratt-composite-9-claimed-prime.patch` | 569 | `8eddee4b858e40a15062d9736a86ef63d4059e9486a8e90e8a28d33b5cbd65cf` |
+| `formal/mutants/circuit_glue_specs/pratt-order-bound-includes-n-1.patch` | 571 | `3e8b98f497c6bf779ce4ef8f1b6eb9dc7c2e290f7262a782433cd409505b66c6` |
 | `formal/mutants/digest_specs/context_bound-lo-eq-hi.patch` | 514 | `2ddab59885fd291d728dc04e99f85337e4a6ee18aedcb0051a62a13aae60bee0` |
 | `formal/mutants/digest_specs/context_input-other-tag.patch` | 376 | `c640918fcca032024e744c3f55e59698b34bb7dea6a8d2a08aac36384780bb2c` |
 | `formal/mutants/digest_specs/context_of-bind-31-bytes.patch` | 531 | `ed0a1c42e1b0686c1f40820fec7cad3e3fd7d5ad642acde10e22ff2b5a16772c` |
 | `formal/mutants/digest_specs/dir_input-drops-ltv.patch` | 405 | `c2c42ed0329788384c6d3364d794af521e3dadea0ff0a0cd6709a0d77825affb` |
+| `formal/mutants/digest_specs/eight_words-drops-imt-root.patch` | 336 | `f299331b204107a9add71e4cd67f382578ce0b2faf8b6ed8f6eaccabe5e72df1` |
+| `formal/mutants/digest_specs/eight_words-swaps-first-two.patch` | 472 | `d00bcc8292b94af93b0b8115dfbe23d6f0924a97fe27eedae675e11cd1588a95` |
 | `formal/mutants/digest_specs/five_words_bound-last-crossed.patch` | 529 | `2ba834fe2d3c2cc2c9246e7ee4fd115389d6ed7eff41acbc5f6b31680ea1abe7` |
 | `formal/mutants/digest_specs/h_ctx_dep_input-swaps-value-base.patch` | 403 | `56a14f9d284922dfda285fa43483a0880d90b415757562eb9c35ba4ddf817de9` |
 | `formal/mutants/digest_specs/h_ctx_js2_bound-now-eq-cap.patch` | 546 | `8d0db000f997035a799d24c90abc48397ab9b4468eb689cdf4d6f18f86d398b5` |
@@ -1347,10 +1379,10 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/digest_specs/lanes_words-swaps-ax-ay.patch` | 432 | `070689d4002ce2d2451394b8b3c35d2a761585148ab3394f65fac152ccf62d38` |
 | `formal/mutants/digest_specs/pair_input-swaps-children.patch` | 479 | `e4e8f5298cd3f17d823710ba7749e4f755bf0745dbe579ce947f35beece3e4d6` |
 | `formal/mutants/digest_specs/private_tags-js2-above-v4c.patch` | 390 | `7e5fca4bf5af63a9200678aefea171efc1d346af5c6b98714f14c8cdaa3b46d6` |
+| `formal/mutants/digest_specs/public_inputs_bytes-seven-words.patch` | 476 | `76dd71e33a21e9b6b1e33e3098fe3deb949c99bd65fa4ec00f630e8b12bbc234` |
 | `formal/mutants/digest_specs/same_32-last-crossed.patch` | 632 | `1f96111a45a1329d901c9b273346d342f6901f9c114937a3be76a411ea2bcb71` |
 | `formal/mutants/digest_specs/same_length-cfg-eq-ctx2.patch` | 396 | `6f860637beb5877221391304240dc19724a3a8913765c029f6f89aa3cbe6cfec` |
 | `formal/mutants/digest_specs/separation-out-meets-dir.patch` | 455 | `b6ddb8476f6457ed7f2f241bc44b75363f0c15d2c74c09370f6e2c3413848dc5` |
-| `formal/mutants/digest_specs/seven_words-swaps-first-two.patch` | 472 | `6f61aa79143e608da0b2568e0dcaeb37c10c5a1acb0e87f21aa7c942f4c960fa` |
 | `formal/mutants/digest_specs/tag_chain-v4d-below-v4c.patch` | 479 | `d875f718c28d05c4363228e241d87b2ba1573d628e649b9da194c5ed1e3cdde5` |
 | `formal/mutants/digest_specs/three_words-swaps-first-two.patch` | 418 | `5562a3b4d6d888330071cdc17861a334dfb0e3d4650ce6fb874a75931c665fed` |
 | `formal/mutants/digest_specs/venue_bound-ids-equal.patch` | 539 | `680d117a669607594cce6481edd17ef9dfe19bd68791fd2b5ce06b1babc22532` |
@@ -1361,7 +1393,25 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/fault_specs/fault_inner-moves-state-root.patch` | 427 | `f9acf7cb995542532e468c30fb5cd06d81da5a0e59fa0ccfa77a553fb280cf6e` |
 | `formal/mutants/fault_specs/fault_inner-spends-nullifier.patch` | 422 | `510a0d8ccbbba37b78bd41f5c2db1f78ef5427af9f43abcdae514d6e05caf178` |
 | `formal/mutants/fault_specs/inner_digest-not-canonical.patch` | 370 | `76f493ecb53b34f7830fb4eb161400327a1faf4472c1d7e9694c55594ea39499` |
+| `formal/mutants/fault_specs/lf1-apply-fault-root-moves.patch` | 388 | `01b56f2b0571800dc022a0ca95dd746d2f1e5e6cb2842c78da0774df90b16705` |
+| `formal/mutants/fault_specs/lf1-reach-outside-unframed.patch` | 704 | `a7ad8f4ddc4531271bdfcbcfcee55f5481658349e24c73560de0e75fab80de04` |
+| `formal/mutants/fault_specs/lf1-roll-keeps-fault-ne.patch` | 372 | `d7a4c984fad0004e6167725c52bded0d0e89265529219cf90164665962af4ed3` |
+| `formal/mutants/fault_specs/lf1-same-fault-null-code.patch` | 686 | `7a5ce4171c41875a76aa12db49e65e653fc0ec798dadf78da07005cd74635e93` |
 | `formal/mutants/fault_specs/matches-length-1056.patch` | 382 | `963626d3a21ecc18151e8651625472d28b4b24223d08d187de9c7a3de03552cf` |
+| `formal/mutants/fault_specs/p12-fault-inner-mark-no-event.patch` | 615 | `f3ff13712714a6e07288c201858292b34c6283cb4a1e652aad6d861c9a80e325` |
+| `formal/mutants/fault_specs/p12-fault-inner-no-hv.patch` | 796 | `2977750383e8f2d1f555b3f7b4a259bccbd0987d7b142ba33bd4499a9664dae5` |
+| `formal/mutants/fault_specs/p12-frame-no-borrow.patch` | 685 | `a1289a94e62b5fee47d48d5d757adbb52cacd26a82b60e1e0789b608138fedae` |
+| `formal/mutants/fault_specs/p12-mark-faulted-no-hv.patch` | 782 | `92c63f9bd02583b02408b5417dccc45f6d1b5b5eca201a0c0b2137e0cee281a0` |
+| `formal/mutants/fault_specs/p12-mark-faulted-retired.patch` | 590 | `0624f843f33c60a91bb7f62551217799d778911905c931cd6b1e34b6ca9250c2` |
+| `formal/mutants/fault_specs/p12-member-of-reach-no-hr.patch` | 701 | `148baaf6cbfcb88700b3122f54b3f0d1c67e491c9ca3a5e29cd96602703c85ec` |
+| `formal/mutants/fault_specs/p12-member-reachable-no-hv.patch` | 674 | `afdadd1162f4851c3181933e2f8273ab71c164ab3faf1ca1e534ec211057ee75` |
+| `formal/mutants/fault_specs/p12-new-roots-29.patch` | 565 | `dfa88c5608f9a40e39bf3632378403ff6a91126341973b6377b1ced3d88e1400` |
+| `formal/mutants/fault_specs/p12-no-tree-has-tree.patch` | 522 | `6dbd609720a9b223631f2ad30df16cb23f1ceeb343598c204b4abcc27b59755a` |
+| `formal/mutants/fault_specs/p12-prove-fault-no-hv.patch` | 742 | `d46a3b8eb476167c29ce9b1edb3f0b0c16c39b8300af22ae3801196454091422` |
+| `formal/mutants/fault_specs/p12-prove-fault-reach-no-hr.patch` | 769 | `bf070f792ed7fdf1f0c7f4e45e7eb3343dbff8348c8fcb452f83199d836429ac` |
+| `formal/mutants/fault_specs/p12-reach-start-has.patch` | 846 | `cd1e438f4cd69d3379f4e9b4b8879a0900ade40c467077254d06fdf7150e54bc` |
+| `formal/mutants/fault_specs/p12-ring-valid-29.patch` | 660 | `36f4323c392807ae3123184f53f8c6e034e21190e7b8082da04115a29b8f0ec6` |
+| `formal/mutants/fault_specs/p12-treebefore-29.patch` | 613 | `6ba9bc15f66523ef04a964d59b2ee189ec96d95fb534ec0a7c3ec58e0fa54d31` |
 | `formal/mutants/fault_specs/parse_for-blob-1089.patch` | 531 | `544bce923f606dd9782e313c251b3a7df5b2b9a397ef86e107fc8b7aca285a3c` |
 | `formal/mutants/fault_specs/pinned_public_keys-v2-has-4.patch` | 374 | `993d6bb60a98a94b00547ab11428ed257b5e8e4d5b43f34b122f9fe14ed90814` |
 | `formal/mutants/fault_specs/pinned_set-one-at-threshold-3.patch` | 465 | `bff1369ffc17b3fe39fef70281bd0405a70a26212e79cbfd386b8d9cd970d5f5` |
@@ -1375,22 +1425,51 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/loan/act-pool-nulls-swapped.patch` | 715 | `03b830cca8cdda5e92cba3d5a9dac630cc9d67b959bf25305579e17e9b88b94c` |
 | `formal/mutants/loan/act-record-other-ext.patch` | 651 | `ee0fe824e6f8bac85c90545b59764850161a23a61c2774b606eb703b50135a0b` |
 | `formal/mutants/loan/act-st-null-unspent.patch` | 553 | `d015884a89c0b9a2b234194c2dddf5c8526f7fbba50bc396cafca6361cb429f5` |
-| `formal/mutants/loan/act-verified-slot-1.patch` | 682 | `452be9c9ecfd2bec20c09e214bb85a3c380ddc10335b4ec53fa372ca6b32c2da` |
+| `formal/mutants/loan/act-verified-slot-1.patch` | 688 | `cec68b905d4c16413128c522495c941d18ba03678ba5fa06800ac17fc1c0a26d` |
+| `formal/mutants/loan/apply-imt-leaf-is-leaf.patch` | 338 | `1512792c7b55dd2fff4f93272f3e35a8b6abec83cb3bf3932e8ba48c420245f2` |
+| `formal/mutants/loan/apply-imt-size-unchanged.patch` | 514 | `6884f3559feb1ab0464ab8fe26e6c727fcef09832aafa11bbc04f19fa6d7a611` |
 | `formal/mutants/loan/apply-leaf-existed.patch` | 391 | `bbb53a82dc3f24e69e9692081d0825750e7d738537ccdded80d0f68d0bbfeaec` |
 | `formal/mutants/loan/apply-not-spent.patch` | 476 | `262b779453913519c991f3944f57305e9acf8c4b0eaac12c0b4d7aa5ba98add2` |
 | `formal/mutants/loan/apply-nullifier-spent-before.patch` | 410 | `7dea0e4f124158843b4c0d06973a107a6d21ad4599b827914cb6b4484fb03eb8` |
-| `formal/mutants/loan/apply-record-faulted.patch` | 407 | `af3475f2a6c30b24220c4788d4b97e010d443d8bec16c7af3040d201b9118cbb` |
+| `formal/mutants/loan/apply-record-faulted.patch` | 532 | `5b911010e30858ad9a4020ea10a80b5a0679f0a5e455fd9f0df591177f4411a1` |
 | `formal/mutants/loan/apply-record-other-outer.patch` | 506 | `4bf8572658339e3cdcde2e6060d5162bb3a45a3e759e8cc52e4f78275cb1e44f` |
 | `formal/mutants/loan/apply-root-unknown.patch` | 418 | `dde7b37621d7ce81939e225be58e401a98d14908718fed20a8ee290803901c1e` |
 | `formal/mutants/loan/apply-while-retired.patch` | 425 | `86e6b2353355833250a512aef17479732c8c379e0004c7022b6ed77d0b10ca99` |
 | `formal/mutants/loan/apply_keeps_spent-forgets.patch` | 394 | `5b1a4b475d860c128794765d34263190fee19c413cf7ac59d5a1867f5c674218` |
+| `formal/mutants/loan/imt-insert-gap-below-low.patch` | 600 | `9cea1f8eac2cf89fcc7f96916d6fc45a5d4c5cfb0ff386e356d212ac31aa6815` |
+| `formal/mutants/loan/imt-insert-low-relinked-past-new.patch` | 604 | `12ed9f685e1f408c74bcbf492fa5f53ccdaab3ea4198f4db131df23de33d1153` |
+| `formal/mutants/loan/imt-insert-new-leaf-above-successor.patch` | 574 | `33f146ac840d92be8988eda05123b397657e4f265bc4d6952bd7df986594b9cb` |
+| `formal/mutants/loan/imt-insert-root-not-current.patch` | 474 | `94c9179a5297aadd28fd2ef4d69aa088799ada1f176eefea08923ff8294d9e6a` |
+| `formal/mutants/loan/imt-insert-root-not-known.patch` | 423 | `b106461d20f233add976ad14ff0ee96aa8191961b24dbb4f9ccb4b9cfc632a87` |
+| `formal/mutants/loan/imt-insert-size-plus-2.patch` | 553 | `ba104a63219bf714c813365dfaa1b1cba95051df66bb9b9361750472c4fc9cd9` |
+| `formal/mutants/loan/imt_hint-moves-size.patch` | 355 | `8448215cd3c859d3ae0c1165babe5ccea8c0ccfef8a28b749ed4ffeb0eabbc2d` |
+| `formal/mutants/loan/imt_hint_keeps_spent-forgets.patch` | 368 | `3a1e51d8063e13fe497f19698501618f08d06284c53d3ebb5ff84accffb64301` |
+| `formal/mutants/loan/lean-imt-apply-keeps-hint.patch` | 835 | `1fe71557c67a601ef507e96225b13a61162c1e47ea941319e98839c61e159f7b` |
+| `formal/mutants/loan/lean-imt-apply-no-hint-47012.patch` | 860 | `5fca6efe6528c71b157e751fa8368ae871a9124b8883a346b2bc51262487ea55` |
+| `formal/mutants/loan/lean-imt-apply-no-hint-skips-version.patch` | 780 | `13327a205bad5f9de75bf2396913245960d85240267a0f170548afc5fedfb5b3` |
+| `formal/mutants/loan/lean-imt-hint-outside-gap.patch` | 585 | `17c2baae2eeab28410b45f6eb2838d8cf0c30776b0dc8dd164a6856464543ab3` |
+| `formal/mutants/loan/lean-imt-hint-touches-imt.patch` | 543 | `325107c36c48edd4df82dbad6b583cbbd8c7b774db406873c200f5c928080477` |
+| `formal/mutants/loan/lean-imt-insert-frame-imt-codes.patch` | 694 | `0dd9c055036755c72d86f79450fede6189785599d4e6988d8e2d05946604017b` |
+| `formal/mutants/loan/lean-imt-known-before-start-any.patch` | 777 | `28e8d12c9e27390bf7e801b50ab0e43ed86861c7089e86262624cc16b8f8516b` |
+| `formal/mutants/loan/lean-imt-known-exactly-seven.patch` | 833 | `4a844b98e8880df90eaa07ec1b42bff3f721abba79e655047fb31045d0c8434d` |
+| `formal/mutants/loan/lean-imt-ring-keeps-nine.patch` | 600 | `1c3849d1a36225937e4f3fca8fba9f1b8ede97f762a5e71ae41b4cc9d86bf166` |
+| `formal/mutants/loan/lean-imt-ring-push-drops-newest.patch` | 582 | `6daec16bd73ddbf6c161c85a9334df32f605e12789f0bcec7950334188c6c965` |
+| `formal/mutants/loan/lean-imt-sorted-insert-fresh.patch` | 775 | `301c67414821d6e2aec122404d9ed3fc344d37339c83336abad89a1f89dc5296` |
+| `formal/mutants/loan/lean-imt-wrong-hint-code-47018.patch` | 835 | `6964f692eb098d557ac14b43d60d7a9c587a3da334178be77d185bd0a1d97a7c` |
+| `formal/mutants/loan/lean-imt-wrong-hint-world-changes.patch` | 760 | `4dfcdaf9930a1900324f88523931538fa1ab920013f16739e3120e28950c54de` |
 | `formal/mutants/loan/mark_faulted_keeps_spent-forgets.patch` | 379 | `82f2fab2356bc64614b7734118ed89c95b737741f86c9028ed84ee1dfc974d64` |
+| `formal/mutants/loan/migrate_keeps_spent-forgets.patch` | 425 | `83db744ee53f9dce5f7c36f90a169c53eff2313a5ed1538ab2279109d35fca37` |
+| `formal/mutants/loan/p02-apply-leaf-new-old-only.patch` | 827 | `8550eceeca57f0e4a2af94a7951d6b5bad1f5895a7065b13697e745214b13963` |
+| `formal/mutants/loan/p02-loanbookstep-raw-apply.patch` | 1,083 | `93acf29d489024c9c37d5874d4de55c5eb220c1823a2a983b13e808c47ef2f83` |
+| `formal/mutants/loan/p02-proved-insert-verify-false.patch` | 885 | `8698a7def8782bd6ee362b0a42ccf4140d902fc2922b1a4afca5418b06f40564` |
+| `formal/mutants/loan/p02-state-leaf-not-kept-from-start.patch` | 642 | `25d0fd81a6cbe7cbea8fef3b645a9fa2e525fafeaa0179955e8c68905589079d` |
+| `formal/mutants/loan/p02-step-leaf-back-no-proved-insert.patch` | 640 | `102f98ba395bf4da63357a3af8a606cffbda13ed56e40212b795a9fb10a70c50` |
 | `formal/mutants/loan/pair-balance-off-by-one.patch` | 651 | `b8e0f9031fb69b3577617a9ea167c802abe6240d92c0c42382ffe05e839b6746` |
 | `formal/mutants/loan/pair-fault-root-unknown.patch` | 400 | `aefccf86a1707707c44bff6e6dc8be37968f9364725a5a7241fc00a1b57405e7` |
 | `formal/mutants/loan/pair-not-verified.patch` | 438 | `c36ad44bb50a7322f3204029c0b477100f6d89e97ebb27ad156d45e69b9c39ea` |
 | `formal/mutants/loan/pair-now-window-119.patch` | 495 | `b007bd853c09d9cf78257d25388b0838251b3d336139ac91ae87a74e8b76b982` |
 | `formal/mutants/loan/pair-st-null-unspent.patch` | 479 | `40041b084c0f1677e63d55288edf842ff7b90da93ddfd6a230c25c5cf15d7799` |
-| `formal/mutants/loan/pair-verified-slot-1.patch` | 663 | `2c673c650e67de9d7aa6d48047060f2cc2d05e0c8463da27c0293892f669c543` |
+| `formal/mutants/loan/pair-verified-slot-1.patch` | 669 | `10b29e279de6bc18fed042dac05d3ef1799d2870c20904c128f6f3eb98222eff` |
 | `formal/mutants/loan/roll_keeps_spent-forgets.patch` | 394 | `34f2244debbd66f0dfb9fbff0eb0d96c63688de318eec8e835fc2e80268e9460` |
 | `formal/mutants/loan/set_retired_keeps_spent-forgets.patch` | 457 | `126760fda7b7663ec6e9a0dc8eb0f0dd16305c9b3c9ab7ddcab741364eb95440` |
 | `formal/mutants/loan/standin-door-reserve-only.patch` | 406 | `0bee7fa764a5ad8b403b08fef5bf010f0d05f9302897ada828d685efea3c7106` |
@@ -1398,16 +1477,15 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/loan/standin-now-ahead.patch` | 540 | `422380803eade4a5c7426369d76f3b69f3d2684d644724a4e3f80f0466a67f66` |
 | `formal/mutants/loan/standin-pool-l-null-unspent.patch` | 736 | `a4b33c96b2e9dd5d143460bcce5daadfe680a26c2f3e44d23a8ef49d22e130f9` |
 | `formal/mutants/loan/standin-st-leaf-missing.patch` | 498 | `4656b63e3f61b3b3965fce5cdeaa88d3e9263a3ea58bca5536bb5cc27d2a3b0a` |
-| `formal/mutants/loan/standin-verified-slot-1.patch` | 722 | `2c43320d77bb0cbe3a912ed4a24f607bf909f89612873f6abe16070add104212` |
+| `formal/mutants/loan/standin-verified-slot-1.patch` | 728 | `c7d9dd5780c335bc23aab1373215f6766d5922a41fd74a13d7802b754e334c46` |
 | `formal/mutants/loan/unpriced-door-feed-only.patch` | 504 | `3c9052ebe910ed37f6996e9b427c9573c070b153b031d917098750749cdbe379` |
 | `formal/mutants/loan/unpriced-not-verified.patch` | 554 | `edc6b44941e397aa4155e48a8fbf2faf0421ad190aeb8de537f4fe346ad2a9ea` |
 | `formal/mutants/loan/unpriced-now-grid-30.patch` | 541 | `9c3cf26df7b62de140501468debdb9e9b9502976992bad393ed9de6e81bddfaa` |
 | `formal/mutants/loan/unpriced-record-other-ext.patch` | 669 | `c5a21d0e16b52f04c5cf30f5cf421570be25e977864d1aa4022c337d8e523c9d` |
-| `formal/mutants/loan/unpriced-verified-slot-1.patch` | 720 | `076086d6970f0e5a37078a8ed889e6cd1610c9693ad6d3fad917cc79635ee91d` |
+| `formal/mutants/loan/unpriced-verified-slot-1.patch` | 726 | `c10e0d86f98b497fcd9080a6ff78dcddac6986844a14f25d99089af35636c5c4` |
 | `formal/mutants/loan_math_specs/accept-any-nonzero-claim.patch` | 471 | `cfd43da14b90bd87ac17ab346f3146fae9923977a06cf4ce0e53cf2892b91e33` |
 | `formal/mutants/loan_math_specs/acceptable-grace-strict.patch` | 507 | `480e3b0db1be340d89721d67797b78e21f2f5e15b6b23d23254a5b39aebd3296` |
 | `formal/mutants/loan_math_specs/act-now-window-119.patch` | 463 | `234b7ff684b5779d5cdc35c283f7ce0234e953cf6287cff24d4994b569f19e66` |
-| `formal/mutants/loan_math_specs/assert_new_business_room-reserve-65.patch` | 515 | `0f821571e9273da6781ab1e3ddb08bafcf1c33d2a5acf1866534693a71b82c33` |
 | `formal/mutants/loan_math_specs/assert_open-ignores-feed.patch` | 467 | `207d870a61cb6d4bfd5a077d1d7111179f1080b8ebdaa0bff1084b040ffb9c71` |
 | `formal/mutants/loan_math_specs/floors-second-is-step-8.patch` | 438 | `9dc2ee44e67665f7875fbc214ee33b9e67832b926b6f07a6cf1f961dc5496011` |
 | `formal/mutants/loan_math_specs/grid_start_s-within-299.patch` | 332 | `daccc38cc86945c408020ecb589fc3cedc0925712994cf2ea365b11f780be0fa` |
@@ -1423,8 +1501,10 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/loan_math_specs/lean-rungs-top-949.patch` | 478 | `bc932eb5501ede17302ebfa6b2c1386c06de02a4afe2f1fb5447df2bb6fd0c90` |
 | `formal/mutants/loan_math_specs/lean-split-loses-keeper.patch` | 672 | `71b27733f44299e04b50f23a3c0b7cdcaec9f375d81d450087d04fa5fa9379f6` |
 | `formal/mutants/loan_math_specs/lean-value-decimals-swapped.patch` | 793 | `7f8d0e10f4eb2ddcaf0fbf0137090813a03c0c652edfd073fd4f65dee7e3394c` |
+| `formal/mutants/loan_math_specs/loan_math-assert_new_business_room-reserve-65.patch` | 515 | `0f821571e9273da6781ab1e3ddb08bafcf1c33d2a5acf1866534693a71b82c33` |
 | `formal/mutants/loan_math_specs/update-grace-3600001.patch` | 624 | `02897e7fae4ee354229de9bb40c99417a0fa23d63e510a0278e9009dfab2efe7` |
 | `formal/mutants/loan_math_specs/update-version-plus-2.patch` | 506 | `5412f49bfb5826012a86e4087dd8beebd85e37667f276eebaf1efe0f5eec6af2` |
+| `formal/mutants/membership/bump_epoch_needs_current-version-0.patch` | 392 | `1fcb32281ee2e566cf1aac75cb4b82bf21b69c1e28556cf931022b97a88e9a69` |
 | `formal/mutants/membership/consume-nonce-nonzero.patch` | 325 | `f2221714a1ac98a6a4e9956619b3892418f4f4f1efc8a268e5cdbb79b3b873cf` |
 | `formal/mutants/membership/consume_for_deposit-checks-nonce.patch` | 299 | `1c2780808a218fdf2606b3552e9c8a0c16603144d02ff2e20bb6d0c88057f0da` |
 | `formal/mutants/membership/consume_for_seal-refuses-a-seal-pass.patch` | 422 | `99b136fa358261d07968d6bd4e26d7f406ddfb898192869f44e0edd9a9ef6aab` |
@@ -1432,20 +1512,26 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/membership/from_proof-n0-in-domain-1.patch` | 333 | `03eeb0d647c1379941bd2130083bd5b3eb4d561369bc616fa283f5a66df2de5b` |
 | `formal/mutants/membership/from_proof_seal-nonce-zero.patch` | 306 | `3e9f7fba10e47c8183fa49e15b96fe0c0b68eb4eeee1bd3f40b4dac6cbd64bf6` |
 | `formal/mutants/membership/horizons-near-under-an-hour.patch` | 553 | `94efeb5697268d2e700741b545b69b95586f6755e073d231412c24e106d55bd5` |
-| `formal/mutants/membership/lean-bump_epoch-adds-two.patch` | 612 | `86efacea7dfb8331b3ceb3e4b07f319b1a5eec85780c6d8033939b0cde2a5360` |
+| `formal/mutants/membership/lean-bump_epoch-adds-two.patch` | 616 | `83a087f133f6c63c6fac8bcb4861a68bbfde25478918698ecff855835f7149de` |
+| `formal/mutants/membership/lean-check_version-zero.patch` | 647 | `e3ad7885bc262719be21347e711682ebd3b4ec2b10dd00f4f8ba640aba71aa9e` |
 | `formal/mutants/membership/lean-from_proof-keeper-domain-any-role.patch` | 654 | `ff7315ecbec0f7c91969260a68cb4ab02885fcd28ad958a2a67e78b3bef835e7` |
 | `formal/mutants/membership/lean-from_proof_seal-bind-31.patch` | 803 | `c3fd943a80cc6defe5cf312c0b8b1da4a9a365c1459e6a2ce905c7f7955e8557` |
 | `formal/mutants/membership/lean-horizons-returns-when-near-fits.patch` | 639 | `1fa9417cbe96a41b6febf0d461c31dce6c2dc1b5ae7664a0e2cc8ca1af39b6a0` |
-| `formal/mutants/membership/lean-issuer-overwritten.patch` | 787 | `ba69eced1f36d01d37a130def0b0e50f95ca89dc486f31278abb52b67a727c56` |
+| `formal/mutants/membership/lean-issuer-overwritten.patch` | 789 | `d1f4875b73cd2adc5521d685185e3c9e8335da657988efd856750a89fd083d95` |
 | `formal/mutants/membership/lean-keeper-read-class-nonce-zero.patch` | 638 | `c60a2b33e99380f05b47737fa874a78816dc6b9ab389d933c9e0d85f9fd95554` |
 | `formal/mutants/membership/lean-lanes-epoch-zero.patch` | 664 | `f47022c316e49ff9f204eba6e05bbe3758f0e53004ddb32347764f88546a77f7` |
 | `formal/mutants/membership/lean-lanes-tag-is-context.patch` | 852 | `d859a900f6d448f8c42fdfec58afe9fec1c832510d889b535edd10f4e651abbb` |
+| `formal/mutants/membership/lean-migrate-below-2.patch` | 592 | `88070ff32a2528cb87ffd275f3555cd5c08fc68f3d282fa036d9e5fa33931b1f` |
+| `formal/mutants/membership/lean-migrate-bumps-epoch.patch` | 674 | `0ab23b49ce44b0278aca5e307132d02cf1378079ba966979774ba86a70e29d84` |
 | `formal/mutants/membership/lean-mulmod-is-sum.patch` | 656 | `f5f2a28d0f35117ebc06ed064057caf964fb53f93be2ca4a76eedbf706ea15a0` |
 | `formal/mutants/membership/lean-on_curve-d-168697.patch` | 599 | `8dca9fb2032d26faec0fc60d44c973ac46746e2cd6b571d8489ecb9ade45afa7` |
+| `formal/mutants/membership/lean-rotate-any-version.patch` | 623 | `2f0d6f8fb21ce22bbef86ffb361a7737c30c5423054e84a086594cac8ee625a0` |
 | `formal/mutants/membership/lean-rotate-keeps-version.patch` | 723 | `e5a18d9be11ccaec0b35c2db9e6bd069cfb2f920f4f5d1f7d3811ea0dbf3436c` |
 | `formal/mutants/membership/lean-spend-pass-domain-1.patch` | 770 | `765fd6523f5f047ebbffd2b8ef2c6995d45c1e6fb10875bc5a289aafa60baa04` |
 | `formal/mutants/membership/lean-steps-epoch-falls.patch` | 649 | `ff62cebeae2289148428575978daf5e4ddef29051a444e49dcb976bf0f1a030d` |
 | `formal/mutants/membership/lean-verified-near-only.patch` | 905 | `f82fe3a52e3230798634a80d3743244efa8b33232f026b94b660316fa8203be6` |
+| `formal/mutants/membership/migrate_to_current-from-current.patch` | 380 | `616221b8e7f21290d853651448456b08ccd61ffc9c67af2a24abe66eba646955` |
+| `formal/mutants/membership/migrate_to_current-stays.patch` | 343 | `16f66f13d810a9c7c6cedd9e474d88df41958b25e89bc17cfe6084eff32af3f7` |
 | `formal/mutants/membership/new_pass_key-member-only.patch` | 381 | `75075b7b24d18e4105bd8ab8fb394b9c8fdffa4826b69d5f0093c3a43e404af5` |
 | `formal/mutants/membership/rotate-ax-nonzero.patch` | 392 | `a6736a41114570eadf8db3616376653a839d38fc9cb7d572910986b72346707c` |
 | `formal/mutants/pool/assert_new_business_room-reserve-65.patch` | 490 | `90c8896d095a2bd8c55ac9a294a0a435be50a0bc8294c824de0cc919870db97b` |
@@ -1469,9 +1555,17 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/pool/lean-issue_vk-version-2.patch` | 816 | `438d63c69b1c96efb0dc35e8f46840b4283c3e82c5122f6826580d86b5d31ee1` |
 | `formal/mutants/pool/lean-new_pool-stub-true.patch` | 826 | `09b316620613252306a1cfcc4c7996f5def53c3c27dca5496035f73d56ca6778` |
 | `formal/mutants/pool/lean-typed-of-pinned.patch` | 474 | `2933150ef2b806701af5ac3bea90454da316bf844a8b04c45a270aef9e07d491` |
+| `formal/mutants/pool/lf1-pairstep-roots-shrink.patch` | 527 | `3affd2e2b69744186a5f2da8d01bdfb59ee2fc9048137bcc9b3882eca9d21156` |
+| `formal/mutants/pool/lf1-ring-fresh-has-tree.patch` | 587 | `c1c734ab1092f2fc21535c440fbac194969c3431718866ad7d437ecf42186882` |
+| `formal/mutants/pool/lf1-ring-ok-29.patch` | 623 | `094ea636a30c7a97474dd175ccfe30d432b6b00c032df5fe7fc4e8736aba5dad` |
 | `formal/mutants/pool/mark_spent-n0-eq-n1.patch` | 367 | `66a2a996fafd672318bcfa3c671b79d0c7ce0cf42534b94efae7c1223a21f94e` |
 | `formal/mutants/pool/migrate-changes-mode.patch` | 624 | `9863e27306f7a122c2e0515e23fe50a8ca28b8a1435ad574e5d195123c09b26e` |
 | `formal/mutants/pool/new_pool-accepts-8-decimals.patch` | 371 | `abeb4f5653324833601b1447ffac63fc97d95d68dfa263dbe7b5b343378a3e91` |
+| `formal/mutants/pool/p11-keep_roots-slot-before-start.patch` | 910 | `0d0175bbd83ee97ca547bbf18d19fa23d7a9684974c924fb21ac3a01c2f7cbeb` |
+| `formal/mutants/pool/p11-roll_tree-known-root-lost.patch` | 649 | `3a924b19d11459e17d93c14983bc8143d0668624be5d3725c8497567506035de` |
+| `formal/mutants/pool/p11-roll_tree-tree_no-plus-2.patch` | 708 | `832c394762a8dc268e8f2b618679051284eafba8ddb321c058c18949a74b6acb` |
+| `formal/mutants/pool/p11-withdraw-next-index-plus-3.patch` | 400 | `04c319e36585dc628db0c6cc9ef2d2b87dc3fecc25385137c19d93767b7ac72a` |
+| `formal/mutants/pool/p11-withdraw-tree-no-bumped.patch` | 432 | `49445dcf93d4cc130a4ae428834c8846b6c0a42e7db023856d953784aebcfe98` |
 | `formal/mutants/pool/pay-off-by-one.patch` | 576 | `3061c2744b2c29afe0630647cc5fe88f9b280f5dd4f9910fd285c39b06483899` |
 | `formal/mutants/pool/pin_vk-accepts-kind-13.patch` | 616 | `07adf6e60680e8f9c29ac660bb28f4792c7c1a04fd6b2ed94f4f7d764c34435c` |
 | `formal/mutants/pool/pin_vk-rewrites-another-kind.patch` | 748 | `c2a6318b76626479baca0b5c81cfe75ba043998782960100cc77e0e0e5b7449d` |
@@ -1514,7 +1608,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/pool/transfer2-tree-changes.patch` | 506 | `f74014acc6ea808286423b57fbd22d3f57f3155acc12b05df645736a49c5a41e` |
 | `formal/mutants/pool/transfer2-two-leaves.patch` | 474 | `0d30a2f62ba1bc346c97749547cf1cea53f4597fe7fb9131648c78a916e342ca` |
 | `formal/mutants/pool/withdraw-balance-forgets-fee.patch` | 574 | `b7d1f850e610c28dbf91ec160f24cd4340eced21c0e38a6c0f0d12c5d4f4b3ff` |
-| `formal/mutants/pool/withdraw-n0-eq-n1.patch` | 413 | `7d77d05890315f727c986b7cb6ee025343d2e2687e5a3b1083688a58e9543ceb` |
+| `formal/mutants/pool/withdraw-n0-eq-n1.patch` | 523 | `ba57efc2fd2055cfdb541203fbd5154edb535483e9d8819acb5861891657f35e` |
 | `formal/mutants/pool/withdraw-spent-before.patch` | 595 | `4403fac7292a3ff46b4bdb2a893526e1866883d82d5bb0cefcdf4c27bbe5c31f` |
 | `formal/mutants/pool/withdraw-unspent-after.patch` | 541 | `6c7644f896c74e04b2673f1d175d77c020e04d881f9ff800f649ebaabbc64066` |
 | `formal/mutants/price/assert_open-feed-only.patch` | 530 | `f5d15e256642bbe954413aa07916ef3824ba877ba10310e5561313e0e1f75a31` |
@@ -1524,10 +1618,18 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/price/create-same-pools.patch` | 406 | `b49c3f6ac92f70e534d3a0b5db709a13279bd716f9abb494e12ba355218f2937` |
 | `formal/mutants/price/in_reserve-reserve-63.patch` | 440 | `7eaadee34e047cda58ed788adff88f1c5933a949bb2eafc742cde9cf8e08f3f0` |
 | `formal/mutants/price/keeper_bps-fault-is-zero.patch` | 477 | `3d1909a9ef5e66b152eb560ced775be37d7a270d286d9a571a10d2bb6e600548` |
+| `formal/mutants/price/lean-abort_uninverted-returns.patch` | 829 | `635f6e29605c706488e6457ad7809b9430b0e6ab65364ff7e1ae5d7aea339b38` |
+| `formal/mutants/price/lean-from_prices_inverse-ema-rejected.patch` | 846 | `c14487f740cea47d38c2d32e4de37e8ff7747e494422c8d97f43c52299db4732` |
+| `formal/mutants/price/lean-read_inverse-ema-is-spot.patch` | 987 | `85f1f8b440ac0b28903d64038bc798e3149786737562b3f285aad749b06a05b0` |
+| `formal/mutants/price/lean-u_uninverted-accepts.patch` | 755 | `3aa11e619364f47771a0e66bc1c3d6ceb38936b3f618a8775c57cdc3418eb7b4` |
+| `formal/mutants/price/lean-uninverted_path-returns.patch` | 661 | `fef4bdeba143138680d0d99d94fab1fef8cbfd4ccc577f6c2294005fe45c4114` |
 | `formal/mutants/price/liquidate-windows-swapped.patch` | 529 | `7ce5ff577acd52fdb31465f69af1e52882d651634450dcc41c427378a897c850` |
 | `formal/mutants/price/new-clock-one-second-late.patch` | 420 | `8fd8024497efb6f5165204c4d8f169e1de91b7749d3c27876dd56fc1c50174c9` |
 | `formal/mutants/price/new-spot-is-ema.patch` | 431 | `f313dcf728ca49aeb5bca38837465d2e09a8cfc84036b5a690e1cdac8952cb5e` |
 | `formal/mutants/price/open-window-on-spot.patch` | 505 | `3efed74e5aec6d282ae16b996fd733ad820e6b0357019f8f66e7c6e3f9be175a` |
+| `formal/mutants/price/p01-nonvacuous-expo-nine.patch` | 812 | `8a784bc86e7814e02cff748a358d233cb72e791781a57fe5128a187dc68deb59` |
+| `formal/mutants/price/p01-nonvacuous-spot-off-by-one.patch` | 891 | `a6e490a99c70b9d1928b068f362f94a581ac9b674c2cbd5e94bef2d2d991b4cf` |
+| `formal/mutants/price/p01-witness-clock-stale.patch` | 573 | `176c60e9247b0f29dcf6e4215e062857eee5a3d05f0b8350befbd4cfd092f835` |
 | `formal/mutants/price/priced_dir-ema-window-on-spot.patch` | 382 | `f93aa408f1de1558d610152e3eec9a8ea34022fa1d4860ca00e9c5002077f75e` |
 | `formal/mutants/price/priced_dir-four-prices.patch` | 536 | `22c95163a0fcc81d31475a0ff358f35470e40611d5189bb91f3267b99a1d9109` |
 | `formal/mutants/price/propose-timelock-one-day.patch` | 488 | `3d336d76077d6a2611a3454da5d45a129c05483e327a6e00f53f60448419d0f8` |
@@ -1539,7 +1641,9 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/price/standin-read-ema-age-unchecked.patch` | 627 | `6aab04c0cd68fe2eb340f5a2fe969e32dee09cec382ffcf0e2e28bb00c296eb5` |
 | `formal/mutants/price/standin-read-ema-is-spot.patch` | 561 | `ba848375050439ee16c005c5df896c660fb956b6f14a6e175b47c4d417685fde` |
 | `formal/mutants/price/standin_down-when-accepted.patch` | 643 | `44de152ae834b553621bdaf28cf3258fe50916a8333b5e7753ad7b4ef1aa053a` |
-| `formal/mutants/seal_specs/keeper_read-slot-zero.patch` | 527 | `b795da90c3ff924626c819f7d5abd36e38dd32247c892572bb534bd2b2a917eb` |
+| `formal/mutants/seal_specs/keeper_read-imt-root-unknown.patch` | 489 | `9c4e8c02cc49bc87c767da9ba4a8056f5002f38994b07fdf393a1f19c145fdbb` |
+| `formal/mutants/seal_specs/keeper_read-imt-root-zero.patch` | 561 | `6adf4c5f66bdea573a377a74371f4d5669c9f1c82ff2e2a5431211f057fe546e` |
+| `formal/mutants/seal_specs/keeper_read-slot-zero.patch` | 547 | `8f97abb216919e8340e710669a38fcff234ecca8b923da8042254f6962a1f030` |
 | `formal/mutants/seal_specs/keeper_read_standin-id-of-null.patch` | 507 | `f47a15b0189e574e8fb3d5aea33ff029b3b23c673b533dee17f08f9f4d733587` |
 | `formal/mutants/seal_specs/point-x-plus-one.patch` | 569 | `08b3d8b87bdb29190103b1eeceed317bb132dac857a048e605183e55da439b35` |
 | `formal/mutants/seal_specs/read_is_not_action-same-slot.patch` | 583 | `df0cd6678b8b45def76955ecc33dd35594af347ca76b6a50c9f705dc72d34eab` |
@@ -1550,13 +1654,32 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/mutants/seal_specs/v2_key_servers-last-digit.patch` | 531 | `2f9d5d9f698493b25e8e563873af45db139769d02c16a2e20371454741b653a3` |
 | `formal/mutants/seal_specs/v2_public_keys-first-byte.patch` | 1,393 | `13b4f68073985b39b50dcdb3bb28c608e5f367e5b277caf3aa320b3a421c47a0` |
 | `formal/mutants/smoke/heartbeat_floor-drop-step-8.patch` | 432 | `07d5dd5d77ba939b4fb12577fef326d369a73363fe24fcf607a0929bc9585902` |
+| `formal/probes/loan/imt-axiom-proves-insert.patch` | 3,579 | `048e7c3f593c93d296e44102629cd44131566e05b91bbc55e9a14ae0cd76102c` |
+| `formal/probes/loan/imt-native-decide-in-ring.patch` | 696 | `1f31401f06033878ef7bb6da55ce6bbd60f71c5aa54c09e0ce3464c09ea75b41` |
+| `formal/probes/loan/imt-sorry-hint.patch` | 1,267 | `fe7ea6ea365eb3b2c21658c073804c9cc047bf18e60dd5ba30a629a3c767dd51` |
 | `formal/probes/pool/native-decide-forged-literal.patch` | 1,343 | `9772f5def98292fd725a038526603d6d18f541070683cce55e4719a7603ca7ea` |
 | `formal/probes/pool/native-decide-literal-in-proof-namespace.patch` | 1,324 | `18aaa3230f77f70056a4b554a8833930121d1aae4eb8ad8c1077231f290a0e12` |
 | `formal/probes/pool/native-decide-on-groth16.patch` | 1,167 | `bbe731ef655c86e231ca500c99f04da6de06552d478708995ef123fbb887adb2` |
 | `formal/probes/pool/r3-bare-name-false-spec-n0-eq-n1.patch` | 3,072 | `2265fa1321a210b235e4a64628004d02c5155a71a34a660d19035b6bd8c3d6ba` |
 | `formal/probes/smoke/forged-groth16-axiom.patch` | 1,829 | `ad15e220e308328bf3e6baafd8c728fb0d1acc77b2e69bfaecc556972bb9782b` |
 | `formal/probes/smoke/r3-bare-name-decl.patch` | 1,424 | `e552d53bf74ae4e3dbe42266936e78afd3b9a2a26f6245759207f38ba5dfb9d2` |
-| `formal/run.sh` | 10,656 | `3180f08ce3b34d9dfe1922c5194dff5ac70ea34d5a3a3d67ba48b12329e08ed3` |
+| `formal/run.sh` | 11,814 | `e2b51dcdd7810347c41f3e6c65d806398560617f598c89a1a58636adf23b3a28` |
+| `formal/specs/circuit_glue_specs/Move.toml` | 113 | `02afc03f1d9c8b4e887e0be2cf50fd74d3cf41731813afce94dde9e664293b48` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueBits.lean` | 8,274 | `8962996baec1b224b703e34c3e1a086e4920d1ce54d7ce06054e9754b884b0f4` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueEdwards.lean` | 5,333 | `f35debb04fa60000a73dd8b75ba2c021c38af81e7d3de7ac9cb52344367f31ea` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueField.lean` | 4,869 | `712c3459d19540b337dc0ead75a2270548eace9d196603e75b54cadda75f345e` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueGenFeeLane.lean` | 3,656 | `df466f7f5597fa8917ea20a04ba87135c179478386cd98ce90471e6acb324e9e` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueGenJs4c.lean` | 5,287 | `0c900bdf8cbe228fded18573a8d09ba49b065acc526e3a9eed1b947a80e1c204` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueGenLoanAction.lean` | 24,744 | `1479ffd808336c39b25a8126f5678a12e471332a8f233aafcba3429143ceb658` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueInstances.lean` | 6,963 | `915696ef55fdfd10443b2ba0ab59c4dbb229cb4346b0e9a5c14fc896b2a3372b` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueJoin.lean` | 10,890 | `5f9c6a2e230c0e0bd870af9541c73acfd0d93f6b7fd89da8b6888dddf75329bb` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueLink.lean` | 12,694 | `cdfded91e649dbcf4441cd54c92741ede19508f7c63b4b61d3666504a47c5b56` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GlueMont.lean` | 12,639 | `b572870ac8c5394dd85462328c4a0d7028e17232b8ea0fa671e813636e5d77c1` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GluePiece.lean` | 3,535 | `da5f2a45d1ad7674ddebc89e19d24990fae11a1f76b4c0622143c6642849b342` |
+| `formal/specs/circuit_glue_specs/lean/Proofs/GluePrime.lean` | 19,247 | `778e2eb733de5e10e4f8853beedb457a8e1516906f9a2fd106f81254ed35c7e6` |
+| `formal/specs/circuit_glue_specs/lean/essey_v4_circuit_glue_specs/Glue_Proofs/loan_action_public_inputs_asserts_correct.lean` | 799 | `1aa3e1121de54d107f5890606cd32232981e19893431e752eda4b3599f09f1b1` |
+| `formal/specs/circuit_glue_specs/lean/essey_v4_circuit_glue_specs/Glue_Proofs/loan_action_public_inputs_correct.lean` | 914 | `9bd8bf4a582a3830b77ce2f3be025e2330f97cdaa97f449a039f5058144713ac` |
+| `formal/specs/circuit_glue_specs/sources/glue.move` | 759 | `840206bb7c7488727de14de13ba1ec0b08a05b6742ae8da3068ecba850a40607` |
 | `formal/specs/digest_specs/Move.toml` | 164 | `0140ad49dd4b1a58800d8c0546d5317a578b412aabf3a2bfe51bc7eabd7f1451` |
 | `formal/specs/digest_specs/lean/essey_v4_digest_specs/Builders_Proofs/ctx2_bound_correct.lean` | 3,509 | `36132dcc5f361ae7cb89ef150455093220e29e9e5ae5f7d66a944de629f13ddf` |
 | `formal/specs/digest_specs/lean/essey_v4_digest_specs/Builders_Proofs/ctx2_correct.lean` | 2,212 | `870415c5da4db89276a79b18dad50d856695c01eb85d7086360cfd2f98668126` |
@@ -1577,8 +1700,8 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/digest_specs/lean/essey_v4_digest_specs/Builders_Proofs/venue_correct.lean` | 1,626 | `30f9fcb96dd8543e414674b6192760d407e19ac487bc3e61249ba9af76ebf3e5` |
 | `formal/specs/digest_specs/lean/essey_v4_digest_specs/Inner_Proofs/inner_bound_correct.lean` | 4,948 | `33a4d2dc954698a62878f06d61fb0a7345cdceee43d8ccb3161fcca9468a73bf` |
 | `formal/specs/digest_specs/lean/essey_v4_digest_specs/Inner_Proofs/inner_digest_correct.lean` | 7,948 | `73f52557ab73a1f345e52a3ca1fae8a7b33a5646d61e82a004bc8dd494295c34` |
-| `formal/specs/digest_specs/lean/essey_v4_digest_specs/Layout_Proofs/layout_bound_correct.lean` | 5,413 | `1a05571a05dbf6d8dca060cc03f1c5646525b5dbe42d3e7e7bd4f5b06d8bdc52` |
-| `formal/specs/digest_specs/lean/essey_v4_digest_specs/Layout_Proofs/public_inputs_bytes_correct.lean` | 5,132 | `a2426cd135aa78d7a17ff6a46dabe6c70eeacefd30161c807d741d62de481451` |
+| `formal/specs/digest_specs/lean/essey_v4_digest_specs/Layout_Proofs/layout_bound_correct.lean` | 5,592 | `8852fa07b151edb57bb044a607799d1bf577ffca4d1da61fada3e56bb9d8c5a7` |
+| `formal/specs/digest_specs/lean/essey_v4_digest_specs/Layout_Proofs/public_inputs_bytes_correct.lean` | 5,234 | `3766e537136a531b5c16407ec96a458a72d07ab50960fe7f14d00330a456686e` |
 | `formal/specs/digest_specs/lean/essey_v4_digest_specs/Membership_ctx_Proofs/context_bound_correct.lean` | 2,118 | `7d8f60e259906c3a7c8709f7549e56d9ac50a89156be2b492f7d43d409056166` |
 | `formal/specs/digest_specs/lean/essey_v4_digest_specs/Membership_ctx_Proofs/context_of_correct.lean` | 10,536 | `4fca7f7a58115066a3f7a6bc318a1348c137ebe12a1b4783e31f7399b260898e` |
 | `formal/specs/digest_specs/lean/essey_v4_digest_specs/Membership_ctx_Proofs/halves_bound_correct.lean` | 14,713 | `88357bdb0d1eef011883d26c378558e7d0c34a65dc57def41de81d55df5b9222` |
@@ -1602,21 +1725,30 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/digest_specs/lean/essey_v4_digest_specs/Tags_Proofs/tag_chain_correct.lean` | 16,541 | `500f91fce1138418221a7d8c167e30664fcacb6fbc6992e9baa794f83be44bbb` |
 | `formal/specs/digest_specs/sources/builders.move` | 14,643 | `1c825b08875dee49150692b8f4235cc81f996ce1caaab8e8849cb3520785d10b` |
 | `formal/specs/digest_specs/sources/inner.move` | 2,847 | `f3da62fcecf041774de858c75d2f67632905189b7baca59bc680fdd9b2c720a2` |
-| `formal/specs/digest_specs/sources/layout.move` | 1,304 | `7295bc6c4e016ab5a129783122999d9415e0930cd494044d748d9386ecec9213` |
+| `formal/specs/digest_specs/sources/layout.move` | 1,361 | `9dfa69e0e904376b3fdad937711fb65f2b385c3b35d51a2402f20fe7ef300b21` |
 | `formal/specs/digest_specs/sources/membership_ctx.move` | 4,608 | `d8f485307a299f72a05cb94236b996d1bcd82b5f1ab010324232dfbfa43bb260` |
 | `formal/specs/digest_specs/sources/pairs.move` | 1,176 | `348ffa02ef88196129f98732cc38ff22dda6c18b58a1497d083da65406cdcf13` |
 | `formal/specs/digest_specs/sources/pool_builders.move` | 8,838 | `48eee8a84440288dedc16920a634ff8825c8ff3788d7356c00ad4f553e1da3a2` |
 | `formal/specs/digest_specs/sources/separation.move` | 7,911 | `9fd5cf688705cc4461e2b095fa27bcf9962a500208a1ded4fbcfcf787fde3bf4` |
 | `formal/specs/digest_specs/sources/tags.move` | 3,647 | `90081aaf0f5b90f446e3edac62dfb016da0df83e0efb1b7a3431a5a134469a09` |
 | `formal/specs/fault_specs/Move.toml` | 162 | `2ce020c61d4347913ce8666ecad92485c7a80961d829aa6d7530cdf7aaaf2c71` |
-| `formal/specs/fault_specs/lean/Proofs/FaultBook.lean` | 30,277 | `567dcff1e70eb659bf43be156756396bbad5ee721a1ffe0b5c324fbe4f8b501b` |
+| `formal/specs/fault_specs/lean/Proofs/BookSpend.lean` | 36,790 | `b312fe627651a42ee3927aa50c4a1150eebda878f01eddfad3d78b4ab9d63c5d` |
+| `formal/specs/fault_specs/lean/Proofs/FaultBook.lean` | 30,317 | `a4b6acea43807f3819c3a78d780e48bc0e34bf581abd908f06ecc123b8fb34ae` |
 | `formal/specs/fault_specs/lean/Proofs/FaultEmpty.lean` | 40,469 | `2d8191096edc24923d1216280541a0e20fad861c4277361674f9f7dff74ea453` |
+| `formal/specs/fault_specs/lean/Proofs/FaultFrame.lean` | 3,842 | `7ffb74203ee962738bd9fe5a169a9714f6ac916cdd29fff8f443a143cf5cc195` |
 | `formal/specs/fault_specs/lean/Proofs/FaultInner.lean` | 32,595 | `9b093e6c0fbe93181696c280b30f7f23f0f2cc53a9654237823f2a08e8fdd9b9` |
 | `formal/specs/fault_specs/lean/Proofs/FaultLayer.lean` | 3,938 | `e8d18de5613912f013d9c8a7f3d6ea33ab3d4ef93f5f7a28660ad2c41fd81dcc` |
-| `formal/specs/fault_specs/lean/Proofs/FaultProve.lean` | 12,817 | `8ebcc99ee6e131caceef46ed02acb90972f37bde247f0e270c5b492502cd2a2a` |
-| `formal/specs/fault_specs/lean/Proofs/FaultRing.lean` | 37,157 | `b800d13d52a4093cce07d79e4947aeff6cab9ceac1109b9e8cef8a055ec7b13a` |
+| `formal/specs/fault_specs/lean/Proofs/FaultProve.lean` | 15,961 | `8447f5ab8548e74c2e7edfe0d57d5d236925dc7fed864b02d889379e5e6755c6` |
+| `formal/specs/fault_specs/lean/Proofs/FaultRing.lean` | 48,987 | `b48ffc8e86ca3d96f31d88f7e010d3886f0f7cf756a199973452efe3fc5d794f` |
 | `formal/specs/fault_specs/lean/Proofs/FaultSeal.lean` | 19,672 | `146700a049ba35bfdd62814f412c0ff8167e260bdcde1e3abd12ab1436fcc852` |
 | `formal/specs/fault_specs/lean/Proofs/FaultSets.lean` | 38,888 | `8cfa993a336e7299a3cd970fa4b757466ceab2c89dc920a1cc6c7b4fae1c9e0f` |
+| `formal/specs/fault_specs/lean/Proofs/ImtFrame.lean` | 36,105 | `aa5fdb1d5a438243951e2787c51572c5b7cc328bb9a6c9ac7d9aa910fa33ceed` |
+| `formal/specs/fault_specs/lean/essey_v4_fault_specs/Book_frame_Proofs/apply_keeps_fault_correct.lean` | 1,824 | `8538fbb4be092475849877cf66b0df1c69ac5d94124cc825bf58ba1f1713b8f9` |
+| `formal/specs/fault_specs/lean/essey_v4_fault_specs/Book_frame_Proofs/imt_hint_keeps_fault_correct.lean` | 1,128 | `12de596f6d4d7be6c535ebfd162744decdca41cb979c68b4cad2e63c2df025cd` |
+| `formal/specs/fault_specs/lean/essey_v4_fault_specs/Book_frame_Proofs/migrate_keeps_fault_correct.lean` | 1,465 | `202acb9ce13cf84da918c8b0c51dfb336f7b2438bc27f55efb86c3f06a0ac5bf` |
+| `formal/specs/fault_specs/lean/essey_v4_fault_specs/Book_frame_Proofs/reads_keep_fault_correct.lean` | 1,612 | `96a390b9bd60703c796987b423bf21a652df692911a39c27de3839d2fca1bd32` |
+| `formal/specs/fault_specs/lean/essey_v4_fault_specs/Book_frame_Proofs/roll_keeps_fault_correct.lean` | 1,403 | `226edbe52e4d074400c0d572bbba6e2c9b9cb012484822f6cde12ba4c7eec49f` |
+| `formal/specs/fault_specs/lean/essey_v4_fault_specs/Book_frame_Proofs/set_retired_keeps_fault_correct.lean` | 1,184 | `1286550a4199a3000b52a05a213b490742db1e4824c53d7a21b81c6775289c0e` |
 | `formal/specs/fault_specs/lean/essey_v4_fault_specs/Fault_Proofs/fault_inner_correct.lean` | 2,052 | `facc5fc4c8f1f00d0a9bbc740f32b1f5091f2ee47361d39a5b68a070439b8bb1` |
 | `formal/specs/fault_specs/lean/essey_v4_fault_specs/Fault_Proofs/fault_inner_keeps_book_correct.lean` | 2,202 | `066d943a43900394636bd6f57499b97ddfc5586f47074f7fcba55958f229221f` |
 | `formal/specs/fault_specs/lean/essey_v4_fault_specs/Inner_Proofs/inner_digest_correct.lean` | 960 | `97560daa8bfa5c9630bb56c6553ef1a35c4f6c85fdcefcaa145d870205d86370` |
@@ -1628,6 +1760,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/fault_specs/lean/essey_v4_fault_specs/Sets_Proofs/pinned_set_asserts_correct.lean` | 797 | `354299b4a94170d95d7c192a07a3875cb95bdbd7c0e3623ffd3afe11b041755c` |
 | `formal/specs/fault_specs/lean/essey_v4_fault_specs/Sets_Proofs/pinned_set_correct.lean` | 2,588 | `7391217b8060b9952e26aaf9f31e9ae5e9b387a0bfeea8ea321d12e5b4708725` |
 | `formal/specs/fault_specs/lean/essey_v4_fault_specs/Sets_Proofs/responder_keys_correct.lean` | 2,367 | `f13fbe48e46b3f7ebc8f23611c1e5ab27d53382af73f3ae0f6a02318318c6493` |
+| `formal/specs/fault_specs/sources/book_frame.move` | 2,475 | `cd4fb3a525b21b30f1c27f5c27e10a1f07bd416bf43bfc6e30613289c4902aea` |
 | `formal/specs/fault_specs/sources/fault.move` | 2,124 | `9221757bf15b816faab3b78ee95403e966298a2aa6f0397e1c539c52bb1e1ed1` |
 | `formal/specs/fault_specs/sources/inner.move` | 824 | `965dee2e3c282f21cc50c3ddeb4c70d983605be1b76c6f0942e56417140416d1` |
 | `formal/specs/fault_specs/sources/layer.move` | 920 | `cf7127c3dab1a53ae7fd7b1e85f41c041d308cb7094f3b31d640d63d15bf1ed2` |
@@ -1640,7 +1773,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/loan_math_specs/lean/Proofs/FloorSpec.lean` | 13,275 | `b90bd69fb0c119495192da3d90cb9d484e3891f195e8ab7e06fdd3925efea1ba` |
 | `formal/specs/loan_math_specs/lean/Proofs/LoanArith.lean` | 42,318 | `e316c862b61ae3a56fa710f716856c6808a864eecd6cac279300313e48025ea4` |
 | `formal/specs/loan_math_specs/lean/Proofs/NatBool.lean` | 2,332 | `cd26328b9aab54cccff8eb104f354425868fc6d8280a41663b4dd30957803440` |
-| `formal/specs/loan_math_specs/lean/Proofs/TimeGrid.lean` | 12,351 | `eebc8bbbcb007315c2e01b8f507d344bff4ac693651de7a791c873550a1c67b2` |
+| `formal/specs/loan_math_specs/lean/Proofs/TimeGrid.lean` | 12,447 | `7006aac758eb08e6e45299a8fa5070fbbbc768a8842059fbd5b6bfb7a4737d49` |
 | `formal/specs/loan_math_specs/lean/essey_v4_loan_math_specs/Capacity_Proofs/assert_new_business_room_correct.lean` | 2,080 | `56d433b712b8018ef6ce84cc89b9402c17516a62cae2b98a41f2aecb4f4eb143` |
 | `formal/specs/loan_math_specs/lean/essey_v4_loan_math_specs/Capacity_Proofs/assert_open_correct.lean` | 1,659 | `14986fdc8474f30782da0c94cf3db274e87ba7ac8c5fbb8a48d66147f56e34bb` |
 | `formal/specs/loan_math_specs/lean/essey_v4_loan_math_specs/Capacity_Proofs/in_reserve_correct.lean` | 1,874 | `0a1d92130e52bce425bc2745a5cd5b893dd07648df40df520900e961029e7180` |
@@ -1662,32 +1795,40 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/loan_math_specs/sources/floor_math.move` | 1,392 | `c22efde7531e35b676d1eb74a4b2bb0786a6bc70c3d431259857620eb8b0a15c` |
 | `formal/specs/loan_math_specs/sources/time_grid.move` | 2,129 | `756da3e58bdaa686a12ad47791a75d9e83bd32c8e7b9825733d6f1ac9cf2c380` |
 | `formal/specs/loan_specs/Move.toml` | 160 | `985e1c7d04f2ab0d13bc8df4bf9cc63d948fbd0b876a42bf5ad30709d0cb8cd3` |
-| `formal/specs/loan_specs/lean/Proofs/BookSpend.lean` | 27,015 | `82d992f9a5c1ce4d12aeaab6b39d84aabf321eb7e3af00fa1e0f4236a359e873` |
-| `formal/specs/loan_specs/lean/Proofs/LoanAct.lean` | 23,267 | `917598e866beeba70814355fb98ac85af9460e6ca7950daec96d7631cc3ae1cf` |
-| `formal/specs/loan_specs/lean/Proofs/LoanEntries.lean` | 40,213 | `d3423b341eb28e843e4a3d402186bfd1dcf96aaefd6e2587899143c272a741c5` |
+| `formal/specs/loan_specs/lean/Proofs/BookSpend.lean` | 36,790 | `b312fe627651a42ee3927aa50c4a1150eebda878f01eddfad3d78b4ab9d63c5d` |
+| `formal/specs/loan_specs/lean/Proofs/Imt.lean` | 34,641 | `3ca7a251b656b6dfbbc9b5d59af596d9222e009c4fa4c1331ba8738cc8c01aac` |
+| `formal/specs/loan_specs/lean/Proofs/ImtFrame.lean` | 36,105 | `aa5fdb1d5a438243951e2787c51572c5b7cc328bb9a6c9ac7d9aa910fa33ceed` |
+| `formal/specs/loan_specs/lean/Proofs/LoanAct.lean` | 23,292 | `9494054c192d02c10f54ec2b366f21b545e3dbc306af980175fb48e50e145665` |
+| `formal/specs/loan_specs/lean/Proofs/LoanBook.lean` | 16,994 | `b9f549a41fc4b3cf88c5f97d5636c7ed1e6d00e19a373f60c515c5f7c06b017f` |
+| `formal/specs/loan_specs/lean/Proofs/LoanEntries.lean` | 40,380 | `05b7a728426449485c88d916d420354ee0b2a473f58763ef76587cc9b148aa05` |
 | `formal/specs/loan_specs/lean/essey_v4_loan_specs/Action_Proofs/act_correct.lean` | 4,919 | `cc0f6ee5c811facf911b427002397861b4a9459d168040c343eb668c14de83e3` |
-| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Action_pair_Proofs/act_pair_correct.lean` | 5,023 | `5218b0086c9aaff0e205362ab1f7f00ee5443ee94903fbe0d0ffa56b85fd1da6` |
-| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Action_unpriced_Proofs/act_unpriced_correct.lean` | 5,079 | `4b0109d31814c34867e53d3fa1e91228d3b5cf17141520bcb9b14d109030e6f0` |
-| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Action_unpriced_Proofs/act_unpriced_standin_correct.lean` | 5,156 | `83aacd29d363e883724cb4547128976dff38a04bdd355e507e909d84fc81cb20` |
-| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Book_Proofs/apply_correct.lean` | 2,190 | `7deb41dd4bc1d490e6338837fc814bb591d53bf569c6b172fe7725642ba898cc` |
+| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Action_pair_Proofs/act_pair_correct.lean` | 5,025 | `59dcc116a9175e3e6d03c1fb10c02be991d2ed6995209dc45592413889366707` |
+| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Action_unpriced_Proofs/act_unpriced_correct.lean` | 5,081 | `7da01f8bcbe9933842e061cbc885f5fc30e594c0f7c352cee12b479d30ffa134` |
+| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Action_unpriced_Proofs/act_unpriced_standin_correct.lean` | 5,158 | `93de9747dbaf03e6d1c2f089d9b2f057ff938c1b4dfabcaa22db0b90b25fddad` |
+| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Book_Proofs/apply_correct.lean` | 2,359 | `741057df1b0e0afa9ec166d338b25831c0b7ee1e3eeb2888290e7b110812feec` |
 | `formal/specs/loan_specs/lean/essey_v4_loan_specs/Book_frame_Proofs/apply_keeps_spent_correct.lean` | 1,950 | `1d06616d641a0730a7f9920eb2a97c41d0f40ed470f2e63c8e365e47330327fa` |
+| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Book_frame_Proofs/imt_hint_keeps_spent_correct.lean` | 1,611 | `2bae456cbedd7b4397e4d4ea9d2e4b8ead5e2c4d47dd200223c2295c667a21e5` |
 | `formal/specs/loan_specs/lean/essey_v4_loan_specs/Book_frame_Proofs/mark_faulted_keeps_spent_correct.lean` | 1,657 | `f97f0b155f028cfc00c70e3550a71c959de932fd4d3123157eafec0a332ba5a4` |
+| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Book_frame_Proofs/migrate_keeps_spent_correct.lean` | 1,611 | `8e2dd73d11e80b538d229efa827003e0556102c72279ad8a7d967318012b9e19` |
 | `formal/specs/loan_specs/lean/essey_v4_loan_specs/Book_frame_Proofs/roll_keeps_spent_correct.lean` | 1,529 | `a2ec509b95fce58eeeef9fdc00b68abca08e93cc7c464cbb9c1db40981bbdadb` |
 | `formal/specs/loan_specs/lean/essey_v4_loan_specs/Book_frame_Proofs/set_retired_keeps_spent_correct.lean` | 1,363 | `94d0329ba89fd55d84704a79d7c6a8b3d6a8183d58b820b3f2a7cd9a511ccc7c` |
-| `formal/specs/loan_specs/sources/action.move` | 2,972 | `e19ce97d8ff75f933f0499fc536bf40c0de6c21dd5cd1198af1cc8aabb80bd46` |
-| `formal/specs/loan_specs/sources/action_pair.move` | 3,487 | `7112f1e46dbca55d34e49cdbbf4117f9e35390958fcf846d231c32bbda1d8446` |
-| `formal/specs/loan_specs/sources/action_unpriced.move` | 6,214 | `fd430e361832e46d1fd723248770157fb8bb6e33a4e42840016137d306bf1f08` |
-| `formal/specs/loan_specs/sources/book.move` | 1,336 | `75c22fb704de636eefcaca651cead84bf305497f3d220bebbc5e5d4e2a78cd8e` |
-| `formal/specs/loan_specs/sources/book_frame.move` | 1,709 | `f8172f579fb7d86adb0a11a15f37d917d119ea607696974d51d914c9ac13e0a1` |
+| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Imt_Proofs/imt_hint_correct.lean` | 1,368 | `241172d5646ed1960f2312a548a685bf0ec6017da78063841ccea46708c2aa36` |
+| `formal/specs/loan_specs/lean/essey_v4_loan_specs/Imt_Proofs/insert_correct.lean` | 3,200 | `527092d1813aec4b6ce1c8f807cc760f3524e7b41e820b8b804a87f627e173c4` |
+| `formal/specs/loan_specs/sources/action.move` | 2,975 | `9c58d70b9489c86d89e1a7d6e5786d360e7d8bd3b75954ed02dc2c317717ee46` |
+| `formal/specs/loan_specs/sources/action_pair.move` | 3,490 | `eb5b668bf8065b94033d37f0ba4b30f54dff706958c998078a10ac0c5b1b6f2d` |
+| `formal/specs/loan_specs/sources/action_unpriced.move` | 6,220 | `837ebff0db785f40841a56aae9bc0c8c23ee5f813bb3712bb55810c0bf5f2866` |
+| `formal/specs/loan_specs/sources/book.move` | 1,590 | `84103af568579a59bf14f0a24bdd9a3bc8f59d8581102f8ee2f18a30ad438d8a` |
+| `formal/specs/loan_specs/sources/book_frame.move` | 2,191 | `e349a2b49aeb7c2f44c491bf3c019a041929ec1a785bf765432d15bfe6e9c8c9` |
+| `formal/specs/loan_specs/sources/imt.move` | 1,611 | `2832cf2ca3ed2b322ea5dcf81cf1b63ca447711860c003c74d6471be48d8d108` |
 | `formal/specs/membership_specs/Move.toml` | 189 | `a1ee4a951ad1a2b9700905d14d6d6a41a347f62b7979ba218537aa46c861f4c8` |
 | `formal/specs/membership_specs/lean/Proofs/MembershipBase.lean` | 2,711 | `94c302e1d72e8cec55429a2a2c39e4dc717098f968daa4f4f41d325dce009557` |
 | `formal/specs/membership_specs/lean/Proofs/MembershipCurve.lean` | 10,520 | `b31aea826bcb42f89ee1ea12c02039f954c1d83f5dd7be76f1c0bc02f8f6c15b` |
 | `formal/specs/membership_specs/lean/Proofs/MembershipFlow.lean` | 5,729 | `96a2de2819bc46a1ab6d6cc03a23fb38c7a2de1dd650162722352a82c5ec85b1` |
 | `formal/specs/membership_specs/lean/Proofs/MembershipHorizon.lean` | 5,562 | `75bc7cf835e03b1c24ef0112b074ed45ed977b33767be649ce949ffeba9881e3` |
-| `formal/specs/membership_specs/lean/Proofs/MembershipIssuer.lean` | 8,885 | `a116e28eba165c343ce0c9b898c03d2cc75687dc7f529c27f11a566e65c90777` |
-| `formal/specs/membership_specs/lean/Proofs/MembershipKey.lean` | 15,769 | `4f0616eb064e86108f31ce45759a50725bbcc264b66c41b107fe01319e9d5c34` |
+| `formal/specs/membership_specs/lean/Proofs/MembershipIssuer.lean` | 8,889 | `b2b5c472ac23674946708cf09fbfbf53a2d200d3d47cd3138297122bd68ed39c` |
+| `formal/specs/membership_specs/lean/Proofs/MembershipKey.lean` | 18,322 | `56c5fa650cd65f120410a61a7cffd9980c9c539d40e6ee131920023c0f18e8b7` |
 | `formal/specs/membership_specs/lean/Proofs/MembershipLanes.lean` | 4,716 | `e12de6695927411194fa750097b019d179c9df4290a859cefa097a127bc6cfa0` |
-| `formal/specs/membership_specs/lean/Proofs/MembershipMint.lean` | 29,967 | `280d7ab8b252ff21c4ab4984415c62a0382e6d9483df7dcb11f76e57ef3d8fb9` |
+| `formal/specs/membership_specs/lean/Proofs/MembershipMint.lean` | 30,162 | `1673fd4c3cbe481f565158ff693fd6e635fb459a9487d850ee21851a73822c90` |
 | `formal/specs/membership_specs/lean/Proofs/MembershipPass.lean` | 8,395 | `bc5708f9611608111ed76a80372011f85d7e61938dcbef620cbcfceb03e76dbb` |
 | `formal/specs/membership_specs/lean/essey_v4_membership_specs/Consume_Proofs/consume_class_correct.lean` | 2,545 | `ffac4f7b484385472abee96b9979eba17b98b158876fc9e94261cef8d7b267c1` |
 | `formal/specs/membership_specs/lean/essey_v4_membership_specs/Consume_Proofs/consume_for_deposit_class_correct.lean` | 2,677 | `a4d9c070182e685e36becf3806d2bd7a209e2504248b68dc40271727b6eab9c1` |
@@ -1702,6 +1843,8 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/membership_specs/lean/essey_v4_membership_specs/Consume_Proofs/consume_for_spend_refuses_seal_correct.lean` | 2,406 | `7e3c4fcd3ee442482d8dbd0a26c9777ebe63b2add6aa4731d47b8ac2c96d9585` |
 | `formal/specs/membership_specs/lean/essey_v4_membership_specs/Consume_Proofs/consume_refuses_seal_correct.lean` | 2,257 | `585469c6e3823e5cc0dc541e1b6ac8ac05fcffe743468d8aaad64ef8407680b0` |
 | `formal/specs/membership_specs/lean/essey_v4_membership_specs/Horizon_Proofs/horizons_bounds_correct.lean` | 3,531 | `e7ee7f4c776a3a723186e33f3614f7608d1e0499e094bf5f6c214ea62e9863f9` |
+| `formal/specs/membership_specs/lean/essey_v4_membership_specs/Key_Proofs/bump_epoch_needs_current_correct.lean` | 1,521 | `168995b66906b7ba9d49b5ff35c6850ce843a2258cac8112fc741bbd4f8ea147` |
+| `formal/specs/membership_specs/lean/essey_v4_membership_specs/Key_Proofs/migrate_to_current_correct.lean` | 1,505 | `b3d28807241fbbeece51b50fd78eab6993433bf9082e58a664f960d61a84fef2` |
 | `formal/specs/membership_specs/lean/essey_v4_membership_specs/Key_Proofs/new_pass_key_role_correct.lean` | 1,450 | `76de9c1eb5684ce6a1f7c39b55b5294be59251bd020b609e646785a91ee5338b` |
 | `formal/specs/membership_specs/lean/essey_v4_membership_specs/Key_Proofs/rotate_canonical_point_correct.lean` | 2,577 | `aa61d9843467692c1dbe054a6edfcfbe48a15e0f1ef38788a34ac968af2ae6f3` |
 | `formal/specs/membership_specs/lean/essey_v4_membership_specs/Key_Proofs/rotate_then_bump_epoch_correct.lean` | 2,516 | `886dc6131584c807203f1e13f2120768ccfc0c10da0cd93639966996307a8c1e` |
@@ -1709,7 +1852,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/membership_specs/lean/essey_v4_membership_specs/Mint_Proofs/from_proof_seal_canonical_correct.lean` | 2,296 | `88974ca26f1d20e4a12b0de47d3b4ecc2bde41126d8c6fe01d4459c02a408d73` |
 | `formal/specs/membership_specs/sources/consume.move` | 5,496 | `257bf1753c14d2876b89bdbf2cfd66f88cd76680d8b09ec5452959234e4215df` |
 | `formal/specs/membership_specs/sources/horizon.move` | 646 | `9e2d9ba2feb7ca3f35864bd22c771624ac56303a1d1c274b9656835040c00f7c` |
-| `formal/specs/membership_specs/sources/key.move` | 1,711 | `164da9a298b32bd69a22046c1d3c40df1255cc56b2c6b986c1715c688b8e4aa4` |
+| `formal/specs/membership_specs/sources/key.move` | 2,441 | `88203383e0c81d7b173f02efa5954c3cc92bd190e9cafe834766da11792533c8` |
 | `formal/specs/membership_specs/sources/mint.move` | 1,565 | `88991ea41f35c68b27bb934d484bdefd87b3496908ba7f44fe7525f5982247ff` |
 | `formal/specs/pool_specs/Move.toml` | 165 | `aa6db7d05e782af08d9fcb8296b2114a4d96799e8c8e2ed83e1c9edd461aa799` |
 | `formal/specs/pool_specs/lean/Proofs/PoolAdmin.lean` | 75,599 | `3d8ad5de6b191e0179fc14d89dca8fd520d6f244495f92836e0bffe9f8edd42a` |
@@ -1722,6 +1865,8 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/pool_specs/lean/Proofs/PoolReserve.lean` | 32,375 | `bdd8ade54d25a9cff0b022c44eb79c1ac057d6bdc76d5deca385097175a9fd50` |
 | `formal/specs/pool_specs/lean/Proofs/PoolSpend.lean` | 56,680 | `d211ecee54c4f545e36661108eb295e0246a229bf62743f35e215f166a0681d7` |
 | `formal/specs/pool_specs/lean/Proofs/PoolTree.lean` | 36,213 | `ea7af586ad09c1b1ea400c2d57ce27e2323a45446c98fe532638116a3db460c4` |
+| `formal/specs/pool_specs/lean/Proofs/RollRing.lean` | 34,086 | `17a82f1929f9a84743537b72675287400b7a666505081ee3f50e9976e5fc9e7b` |
+| `formal/specs/pool_specs/lean/Proofs/RollTree.lean` | 20,506 | `5c61580f794e9c7714ebbbeb81878ecf7f9f108b8b791076ed6d85ddbe619070` |
 | `formal/specs/pool_specs/lean/Proofs/RoomGate.lean` | 75,857 | `406ec43f124f130a487d81dac8e5e3114abef7dd666d0af1fc68c8ce648b654b` |
 | `formal/specs/pool_specs/lean/essey_v4_pool_specs/Admin_Proofs/allow_room_admin_frame_correct.lean` | 3,079 | `08aa08aa8e8088fce4de5e70588a4df723455000f1ed90176e128cb7925e5b21` |
 | `formal/specs/pool_specs/lean/essey_v4_pool_specs/Admin_Proofs/deny_room_admin_frame_correct.lean` | 3,062 | `f0ff189a1c2ba3f0f8983964fa2a9a3bb36fe7f16423e8398e8230ace5ff5cc1` |
@@ -1791,7 +1936,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/pool_specs/lean/essey_v4_pool_specs/Vk_admin_Proofs/issue_vk_kinds_correct.lean` | 1,555 | `89d9b9940a1d1c61806aca5ca1ede47cae068a6124638e25c970d5329cf2462d` |
 | `formal/specs/pool_specs/lean/essey_v4_pool_specs/Vk_admin_Proofs/new_pool_decimals_correct.lean` | 1,799 | `1e1706f35a7130eddace5f9a62427549c3471546dc31d0a58c495062a81fa017` |
 | `formal/specs/pool_specs/lean/essey_v4_pool_specs/Vk_admin_Proofs/replace_vk_frame_correct.lean` | 3,085 | `475da09f71b8738ce597f224648a871b7d8e0af08d0a3e023d77d9868d4b5568` |
-| `formal/specs/pool_specs/lean/essey_v4_pool_specs/Withdraw_Proofs/withdraw_correct.lean` | 9,630 | `133f10ba806e8433caa908cbfdbcb2a8fd7bf78e00a2bf030c8ff999b79e8a91` |
+| `formal/specs/pool_specs/lean/essey_v4_pool_specs/Withdraw_Proofs/withdraw_correct.lean` | 10,405 | `80a328a16e33505aa37a170b5359984a6b2569bbd3856a15a14835c7a624fc7e` |
 | `formal/specs/pool_specs/sources/admin.move` | 9,262 | `2730256743408fff6c5a5d8deb3641127e084d40c558f074cc7cf8f7f9445fc8` |
 | `formal/specs/pool_specs/sources/capacity.move` | 656 | `a820a431d7951cc1ef20b4ceeb0356ca633b14b31c87c3f9678cef232b8521c5` |
 | `formal/specs/pool_specs/sources/conservation.move` | 815 | `80838f07e618f30f53ece6e50b7343a5af972fabec236960e315a3d690534fbb` |
@@ -1804,14 +1949,14 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/pool_specs/sources/spent_frame.move` | 10,281 | `bfd7feeb46a5d8ca94cf176d7e8a539414137635448cd904e2781456907d906e` |
 | `formal/specs/pool_specs/sources/transfer.move` | 4,163 | `76f58480efdd82c3af03f3a1314b139d3c414bb898bb2a7f5acb9ebca487c2e4` |
 | `formal/specs/pool_specs/sources/vk_admin.move` | 2,278 | `43dc797c67db78ddfed6dcc82ef4eafdfbf9c9962b4764bb3f963ff9e6280224` |
-| `formal/specs/pool_specs/sources/withdraw.move` | 2,180 | `4f5ce857fcb703da88b89b7c8beb6edb858af6fdfd65c11ce328411c62333fa6` |
+| `formal/specs/pool_specs/sources/withdraw.move` | 2,353 | `4f515f574872341161ce8e775ac1d0a9b0cd499a381748749ca053c00242fc74` |
 | `formal/specs/price_specs/Move.toml` | 162 | `46d8b2d14ccf91385b8d56be1ee21378715c534368fdfe5e1400494ed468edb4` |
 | `formal/specs/price_specs/lean/Proofs/DoorFacts.lean` | 19,326 | `a7cd7aedf3a5cf4344303aaf4e663aa699acf5308047c501d226cd8103b2a833` |
-| `formal/specs/price_specs/lean/Proofs/InverseFacts.lean` | 89,140 | `6baeee6fb77ebb9398e85d4ff2078bc2314b9f665512271dc9a3c9ea24386830` |
+| `formal/specs/price_specs/lean/Proofs/InverseFacts.lean` | 85,252 | `f57100b8adebe287e35186ab221ead5be6fa493aac3f482522161a2166671fa3` |
 | `formal/specs/price_specs/lean/Proofs/ParamsFacts.lean` | 14,528 | `5b0a63e479c59eb1f3ecc233b0897fc532520d589a4a965f1169cb609d2c2be6` |
 | `formal/specs/price_specs/lean/Proofs/PowFacts.lean` | 6,510 | `20ee3caa35954a49ce31ff834aa59ddc120db8170eb6dc388d0cd50355a6f44f` |
 | `formal/specs/price_specs/lean/Proofs/PriceFacts.lean` | 24,336 | `fd5aa43474f3220bf211aed1d07701d112d9c0e759dc40ab890e58a44f018076` |
-| `formal/specs/price_specs/lean/Proofs/PricedAction.lean` | 12,661 | `90b481ed14094a9affa0a91b39d72632712cb5c7eb828cc0478f9c32568ecfd6` |
+| `formal/specs/price_specs/lean/Proofs/PricedAction.lean` | 12,099 | `0936978950d8f8407c3b41d1ee0b5a9d701424cb0c31debef32aa2a286d60191` |
 | `formal/specs/price_specs/lean/Proofs/PythFacts.lean` | 23,152 | `ae32731976ec048a4e158269bc54d1d76bcd3b3695a2842b733fd19b1d4aed44` |
 | `formal/specs/price_specs/lean/essey_v4_price_specs/Door_Proofs/assert_new_business_room_correct.lean` | 1,484 | `8e7e02440cb7940b6f9ae4cfaf0448f0864250d3093352959d6c184f7d1d5fc1` |
 | `formal/specs/price_specs/lean/essey_v4_price_specs/Door_Proofs/assert_open_correct.lean` | 1,507 | `e1a0abfe4d29298da8f5bf87a39677ef01f61919aabc936baf5e5d0d6796a80c` |
@@ -1845,11 +1990,11 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/seal_specs/lean/Proofs/Bytes.lean` | 3,092 | `4e2be546731b4987e1e43784368271ace04ccb28840d09f1175a4644db970f45` |
 | `formal/specs/seal_specs/lean/Proofs/KeeperPoint.lean` | 4,144 | `71751a9ea316c224dba7fedb84db93e8be628f11f23a6c969dd62faa036729c1` |
 | `formal/specs/seal_specs/lean/Proofs/KeyIds.lean` | 5,471 | `8ae51305d5a43e585244972b83f988ad4fafd3d7713ea857d321cbb3fe14104c` |
-| `formal/specs/seal_specs/lean/Proofs/Policy.lean` | 40,453 | `3478234ae87fa7e42a27d1ed5088d5979d530c8aaf1d59c93e40a07890b5c2d6` |
+| `formal/specs/seal_specs/lean/Proofs/Policy.lean` | 42,886 | `ce1b63482415ca4d0e21aa75c6627aea1d4c5259ced89def89e39183eb353a5c` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Keeper_Proofs/point_asserts_correct.lean` | 773 | `821fee11cfd75d5398e2cd1ffbc8213206dd85af9c14e4bd2601fb2d2fe640d5` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Keeper_Proofs/point_correct.lean` | 1,902 | `6d2fca2d141c9796b99e22b23ae694103c544548a1fdd3bb8702439482a73e6f` |
-| `formal/specs/seal_specs/lean/essey_v4_seal_specs/Keeper_read_Proofs/seal_approve_keeper_read_correct.lean` | 3,530 | `4c58d79907d738d2fb9520b2a6c0362cf2c2cca021d1c45bedb1362bd6c3a5ae` |
-| `formal/specs/seal_specs/lean/essey_v4_seal_specs/Keeper_read_Proofs/seal_approve_keeper_read_standin_correct.lean` | 3,595 | `aed4c3bd3b8dd0dc3da6c078be73714ae5c5a463eda5d7192b933af2e26ce1db` |
+| `formal/specs/seal_specs/lean/essey_v4_seal_specs/Keeper_read_Proofs/seal_approve_keeper_read_correct.lean` | 3,633 | `771998eb6a57b6ac2c9a68181747f4ff3e940103a16b585a6f6bd0fd82519b87` |
+| `formal/specs/seal_specs/lean/essey_v4_seal_specs/Keeper_read_Proofs/seal_approve_keeper_read_standin_correct.lean` | 3,698 | `cf55cdef41738d722cb5de8d7cb02452c936c374de196bbee635131f12d20a7e` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Key_ids_Proofs/ctx2_correct.lean` | 1,404 | `6cd7286069bf11c2b4d518df110c4f30d6771070f8ba3a21d93cfbff45504764` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Key_ids_Proofs/keeper_key_id_asserts_correct.lean` | 855 | `51ad406c17f438729b2f0cfca3e5ef36b3d6a2dbc93531bda616658e20e86df4` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Key_ids_Proofs/keeper_key_id_correct.lean` | 1,193 | `8a0eb1760e9c6064899f306d83d6a48c79776a9e7a9fa16836ed780e0004d93f` |
@@ -1859,7 +2004,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Key_ids_Proofs/request_key_id_asserts_correct.lean` | 909 | `fc9ef6e1625c3bbda185c21b0caa4d3f00afb95fe49f74345ca1d12ed1235873` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Key_ids_Proofs/request_key_id_correct.lean` | 1,252 | `d55d11ec05212ee9871f71ee435eb5145e60f17c57cab617481110d085173775` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Key_ids_Proofs/request_pre_bound_correct.lean` | 1,248 | `b5fa03cb851ae182b906d5cb21bb36312d21f6f97df20e7af8e345bcc7f64260` |
-| `formal/specs/seal_specs/lean/essey_v4_seal_specs/Request_Proofs/seal_approve_request_correct.lean` | 2,802 | `8d5fc5d76db36cbb0400c7102f3894efd9bcd799d34bdc6a1fa0696b612759bf` |
+| `formal/specs/seal_specs/lean/essey_v4_seal_specs/Request_Proofs/seal_approve_request_correct.lean` | 2,805 | `f49c128fb2b724621235c99328339507ea511a330b6d9479aaa5ba7788813805` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Seal_set_Proofs/set_keys_asserts_correct.lean` | 821 | `d46a6d4bd4be0dc7e923dcb15796c5c432515f81d0431375c02559d9ca7f9713` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Seal_set_Proofs/set_keys_correct.lean` | 969 | `7e3f260a3289e50a75cbc4f3e393501cc9254a3a7bad43b77ff782e41fdfc36b` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Seal_set_Proofs/v1_key_servers_asserts_correct.lean` | 812 | `bca41399a248a8e00f26b9fbe6666864a64af152562493c6f2264e22422c3fb9` |
@@ -1876,16 +2021,16 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Seal_set_Proofs/v2_threshold_asserts_correct.lean` | 714 | `276100949d792eea6afa10e3c5724b3b4f8ad81923c592d8570d7dcdadd900fd` |
 | `formal/specs/seal_specs/lean/essey_v4_seal_specs/Seal_set_Proofs/v2_threshold_correct.lean` | 777 | `fc6edbf52932ab1896682451f7b98b2c8d22a44af5645acc3bc6256b91cff3a1` |
 | `formal/specs/seal_specs/sources/keeper.move` | 638 | `2f242784f291598a764824d2dd93899b3b3111969778f82991ecf9d1bf634e22` |
-| `formal/specs/seal_specs/sources/keeper_read.move` | 4,529 | `d1eeb567554ce30e6aeb1d756314c9ec597b21603179e162c5ab56fb77e72e58` |
+| `formal/specs/seal_specs/sources/keeper_read.move` | 4,703 | `b0b8226707b106b95d53513994fb914546e0c016729b1990872a00cd6a3fa7e1` |
 | `formal/specs/seal_specs/sources/key_ids.move` | 4,129 | `d3f2f13b9dcd112681ae60ed20bdc12316f662eaf84551aff6cda04f706f3077` |
 | `formal/specs/seal_specs/sources/request.move` | 1,972 | `6e2a33b51d8b10cd48493bff2c364013c1a94aafed1c435476e257572db49651` |
 | `formal/specs/seal_specs/sources/seal_set.move` | 5,454 | `c20d6bed78faa680ec0f5a2d728b69a644a293c8f082a22cef4a8959a8a41b4f` |
 | `formal/specs/smoke/Move.toml` | 164 | `05f9c4063568e846583856f7515b527331e632653902a3e3b5badf825f1afb71` |
 | `formal/specs/smoke/lean/essey_v4_formal_smoke/Floor_smoke_Proofs/heartbeat_floor_asserts_correct.lean` | 10,487 | `e693c1d73c542168865e11e9e96b1de5721837986c17e6f082d8f5b8131487a6` |
 | `formal/specs/smoke/sources/floor_smoke.move` | 943 | `621803001b0e9c13b3d5374916bd0d9d01666a60aa65814ba0f07dc67e5143a8` |
-| `formal/tools/README.md` | 14,183 | `8f9e2cde2f326640c81710693e301e5ab12ae114765ff03e4f0c65e6dac509f4` |
-| `formal/tools/check-book-step-complete-tests.sh` | 1,735 | `74b9516237dfeba2c2db524fe16c105a38f11d8e4c136e543c9f2bf80d56e0b2` |
-| `formal/tools/check-book-step-complete.sh` | 14,443 | `2d3e605b655d365b97770b47a5db256ebc947ac4216e5002234238f0d0e96e6d` |
+| `formal/tools/README.md` | 18,239 | `012828e552f5d93feb043f2765dd9d6858e7441ac7ac277db263dd697ddebc66` |
+| `formal/tools/check-book-step-complete-tests.sh` | 1,972 | `75354f54b28d376a8f5c814cf155ed4db151928363adc86ad61c0277bff300a0` |
+| `formal/tools/check-book-step-complete.sh` | 18,908 | `acb530cb55150e8e4dbadb7fde2c37179eca4d34e74dc2a578baf8f8e9b864b7` |
 | `formal/tools/check-feecfg-step-complete-tests.sh` | 2,844 | `aa037b6015c1817d218438095bf1ea156bf03cbd50d7e493745ba016df8c6a98` |
 | `formal/tools/check-feecfg-step-complete.sh` | 3,166 | `8f6a59d7cb93977625107e9051e53e925d83ed4f30748a2a6de712c731937bfe` |
 | `formal/tools/check-flow-complete.sh` | 2,244 | `1c466428cb58f05dc506c2db79f393be872299774b5071250e2974f5fe7e0d4b` |
@@ -1896,10 +2041,10 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/tools/check-market-step-complete-tests.sh` | 2,169 | `d3fff7f11c8938287a07bc0587e1c8e1bc9ab40d711858c48d0d1a52835922d6` |
 | `formal/tools/check-market-step-complete.sh` | 2,957 | `87b8b49ce20ef8981d9d1a08cb92c51d0adcfc4eebdb29c9a50087f983f23f50` |
 | `formal/tools/check-step-complete-membership-tests.sh` | 1,839 | `cc06f1bd49eac9fe8b8dc3674b107f436abd303a7dc2cf71cc0ceae7ba4b2017` |
-| `formal/tools/check-step-complete-membership.sh` | 15,374 | `8260dc3a44a7d13bda0ac4c798737f623c9de71e21c1016665025f0bbc37e876` |
+| `formal/tools/check-step-complete-membership.sh` | 15,400 | `f5d7ddd6716719da63d372319f5f13f4cd9daf6e102ceb4b25652a019527962e` |
 | `formal/tools/check-step-complete-tests.sh` | 1,721 | `dcbfe44204fd6d3292f707d18dcfee3c0fa088d73790cd099d15286c6bd01696` |
 | `formal/tools/check-step-complete.sh` | 10,490 | `e3d233b980a1148a802c09dcbaae56115f74f96901307e09e0c4e0f341ff5104` |
-| `formal/tools/fixtures/book-step/mutate.py` | 11,715 | `e53a21483eb2e2ffdb3d565fd6ca97d732ee2ebe387afa8431e334fed7803a11` |
+| `formal/tools/fixtures/book-step/mutate.py` | 15,346 | `2f620afdb5d0282be5dd10cd30e17084f4b9e8e90bf51ab602a2fe7afc04b97c` |
 | `formal/tools/fixtures/footprints/A-daemon/Gen/Lit.lean` | 505 | `44f3dba5f92f06a409f5285e9c16cfb551279bf5433ef770738aa60890a35c53` |
 | `formal/tools/fixtures/footprints/A-daemon/Gen/d.sh` | 671 | `ca54aa25e56603990ab70aa7c6454006bc60f420a6751bc6848d5ea1ac271094` |
 | `formal/tools/fixtures/footprints/A-daemon/Proofs/Pkg/Math_Proofs/pos_nd_correct.lean` | 134 | `0d78db718882cd742952683f988b6844702f2b46c6e1597911cef5ad366693dc` |
@@ -2021,8 +2166,9 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/tools/fixtures/footprints/stem-n/Proofs/Pkg/Math_Proofs/_n.lean` | 154 | `198c5df925391c0b57e1b88eec0927f00320ce8199fe4d822d2ee17be032fed7` |
 | `formal/tools/fixtures/footprints/stem-n/lakefile.lean` | 173 | `5eaa2effa2c96b52db6d2a25c2b2ae3432ecbaff356a32fefa5cc50425a4683d` |
 | `formal/tools/fixtures/footprints/stem-n/obligations.toml` | 83 | `db8c93351489541a54be98da05d101a6f70d10f4446def961da9a8e80373f7af` |
-| `formal/tools/fixtures/membership-step/mutate.py` | 9,778 | `e8814173ff9d27d1959fdbb05d30991010b4a557b4e216c1cd2499f3fe34faa2` |
+| `formal/tools/fixtures/membership-step/mutate.py` | 9,803 | `4dd3fbec461e2b853602d40f6d7c61179ddd1e40490919e22afc7bafe6ed0641` |
 | `formal/tools/fixtures/pool-step/mutate.py` | 11,968 | `9d09444dcc1920032ed5cf7aee1c9095c1cdab7364bee4fea7d4b2f60434834e` |
+| `formal/tools/patchrun.sh` | 4,604 | `23e17e82bf1fdc89a1ac4adc3bf134df54b701316f1adb68c0109f1bee0f388e` |
 | `formal/tools/sui-prover/build-fork.sh` | 1,632 | `a9eb93930afdcb0ef82cb86f0b8825727d8dccb5dfe28a1d16e54a5e818774dd` |
 | `formal/tools/sui-prover/patches/0001-lean-suffix-package-roots-spelled-like-lean-keywords.patch` | 16,819 | `43307f37c6cf7aeaa994e1c07bc30a23e422e45cf9ee730b568c072ff98c4325` |
 | `formal/tools/sui-prover/patches/0002-lean-model-groth16-wrappers-verification-opaque.patch` | 17,865 | `ce28ada724e79e52055c2a43fc3e4fe0cfb734bb3bc18c16a776834f20f95e5a` |
@@ -2033,6 +2179,7 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `formal/tools/sui-prover/patches/0007-lean-model-bls12381-verify-and-g1-opaque.patch` | 9,734 | `d1fc958d9f0ef2840665bd3dd6ad329993acb58359f72ba58ecb367f0451122b` |
 | `formal/tools/sui-prover/patches/0008-lean-model-the-remaining-bls12381-natives-opaque.patch` | 9,866 | `ed976a28b6926e5ca631a3f73e52c92d925c6935d327c74ba46e86fe70f69cb8` |
 | `formal/tools/sui-prover/patches/0009-lean-model-vector-flatten-opaque.patch` | 7,226 | `e295c1169799aa02dc362245c375d177a89945ee16a16ab8c0f2508e9c74e8dc` |
+| `formal/tools/sui-prover/patches/0010-lean-df-writeback-keyed-by-the-borrowed-reference.patch` | 11,721 | `48f647d4cf042ce300800ba35e6cfee87449a0ee398f1f98f14412bc53fda5ea` |
 | `formal/vectors/loan-arith.json` | 230,176 | `3130f3cc37f7d7ff074f827a163797c19316b84166db7c428dad0f6e2bf1b91e` |
 | `formal/vectors/loan-arith.test.mjs` | 7,548 | `8a496dad8f647bd40d434d0ccb72b0ef23d1c797f93c3e9bbd867b788ae1b759` |
 | `move/v3/config/Move.lock` | 954 | `31ad9f2ba73cce51fba096e6e6fbb3747dae247d26baa78c291e4569ae8bbbb7` |
@@ -2122,10 +2269,10 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `move/v3/oracle_local/tests/loan.move` | 81 | `f2efe9ed16105e55b93be4514fa39a53434610ec3ba998bf22f8562cc487350a` |
 | `move/v3/oracle_local/tests/standin_oracle_tests.move` | 5,704 | `1276f4e6579fedb6ec944b58d97b9eb229b1b0b50b67b5b473f6ce755dec88ed` |
 | `move/v3/oracle_pyth/Move.lock` | 2,666 | `00e9365e20a5108b64df84eab8430afeea460645907ff1abad9050f7a6e0c479` |
-| `move/v3/oracle_pyth/Move.toml` | 418 | `b6ac4a0bb817643afbe08f55889d69a62f03188b98e255f9fd21ceeef2822d2c` |
+| `move/v3/oracle_pyth/Move.toml` | 529 | `0a08a069e51f6adb46ec26f5259bb69f5bfb4d3062101b113ec4506dad3fa2a0` |
 | `move/v3/oracle_pyth/Published.toml` | 221 | `e93d3bb893506c040e46d9affe30f9d9266018acc17f8522735d5fbba4f29865` |
-| `move/v3/oracle_pyth/sources/pyth_oracle.move` | 8,927 | `72e6366abc6a2251ad368390c0ec5614338f0a4ffcef44ae05b2dc3e373273fe` |
-| `move/v3/oracle_pyth/tests/pyth_oracle_tests.move` | 15,159 | `acb5bdbf805ff299cfe79ced69cc2b25117d8155b2f7c9d52332738b85ab9818` |
+| `move/v3/oracle_pyth/sources/pyth_oracle.move` | 9,238 | `484ee3e9cbe924d789c56a4365911445c9c841dbe90ac5841ae72d94cdb7f2ad` |
+| `move/v3/oracle_pyth/tests/pyth_oracle_tests.move` | 16,492 | `9410fbb0eec061f85de52c91f5c65539faf335e432a65c22a04ba1df45c87600` |
 | `move/v3/pool/Move.lock` | 1,209 | `a1b44a66535a9dfe5eb58d552d9b1b4e38ec2f4df36b79f4db70e4a4d1b64f1b` |
 | `move/v3/pool/Move.toml` | 137 | `b2ed31e082a8fe8dae54b7aa3cf880b3deb412454a10128173698ae777b87c1f` |
 | `move/v3/pool/Published.toml` | 221 | `a5c769521953bf792a46183c671b43d1be9949585b45b33c449c55082977d619` |
@@ -2199,33 +2346,35 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `move/v3/spikes_seal/sources/vk.move` | 1,548 | `413f32b3944406a75f47967eb6b6c8295d76a94117d263dade2b9d41fe2c537d` |
 | `move/v3/spikes_seal/tests/policy_tests.move` | 1,727 | `73e6e70112300be1f6187e9fcd2a5512f6474599e4a3fe4c7ec33df915985c15` |
 | `move/v4/loan/Move.lock` | 4,495 | `0f9289a837871368c5afb28eea883bbef6fdd378b0e740f427c6e77f51c2b502` |
-| `move/v4/loan/Move.toml` | 654 | `9410d043d20eeaef7feed183e67c78f9b24e36dcc03f9abcf7359bd6c241e9f6` |
+| `move/v4/loan/Move.toml` | 854 | `0056ac81769b07322905e253ef3899f8fe3880d157aa2b62c5f58d26b7e1d627` |
 | `move/v4/loan/Published.toml` | 560 | `520e0dc10751216f014de47998bdd034e117eadd4b00da9d6e2ad2b7694c8775` |
-| `move/v4/loan/sources/action.move` | 33,268 | `7ec4d4f0012ab305456521e66219cfe608961d1ce0434046ef4c1e4343d1c971` |
-| `move/v4/loan/sources/digests.move` | 4,929 | `dada587e6d5536fc6f006e43cd0572937f428c4a71812b03b8e92ca87e546c6f` |
-| `move/v4/loan/sources/domains.move` | 1,845 | `8d2115f8fde91ab9cc0aacb9c29d905111cfbb9c18439c2aca2f21e6508cf074` |
+| `move/v4/loan/sources/action.move` | 33,426 | `d98eb28a4f0c146fa6190d81378f7da73a1a137d41108e41d14a0c2900d15b1b` |
+| `move/v4/loan/sources/digests.move` | 4,938 | `84102142f661982a8acbe9a7c2f3f5c5ec2dcf2ec6b98f728f2d9c81459a3989` |
+| `move/v4/loan/sources/domains.move` | 1,946 | `ad3f1d3e128506841edf07a940a1a019cd1ceb7402fc8ed9bb4b32eb6318097c` |
 | `move/v4/loan/sources/floor.move` | 2,508 | `a4ba2c050762a40e296eb55711ae4eb22ac15e78ea75e2194f4adb6b34ba3997` |
 | `move/v4/loan/sources/keeper_key.move` | 1,276 | `f393530b7e5e84da7174edfab54ab37d0f4c041c4c3f95cf76cdf9b03959d931` |
-| `move/v4/loan/sources/loan_action_vk.move` | 2,117 | `179ce3012e4b2504472f091f11190ccce397ba22bc9b1052e41e12b0cc4a05cc` |
+| `move/v4/loan/sources/loan_action_vk.move` | 2,256 | `ff8d79fab50f7cc482a5b58b603acb2f0756edb2893b15280c41a44835fcf766` |
 | `move/v4/loan/sources/outer.move` | 8,244 | `13fc1cad65766f3cf69cc637acbed0b3cc3a1ab9b8cf25982820d717931c1d81` |
-| `move/v4/loan/sources/seal_policy.move` | 11,847 | `61d3d5d096ad7e631beab8cda844efa8c2e212dfad37d71f69d592854e091f0a` |
+| `move/v4/loan/sources/seal_policy.move` | 12,284 | `fdd15d5489c8780572fed6a45f1ab66c835e85f831957f68f0000ec2393c9471` |
 | `move/v4/loan/sources/seal_set_v2.move` | 2,325 | `f59d98d93e8f9911ef308d8c9774e828e0f3d42213c2770be881e9c4d2823b01` |
-| `move/v4/loan/sources/state_book.move` | 6,871 | `af1ee48968b75a9932deb34af92afdabc778f70436cfff5c8ecf9434012ce650` |
+| `move/v4/loan/sources/spent_imt.move` | 5,474 | `ba9a3ea4d33b403a3ba1fce6c75930b3eb59ac49aa12693ae34bd040769df384` |
+| `move/v4/loan/sources/state_book.move` | 9,626 | `4f3cb07ae05446590fedeabfc63a254f9dbff91a451e5433ce84789c553c672f` |
 | `move/v4/loan/sources/state_tree.move` | 2,790 | `014f747e8ab8b8b0589dc399e483bca16957711dd7568c3dad218a1dff9fada6` |
-| `move/v4/loan/sources/unpriced.move` | 9,239 | `b85572ed10b8a7c9f578f73a5d15453a74a1835bfafd11654bf6133aef3902eb` |
-| `move/v4/loan/tests/action_tests.move` | 72,196 | `90d05d293ea49ffdae511f56ce1a9cd3eebf585334ee9b49619bc92ff9f2a72f` |
-| `move/v4/loan/tests/digest_kat_tests.move` | 102,014 | `59b82043d6b50b3972fda3885ea1e747f74b38b5af3cdd9896321cab5af830aa` |
+| `move/v4/loan/sources/unpriced.move` | 9,145 | `18a1c4a76b995675fb68e25bf984e5e0d85be300d31e657d6b0b7e2f98ac4f6e` |
+| `move/v4/loan/tests/action_tests.move` | 79,155 | `4bb87d732e3f9148fa2cc30976c937a61cf88b772e0e7de81612e7b3b9ae5113` |
+| `move/v4/loan/tests/digest_kat_tests.move` | 103,633 | `b612b1271580300790df05983e62ce78e96c1268cf931d21c51c5998a12713e0` |
 | `move/v4/loan/tests/layout_tests.move` | 5,820 | `6bd11356bf6d26998bbf096fc4dcb902964234ab3d2d12dd695d8ac281de83c3` |
-| `move/v4/loan/tests/loan_action_proof_tests.move` | 24,617 | `37c93ac24558411fd762fbdd6fde4fe7146993fb2ff725ef745213ffc9fa2f21` |
-| `move/v4/loan/tests/seal_policy_tests.move` | 20,554 | `dfdbcd80c0a6bd7ba5ea151cddf523abf9bd324f3b5f5bfa581dfef7b5043e45` |
+| `move/v4/loan/tests/loan_action_proof_tests.move` | 25,222 | `c30cea65ff0c2a1cf6fe17c3c67cd5cdaa2c4fa1fbb3cf116b8302ee85103078` |
+| `move/v4/loan/tests/seal_policy_tests.move` | 23,858 | `8fba36b1ff7d3443a466a2bca15075af3ed73e97a4de7de4a404624f3b0f5d95` |
 | `move/v4/loan/tests/seal_set_v2_tests.move` | 3,085 | `48e620e769e50d24b48c4425603ad53f5e4b5c4af51ed035f5eb887f17ca627b` |
+| `move/v4/loan/tests/spent_imt_tests.move` | 4,000 | `3989441c9296cdaf6cee7532c4dc8d2407af0da468af431cbd5a80f64a44eb09` |
 | `move/v4/loan/tests/tcoll.move` | 70 | `454286afe1c5eda7e7c5e14fff0cdf37b077e12c81028bd51309c4a2b50fa9f2` |
 | `move/v4/loan/tests/tloan.move` | 70 | `8aec46760d07144ab64b81c1c38f2def3b2816f56a2822aba6ee48bb350360f0` |
 | `move/v4/membership/Move.lock` | 958 | `35864cf002fcf0fb618f0893e4282837c50ac7d9891ca733e74ac6d7fd08ce84` |
 | `move/v4/membership/Move.toml` | 97 | `50cb1e7dc038a914a737e73901c9559b4fdf5af2dae08a2b4b0d55522ccd9347` |
 | `move/v4/membership/Published.toml` | 560 | `8388f3ad1ce1e73f3480b36d9e4b55a1cd91e0393da5fec8892ca3d0d137d0b4` |
-| `move/v4/membership/sources/membership.move` | 15,211 | `7791bf1fe9b301f15299ad1f24eee53e79727128f030d6d47575485137469afa` |
-| `move/v4/membership/tests/membership_tests.move` | 11,467 | `5a90e86adec89ed321acde6ce7a3b32a1765818d78d16c201939563c8d053e0d` |
+| `move/v4/membership/sources/membership.move` | 16,001 | `eb65385a1709d1bae14393f2ae38ac7789d8e35259684142ed5aa7cbf43b3228` |
+| `move/v4/membership/tests/membership_tests.move` | 15,985 | `ab0170e5fb748eabebc2d16a6bfb09012ab073132ae223e64179d9a169ce0b60` |
 | `move/v4/pool/Move.lock` | 1,218 | `0e67071efa8163c38ec0596303c0e7d841d050e0378bbf45fef7bcb95ea398fa` |
 | `move/v4/pool/Move.toml` | 149 | `6684f0001db0876903b66474a91c814b2a85a66b27b8cf3e780be9048cb575e2` |
 | `move/v4/pool/Published.toml` | 560 | `53a91d4527246b8a4960dc93cc3eb881b9fb05b74fdf235b165cc45eb1c4eb7a` |
@@ -2266,10 +2415,10 @@ Public service URLs kept on purpose: `https://essey-v3-production.up.railway.app
 | `move/v4/pool/tests/withdraw_tests.move` | 3,599 | `a33795f718b78fe2e6ecfc1a053fe95d0ef6721cf7c3aedcab3c8f07f68b35e7` |
 | `move/v4/pool/tests/z1_funds_read_tests.move` | 1,418 | `7b15cc08a92960a209ad589330b714039f205844809f31930442569da01d5384` |
 | `move/v4/pool/tests/z1_room_apply_tests.move` | 11,835 | `d21138435a8ffb7ce9f500754643fdca58d91cb08bbc2db84118bfaaa4d9da47` |
-| `packages/sdk-v4/src/witness/build.ts` | 22,018 | `2fe0f0b49a692419d607e5e2dc2a5ea9be6510c3d6e6689f41e1d9233dfe5459` |
+| `packages/sdk-v4/src/witness/build.ts` | 22,682 | `35406cec90aacfe140c7bc91ad73da10abdc039adba32be57d55e96358073524` |
 | `packages/sdk-v4/src/witness/kit.ts` | 2,768 | `d121b6608d8dcc526388c8b3b4d83b838f96489abcd7c92a7814b5ce972b7ac4` |
-| `packages/sdk-v4/src/witness/loan.ts` | 16,491 | `ff20c7d66f612c302b9fad3e0e895d89df63486bdca4eff8a1ad09bab4283f12` |
-| `packages/sdk-v4/src/witness/model.ts` | 22,066 | `1612391fc03be49d8e9786c72e6be92acd555aa987a3691cdf2934d92399d1d0` |
+| `packages/sdk-v4/src/witness/loan.ts` | 16,994 | `33b98f2757e904f697afe51ecde63b43ad6730e167215f81502cac7e28c7bb47` |
+| `packages/sdk-v4/src/witness/model.ts` | 23,144 | `f13bf17ace09cf973986f829dcaf03ee8941352d9b504dbb0fca044e51a8f84b` |
 | `packages/sdk-v4/src/witness/pass.ts` | 3,272 | `4e962322230bf496447c8eecb2463b155d016543e3def14a844ccf86ca463c35` |
 | `scripts/v3/spikes/build-sp03.mjs` | 9,405 | `e0b119ec65139174e473c95b03c515d88d636a5a6a9391bdf27a4cb004c9b2ca` |
 | `scripts/v3/spikes/crypto.mjs` | 6,501 | `5700079c789ad4039b398d20c842bcdec85e6e85853bb9ba6179d3c834f759ab` |

@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueJoin.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueJoin.lean
+@@ -23,7 +23,7 @@
+ structure EdModel (G : MontModel) where
+   ed : Nat → Fp × Fp
+   curve : ∀ k, OnCurve (ed k).1 (ed k).2
+-  e2m : ∀ k, k % subOrder ≠ 0 → (ed k).1 ≠ 0 ∧ (ed k).2 ≠ 1 ∧ E2MC (ed k).1 (ed k).2 (G.pt k).1 (G.pt k).2
++  e2m : ∀ k, k % subOrder ≠ 0 → (ed k).1 ≠ 0 ∧ E2MC (ed k).1 (ed k).2 (G.pt k).1 (G.pt k).2
+   m2e : ∀ k, k % subOrder ≠ 0 → (G.pt k).1 + 1 ≠ 0 ∧ M2EC (G.pt k).1 (G.pt k).2 (ed k).1 (ed k).2
+   add_curve : ∀ {x1 y1 x2 y2 : Fp} {w : BabyAddW}, OnCurve x1 y1 → OnCurve x2 y2 → BabyAddC x1 y1 x2 y2 w →
+     OnCurve w.xout w.yout

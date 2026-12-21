@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/RollRing.lean
++++ b/formal/specs/pool_specs/lean/Proofs/RollRing.lean
+@@ -509,7 +509,7 @@
+ 
+ /-- The invariant: while the tree number is not 0, the active ring has at most 30 roots. -/
+ def RingOk (p : Pool t) (w : World) : Prop :=
+-  BoundedNat.eq (tree_no t p w).1 (0 : BoundedNat (2^64)) = false → (active t p w).1.roots.length ≤ 30
++  BoundedNat.eq (tree_no t p w).1 (0 : BoundedNat (2^64)) = false → (active t p w).1.roots.length ≤ 29
+ 
+ theorem ringOk_of_le {a b : Pool t} {w w' : World} (h : TreeLe t a w b w') (ha : RingOk t a w) : RingOk t b w' :=
+   fun hz => by

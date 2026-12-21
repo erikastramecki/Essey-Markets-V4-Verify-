@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueJoin.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueJoin.lean
+@@ -18,7 +18,7 @@
+ def E2MC (x y u v : Fp) : Prop := u * (1 - y) = 1 + y ∧ v * x = u
+ 
+ /-- `montgomery.circom:49-58`; `x`, `y` are the `<--` hints. -/
+-def M2EC (u v x y : Fp) : Prop := x * v = u ∧ y * (u + 1) = u - 1
++def M2EC (u v x y : Fp) : Prop := x * v = u
+ 
+ structure EdModel (G : MontModel) where
+   ed : Nat → Fp × Fp

@@ -1,0 +1,10 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultProve.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultProve.lean
+@@ -215,7 +215,6 @@
+ /-- Step: a returning `prove_fault` keeps the 30-slot fault ring (`Proofs.FaultRing.fault_inner_ring_valid`). -/
+ theorem prove_fault_ring_valid (book : Mutation StateBook) (leaf : BoundedNat (2^256)) (ki : List (BoundedNat (2^64)))
+     (dk : List Bytes) (w : World) (h : prove_fault.aborts book leaf ki dk w = .NoAbort)
+-    (hv : Proofs.FaultRing.FaultRingValid book.val w) :
+     Proofs.FaultRing.FaultRingValid (prove_fault book leaf ki dk w).1.val (prove_fault book leaf ki dk w).2 := by
+   obtain ⟨_, _, _, _, hfi, hval⟩ := prove_fault_returns book leaf ki dk w h
+   rw [opened_world] at hfi

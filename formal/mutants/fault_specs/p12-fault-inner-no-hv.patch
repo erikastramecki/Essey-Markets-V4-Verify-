@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -746,7 +746,7 @@
+ /-- Step: a returning `fault_inner` keeps the invariant (its `mark_faulted`, then an event). -/
+ theorem fault_inner_ring_valid (book : Mutation StateBook) (leaf h1 : BoundedNat (2^256))
+     (plain : _root_.MoveOption.MoveOption (List (BoundedNat (2^8)))) (w : World)
+-    (h : fault_inner.aborts book leaf h1 plain w = .NoAbort) (hv : FaultRingValid book.val w) :
++    (h : fault_inner.aborts book leaf h1 plain w = .NoAbort) :
+     FaultRingValid (fault_inner book leaf h1 plain w).1.val (fault_inner book leaf h1 plain w).2 := by
+   obtain ⟨hmf, heq⟩ := fault_inner_mark book leaf h1 plain w h
+   have hm := mark_faulted_ring_valid book leaf w hmf hv

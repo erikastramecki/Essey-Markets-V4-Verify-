@@ -8,7 +8,7 @@ This repository holds the sources an engineer needs to check Essey V4 on Sui Tes
 - the Circom circuits, with their reference models, constraint checks and mutant runners;
 - the `formal/` suite: Lean 4 proofs produced through Sui Prover, the axiom-footprint ledger, the spec mutants and probes, and the Picus circuit-soundness and deletion-mutant records.
 
-Every source file here comes from the Essey source tree at `main` commit `2b9ea8df0525168addaaf678baa65f4b67c44a75` (2026-12-20). Internal planning comments were scrubbed for this public release: reviewer and owner first names, internal review-note IDs, internal branch names and build-server names are replaced with neutral engineering wording in comments, reports and recorded logs. The exact Move, Circom and Lean 4 code logic is preserved: scrubbing touched comments, documentation strings and recorded text only, apart from one consistent rename of two local test constants in `circuits/v4/test/js4c.test.mjs`. Where a scrubbed file is pinned by a recorded SHA-256, the pin was updated to the scrubbed file and `MANIFEST.md` explains the change. `MANIFEST.md` lists every file with its SHA-256 and records the leak audit. The figures below are the records in `formal/`, the same figures published on [essey.xyz/docs/verification](https://essey.xyz/docs/verification).
+Every source file here comes from the Essey source tree at commit `747d88f9b` (Lean Wave 3, 2026-12-21). Internal planning comments were scrubbed for this public release: reviewer and owner first names, internal review-note IDs, internal branch names and build-server names are replaced with neutral engineering wording in comments, reports and recorded logs. The exact Move, Circom and Lean 4 code logic is preserved: scrubbing touched comments, documentation strings and recorded text only, apart from one consistent rename of two local test constants in `circuits/v4/test/js4c.test.mjs`. Where a scrubbed file is pinned by a recorded SHA-256, the pin was updated to the scrubbed file and `MANIFEST.md` explains the change. `MANIFEST.md` lists every file with its SHA-256 and records the leak audit. The figures below are the records in `formal/`, the same figures published on [essey.xyz/docs/verification](https://essey.xyz/docs/verification).
 
 ## Layout
 
@@ -22,9 +22,9 @@ Every source file here comes from the Essey source tree at `main` commit `2b9ea8
 | `circuits/v4/` | `loan_action`, `joinsplit/js4c`, `membership/membership_v4`, `lib/` (including `cap.circom`), `picus/` per-template pieces, tests |
 | `circuits/v3/` | Shared circuit libraries (`lib/`), `deposit`, `joinsplit/js4`, `funds_read`, reference models and the pinned `circomlib`/`snarkjs` lockfile |
 | `scripts/v3/spikes/` | Crypto helpers imported by the circuit tools |
-| `formal/specs/` | Nine spec packages: `smoke`, `pool_specs`, `loan_specs`, `digest_specs`, `seal_specs`, `loan_math_specs`, `fault_specs`, `price_specs`, `membership_specs` |
-| `formal/tools/` | Essey fork of Sui Prover (`sui-prover/`: build script and nine patches), completeness gates, axiom-footprint checker and fixtures |
-| `formal/mutants/`, `formal/probes/` | 219 spec mutants and 6 probes that the Lean audit must reject |
+| `formal/specs/` | Ten spec packages: `smoke`, `pool_specs`, `loan_specs`, `digest_specs`, `seal_specs`, `loan_math_specs`, `fault_specs`, `price_specs`, `membership_specs`, `circuit_glue_specs` |
+| `formal/tools/` | Essey fork of Sui Prover (`sui-prover/`: build script and ten patches), completeness gates, axiom-footprint checker and fixtures |
+| `formal/mutants/`, `formal/probes/` | 318 spec mutants and 9 probes that the Lean audit must reject |
 | `formal/circuits/` | Picus runners, deletion-mutant (`r3-*`) and planted-fault scripts, verdicts and reports |
 | `formal/FORMAL-REPORT.md`, `formal/TRUST-LEDGER.md`, `formal/TOOLCHAIN.md` | Proof report, axiom footprint ledger, pinned toolchain |
 | `formal/logs/`, `formal/evidence/` | Recorded run logs and the ARG-GLUE-2-SIX evidence set |
@@ -42,7 +42,7 @@ Every source file here comes from the Essey source tree at `main` commit `2b9ea8
 
 The two pool IDs are two versions of one upgrade lineage (original ID `0x4fc17c94ba29f982e298e57856d6d2b4303fd00cc1810a4a171349aaf2c647cc`). `move/v4/pool/Published.toml` records version 4. Version 2 was upgraded on 2026-12-08 and version 4 on 2026-12-11 (UTC). Verify the latest version first; verifying the SDK-pinned version shows whether the two versions share bytecode.
 
-Toolchain recorded at publication: Sui `1.85.1` (membership), `1.86.0` (pool), `1.86.1` (loan), edition 2024, build environment `testnet`. Each package directory carries its `Move.toml`, `Move.lock` and `Published.toml`, so dependencies resolve to the pinned revisions of the Sui framework, Seal and Pyth.
+Toolchain recorded at publication: Sui `1.85.1` (membership), `1.86.0` (pool), `1.86.1` (loan), edition 2024, build environment `testnet`. Each package directory carries its `Move.toml`, `Move.lock` and `Published.toml`, so dependencies resolve to the pinned revisions of the Sui framework, Seal and Pyth. The oracle module is Pyth-compatible: Testnet uses stand-in feeds, and mainnet uses live Pyth feeds. Live service reads are `GET /v4/config` and `GET /v4/relayer`.
 
 ## 1. Verify the Move source against the chain
 
@@ -153,14 +153,14 @@ Recorded result (`formal/circuits/R3-DELETIONS.md`): 230 V4 circuit deletion mut
 
 ## 5. Lean 4 proofs through Sui Prover
 
-Pinned tools: Lean 4.32.2, Sui Prover 3.1.1 upstream revision `d4a6a9ede3f0334cccb265ce17034bf3e6a7f537` plus the nine patches in `formal/tools/sui-prover/patches/`. `formal/tools/sui-prover/build-fork.sh` checks the upstream archive hash before patching.
+Pinned tools: Lean 4.32.2, Sui Prover 3.1.1 upstream revision `d4a6a9ede3f0334cccb265ce17034bf3e6a7f537` plus the ten patches in `formal/tools/sui-prover/patches/`. `formal/tools/sui-prover/build-fork.sh` checks the upstream archive hash before patching.
 
 ```bash
 # Lean 4.32.2 on PATH, Rust/cargo, and the Sui CLI (the completeness gates build the Move packages)
 bash formal/tools/sui-prover/build-fork.sh /tmp/essey-fork "$(dirname "$(command -v lean)")"
 
-# All nine spec packages, axiom footprints, the 219 spec mutants and the 6 probes
-FORK=/tmp/essey-fork SUI_BIN=$(command -v sui) bash formal/run.sh
+# All ten spec packages, axiom footprints, the 318 spec mutants and the 9 probes
+FORK=/tmp/essey-fork SUI_BIN=$(command -v sui) bash formal/run.sh --parallel 16
 
 # Loan arithmetic: the Lean reference model reproduces formal/vectors/loan-arith.json,
 # and sdk-v4's witness arithmetic reproduces every row
@@ -168,7 +168,7 @@ bash formal/lean/loan/gen-vectors.sh --check
 node --test formal/vectors/loan-arith.test.mjs
 ```
 
-Recorded result (clean rebuild, 2026-12-18; `formal/TRUST-LEDGER.md`, `formal/FORMAL-REPORT.md`): nine packages proved with 0 `sorry` and footprint check rc 0: pool 69, digests 42, Seal 29, price 24, membership 18, loan math 16, fault 11, loan 9, smoke 1. All 219 spec mutants were rejected by Lean in a proof that closes on the true spec, and all 6 probes were refused. The proofs rest on Lean's three standard axioms `propext`, `Classical.choice` and `Quot.sound`, plus generated number constants classified `lit`.
+Recorded result (`formal/run.sh --parallel 16`, exit 0; `formal/TRUST-LEDGER.md`, `formal/FORMAL-REPORT.md`): 10 Lean 4 packages proved 233 theorems with 0 `sorry` and footprint check rc 0: smoke 1, pool 69, loan 13, digest 42, seal 29, loan_math 16, fault 17, price 24, membership 20, circuit_glue 2. All 318/318 spec mutants were rejected by Lean in a proof that closes on the true spec, and all 9/9 soundness probes were refused. The proofs rest on Lean's three standard axioms `propext`, `Classical.choice` and `Quot.sound`, plus generated number constants classified `lit`.
 
 `formal/run.sh` is a long run: the recorded full pass took several hours on an 8 vCPU / 32 GB machine. The completeness gates at its start build copies of the Move packages with the Sui CLI.
 

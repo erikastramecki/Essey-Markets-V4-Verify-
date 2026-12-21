@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -371,7 +371,7 @@
+     exact Nat.eq_of_beq_eq_true h
+ 
+ theorem ring_known (M : Meta) (hs : List (BoundedNat (2^256))) (h : RingOf M hs) (r : BoundedNat (2^256)) :
+-    (BoundedNat.neq r 0 && M.roots.contains r) = true ↔ r.val ≠ 0 ∧ r ∈ hs.take 8 := by
++    (BoundedNat.neq r 0 && M.roots.contains r) = true ↔ r.val ≠ 0 ∧ r ∈ hs.take 9 := by
+   simp only [Bool.and_eq_true, List.contains_iff_mem, ring_mem M hs h r, neq_zero_iff]
+   constructor
+   · rintro ⟨hr0, j, hj, hjr⟩

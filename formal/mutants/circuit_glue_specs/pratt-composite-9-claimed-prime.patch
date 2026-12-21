@@ -1,0 +1,12 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GluePrime.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GluePrime.lean
+@@ -459,6 +459,9 @@
+     ⟨prime_2, prime_3, prime_13, prime_29, prime_983, prime_11003, prime_237073, prime_405928799,
+       prime_1670836401704629, prime_13818364434197438864469338081, trivial⟩
+ 
++theorem prime_9 : IsPrime 9 := (
++  lucas_of_check (n := 9) (a := 2) (fs := [(2, 3)]) (by decide +kernel) ⟨prime_2, trivial⟩).1
++
+ theorem fpow_val (t : Fp) : ∀ e, (fpow t e).val = t.val ^ e % bn254
+   | 0 => rfl
+   | e + 1 => by

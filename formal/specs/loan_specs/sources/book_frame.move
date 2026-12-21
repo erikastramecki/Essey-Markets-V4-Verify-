@@ -17,6 +17,13 @@ fun set_retired_keeps_spent(cap: &BookAdminCap, book: &mut StateBook, retired: b
 }
 
 #[mode(spec), ext(spec(prove, ignore_abort))]
+fun migrate_keeps_spent(cap: &BookAdminCap, book: &mut StateBook, n: u256) {
+    let was_spent = book.is_spent(n);
+    state_book::migrate(cap, book);
+    ensures(!was_spent || book.is_spent(n));
+}
+
+#[mode(spec), ext(spec(prove, ignore_abort))]
 fun roll_keeps_spent(book: &mut StateBook, n: u256) {
     let was_spent = book.is_spent(n);
     state_book::roll(book);
@@ -44,5 +51,12 @@ fun apply_keeps_spent(
 fun mark_faulted_keeps_spent(book: &mut StateBook, leaf: u256, n: u256) {
     let was_spent = book.is_spent(n);
     state_book::mark_faulted(book, leaf);
+    ensures(!was_spent || book.is_spent(n));
+}
+
+#[mode(spec), ext(spec(prove, ignore_abort))]
+fun imt_hint_keeps_spent(book: &mut StateBook, low: u64, n: u256) {
+    let was_spent = book.is_spent(n);
+    state_book::imt_hint(book, low);
     ensures(!was_spent || book.is_spent(n));
 }

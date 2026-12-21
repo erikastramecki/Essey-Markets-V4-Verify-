@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -774,8 +774,6 @@
+ invariant. Every `state_book.move` step other than `mark_faulted` is such a change (`Proofs.FaultFrame`). -/
+ theorem ring_valid_of_frame {b b' : StateBook} {w w' : World} (hid : b'.id = b.id)
+     (hh : (_root_.Dynamic_field.has FaultTreeKey b.id fk w').1 = (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1)
+-    (hb : (_root_.Dynamic_field.borrow FaultTreeKey FTree b.id fk w').1 =
+-      (_root_.Dynamic_field.borrow FaultTreeKey FTree b.id fk w).1)
+     (hv : FaultRingValid b w) : FaultRingValid b' w' := by
+   intro h
+   rw [hid] at h ⊢

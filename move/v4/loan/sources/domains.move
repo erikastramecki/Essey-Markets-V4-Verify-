@@ -14,6 +14,7 @@ const DOM_V4KREAD: u256 = 479088691650462442938724; // ess4/kread
 const DOM_V4KRNULL: u256 = 122646705062518385544621164; // ess4/krnull
 const DOM_V4FAULT: u256 = 479088691650440683940980; // ess4/fault
 const DOM_VENUE: u256 = 479088691650509470070117; // ess4/venue
+const DOM_V4IMT: u256 = 7310313288123379060; // ess4/imt
 /// V4-6 agent limits are ON HOLD: the cap sub-circuit's digest takes this slot of `hCtx` when it is built.
 const AGENT_LIMITS_DIGEST_ON_HOLD: u256 = 0;
 
@@ -43,5 +44,7 @@ public fun dom_v4krnull(): u256 { DOM_V4KRNULL }
 public fun dom_v4fault(): u256 { DOM_V4FAULT }
 
 public fun dom_venue(): u256 { DOM_VENUE }
+
+public fun dom_v4imt(): u256 { DOM_V4IMT }
 
 public fun agent_limits_digest(): u256 { AGENT_LIMITS_DIGEST_ON_HOLD }

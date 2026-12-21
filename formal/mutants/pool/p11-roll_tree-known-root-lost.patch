@@ -1,0 +1,11 @@
+--- a/formal/specs/pool_specs/lean/Proofs/RollTree.lean
++++ b/formal/specs/pool_specs/lean/Proofs/RollTree.lean
+@@ -317,7 +317,7 @@
+     (hlen : BoundedNat.eq (tree_no t p.val world).1 (0 : BoundedNat (2^64)) = false →
+       (active t p.val world).1.roots.length < 2^64) (r : BoundedNat (2^256))
+     (hr : (known_root t p.val r world).1 = true) :
+-    (known_root t (roll_tree t p world).1.val r (roll_tree t p world).2).1 = true := by
++    (known_root t (roll_tree t p world).1.val r (roll_tree t p world).2).1 = false := by
+   have hcase := known_root_cases t p.val r world hr
+   unfold roll_tree.aborts at h
+   obtain ⟨_, h⟩ := ar_bind h

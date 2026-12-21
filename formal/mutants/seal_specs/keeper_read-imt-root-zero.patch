@@ -1,0 +1,11 @@
+--- a/formal/specs/seal_specs/sources/keeper_read.move
++++ b/formal/specs/seal_specs/sources/keeper_read.move
+@@ -73,7 +73,7 @@
+     let (publics, _) = action::checked_publics(
+         pool_l, pool_c, m, &r, cfg_l, cfg_c, st_root, st_null, st_leaf, root_l, &nulls_l, &leaves_l, &encs_l, root_c,
+         &nulls_c, &leaves_c, &encs_c, &delivery, h1, p_down, p_up_spot, p_up_ema, now_s, &blobs, clock,
+-        domains::dom_v4kread(), kx, ky, imt_root,
++        domains::dom_v4kread(), kx, ky, 0,
+     );
+     ensures(loan_action_vk::verify(publics, proof));
+ }

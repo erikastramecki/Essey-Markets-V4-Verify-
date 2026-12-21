@@ -212,4 +212,49 @@ theorem prove_fault_other_object (book : Mutation StateBook) (leaf l : BoundedNa
   rw [hval, opened_world]
   exact Proofs.FaultBook.fault_inner_other_object book leaf _ l _ _ hfi u hu
 
+/-- Step: a returning `prove_fault` keeps the 30-slot fault ring (`Proofs.FaultRing.fault_inner_ring_valid`). -/
+theorem prove_fault_ring_valid (book : Mutation StateBook) (leaf : BoundedNat (2^256)) (ki : List (BoundedNat (2^64)))
+    (dk : List Bytes) (w : World) (h : prove_fault.aborts book leaf ki dk w = .NoAbort)
+    (hv : Proofs.FaultRing.FaultRingValid book.val w) :
+    Proofs.FaultRing.FaultRingValid (prove_fault book leaf ki dk w).1.val (prove_fault book leaf ki dk w).2 := by
+  obtain ⟨_, _, _, _, hfi, hval⟩ := prove_fault_returns book leaf ki dk w h
+  rw [opened_world] at hfi
+  rw [hval, opened_world]
+  exact Proofs.FaultRing.fault_inner_ring_valid _ _ _ _ _ hfi hv
+
+/-- A returning `prove_fault` from a reachable book state reaches one: it is a returning `fault_inner` on the world
+it was called with. -/
+theorem prove_fault_reach (book : Mutation StateBook) (leaf : BoundedNat (2^256)) (ki : List (BoundedNat (2^64)))
+    (dk : List Bytes) (w : World) (hr : Proofs.FaultRing.FaultReach (book.val, w))
+    (h : prove_fault.aborts book leaf ki dk w = .NoAbort) :
+    Proofs.FaultRing.FaultReach ((prove_fault book leaf ki dk w).1.val, (prove_fault book leaf ki dk w).2) := by
+  obtain ⟨_, _, _, _, hfi, hval⟩ := prove_fault_returns book leaf ki dk w h
+  rw [opened_world] at hfi
+  rw [hval, opened_world]
+  exact Proofs.FaultRing.FaultReach.fault_inner hr hfi
+
+/-- P1-2, F1 membership with `hring` discharged: on a book whose fault ring has 30 slots
+(`Proofs.FaultRing.FaultRingValid`), after a returning `prove_fault` the fault root is the path root of the marked
+leaf over the fault tree the book had at the call. -/
+theorem prove_fault_member_reachable (book : Mutation StateBook) (leaf : BoundedNat (2^256))
+    (ki : List (BoundedNat (2^64))) (dk : List Bytes) (w : World) (h : prove_fault.aborts book leaf ki dk w = .NoAbort)
+    (hv : Proofs.FaultRing.FaultRingValid book.val w) :
+    (fault_root (prove_fault book leaf ki dk w).1.val (prove_fault book leaf ki dk w).2).1 =
+      Proofs.FaultRing.pathRoot
+        (Proofs.FaultRing.siblings (Proofs.FaultRing.treeBefore book.val leaf w)
+          (Proofs.FaultRing.treeBefore book.val leaf w).next_index.val)
+        (Proofs.FaultRing.treeBefore book.val leaf w).next_index.val leaf :=
+  prove_fault_member book leaf ki dk w h (Proofs.FaultRing.treeBefore_ring book.val leaf w hv)
+
+/-- `prove_fault_member_reachable` for any book state reachable from one with no fault tree. -/
+theorem prove_fault_member_of_reach (book : Mutation StateBook) (leaf : BoundedNat (2^256))
+    (ki : List (BoundedNat (2^64))) (dk : List Bytes) (w : World) (hr : Proofs.FaultRing.FaultReach (book.val, w))
+    (h : prove_fault.aborts book leaf ki dk w = .NoAbort) :
+    (fault_root (prove_fault book leaf ki dk w).1.val (prove_fault book leaf ki dk w).2).1 =
+      Proofs.FaultRing.pathRoot
+        (Proofs.FaultRing.siblings (Proofs.FaultRing.treeBefore book.val leaf w)
+          (Proofs.FaultRing.treeBefore book.val leaf w).next_index.val)
+        (Proofs.FaultRing.treeBefore book.val leaf w).next_index.val leaf :=
+  prove_fault_member_reachable book leaf ki dk w h hr.valid
+
 end Proofs.FaultProve

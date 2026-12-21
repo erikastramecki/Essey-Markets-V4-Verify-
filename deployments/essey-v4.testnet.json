@@ -1,7 +1,7 @@
 {
   "network": "testnet",
   "chainId": "4c78adac",
-  "status": "serving on testnet: relayer, API, pass server, faucet and transfers live; loan flows in progress",
+  "status": "serving on testnet: relayer, API, pass server, faucet, transfers and loan flows live",
   "label": "ESSEY V4 TESTNET TEST-ONLY \u2014 NOT A CEREMONY",
   "publishedAt": "2026-12-07",
   "packages": {
@@ -79,7 +79,7 @@
   "provingSetup": {
     "kind": "test-only",
     "batch": "X-v4setup batch 4 on 30c211b8b",
-    "loan_action_batch": "WAVE-P2 circuits/v4/server/p2-key.sh, rented ccx33, 2026-12-14",
+    "loan_action_batch": "WAVE-P2 circuits/v4/server/p2-key.sh, rented build server, 2026-12-14",
     "loan_action_final.zkey": "ba16bd8dfd49b7fe515cb302612ab28750e0f550e69130334898751a59d7d145",
     "loan_action.vkey.json": "ba5e3265d4cb9c30fc0f5771f9ba5b2db791691454c146315e37d598a1b8f014",
     "membership_v4_final.zkey": "cdeab2e9b8a9c7507ef2a690ec376896233c89324f6988400696f2b2e2253e8d",

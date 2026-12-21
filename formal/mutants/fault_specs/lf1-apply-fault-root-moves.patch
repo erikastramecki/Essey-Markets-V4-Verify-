@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/sources/book_frame.move
++++ b/formal/specs/fault_specs/sources/book_frame.move
+@@ -44,7 +44,7 @@
+ ) {
+     let fault = book.fault_root();
+     state_book::apply(book, root, nullifier, leaf, delivery, h1, outer, ext);
+-    ensures(book.fault_root() == fault);
++    ensures(book.fault_root() == fault + 1);
+ }
+ 
+ #[mode(spec), ext(spec(prove, ignore_abort))]

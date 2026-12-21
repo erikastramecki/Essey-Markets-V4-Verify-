@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultProve.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultProve.lean
+@@ -248,7 +248,7 @@
+ 
+ /-- `prove_fault_member_reachable` for any book state reachable from one with no fault tree. -/
+ theorem prove_fault_member_of_reach (book : Mutation StateBook) (leaf : BoundedNat (2^256))
+-    (ki : List (BoundedNat (2^64))) (dk : List Bytes) (w : World) (hr : Proofs.FaultRing.FaultReach (book.val, w))
++    (ki : List (BoundedNat (2^64))) (dk : List Bytes) (w : World)
+     (h : prove_fault.aborts book leaf ki dk w = .NoAbort) :
+     (fault_root (prove_fault book leaf ki dk w).1.val (prove_fault book leaf ki dk w).2).1 =
+       Proofs.FaultRing.pathRoot

@@ -1,0 +1,11 @@
+--- a/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
++++ b/formal/specs/fault_specs/lean/Proofs/FaultRing.lean
+@@ -690,7 +690,7 @@
+ `state_tree.move:9`, `:71-74`) whenever the book has a fault tree. -/
+ def FaultRingValid (b : StateBook) (w : World) : Prop :=
+   (_root_.Dynamic_field.has FaultTreeKey b.id fk w).1 = true →
+-    (_root_.Dynamic_field.borrow FaultTreeKey FTree b.id fk w).1.roots.length = 30
++    (_root_.Dynamic_field.borrow FaultTreeKey FTree b.id fk w).1.roots.length = 29
+ 
+ /-- Base: `state_tree::new` (`state_tree.move:21-28`) builds a ring of 30 slots. -/
+ theorem new_roots_length (w : World) : (new w).1.roots.length = 30 := by

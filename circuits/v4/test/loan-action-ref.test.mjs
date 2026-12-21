@@ -61,7 +61,7 @@ after(() => rmSync(dir, { recursive: true, force: true }));
 
 test("every input names exactly the circuit's inputs", () => {
   const src = read(V4, "loan_action/loan_action.circom");
-  const body = src.slice(src.indexOf("template LoanAction"), src.indexOf("signal output stNull"));
+  const body = src.slice(src.indexOf("template LoanAction"), src.indexOf("component main"));
   const want = [...body.matchAll(/signal input (\w+)/g)].map((m) => m[1]).sort();
   const files = [
     ...ACTIONS.map((a) => `${a}.json`),
@@ -378,7 +378,7 @@ test("every ess*/ tag in circom, Move and TS is its ASCII text and names one tag
   const known = new Set(circom.map((d) => d.text));
   const missing = Object.values(TAG_TEXT).filter((t) => !known.has(t) && t !== "ess4/venue");
   assert.deepEqual(missing, []);
-  assert.equal(defs.filter((d) => d.file === "move/v4/loan/sources/domains.move").length, 13);
+  assert.equal(defs.filter((d) => d.file === "move/v4/loan/sources/domains.move").length, 14);
 });
 
 test("N11, N13, N14 open a leaf that is in the state tree and break only the rule they name", async () => {
@@ -646,7 +646,7 @@ test("I15: every opening in every current V3 circuit and the V4 circuits takes a
   const current = Object.values(manifest.circuits).filter((c) => c.status === "current");
   assert.equal(rows.length, current.length + 2);
   const forms = (name) => [...new Set(rows.find((r) => r.name === name).openings.map((o) => o.of))].sort();
-  assert.deepEqual(forms("loan_action"), ["CollLockNote", "LockV4", "Note", "StateLeaf"]);
+  assert.deepEqual(forms("loan_action"), ["CollLockNote", "ImtLeaf", "LockV4", "Note", "StateLeaf"]);
   const v3 = rows.filter((r) => r.entry.startsWith("circuits/v3/"));
   assert.deepEqual(
     v3.flatMap((r) => r.openings.filter((o) => o.of === "LockV4")),

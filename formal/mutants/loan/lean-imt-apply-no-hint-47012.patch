@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/Imt.lean
++++ b/formal/specs/loan_specs/lean/Proofs/Imt.lean
+@@ -578,7 +578,7 @@
+     (hl : (_root_.Dynamic_field.has essey_v4.State_book.LeafKey book.val.id { leaf := leaf } w).1 = false)
+     (hh : (_root_.Dynamic_field.has essey_v4.State_book.ImtHintKey book.val.id { dummy_field := false } w).1 = false) :
+     essey_v4.State_book.apply_.aborts book root n leaf d h1 o ext w =
+-      .Aborted { code := essey_v4.State_book.large_uint_u64_47017 } := by
++      .Aborted { code := essey_v4.State_book.large_uint_u64_47012 } := by
+   have hka : essey_v4.State_book.is_known_root.aborts book.val root w = .NoAbort := by
+     simp [essey_v4.State_book.is_known_root.aborts, _root_.essey_v4.State_tree.is_known_root.aborts,
+       _root_.MoveVector.contains.aborts, _root_.essey_v4.State_tree.is_known_root.aborts.cont_0]

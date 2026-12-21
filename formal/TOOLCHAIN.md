@@ -1,7 +1,7 @@
 # P4 toolchain (Step 0, measured 2026-12-14)
 
-Build server (ccx33, 8 vCPU / 32 GB / 240 GB, hil, Ubuntu 24.04.5), created
-2026-12-14T19:37:45Z. ccx43 was refused (`dedicated_core_limit`) in hil, ash, fsn1, nbg1 and hel1. Sources on the
+Build server (8 vCPU / 32 GB / 240 GB, Ubuntu 24.04.5), created
+2026-12-14T19:37:45Z. A larger dedicated type was refused (`dedicated_core_limit`). Sources on the
 server: `git archive 3e196e06e827e5c794df7180c23606a1b698a71a` (sha256 of the tar `c4a93b6d…1035`; the full tar hash is not in the committed logs) plus this branch's `formal/` and the two
 `#[test_only]` accessors in `move/v4/pool/sources/pool.move`. Logs: `formal/logs/step0/`.
 
@@ -98,6 +98,16 @@ Smoke checks re-run with the fork:
 Side effect, again: `--test` inside `move/v4/pool` rewrites its `Move.lock`, after which the smoke package fails with
 "conflicting versions of package essey_v3_config"; restored from the pre-run copy on the server (`cmp` equal to the
 Step 0 copy). Never staged.
+
+### Patches 0001-0010 (keeper read, 2026-12-20)
+
+The combined rerun (FORMAL-REPORT, "Combined bundle rerun") ran on the same build server resized to 32 cores and
+128 GB at 02:30Z (`change_server_type` action, `recorded evidence/server-change-type.json`).
+
+`build-fork.sh /home/prover/leankr/forkB <lean-bin>` with patches 0001-0010 on the build server, as root with `FORK_LIB_PATH=/home/linuxbrew/.linuxbrew/lib`: `build rc=0`, wall 15 min 38 s, binary
+sha256 `81edb85d1d37ba0e53842bde8530b65caa69bd26a6de3b1ae28d08380bf07ce9` (`/home/prover/leankr/buildB.log`). The
+development audits and the IMT mutant run used `/home/prover/leankr/fork`: patches 0001-0009 by `build-fork.sh`, then the
+0010 source change without its unit test rebuilt in place, sha256 `7909675990b9e25b…`.
 
 ## Step 5 (P4.2) additions, same server
 

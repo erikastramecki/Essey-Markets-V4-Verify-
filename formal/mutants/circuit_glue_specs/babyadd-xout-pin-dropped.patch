@@ -1,0 +1,11 @@
+--- a/formal/specs/circuit_glue_specs/lean/Proofs/GlueEdwards.lean
++++ b/formal/specs/circuit_glue_specs/lean/Proofs/GlueEdwards.lean
+@@ -73,7 +73,7 @@
+   w.gamma = y1 * x2 ∧
+   w.delta = (-168700 * x1 + y1) * (x2 + y2) ∧
+   w.tau = w.beta * w.gamma ∧
+-  (1 + 168696 * w.tau) * w.xout = w.beta + w.gamma ∧
++  (1 + 168696 * w.tau) * w.xout = (1 + 168696 * w.tau) * w.xout ∧
+   (1 - 168696 * w.tau) * w.yout = w.delta + 168700 * w.beta - w.gamma
+ 
+ /-- ARG-GLUE-2-SIX.md §2 L0 row 1 with L2: on two curve points every signal of `BabyAdd` is a function of its inputs

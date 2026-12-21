@@ -4,8 +4,9 @@ edition = "2024"
 
 [dependencies]
 essey_v3_market = { local = "../market" }
-# The git subdir's Move.toml is the testnet Pyth manifest. This package has no mainnet replacement.
+# The git subdir's Move.toml is the testnet Pyth manifest; mainnet builds take the vendored copy below.
 pyth = { git = "https://github.com/pyth-network/pyth-crosschain.git", subdir = "target_chains/sui/contracts", rev = "6c78a4d882daf4d91457ad5142cb58fc7e376f98" }
 
-[addresses]
-essey_v3_oracle_pyth = "0x0"
+# Written by scripts/v4/vendor-pyth-mainnet.sh.
+[dep-replacements.mainnet]
+pyth = { local = "../../vendor/pyth-core-compatible-mainnet/contracts" }

@@ -1,0 +1,11 @@
+--- a/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
++++ b/formal/specs/loan_specs/lean/Proofs/LoanBook.lean
+@@ -27,7 +27,7 @@
+     (h1 : BoundedNat (2^256)) (o : _root_.seal_.Bf_hmac_encryption.EncryptedObject) (ext : BoundedNat (2^256))
+     (w : World) (h : apply_.aborts book root n leaf d h1 o ext w = .NoAbort) (l : BoundedNat (2^256))
+     (hl : Leafed (apply_ book root n leaf d h1 o ext w).2.1.val (apply_ book root n leaf d h1 o ext w).2.2 l) :
+-    Leafed book.val w l ∨ l = leaf := by
++    Leafed book.val w l := by
+   obtain ⟨hid, mu, _, hins, hw⟩ := apply_effect book root n leaf d h1 o ext w h
+   obtain ⟨_, hl'⟩ := insert_keeps_book mu n (hintOf book.val w) (hintless book.val n w) hins
+   have h0 : (_root_.Dynamic_field.has LeafKey (apply_ book root n leaf d h1 o ext w).2.1.val.id { leaf := l }

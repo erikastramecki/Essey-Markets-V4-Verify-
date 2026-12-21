@@ -1,0 +1,11 @@
+--- a/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
++++ b/formal/specs/membership_specs/lean/Proofs/MembershipKey.lean
+@@ -284,7 +284,7 @@
+ 
+ /-- `migrate` (membership.move:157-160) returns exactly on a key below code version 1. -/
+ theorem migrate_returns_iff (cap : PassAdminCap) (key : Mutation PassKey) :
+-    migrate.aborts cap key = .NoAbort ↔ key.val.code_version.val < 1 := by
++    migrate.aborts cap key = .NoAbort ↔ key.val.code_version.val < 2 := by
+   unfold migrate.aborts
+   simp only [lt_dec, v16_1]
+   by_cases h : key.val.code_version.val < 1 <;> simp [h]
